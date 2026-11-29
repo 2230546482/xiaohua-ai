@@ -69,4 +69,190 @@ flower_anomaly_v2_ops_cat = {
 			base = 0
 		}
 	}
+
+	#畸变9主动决议：【电令直达连排】（45天越级微操爆发）
+	flower_anom9_micro_order_dec = {
+		icon = flower_dec_youshi
+		visible = {
+			has_global_flag = flower_anomaly_9_active
+		}
+		available = {
+			has_war = yes
+			has_idea = flower_anom9_advantage_idea
+			NOT = { has_idea = flower_anom9_micro_idea }
+		}
+		cost = 25
+		days_re_enable = 150
+		complete_effect = {
+			add_timed_idea = {
+				idea = flower_anom9_micro_idea
+				days = 45
+			}
+			if = {
+				limit = { is_ai = no }
+				hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_9_youshi" }
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 25
+				has_war = yes
+				surrender_progress < 0.10
+				has_political_power > 80
+			}
+		}
+	}
+
+	#畸变9主动决议：【转进东南山，黄金打包！】（提前切入东南苦行山、打包150储备并获45天转进如风）
+	flower_anom9_retreat_east_dec = {
+		icon = flower_dec_kuxingshan
+		visible = {
+			has_global_flag = flower_anomaly_9_active
+		}
+		available = {
+			has_war = yes
+			has_idea = flower_anom9_advantage_idea
+			surrender_progress > 0.05
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = { flag = flower_anom9_forced_kuxing days = 60 value = 1 }
+			}
+			swap_ideas = {
+				remove_idea = flower_anom9_advantage_idea
+				add_idea = flower_anom9_kuxingshan_idea
+			}
+			add_timed_idea = {
+				idea = flower_anom9_transfer_idea
+				days = 45
+			}
+			custom_effect_tooltip = flower_anom9_gold_pack_tt
+			hidden_effect = {
+				add_to_variable = { ubs_save = 150 }
+				flower_ai_sync_hcp_ui = yes
+			}
+			if = {
+				limit = { is_ai = no }
+				hidden_effect = {
+					scoped_sound_effect = "flower_sfx_anomaly_9_kuxingshan"
+					set_temp_variable = { temp_alert_id = 924 }
+					set_temp_variable = { temp_tag = THIS.id }
+					set_temp_variable = { temp_tag2 = THIS.id }
+					flower_ai_push_bottom_right_alert = yes
+				}
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 40
+				has_war = yes
+				surrender_progress > 0.12
+			}
+		}
+	}
+
+	#畸变9主动决议：【龙珠九转，返指五岳三江！】（东南苦行山态触发60天十二金光反攻）
+	flower_anom9_counterattack_dec = {
+		icon = flower_dec_kuxingshan
+		visible = {
+			has_global_flag = flower_anomaly_9_active
+		}
+		available = {
+			has_war = yes
+			has_idea = flower_anom9_kuxingshan_idea
+			NOT = { has_idea = flower_anom9_counterattack_idea }
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			add_timed_idea = {
+				idea = flower_anom9_counterattack_idea
+				days = 60
+			}
+			if = {
+				limit = { is_ai = no }
+				hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_9_kuxingshan" }
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 35
+				has_war = yes
+				has_idea = flower_anom9_kuxingshan_idea
+			}
+		}
+	}
+
+	#畸变10主动决议：【请家长：灭建国进教室！】
+	flower_anom10_call_dad_dec = {
+		icon = flower_dec_jianguo
+		visible = {
+			has_global_flag = flower_anomaly_10_active
+		}
+		available = {
+			has_war = yes
+			any_enemy_country = {
+				NOT = { tag = ZDW }
+				NOT = { tag = WL1 }
+				NOT = { has_country_flag = flower_anom10_exposed_cd }
+			}
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			custom_effect_tooltip = flower_anom10_call_dad_tt
+			flower_ai_anom10_call_dad = yes
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 25
+				has_war = yes
+				OR = {
+					is_major = yes
+					num_of_factories > 35
+				}
+				has_political_power > 100
+			}
+		}
+	}
+
+	#畸变10主动决议：【没学过高中生物：响指落到K/2！】
+	flower_anom10_bio_snap_dec = {
+		icon = flower_dec_thanos
+		visible = {
+			has_global_flag = flower_anomaly_10_active
+		}
+		available = {
+			has_war = yes
+			any_enemy_country = {
+				NOT = { tag = ZDW }
+				NOT = { tag = WL1 }
+				NOT = { has_country_flag = flower_anom10_snapped_cd }
+			}
+		}
+		cost = 40
+		days_re_enable = 210
+		complete_effect = {
+			custom_effect_tooltip = flower_anom10_bio_snap_tt
+			flower_ai_anom10_bio_snap = yes
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 20
+				has_war = yes
+				OR = {
+					is_major = yes
+					num_of_factories > 40
+				}
+				has_political_power > 120
+			}
+		}
+	}
 }

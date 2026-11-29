@@ -26,24 +26,24 @@ flower_ai_sync_country_anomalies_v2 = {
 		if = {
 			limit = {
 				has_global_flag = flower_anomaly_9_active
-				NOT = { has_idea = flower_anom9_base_idea }
+				NOT = {
+					has_idea = flower_anom9_advantage_idea
+					has_idea = flower_anom9_kuxingshan_idea
+				}
 			}
-			add_ideas = flower_anom9_base_idea
+			flower_ai_anom9_refresh_state = yes
 		}
 		if = {
 			limit = {
 				has_global_flag = flower_anomaly_10_active
-				NOT = {
-					has_idea = flower_anom10_calm_idea
-					has_idea = flower_anom10_war_idea
-				}
 			}
 			if = {
-				limit = { has_war = yes }
-				add_ideas = flower_anom10_war_idea
+				limit = { NOT = { has_idea = flower_anom10_zapiba_idea } }
+				add_ideas = flower_anom10_zapiba_idea
 			}
-			else = {
-				add_ideas = flower_anom10_calm_idea
+			if = {
+				limit = { has_war = no }
+				set_country_flag = flower_anom10_was_at_peace
 			}
 		}
 		if = {
@@ -99,70 +99,102 @@ flower_ai_activate_anomalies_v2 = {
 		every_country = {
 			flower_ai_sync_country_anomalies_v2 = yes
 		}
-		#畸变9首月外卖结算
-		if = {
-			limit = { has_global_flag = flower_anomaly_9_active }
-			set_global_flag = { flag = flower_anom9_box_cd days = 15 value = 1 }
-		}
 	}
 }
 
-#畸变9：每90天轮换外卖状态
-flower_ai_anom9_roll_global_takeout = {
-	random_list = {
-		34 = {
-			every_country = {
-				limit = { NOT = { tag = ZDW tag = WL1 } }
-				add_timed_idea = { idea = flower_anom9_meal_chicken_idea days = 90 }
-			}
-			every_country = {
-				limit = { is_ai = no }
-				if = {
-					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
-					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
-					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_9_pinhaofan" }
+#畸变9：单国实时刷新【优势在我！】与【东南苦行山】双态切换（含滞回区间防反复横跳）
+flower_ai_anom9_refresh_state = {
+	if = {
+		limit = {
+			has_global_flag = flower_anomaly_9_active
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+		}
+		if = {
+			limit = {
+				has_war = yes
+				OR = {
+					surrender_progress > 0.20
+					has_country_flag = flower_anom9_forced_kuxing
 				}
-				set_temp_variable = { temp_alert_id = 922 }
-				set_temp_variable = { temp_tag = THIS.id }
-				set_temp_variable = { temp_tag2 = THIS.id }
-				flower_ai_push_bottom_right_alert = yes
+			}
+			if = {
+				limit = { NOT = { has_idea = flower_anom9_kuxingshan_idea } }
+				if = {
+					limit = { has_idea = flower_anom9_advantage_idea }
+					swap_ideas = {
+						remove_idea = flower_anom9_advantage_idea
+						add_idea = flower_anom9_kuxingshan_idea
+					}
+				}
+				else = {
+					add_ideas = flower_anom9_kuxingshan_idea
+				}
+				if = {
+					limit = {
+						is_ai = no
+						NOT = { has_country_flag = flower_anom9_kuxing_alert_cd }
+					}
+					set_country_flag = { flag = flower_anom9_kuxing_alert_cd days = 120 value = 1 }
+					if = {
+						limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
+						set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
+						hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_9_kuxingshan" }
+					}
+					set_temp_variable = { temp_alert_id = 922 }
+					set_temp_variable = { temp_tag = THIS.id }
+					set_temp_variable = { temp_tag2 = THIS.id }
+					flower_ai_push_bottom_right_alert = yes
+				}
 			}
 		}
-		33 = {
-			every_country = {
-				limit = { NOT = { tag = ZDW tag = WL1 } }
-				add_timed_idea = { idea = flower_anom9_meal_tech_idea days = 90 }
-			}
-			every_country = {
-				limit = { is_ai = no }
-				if = {
-					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
-					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
-					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_9_pinhaofan" }
+		else_if = {
+			limit = {
+				OR = {
+					has_war = no
+					AND = {
+						surrender_progress < 0.10
+						NOT = { has_country_flag = flower_anom9_forced_kuxing }
+					}
 				}
-				set_temp_variable = { temp_alert_id = 923 }
-				set_temp_variable = { temp_tag = THIS.id }
-				set_temp_variable = { temp_tag2 = THIS.id }
-				flower_ai_push_bottom_right_alert = yes
+			}
+			if = {
+				limit = { has_idea = flower_anom9_kuxingshan_idea }
+				swap_ideas = {
+					remove_idea = flower_anom9_kuxingshan_idea
+					add_idea = flower_anom9_advantage_idea
+				}
+				if = {
+					limit = {
+						has_war = yes
+						is_ai = no
+						NOT = { has_country_flag = flower_anom9_youshi_alert_cd }
+					}
+					set_country_flag = { flag = flower_anom9_youshi_alert_cd days = 120 value = 1 }
+					if = {
+						limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
+						set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
+						hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_9_youshi" }
+					}
+					set_temp_variable = { temp_alert_id = 923 }
+					set_temp_variable = { temp_tag = THIS.id }
+					set_temp_variable = { temp_tag2 = THIS.id }
+					flower_ai_push_bottom_right_alert = yes
+				}
+			}
+			else_if = {
+				limit = { NOT = { has_idea = flower_anom9_advantage_idea } }
+				add_ideas = flower_anom9_advantage_idea
 			}
 		}
-		33 = {
-			every_country = {
-				limit = { NOT = { tag = ZDW tag = WL1 } }
-				add_timed_idea = { idea = flower_anom9_meal_late_idea days = 90 }
-			}
-			every_country = {
-				limit = { is_ai = no }
-				if = {
-					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
-					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
-					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_9_pinhaofan" }
+		else_if = {
+			limit = {
+				NOT = {
+					has_idea = flower_anom9_advantage_idea
+					has_idea = flower_anom9_kuxingshan_idea
 				}
-				set_temp_variable = { temp_alert_id = 924 }
-				set_temp_variable = { temp_tag = THIS.id }
-				set_temp_variable = { temp_tag2 = THIS.id }
-				flower_ai_push_bottom_right_alert = yes
 			}
+			add_ideas = flower_anom9_advantage_idea
 		}
 	}
 }
@@ -285,53 +317,206 @@ flower_ai_tick_anomalies_v2_monthly = {
 			}
 		}
 
-		#---畸变9：全局每85天定时开盒全图外卖状态（消除2月导致的29天空窗，无缝衔接）---
+		#---畸变9：月度刷新【优势在我！】与【东南苦行山】双态---
 		if = {
-			limit = {
-				has_global_flag = flower_anomaly_9_active
-				NOT = { has_global_flag = flower_anom9_box_cd }
-			}
-			set_global_flag = { flag = flower_anom9_box_cd days = 85 value = 1 }
-			flower_ai_anom9_roll_global_takeout = yes
+			limit = { has_global_flag = flower_anomaly_9_active }
+			flower_ai_anom9_refresh_state = yes
 		}
 
-		#---畸变10：和平【从从容容】与战时【扛厂跑路体制】平滑切换---
+		#---畸变10：维护和平状态标记以便再次开战触发扎啤上头---
 		if = {
 			limit = { has_global_flag = flower_anomaly_10_active }
 			if = {
-				limit = { has_war = no }
-				if = { limit = { has_idea = flower_anom10_war_idea } remove_ideas = flower_anom10_war_idea }
-				if = { limit = { NOT = { has_idea = flower_anom10_calm_idea } } add_ideas = flower_anom10_calm_idea }
+				limit = { NOT = { has_idea = flower_anom10_zapiba_idea } }
+				add_ideas = flower_anom10_zapiba_idea
 			}
-			else = {
-				if = { limit = { has_idea = flower_anom10_calm_idea } remove_ideas = flower_anom10_calm_idea }
-				if = { limit = { NOT = { has_idea = flower_anom10_war_idea } } add_ideas = flower_anom10_war_idea }
+			if = {
+				limit = { has_war = no }
+				set_country_flag = flower_anom10_was_at_peace
 			}
 		}
 	}
 }
 
-#畸变10：从和平步入战争瞬间触发90天【匆匆忙忙，连滚带爬】（宣战、被宣战、盟友保独入战均即时生效）
+#畸变10：从和平步入战争瞬间触发60天【开战先干两大杯】（宣战、被宣战、盟友保独入战均即时生效）
 flower_ai_anom10_on_enter_war = {
 	if = {
 		limit = {
 			has_global_flag = flower_anomaly_10_active
 			NOT = { tag = ZDW }
 			NOT = { tag = WL1 }
-			has_idea = flower_anom10_calm_idea
-			NOT = { has_country_flag = flower_anom10_panic_cd }
+			has_country_flag = flower_anom10_was_at_peace
+			NOT = { has_country_flag = flower_anom10_drunk_cd }
 		}
-		set_country_flag = { flag = flower_anom10_panic_cd days = 180 value = 1 }
-		remove_ideas = flower_anom10_calm_idea
-		add_ideas = flower_anom10_war_idea
-		add_timed_idea = { idea = flower_anom10_panic_idea days = 90 }
+		clr_country_flag = flower_anom10_was_at_peace
+		set_country_flag = { flag = flower_anom10_drunk_cd days = 180 value = 1 }
+		add_timed_idea = { idea = flower_anom10_drunk_idea days = 60 }
 		if = {
 			limit = {
 				is_ai = no
 				NOT = { has_country_flag = flower_auto_meme_sfx_cd }
 			}
 			set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_congrong" }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+		}
+	}
+}
+
+#畸变10：主动发动【请家长：灭建国进教室！】，灭建国撑腰并扒出敌国全班家长名单
+flower_ai_anom10_call_dad = {
+	if = {
+		limit = {
+			has_global_flag = flower_anomaly_10_active
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+		}
+		add_timed_idea = { idea = flower_anom10_jianguo_idea days = 45 }
+		set_temp_variable = { temp_dad_caster = THIS.id }
+		set_temp_variable = { temp_dad_target = THIS.id }
+		if = {
+			limit = {
+				any_enemy_country = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { has_country_flag = flower_anom10_exposed_cd }
+					is_major = yes
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { has_country_flag = flower_anom10_exposed_cd }
+					is_major = yes
+				}
+				set_temp_variable = { temp_dad_target = THIS.id }
+			}
+		}
+		else_if = {
+			limit = {
+				any_enemy_country = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { has_country_flag = flower_anom10_exposed_cd }
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { has_country_flag = flower_anom10_exposed_cd }
+				}
+				set_temp_variable = { temp_dad_target = THIS.id }
+			}
+		}
+		every_enemy_country = {
+			limit = {
+				NOT = { tag = ZDW }
+				NOT = { tag = WL1 }
+				NOT = { has_country_flag = flower_anom10_exposed_cd }
+			}
+			set_country_flag = { flag = flower_anom10_exposed_cd days = 150 value = 1 }
+			add_timed_idea = { idea = flower_anom10_exposed_idea days = 45 }
+			if = {
+				limit = { is_ai = no }
+				if = {
+					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
+					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
+					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_jianguo" }
+				}
+				set_temp_variable = { temp_alert_id = 925 }
+				set_temp_variable = { temp_tag = temp_dad_caster }
+				set_temp_variable = { temp_tag2 = THIS.id }
+				flower_ai_push_bottom_right_alert = yes
+			}
+		}
+		if = {
+			limit = { is_ai = no }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_jianguo" }
+			set_temp_variable = { temp_alert_id = 925 }
+			set_temp_variable = { temp_tag = temp_dad_caster }
+			set_temp_variable = { temp_tag2 = temp_dad_target }
+			flower_ai_push_bottom_right_alert = yes
+		}
+	}
+}
+
+#畸变10：主动发动【没学过高中生物：响指落到K/2！】，敌国被响指弹懵且己方人口落入K/2狂飙
+flower_ai_anom10_bio_snap = {
+	if = {
+		limit = {
+			has_global_flag = flower_anomaly_10_active
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+		}
+		add_timed_idea = { idea = flower_anom10_bio_k2_idea days = 60 }
+		set_temp_variable = { temp_snap_caster = THIS.id }
+		set_temp_variable = { temp_snap_target = THIS.id }
+		if = {
+			limit = {
+				any_enemy_country = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { has_country_flag = flower_anom10_snapped_cd }
+					is_major = yes
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { has_country_flag = flower_anom10_snapped_cd }
+					is_major = yes
+				}
+				set_temp_variable = { temp_snap_target = THIS.id }
+			}
+		}
+		else_if = {
+			limit = {
+				any_enemy_country = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { has_country_flag = flower_anom10_snapped_cd }
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { has_country_flag = flower_anom10_snapped_cd }
+				}
+				set_temp_variable = { temp_snap_target = THIS.id }
+			}
+		}
+		every_enemy_country = {
+			limit = {
+				NOT = { tag = ZDW }
+				NOT = { tag = WL1 }
+				NOT = { has_country_flag = flower_anom10_snapped_cd }
+			}
+			set_country_flag = { flag = flower_anom10_snapped_cd days = 180 value = 1 }
+			add_timed_idea = { idea = flower_anom10_snapped_idea days = 45 }
+			add_command_power = -30
+			if = {
+				limit = { is_ai = no }
+				if = {
+					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
+					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
+					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+				}
+				set_temp_variable = { temp_alert_id = 927 }
+				set_temp_variable = { temp_tag = temp_snap_caster }
+				set_temp_variable = { temp_tag2 = THIS.id }
+				flower_ai_push_bottom_right_alert = yes
+			}
+		}
+		if = {
+			limit = { is_ai = no }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+			set_temp_variable = { temp_alert_id = 927 }
+			set_temp_variable = { temp_tag = temp_snap_caster }
+			set_temp_variable = { temp_tag2 = temp_snap_target }
+			flower_ai_push_bottom_right_alert = yes
 		}
 	}
 }
@@ -397,162 +582,67 @@ flower_ai_on_state_changed_anomalies_v2 = {
 		}
 	}
 
-	#---畸变10：失守带工厂核心省时，物理扛走1座工厂优先迁往不临敌的安全后方核心省，并炸毁该省铁路与基建各2级---
+	#---畸变9：优势态失守核心省触发【运输大队长】并实时检测是否跌入【东南苦行山】---
 	if = {
 		limit = {
-			has_global_flag = flower_anomaly_10_active
+			has_global_flag = flower_anomaly_9_active
 			ROOT = { has_war_with = FROM }
-			FROM = {
-				NOT = { tag = ZDW }
-				NOT = { tag = WL1 }
-				NOT = { has_country_flag = flower_anom10_evac_cd }
-			}
-			FROM.FROM = {
-				is_core_of = FROM
-				OR = {
-					arms_factory > 0
-					industrial_complex > 0
-				}
-			}
-		}
-		FROM.FROM = {
-			set_state_flag = { flag = flower_anom10_just_lost days = 3 value = 1 }
+			FROM.FROM = { is_core_of = FROM }
 		}
 		if = {
 			limit = {
 				FROM = {
-					any_controlled_state = {
-						is_core_of = FROM
-						NOT = { has_state_flag = flower_anom10_just_lost }
-					}
+					has_idea = flower_anom9_advantage_idea
+					NOT = { has_country_flag = flower_anom9_transport_cd }
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+				}
+				ROOT = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
 				}
 			}
 			FROM = {
-				set_country_flag = { flag = flower_anom10_evac_cd days = 60 value = 1 }
+				set_country_flag = { flag = flower_anom9_transport_cd days = 60 value = 1 }
 			}
-			if = {
-				limit = { FROM.FROM = { arms_factory > 0 } }
-				FROM.FROM = {
-					remove_building = { type = arms_factory level = 1 }
-					add_extra_state_shared_building_slots = -1
-					damage_building = { type = rail_way damage = 2 }
-					damage_building = { type = infrastructure damage = 2 }
+			ROOT = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 1500
+					producer = FROM
 				}
-				FROM = {
-					if = {
-						limit = {
-							any_controlled_state = {
-								is_core_of = FROM
-								NOT = { has_state_flag = flower_anom10_just_lost }
-								NOT = {
-									any_neighbor_state = {
-										CONTROLLER = { has_war_with = FROM }
-									}
-								}
-							}
-						}
-						random_controlled_state = {
-							limit = {
-								is_core_of = FROM
-								NOT = { has_state_flag = flower_anom10_just_lost }
-								NOT = {
-									any_neighbor_state = {
-										CONTROLLER = { has_war_with = FROM }
-									}
-								}
-							}
-							add_extra_state_shared_building_slots = 1
-							add_building_construction = {
-								type = arms_factory
-								level = 1
-								instant_build = yes
-							}
-						}
-					}
-					else = {
-						random_controlled_state = {
-							limit = {
-								is_core_of = FROM
-								NOT = { has_state_flag = flower_anom10_just_lost }
-							}
-							add_extra_state_shared_building_slots = 1
-							add_building_construction = {
-								type = arms_factory
-								level = 1
-								instant_build = yes
-							}
-						}
-					}
-				}
-			}
-			else = {
-				FROM.FROM = {
-					remove_building = { type = industrial_complex level = 1 }
-					add_extra_state_shared_building_slots = -1
-					damage_building = { type = rail_way damage = 2 }
-					damage_building = { type = infrastructure damage = 2 }
-				}
-				FROM = {
-					if = {
-						limit = {
-							any_controlled_state = {
-								is_core_of = FROM
-								NOT = { has_state_flag = flower_anom10_just_lost }
-								NOT = {
-									any_neighbor_state = {
-										CONTROLLER = { has_war_with = FROM }
-									}
-								}
-							}
-						}
-						random_controlled_state = {
-							limit = {
-								is_core_of = FROM
-								NOT = { has_state_flag = flower_anom10_just_lost }
-								NOT = {
-									any_neighbor_state = {
-										CONTROLLER = { has_war_with = FROM }
-									}
-								}
-							}
-							add_extra_state_shared_building_slots = 1
-							add_building_construction = {
-								type = industrial_complex
-								level = 1
-								instant_build = yes
-							}
-						}
-					}
-					else = {
-						random_controlled_state = {
-							limit = {
-								is_core_of = FROM
-								NOT = { has_state_flag = flower_anom10_just_lost }
-							}
-							add_extra_state_shared_building_slots = 1
-							add_building_construction = {
-								type = industrial_complex
-								level = 1
-								instant_build = yes
-							}
-						}
-					}
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = 100
+					producer = FROM
 				}
 			}
 			if = {
-				limit = { FROM = { is_ai = no } }
-				FROM = {
-					if = {
-						limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
-						set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
-						hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_congrong" }
-					}
-					set_temp_variable = { temp_alert_id = 925 }
+				limit = { ROOT = { is_ai = no } }
+				ROOT = {
+					set_temp_variable = { temp_alert_id = 928 }
 					set_temp_variable = { temp_tag = FROM.id }
 					set_temp_variable = { temp_tag2 = ROOT.id }
 					flower_ai_push_bottom_right_alert = yes
 				}
 			}
+			if = {
+				limit = {
+					FROM = {
+						is_ai = no
+						NOT = { tag = ROOT }
+					}
+				}
+				FROM = {
+					set_temp_variable = { temp_alert_id = 928 }
+					set_temp_variable = { temp_tag = FROM.id }
+					set_temp_variable = { temp_tag2 = ROOT.id }
+					flower_ai_push_bottom_right_alert = yes
+				}
+			}
+		}
+		FROM = {
+			flower_ai_anom9_refresh_state = yes
 		}
 	}
 
