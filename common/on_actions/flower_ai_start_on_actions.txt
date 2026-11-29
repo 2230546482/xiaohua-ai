@@ -375,124 +375,11 @@ on_actions = {
             }
             #开局畸变7-12月度巡检
             flower_ai_tick_anomalies_v2_monthly = yes
-            #魔导国濒死绝唱（投降进度超过55%时智能锁定最致命的宿敌：优先已攻入本土/接壤的玩家或主要强敌）
-            #魔导国对正在交战但漏触发的玩家国家月度兜底补发21天超位魔法预警
+            #魔导国超位魔法月度兜底补发与濒死绝唱巡检（含旧档哑火自愈）
             if = {
-                limit = {
-                    tag = DVL
-                    has_war = yes
-                    OR = {
-                        has_idea = red_super_gutou
-                        has_idea = red_super_gutou_phase2
-                    }
-                    any_enemy_country = {
-                        is_ai = no
-                        NOT = { has_country_flag = flower_gutou_super_magic_nuked }
-                        NOT = { has_country_flag = flower_dvl_warning_active }
-                    }
-                }
-                random_enemy_country = {
-                    limit = {
-                        is_ai = no
-                        NOT = { has_country_flag = flower_gutou_super_magic_nuked }
-                        NOT = { has_country_flag = flower_dvl_warning_active }
-                    }
-                    set_temp_variable = { flower_gutou_nuke_target = THIS.id }
-                    set_temp_variable = { flower_dvl_is_desperate = 0 }
-                    flower_ai_start_dvl_magic_warning = yes
-                }
-            }
-            if = {
-                limit = {
-                    tag = DVL
-                    surrender_progress > 0.55
-                    has_war = yes
-                    NOT = { has_global_flag = flower_dvl_desperate_cast_fired }
-                    OR = {
-                        has_idea = red_super_gutou
-                        has_idea = red_super_gutou_phase2
-                    }
-                }
-                if = {
-                    limit = {
-                        any_enemy_country = {
-                            is_ai = no
-                            OR = {
-                                is_neighbor_of = DVL
-                                any_controlled_state = { is_core_of = DVL }
-                            }
-                        }
-                    }
-                    set_global_flag = flower_dvl_desperate_cast_fired
-                    random_enemy_country = {
-                        limit = {
-                            is_ai = no
-                            OR = {
-                                is_neighbor_of = DVL
-                                any_controlled_state = { is_core_of = DVL }
-                            }
-                        }
-                        set_temp_variable = { flower_gutou_nuke_target = THIS.id }
-                        set_temp_variable = { flower_dvl_is_desperate = 1 }
-                        flower_ai_start_dvl_magic_warning = yes
-                    }
-                }
-                else_if = {
-                    limit = {
-                        any_enemy_country = {
-                            is_major = yes
-                            any_controlled_state = { is_core_of = DVL }
-                        }
-                    }
-                    set_global_flag = flower_dvl_desperate_cast_fired
-                    random_enemy_country = {
-                        limit = {
-                            is_major = yes
-                            any_controlled_state = { is_core_of = DVL }
-                        }
-                        set_temp_variable = { flower_gutou_nuke_target = THIS.id }
-                        set_temp_variable = { flower_dvl_is_desperate = 1 }
-                        flower_ai_start_dvl_magic_warning = yes
-                    }
-                }
-                else_if = {
-                    limit = {
-                        any_enemy_country = {
-                            is_major = yes
-                            is_neighbor_of = DVL
-                        }
-                    }
-                    set_global_flag = flower_dvl_desperate_cast_fired
-                    random_enemy_country = {
-                        limit = {
-                            is_major = yes
-                            is_neighbor_of = DVL
-                        }
-                        set_temp_variable = { flower_gutou_nuke_target = THIS.id }
-                        set_temp_variable = { flower_dvl_is_desperate = 1 }
-                        flower_ai_start_dvl_magic_warning = yes
-                    }
-                }
-                else_if = {
-                    limit = { any_enemy_country = { is_ai = no } }
-                    set_global_flag = flower_dvl_desperate_cast_fired
-                    random_enemy_country = {
-                        limit = { is_ai = no }
-                        set_temp_variable = { flower_gutou_nuke_target = THIS.id }
-                        set_temp_variable = { flower_dvl_is_desperate = 1 }
-                        flower_ai_start_dvl_magic_warning = yes
-                    }
-                }
-                else_if = {
-                    limit = { any_enemy_country = { is_major = yes } }
-                    set_global_flag = flower_dvl_desperate_cast_fired
-                    random_enemy_country = {
-                        limit = { is_major = yes }
-                        set_temp_variable = { flower_gutou_nuke_target = THIS.id }
-                        set_temp_variable = { flower_dvl_is_desperate = 1 }
-                        flower_ai_start_dvl_magic_warning = yes
-                    }
-                }
+                limit = { tag = DVL }
+                flower_ai_dvl_check_player_war_warning = yes
+                flower_ai_check_dvl_desperate_cast = yes
             }
             #流派九与组合1战时定期补充储备与陆军经验（不额外赠送装备与人力）
             if = {
@@ -2062,6 +1949,19 @@ on_actions = {
                     }
                 }
                 flower_ai_on_state_changed_anomalies_v2 = yes
+            }
+            #魔导国战线变动实时检测：丢地达55%投降进度当日即刻触发濒死绝唱，并自愈旧档未落地预警
+            if = {
+                limit = {
+                    OR = {
+                        FROM = { tag = DVL }
+                        ROOT = { tag = DVL }
+                    }
+                }
+                DVL = {
+                    flower_ai_dvl_check_player_war_warning = yes
+                    flower_ai_check_dvl_desperate_cast = yes
+                }
             }
         }
     }

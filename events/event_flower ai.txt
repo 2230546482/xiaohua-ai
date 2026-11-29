@@ -2997,11 +2997,24 @@ country_event = {
 	}
 	immediate = {
 		hidden_effect = {
-			if = { limit = { check_variable = { flower_dvl_warn_st_1 > 0 } } var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_1 } }
-			if = { limit = { check_variable = { flower_dvl_warn_st_2 > 0 } } var:flower_dvl_warn_st_2 = { save_event_target_as = flower_dvl_target_st_2 } }
-			else_if = { limit = { check_variable = { flower_dvl_warn_st_1 > 0 } } var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_2 } }
-			if = { limit = { check_variable = { flower_dvl_warn_st_3 > 0 } } var:flower_dvl_warn_st_3 = { save_event_target_as = flower_dvl_target_st_3 } }
-			else_if = { limit = { check_variable = { flower_dvl_warn_st_1 > 0 } } var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_3 } }
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = flower_dvl_warn_st_1 }
+						check_variable = { flower_dvl_warn_st_1 = 0 }
+					}
+				}
+				set_variable = { flower_dvl_slot_mode = 1 }
+				flower_ai_dvl_pick_best_state = yes
+				if = { limit = { has_variable = flower_dvl_best_st_id } set_variable = { flower_dvl_warn_st_1 = flower_dvl_best_st_id } }
+				clear_variable = flower_dvl_slot_mode
+				clear_variable = flower_dvl_best_st_id
+			}
+			if = { limit = { has_variable = flower_dvl_warn_st_1 NOT = { check_variable = { flower_dvl_warn_st_1 = 0 } } } var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_1 } }
+			if = { limit = { has_variable = flower_dvl_warn_st_2 NOT = { check_variable = { flower_dvl_warn_st_2 = 0 } } } var:flower_dvl_warn_st_2 = { save_event_target_as = flower_dvl_target_st_2 } }
+			else_if = { limit = { has_variable = flower_dvl_warn_st_1 NOT = { check_variable = { flower_dvl_warn_st_1 = 0 } } } var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_2 } }
+			if = { limit = { has_variable = flower_dvl_warn_st_3 NOT = { check_variable = { flower_dvl_warn_st_3 = 0 } } } var:flower_dvl_warn_st_3 = { save_event_target_as = flower_dvl_target_st_3 } }
+			else_if = { limit = { has_variable = flower_dvl_warn_st_1 NOT = { check_variable = { flower_dvl_warn_st_1 = 0 } } } var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_3 } }
 			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_branch_ainz_overlord" }
 			if = {
 				limit = {
@@ -3035,11 +3048,24 @@ country_event = {
 	}
 	immediate = {
 		hidden_effect = {
-			if = { limit = { check_variable = { flower_dvl_warn_st_1 > 0 } } var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_1 } }
-			if = { limit = { check_variable = { flower_dvl_warn_st_2 > 0 } } var:flower_dvl_warn_st_2 = { save_event_target_as = flower_dvl_target_st_2 } }
-			else_if = { limit = { check_variable = { flower_dvl_warn_st_1 > 0 } } var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_2 } }
-			if = { limit = { check_variable = { flower_dvl_warn_st_3 > 0 } } var:flower_dvl_warn_st_3 = { save_event_target_as = flower_dvl_target_st_3 } }
-			else_if = { limit = { check_variable = { flower_dvl_warn_st_1 > 0 } } var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_3 } }
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = flower_dvl_warn_st_1 }
+						check_variable = { flower_dvl_warn_st_1 = 0 }
+					}
+				}
+				set_variable = { flower_dvl_slot_mode = 1 }
+				flower_ai_dvl_pick_best_state = yes
+				if = { limit = { has_variable = flower_dvl_best_st_id } set_variable = { flower_dvl_warn_st_1 = flower_dvl_best_st_id } }
+				clear_variable = flower_dvl_slot_mode
+				clear_variable = flower_dvl_best_st_id
+			}
+			if = { limit = { has_variable = flower_dvl_warn_st_1 NOT = { check_variable = { flower_dvl_warn_st_1 = 0 } } } var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_1 } }
+			if = { limit = { has_variable = flower_dvl_warn_st_2 NOT = { check_variable = { flower_dvl_warn_st_2 = 0 } } } var:flower_dvl_warn_st_2 = { save_event_target_as = flower_dvl_target_st_2 } }
+			else_if = { limit = { has_variable = flower_dvl_warn_st_1 NOT = { check_variable = { flower_dvl_warn_st_1 = 0 } } } var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_2 } }
+			if = { limit = { has_variable = flower_dvl_warn_st_3 NOT = { check_variable = { flower_dvl_warn_st_3 = 0 } } } var:flower_dvl_warn_st_3 = { save_event_target_as = flower_dvl_target_st_3 } }
+			else_if = { limit = { has_variable = flower_dvl_warn_st_1 NOT = { check_variable = { flower_dvl_warn_st_1 = 0 } } } var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_3 } }
 			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_branch_ainz_overlord" }
 			if = {
 				limit = {

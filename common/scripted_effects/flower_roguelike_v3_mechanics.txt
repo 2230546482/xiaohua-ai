@@ -798,7 +798,7 @@ flower_ai_on_state_captured_v3 = {
 				FROM.FROM = {
 					OR = {
 						any_province_building_level = { province = { all_provinces = yes } building = bunker level > 0 }
-						check_variable = { building_level@supply_node > 0 }
+						any_province_building_level = { province = { all_provinces = yes } building = supply_node level > 0 }
 					}
 				}
 			}
@@ -872,62 +872,71 @@ flower_ai_on_ace_promoted_v3 = {
 #三、魔导国（DVL）21天预警二段超位魔法与玩家反制系统（多维战术智能选点 + 落地动态重瞄）
 #===============================================================================
 
-#魔导国超位魔法落点评分
+#魔导国超位魔法落点评分（纯临时变量比对+原版标准州ID写入+无空选兜底）
 flower_ai_dvl_pick_best_state = {
-	set_variable = { flower_dvl_best_st_score = -9999 }
-	set_variable = { flower_dvl_best_st_id = 0 }
+	set_temp_variable = { t_dvl_best_score = -9999 }
+	set_temp_variable = { t_dvl_slot_mode = flower_dvl_slot_mode }
+	set_temp_variable = { t_dvl_desp_mode = flower_dvl_desp_mode }
+	clear_variable = flower_dvl_best_st_id
 	every_controlled_state = {
 		limit = {
 			NOT = { has_state_flag = flower_dvl_target_tmp }
 			impassable = no
 		}
 		set_temp_variable = { st_score = 1 }
-		#1. 军用工厂权重（落点2重点定点拔除军工心脏）
+		#1.军用工厂权重（落点2重点定点拔除军工心脏）
 		set_temp_variable = { t_af = building_level@arms_factory }
 		if = {
-			limit = { check_variable = { PREV.flower_dvl_slot_mode = 2 } }
+			limit = { check_variable = { t_dvl_slot_mode = 2 } }
 			multiply_temp_variable = { t_af = 20 }
 		}
 		else = {
 			multiply_temp_variable = { t_af = 14 }
 		}
 		add_to_temp_variable = { st_score = t_af }
-		#2. 民用工厂权重
+		#2.民用工厂权重
 		set_temp_variable = { t_ic = building_level@industrial_complex }
 		multiply_temp_variable = { t_ic = 8 }
 		add_to_temp_variable = { st_score = t_ic }
-		#3. 空军基地权重（落点2重点摧毁大机场）
-		set_temp_variable = { t_ab = building_level@air_base }
+		#3.空军基地权重（使用原版合法州级触发器air_base，落点2重点摧毁大型空军基地）
 		if = {
-			limit = { check_variable = { PREV.flower_dvl_slot_mode = 2 } }
-			multiply_temp_variable = { t_ab = 9 }
+			limit = { air_base > 0 }
+			add_to_temp_variable = { st_score = 12 }
 		}
-		else = {
-			multiply_temp_variable = { t_ab = 5 }
-		}
-		add_to_temp_variable = { st_score = t_ab }
-		#4. 战略胜利点价值
-		set_temp_variable = { t_sv = state_strategic_value }
-		multiply_temp_variable = { t_sv = 1.2 }
-		add_to_temp_variable = { st_score = t_sv }
-		#5.核反应堆与补给枢纽
 		if = {
-			limit = { check_variable = { building_level@nuclear_reactor > 0 } }
-			add_to_temp_variable = { st_score = 35 }
+			limit = { air_base > 3 }
+			add_to_temp_variable = { st_score = 18 }
 			if = {
-				limit = { check_variable = { PREV.flower_dvl_slot_mode = 2 } }
+				limit = { check_variable = { t_dvl_slot_mode = 2 } }
 				add_to_temp_variable = { st_score = 20 }
 			}
 		}
 		if = {
-			limit = { check_variable = { building_level@supply_node > 0 } }
+			limit = { air_base > 6 }
+			add_to_temp_variable = { st_score = 24 }
+		}
+		#4.战略胜利点价值
+		set_temp_variable = { t_sv = state_strategic_value }
+		multiply_temp_variable = { t_sv = 1.2 }
+		add_to_temp_variable = { st_score = t_sv }
+		#5.核反应堆与补给中心（全部采用原版合法州级与省级触发器）
+		if = {
+			limit = { non_damaged_building_level = { building = nuclear_reactor level > 0 } }
+			add_to_temp_variable = { st_score = 35 }
+			if = {
+				limit = { check_variable = { t_dvl_slot_mode = 2 } }
+				add_to_temp_variable = { st_score = 20 }
+			}
+		}
+		if = {
+			limit = { any_province_building_level = { province = { all_provinces = yes } building = supply_node level > 0 } }
 			add_to_temp_variable = { st_score = 22 }
 			if = {
-				limit = { check_variable = { PREV.flower_dvl_slot_mode = 3 } }
+				limit = { check_variable = { t_dvl_slot_mode = 3 } }
 				add_to_temp_variable = { st_score = 22 }
 			}
 		}
-		#6. 本土核心、直连区、欧洲战区与避开无人孤岛
+		#6.本土核心、直连区、欧洲战区与避开无人孤岛
 		if = {
 			limit = { is_core_of = PREV }
 			add_to_temp_variable = { st_score = 25 }
@@ -944,13 +953,13 @@ flower_ai_dvl_pick_best_state = {
 			limit = { is_island_state = yes }
 			add_to_temp_variable = { st_score = -35 }
 		}
-		#7. 首都加权（常规落点1优先首都，但若前线出现超大重兵集团则允许前线反超；濒死时淡化空壳首都）
+		#7.首都加权（常规落点1优先首都，若前线出现超大重兵集团则允许前线反超；濒死时淡化空壳首都）
 		if = {
 			limit = { is_capital = yes }
 			if = {
 				limit = {
-					check_variable = { PREV.flower_dvl_slot_mode = 1 }
-					check_variable = { PREV.flower_dvl_desp_mode = 0 }
+					check_variable = { t_dvl_slot_mode = 1 }
+					check_variable = { t_dvl_desp_mode = 0 }
 				}
 				add_to_temp_variable = { st_score = 45 }
 			}
@@ -958,12 +967,12 @@ flower_ai_dvl_pick_best_state = {
 				add_to_temp_variable = { st_score = 15 }
 			}
 		}
-		#8. 实时重兵集群侦测（核爆优先砸向敌方兵力最密集的集团军驻地）
+		#8.实时重兵集群侦测（超位魔法优先砸向敌方兵力最密集的集团军驻地）
 		if = {
 			limit = { controller = { divisions_in_state = { state = PREV size > 2 } } }
 			add_to_temp_variable = { st_score = 30 }
 			if = {
-				limit = { check_variable = { PREV.flower_dvl_desp_mode > 0 } }
+				limit = { check_variable = { t_dvl_desp_mode > 0 } }
 				add_to_temp_variable = { st_score = 15 }
 			}
 		}
@@ -971,7 +980,7 @@ flower_ai_dvl_pick_best_state = {
 			limit = { controller = { divisions_in_state = { state = PREV size > 6 } } }
 			add_to_temp_variable = { st_score = 45 }
 			if = {
-				limit = { check_variable = { PREV.flower_dvl_desp_mode > 0 } }
+				limit = { check_variable = { t_dvl_desp_mode > 0 } }
 				add_to_temp_variable = { st_score = 25 }
 			}
 		}
@@ -979,11 +988,11 @@ flower_ai_dvl_pick_best_state = {
 			limit = { controller = { divisions_in_state = { state = PREV size > 12 } } }
 			add_to_temp_variable = { st_score = 70 }
 			if = {
-				limit = { check_variable = { PREV.flower_dvl_desp_mode > 0 } }
+				limit = { check_variable = { t_dvl_desp_mode > 0 } }
 				add_to_temp_variable = { st_score = 45 }
 			}
 		}
-		#9. 交战第一线与二线纵深地缘加权（优先摧毁压在魔导国边境线上的进攻矛头）
+		#9.交战第一线与二线纵深地缘加权（优先摧毁压在魔导国边境线上的进攻矛头）
 		if = {
 			limit = {
 				any_neighbor_state = {
@@ -996,14 +1005,14 @@ flower_ai_dvl_pick_best_state = {
 				}
 			}
 			if = {
-				limit = { check_variable = { PREV.flower_dvl_desp_mode > 0 } }
+				limit = { check_variable = { t_dvl_desp_mode > 0 } }
 				add_to_temp_variable = { st_score = 110 }
 			}
 			else = {
 				add_to_temp_variable = { st_score = 55 }
 			}
 			if = {
-				limit = { check_variable = { PREV.flower_dvl_slot_mode = 3 } }
+				limit = { check_variable = { t_dvl_slot_mode = 3 } }
 				add_to_temp_variable = { st_score = 25 }
 			}
 		}
@@ -1023,15 +1032,28 @@ flower_ai_dvl_pick_best_state = {
 			add_to_temp_variable = { st_score = 18 }
 		}
 		if = {
-			limit = { check_variable = { st_score > PREV.flower_dvl_best_st_score } }
-			set_temp_variable = { t_cur_st_id = THIS.id }
-			PREV = {
-				set_variable = { flower_dvl_best_st_score = st_score }
-				set_variable = { flower_dvl_best_st_id = t_cur_st_id }
+			limit = { check_variable = { st_score > t_dvl_best_score } }
+			set_temp_variable = { t_dvl_best_score = st_score }
+			set_variable = { PREV.flower_dvl_best_st_id = THIS.id }
+		}
+	}
+	#兜底：若目标国仅剩不可通行地形或其他边界状态，强行锁定任一未标记控制州或首都，确保不为空
+	if = {
+		limit = { NOT = { has_variable = flower_dvl_best_st_id } }
+		if = {
+			limit = { any_controlled_state = { NOT = { has_state_flag = flower_dvl_target_tmp } } }
+			random_controlled_state = {
+				limit = { NOT = { has_state_flag = flower_dvl_target_tmp } }
+				set_variable = { PREV.flower_dvl_best_st_id = THIS.id }
+			}
+		}
+		else_if = {
+			limit = { any_controlled_state = { always = yes } }
+			random_controlled_state = {
+				set_variable = { PREV.flower_dvl_best_st_id = THIS.id }
 			}
 		}
 	}
-	clear_variable = flower_dvl_best_st_score
 }
 
 flower_ai_start_dvl_magic_warning = {
@@ -1048,20 +1070,21 @@ flower_ai_start_dvl_magic_warning = {
 				exists = yes
 				NOT = { tag = DVL }
 				NOT = { has_country_flag = flower_dvl_warning_active }
+				any_controlled_state = { always = yes }
 			}
 		}
 		var:flower_gutou_nuke_target = {
 			set_country_flag = { flag = flower_dvl_warning_active days = 30 value = 1 }
 			clr_country_flag = flower_dvl_magic_countered
-			set_variable = { flower_dvl_warn_st_1 = 0 }
-			set_variable = { flower_dvl_warn_st_2 = 0 }
-			set_variable = { flower_dvl_warn_st_3 = 0 }
+			clear_variable = flower_dvl_warn_st_1
+			clear_variable = flower_dvl_warn_st_2
+			clear_variable = flower_dvl_warn_st_3
 			set_variable = { flower_dvl_desp_mode = flower_dvl_is_desperate }
 			#锁定落点1：战略中枢或前线最大重兵矛头
 			set_variable = { flower_dvl_slot_mode = 1 }
 			flower_ai_dvl_pick_best_state = yes
 			if = {
-				limit = { check_variable = { flower_dvl_best_st_id > 0 } }
+				limit = { has_variable = flower_dvl_best_st_id }
 				set_variable = { flower_dvl_warn_st_1 = flower_dvl_best_st_id }
 				var:flower_dvl_warn_st_1 = {
 					set_state_flag = flower_dvl_target_tmp
@@ -1072,18 +1095,18 @@ flower_ai_start_dvl_magic_warning = {
 			set_variable = { flower_dvl_slot_mode = 2 }
 			flower_ai_dvl_pick_best_state = yes
 			if = {
-				limit = { check_variable = { flower_dvl_best_st_id > 0 } }
+				limit = { has_variable = flower_dvl_best_st_id }
 				set_variable = { flower_dvl_warn_st_2 = flower_dvl_best_st_id }
 				var:flower_dvl_warn_st_2 = {
 					set_state_flag = flower_dvl_target_tmp
 					save_event_target_as = flower_dvl_target_st_2
 				}
 			}
-			#锁定落点3：前线补给枢纽或次高价值重兵集群州
+			#锁定落点3：前线补给中心或次高价值重兵集群州
 			set_variable = { flower_dvl_slot_mode = 3 }
 			flower_ai_dvl_pick_best_state = yes
 			if = {
-				limit = { check_variable = { flower_dvl_best_st_id > 0 } }
+				limit = { has_variable = flower_dvl_best_st_id }
 				set_variable = { flower_dvl_warn_st_3 = flower_dvl_best_st_id }
 				var:flower_dvl_warn_st_3 = {
 					set_state_flag = flower_dvl_target_tmp
@@ -1099,17 +1122,17 @@ flower_ai_start_dvl_magic_warning = {
 			#目标国不足3州时复用落点1显示
 			if = {
 				limit = {
-					check_variable = { flower_dvl_warn_st_2 = 0 }
-					check_variable = { flower_dvl_warn_st_1 > 0 }
+					NOT = { has_variable = flower_dvl_warn_st_2 }
+					has_variable = flower_dvl_warn_st_1
 				}
-				event_target:flower_dvl_target_st_1 = { save_event_target_as = flower_dvl_target_st_2 }
+				var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_2 }
 			}
 			if = {
 				limit = {
-					check_variable = { flower_dvl_warn_st_3 = 0 }
-					check_variable = { flower_dvl_warn_st_1 > 0 }
+					NOT = { has_variable = flower_dvl_warn_st_3 }
+					has_variable = flower_dvl_warn_st_1
 				}
-				event_target:flower_dvl_target_st_1 = { save_event_target_as = flower_dvl_target_st_3 }
+				var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_3 }
 			}
 			#延迟1天触发预警弹窗并在确认交战态稳定后激活21天倒计时任务，杜绝宣战同刻误取消
 			if = {
@@ -1124,13 +1147,13 @@ flower_ai_start_dvl_magic_warning = {
 	}
 }
 
-#向受害国变量flower_dvl_hit_st_id锁定州投下魔导国超位核爆
+#向受害国变量flower_dvl_hit_st_id锁定州投下魔导国超位核爆（与原版nuclear_raids同构语法）
 flower_ai_dvl_fire_nuke_at_hit_state = {
 	if = {
-		limit = { check_variable = { flower_dvl_hit_st_id > 0 } }
+		limit = { has_variable = flower_dvl_hit_st_id }
 		DVL = {
 			launch_nuke = {
-				state = var:PREV.flower_dvl_hit_st_id
+				state = var:ROOT.flower_dvl_hit_st_id
 				use_nuke = no
 			}
 		}
@@ -1139,7 +1162,7 @@ flower_ai_dvl_fire_nuke_at_hit_state = {
 }
 
 flower_ai_execute_dvl_magic_strike = {
-	#在被打击目标国作用域执行（21天倒计时结束触发）
+	#在被打击目标国作用域执行（21天倒计时结束触发，ROOT=受害国）
 	if = {
 		limit = {
 			DVL = {
@@ -1150,15 +1173,28 @@ flower_ai_execute_dvl_magic_strike = {
 		set_temp_variable = { temp_dvl_did_strike = 0 }
 		if = {
 			limit = { has_country_flag = flower_dvl_magic_countered }
-			#玩家已开启防空结界与紧急疏散：成功偏转前2处核心落点，仅第3处外围（若仍由敌对国控制）受创并获快速修复补偿
+			#玩家已开启防空结界与紧急疏散：偏转前2处核心落点，仅第3处外围（若失效则即时重瞄1处）受创并获90天抢修加成
 			if = {
 				limit = {
-					check_variable = { flower_dvl_warn_st_3 > 0 }
+					has_variable = flower_dvl_warn_st_3
+					NOT = { check_variable = { flower_dvl_warn_st_3 = 0 } }
 					var:flower_dvl_warn_st_3 = { controller = { has_war_with = DVL } }
 				}
 				set_variable = { flower_dvl_hit_st_id = flower_dvl_warn_st_3 }
 				set_temp_variable = { temp_dvl_did_strike = 1 }
 				flower_ai_dvl_fire_nuke_at_hit_state = yes
+			}
+			else = {
+				set_variable = { flower_dvl_slot_mode = 3 }
+				flower_ai_dvl_pick_best_state = yes
+				if = {
+					limit = { has_variable = flower_dvl_best_st_id }
+					set_variable = { flower_dvl_hit_st_id = flower_dvl_best_st_id }
+					set_temp_variable = { temp_dvl_did_strike = 1 }
+					flower_ai_dvl_fire_nuke_at_hit_state = yes
+				}
+				clear_variable = flower_dvl_slot_mode
+				clear_variable = flower_dvl_best_st_id
 			}
 			add_timed_idea = {
 				idea = flower_dvl_ward_shield_idea
@@ -1166,10 +1202,11 @@ flower_ai_execute_dvl_magic_strike = {
 			}
 		}
 		else = {
-			#未拦截：校验落点控制权并自动重瞄
+			#未拦截：依次校验3处落点控制权并自动重瞄，确保3发超位魔法全部准确命中
 			if = {
 				limit = {
-					check_variable = { flower_dvl_warn_st_1 > 0 }
+					has_variable = flower_dvl_warn_st_1
+					NOT = { check_variable = { flower_dvl_warn_st_1 = 0 } }
 					var:flower_dvl_warn_st_1 = { controller = { has_war_with = DVL } }
 				}
 				var:flower_dvl_warn_st_1 = { set_state_flag = flower_dvl_target_tmp }
@@ -1181,7 +1218,7 @@ flower_ai_execute_dvl_magic_strike = {
 				set_variable = { flower_dvl_slot_mode = 1 }
 				flower_ai_dvl_pick_best_state = yes
 				if = {
-					limit = { check_variable = { flower_dvl_best_st_id > 0 } }
+					limit = { has_variable = flower_dvl_best_st_id }
 					var:flower_dvl_best_st_id = { set_state_flag = flower_dvl_target_tmp }
 					set_variable = { flower_dvl_hit_st_id = flower_dvl_best_st_id }
 					set_temp_variable = { temp_dvl_did_strike = 1 }
@@ -1190,7 +1227,8 @@ flower_ai_execute_dvl_magic_strike = {
 			}
 			if = {
 				limit = {
-					check_variable = { flower_dvl_warn_st_2 > 0 }
+					has_variable = flower_dvl_warn_st_2
+					NOT = { check_variable = { flower_dvl_warn_st_2 = 0 } }
 					var:flower_dvl_warn_st_2 = {
 						NOT = { has_state_flag = flower_dvl_target_tmp }
 						controller = { has_war_with = DVL }
@@ -1205,7 +1243,7 @@ flower_ai_execute_dvl_magic_strike = {
 				set_variable = { flower_dvl_slot_mode = 2 }
 				flower_ai_dvl_pick_best_state = yes
 				if = {
-					limit = { check_variable = { flower_dvl_best_st_id > 0 } }
+					limit = { has_variable = flower_dvl_best_st_id }
 					var:flower_dvl_best_st_id = { set_state_flag = flower_dvl_target_tmp }
 					set_variable = { flower_dvl_hit_st_id = flower_dvl_best_st_id }
 					set_temp_variable = { temp_dvl_did_strike = 1 }
@@ -1214,7 +1252,8 @@ flower_ai_execute_dvl_magic_strike = {
 			}
 			if = {
 				limit = {
-					check_variable = { flower_dvl_warn_st_3 > 0 }
+					has_variable = flower_dvl_warn_st_3
+					NOT = { check_variable = { flower_dvl_warn_st_3 = 0 } }
 					var:flower_dvl_warn_st_3 = {
 						NOT = { has_state_flag = flower_dvl_target_tmp }
 						controller = { has_war_with = DVL }
@@ -1229,7 +1268,7 @@ flower_ai_execute_dvl_magic_strike = {
 				set_variable = { flower_dvl_slot_mode = 3 }
 				flower_ai_dvl_pick_best_state = yes
 				if = {
-					limit = { check_variable = { flower_dvl_best_st_id > 0 } }
+					limit = { has_variable = flower_dvl_best_st_id }
 					var:flower_dvl_best_st_id = { set_state_flag = flower_dvl_target_tmp }
 					set_variable = { flower_dvl_hit_st_id = flower_dvl_best_st_id }
 					set_temp_variable = { temp_dvl_did_strike = 1 }
@@ -1245,6 +1284,7 @@ flower_ai_execute_dvl_magic_strike = {
 		}
 		if = {
 			limit = { check_variable = { temp_dvl_did_strike > 0 } }
+			set_country_flag = { flag = flower_dvl_nuke_actually_landed days = 730 value = 1 }
 			set_temp_variable = { temp_victim_dvl = THIS.id }
 			every_country = {
 				limit = { is_ai = no }
@@ -1259,5 +1299,169 @@ flower_ai_execute_dvl_magic_strike = {
 	clear_variable = flower_dvl_desp_mode
 	clr_country_flag = flower_dvl_warning_active
 	clr_country_flag = flower_dvl_magic_countered
+}
+
+#魔导国濒死绝唱实时检查（在DVL作用域执行：投降进度超过55%时立即触发，不再苦等月初）
+flower_ai_check_dvl_desperate_cast = {
+	if = {
+		limit = {
+			tag = DVL
+			surrender_progress > 0.55
+			has_war = yes
+			NOT = { has_global_flag = flower_dvl_desperate_cast_fired }
+			OR = {
+				has_idea = red_super_gutou
+				has_idea = red_super_gutou_phase2
+			}
+		}
+		if = {
+			limit = {
+				any_enemy_country = {
+					is_ai = no
+					NOT = { has_country_flag = flower_dvl_warning_active }
+					OR = {
+						is_neighbor_of = DVL
+						any_controlled_state = { is_core_of = DVL }
+					}
+				}
+			}
+			set_global_flag = flower_dvl_desperate_cast_fired
+			random_enemy_country = {
+				limit = {
+					is_ai = no
+					NOT = { has_country_flag = flower_dvl_warning_active }
+					OR = {
+						is_neighbor_of = DVL
+						any_controlled_state = { is_core_of = DVL }
+					}
+				}
+				set_temp_variable = { flower_gutou_nuke_target = THIS.id }
+				set_temp_variable = { flower_dvl_is_desperate = 1 }
+				flower_ai_start_dvl_magic_warning = yes
+			}
+		}
+		else_if = {
+			limit = {
+				any_enemy_country = {
+					is_ai = no
+					NOT = { has_country_flag = flower_dvl_warning_active }
+				}
+			}
+			set_global_flag = flower_dvl_desperate_cast_fired
+			random_enemy_country = {
+				limit = {
+					is_ai = no
+					NOT = { has_country_flag = flower_dvl_warning_active }
+				}
+				set_temp_variable = { flower_gutou_nuke_target = THIS.id }
+				set_temp_variable = { flower_dvl_is_desperate = 1 }
+				flower_ai_start_dvl_magic_warning = yes
+			}
+		}
+		else_if = {
+			limit = {
+				any_enemy_country = {
+					is_major = yes
+					NOT = { has_country_flag = flower_dvl_warning_active }
+					any_controlled_state = { is_core_of = DVL }
+				}
+			}
+			set_global_flag = flower_dvl_desperate_cast_fired
+			random_enemy_country = {
+				limit = {
+					is_major = yes
+					NOT = { has_country_flag = flower_dvl_warning_active }
+					any_controlled_state = { is_core_of = DVL }
+				}
+				set_temp_variable = { flower_gutou_nuke_target = THIS.id }
+				set_temp_variable = { flower_dvl_is_desperate = 1 }
+				flower_ai_start_dvl_magic_warning = yes
+			}
+		}
+		else_if = {
+			limit = {
+				any_enemy_country = {
+					is_major = yes
+					NOT = { has_country_flag = flower_dvl_warning_active }
+					is_neighbor_of = DVL
+				}
+			}
+			set_global_flag = flower_dvl_desperate_cast_fired
+			random_enemy_country = {
+				limit = {
+					is_major = yes
+					NOT = { has_country_flag = flower_dvl_warning_active }
+					is_neighbor_of = DVL
+				}
+				set_temp_variable = { flower_gutou_nuke_target = THIS.id }
+				set_temp_variable = { flower_dvl_is_desperate = 1 }
+				flower_ai_start_dvl_magic_warning = yes
+			}
+		}
+		else_if = {
+			limit = {
+				any_enemy_country = {
+					is_major = yes
+					NOT = { has_country_flag = flower_dvl_warning_active }
+				}
+			}
+			set_global_flag = flower_dvl_desperate_cast_fired
+			random_enemy_country = {
+				limit = {
+					is_major = yes
+					NOT = { has_country_flag = flower_dvl_warning_active }
+				}
+				set_temp_variable = { flower_gutou_nuke_target = THIS.id }
+				set_temp_variable = { flower_dvl_is_desperate = 1 }
+				flower_ai_start_dvl_magic_warning = yes
+			}
+		}
+	}
+}
+
+#旧档哑火自愈与交战玩家补发检查（在DVL作用域执行：若旧档曾因落点为0哑火则清标重发）
+flower_ai_dvl_check_player_war_warning = {
+	if = {
+		limit = {
+			tag = DVL
+			has_war = yes
+			OR = {
+				has_idea = red_super_gutou
+				has_idea = red_super_gutou_phase2
+			}
+		}
+		every_enemy_country = {
+			limit = {
+				is_ai = no
+				has_country_flag = flower_gutou_super_magic_nuked
+				NOT = { has_country_flag = flower_dvl_nuke_actually_landed }
+				NOT = { has_country_flag = flower_dvl_warning_active }
+				OR = {
+					NOT = { has_variable = flower_dvl_warn_st_1 }
+					check_variable = { flower_dvl_warn_st_1 = 0 }
+				}
+			}
+			clr_country_flag = flower_gutou_super_magic_nuked
+		}
+		if = {
+			limit = {
+				any_enemy_country = {
+					is_ai = no
+					NOT = { has_country_flag = flower_gutou_super_magic_nuked }
+					NOT = { has_country_flag = flower_dvl_warning_active }
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					is_ai = no
+					NOT = { has_country_flag = flower_gutou_super_magic_nuked }
+					NOT = { has_country_flag = flower_dvl_warning_active }
+				}
+				set_temp_variable = { flower_gutou_nuke_target = THIS.id }
+				set_temp_variable = { flower_dvl_is_desperate = 0 }
+				flower_ai_start_dvl_magic_warning = yes
+			}
+		}
+	}
 }
 
