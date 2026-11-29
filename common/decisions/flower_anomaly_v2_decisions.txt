@@ -255,4 +255,36 @@ flower_anomaly_v2_ops_cat = {
 			}
 		}
 	}
+
+	#畸变12主动决议：【疯狂水世界，启动！】（一拳砸墙跳澡盆冲向大海）
+	flower_anom12_launch_dec = {
+		icon = flower_dec_waterworld
+		visible = {
+			has_global_flag = flower_anomaly_12_active
+		}
+		available = {
+			has_war = yes
+			NOT = { has_idea = flower_anom12_launch_idea }
+		}
+		cost = 25
+		days_re_enable = 180
+		complete_effect = {
+			add_timed_idea = {
+				idea = flower_anom12_launch_idea
+				days = 45
+			}
+			if = {
+				limit = { is_ai = no }
+				hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_12_waterworld" }
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 25
+				has_war = yes
+				has_political_power > 80
+			}
+		}
+	}
 }

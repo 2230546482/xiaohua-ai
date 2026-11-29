@@ -2844,15 +2844,16 @@ flower_ai_roll_roguelike_draft = {
 	}
 	clr_country_flag = flower_draft_high_roller
 	flower_tavern_sync_draft_slot_tiers = yes
+	clr_country_flag = flower_can_triple_vo_played_this_roll
 }
 
 #开启一轮随机三选一
 flower_ai_open_roguelike_draft = {
 	if = {
 		limit = { is_ai = no }
-		hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
 		if = {
 			limit = { check_variable = { flower_draft_gui_mode > 0 } }
+			hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
 			add_to_variable = { flower_queue_hex = 1 }
 			flower_ai_recalc_pending_drafts = yes
 			if = {
@@ -2868,6 +2869,7 @@ flower_ai_open_roguelike_draft = {
 				limit = { check_variable = { flower_free_reroll_charges < 1 } }
 				set_variable = { flower_free_reroll_charges = 1 }
 			}
+			clr_country_flag = flower_draft_is_triple_reward
 			set_variable = { flower_draft_slot_1 = 0 }
 			set_variable = { flower_draft_slot_2 = 0 }
 			set_variable = { flower_draft_slot_3 = 0 }
@@ -2889,6 +2891,21 @@ flower_ai_open_roguelike_draft = {
 				set_country_flag = flower_roguelike_gui_open
 			}
 			clr_country_flag = flower_draft_manual_open
+			#刷出可三连卡面且面板已展开时改播鲍勃可三连提示，否则播普通新词条提示音
+			if = {
+				limit = {
+					has_country_flag = flower_roguelike_gui_open
+					OR = {
+						check_variable = { flower_draft_slot_1_owned > 1 }
+						check_variable = { flower_draft_slot_2_owned > 1 }
+						check_variable = { flower_draft_slot_3_owned > 1 }
+					}
+				}
+				flower_tavern_try_play_can_triple_vo = yes
+			}
+			else = {
+				hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
+			}
 		}
 	}
 	else = {
@@ -2896,6 +2913,7 @@ flower_ai_open_roguelike_draft = {
 			limit = { check_variable = { flower_free_reroll_charges < 1 } }
 			set_variable = { flower_free_reroll_charges = 1 }
 		}
+		clr_country_flag = flower_draft_is_triple_reward
 		set_variable = { flower_draft_slot_1 = 0 }
 		set_variable = { flower_draft_slot_2 = 0 }
 		set_variable = { flower_draft_slot_3 = 0 }
@@ -2907,22 +2925,1202 @@ flower_ai_open_roguelike_draft = {
 	}
 }
 
-#执行候选位1战术卡效果（接入5槽上限与替换结算）
+#三连奖励发现单张抽取：仅从50张可升级常驻战术卡中抽取尚未持有且不重复的卡，匹配本流派额外加权
+flower_ai_pick_one_triple_reward_card = {
+	set_variable = { flower_draft_temp = 0 }
+	random_list = {
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 1 }
+					check_variable = { flower_draft_slot_2 = 1 }
+					check_variable = { flower_card_copies_1 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 1 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_nightingale_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 1 }
+					check_variable = { temp_prev_slot_2 = 1 }
+					check_variable = { temp_prev_slot_3 = 1 }
+				}
+			}
+			set_variable = { flower_draft_temp = 1 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 2 }
+					check_variable = { flower_draft_slot_2 = 2 }
+					check_variable = { flower_card_copies_2 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 2 }
+				}
+			}
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 2 }
+					check_variable = { temp_prev_slot_2 = 2 }
+					check_variable = { temp_prev_slot_3 = 2 }
+				}
+			}
+			set_variable = { flower_draft_temp = 2 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 3 }
+					check_variable = { flower_draft_slot_2 = 3 }
+					check_variable = { flower_card_copies_3 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 3 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_corp_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 3 }
+					check_variable = { temp_prev_slot_2 = 3 }
+					check_variable = { temp_prev_slot_3 = 3 }
+				}
+			}
+			set_variable = { flower_draft_temp = 3 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 4 }
+					check_variable = { flower_draft_slot_2 = 4 }
+					check_variable = { flower_card_copies_4 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 4 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_steampunk_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 4 }
+					check_variable = { temp_prev_slot_2 = 4 }
+					check_variable = { temp_prev_slot_3 = 4 }
+				}
+			}
+			set_variable = { flower_draft_temp = 4 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 5 }
+					check_variable = { flower_draft_slot_2 = 5 }
+					check_variable = { flower_card_copies_5 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 5 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_slayer_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 5 }
+					check_variable = { temp_prev_slot_2 = 5 }
+					check_variable = { temp_prev_slot_3 = 5 }
+				}
+			}
+			set_variable = { flower_draft_temp = 5 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 6 }
+					check_variable = { flower_draft_slot_2 = 6 }
+					check_variable = { flower_card_copies_6 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 6 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_magic_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 6 }
+					check_variable = { temp_prev_slot_2 = 6 }
+					check_variable = { temp_prev_slot_3 = 6 }
+				}
+			}
+			set_variable = { flower_draft_temp = 6 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 7 }
+					check_variable = { flower_draft_slot_2 = 7 }
+					check_variable = { flower_card_copies_7 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 7 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_magic_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 7 }
+					check_variable = { temp_prev_slot_2 = 7 }
+					check_variable = { temp_prev_slot_3 = 7 }
+				}
+			}
+			set_variable = { flower_draft_temp = 7 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 8 }
+					check_variable = { flower_draft_slot_2 = 8 }
+					check_variable = { flower_card_copies_8 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 8 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_guerrilla_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 8 }
+					check_variable = { temp_prev_slot_2 = 8 }
+					check_variable = { temp_prev_slot_3 = 8 }
+				}
+			}
+			set_variable = { flower_draft_temp = 8 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 9 }
+					check_variable = { flower_draft_slot_2 = 9 }
+					check_variable = { flower_card_copies_9 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 9 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_arty_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 9 }
+					check_variable = { temp_prev_slot_2 = 9 }
+					check_variable = { temp_prev_slot_3 = 9 }
+				}
+			}
+			set_variable = { flower_draft_temp = 9 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 10 }
+					check_variable = { flower_draft_slot_2 = 10 }
+					check_variable = { flower_card_copies_10 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 10 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_air_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 10 }
+					check_variable = { temp_prev_slot_2 = 10 }
+					check_variable = { temp_prev_slot_3 = 10 }
+				}
+			}
+			set_variable = { flower_draft_temp = 10 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 11 }
+					check_variable = { flower_draft_slot_2 = 11 }
+					check_variable = { flower_card_copies_11 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 11 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_undead_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 11 }
+					check_variable = { temp_prev_slot_2 = 11 }
+					check_variable = { temp_prev_slot_3 = 11 }
+				}
+			}
+			set_variable = { flower_draft_temp = 11 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 12 }
+					check_variable = { flower_draft_slot_2 = 12 }
+					check_variable = { flower_card_copies_12 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 12 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_tank_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 12 }
+					check_variable = { temp_prev_slot_2 = 12 }
+					check_variable = { temp_prev_slot_3 = 12 }
+				}
+			}
+			set_variable = { flower_draft_temp = 12 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 13 }
+					check_variable = { flower_draft_slot_2 = 13 }
+					check_variable = { flower_card_copies_13 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 13 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_undead_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 13 }
+					check_variable = { temp_prev_slot_2 = 13 }
+					check_variable = { temp_prev_slot_3 = 13 }
+				}
+			}
+			set_variable = { flower_draft_temp = 13 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 14 }
+					check_variable = { flower_draft_slot_2 = 14 }
+					check_variable = { flower_card_copies_14 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 14 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_corp_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 14 }
+					check_variable = { temp_prev_slot_2 = 14 }
+					check_variable = { temp_prev_slot_3 = 14 }
+				}
+			}
+			set_variable = { flower_draft_temp = 14 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 15 }
+					check_variable = { flower_draft_slot_2 = 15 }
+					check_variable = { flower_card_copies_15 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 15 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_tank_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 15 }
+					check_variable = { temp_prev_slot_2 = 15 }
+					check_variable = { temp_prev_slot_3 = 15 }
+				}
+			}
+			set_variable = { flower_draft_temp = 15 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 16 }
+					check_variable = { flower_draft_slot_2 = 16 }
+					check_variable = { flower_card_copies_16 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 16 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_slayer_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 16 }
+					check_variable = { temp_prev_slot_2 = 16 }
+					check_variable = { temp_prev_slot_3 = 16 }
+				}
+			}
+			set_variable = { flower_draft_temp = 16 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 17 }
+					check_variable = { flower_draft_slot_2 = 17 }
+					check_variable = { flower_card_copies_17 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 17 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_gambler_active }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 17 }
+					check_variable = { temp_prev_slot_2 = 17 }
+					check_variable = { temp_prev_slot_3 = 17 }
+				}
+			}
+			set_variable = { flower_draft_temp = 17 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 18 }
+					check_variable = { flower_draft_slot_2 = 18 }
+					check_variable = { flower_card_copies_18 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 18 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_steampunk_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 18 }
+					check_variable = { temp_prev_slot_2 = 18 }
+					check_variable = { temp_prev_slot_3 = 18 }
+				}
+			}
+			set_variable = { flower_draft_temp = 18 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 19 }
+					check_variable = { flower_draft_slot_2 = 19 }
+					check_variable = { flower_card_copies_19 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 19 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_wave_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 19 }
+					check_variable = { temp_prev_slot_2 = 19 }
+					check_variable = { temp_prev_slot_3 = 19 }
+				}
+			}
+			set_variable = { flower_draft_temp = 19 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 20 }
+					check_variable = { flower_draft_slot_2 = 20 }
+					check_variable = { flower_card_copies_20 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 20 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_arty_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 20 }
+					check_variable = { temp_prev_slot_2 = 20 }
+					check_variable = { temp_prev_slot_3 = 20 }
+				}
+			}
+			set_variable = { flower_draft_temp = 20 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 25 }
+					check_variable = { flower_draft_slot_2 = 25 }
+					check_variable = { flower_card_copies_25 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 25 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_nightingale_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 25 }
+					check_variable = { temp_prev_slot_2 = 25 }
+					check_variable = { temp_prev_slot_3 = 25 }
+				}
+			}
+			set_variable = { flower_draft_temp = 25 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 26 }
+					check_variable = { flower_draft_slot_2 = 26 }
+					check_variable = { flower_card_copies_26 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 26 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_guerrilla_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 26 }
+					check_variable = { temp_prev_slot_2 = 26 }
+					check_variable = { temp_prev_slot_3 = 26 }
+				}
+			}
+			set_variable = { flower_draft_temp = 26 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 27 }
+					check_variable = { flower_draft_slot_2 = 27 }
+					check_variable = { flower_card_copies_27 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 27 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_undead_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 27 }
+					check_variable = { temp_prev_slot_2 = 27 }
+					check_variable = { temp_prev_slot_3 = 27 }
+				}
+			}
+			set_variable = { flower_draft_temp = 27 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 28 }
+					check_variable = { flower_draft_slot_2 = 28 }
+					check_variable = { flower_card_copies_28 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 28 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_arty_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 28 }
+					check_variable = { temp_prev_slot_2 = 28 }
+					check_variable = { temp_prev_slot_3 = 28 }
+				}
+			}
+			set_variable = { flower_draft_temp = 28 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 29 }
+					check_variable = { flower_draft_slot_2 = 29 }
+					check_variable = { flower_card_copies_29 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 29 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_tank_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 29 }
+					check_variable = { temp_prev_slot_2 = 29 }
+					check_variable = { temp_prev_slot_3 = 29 }
+				}
+			}
+			set_variable = { flower_draft_temp = 29 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 30 }
+					check_variable = { flower_draft_slot_2 = 30 }
+					check_variable = { flower_card_copies_30 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 30 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_air_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 30 }
+					check_variable = { temp_prev_slot_2 = 30 }
+					check_variable = { temp_prev_slot_3 = 30 }
+				}
+			}
+			set_variable = { flower_draft_temp = 30 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 33 }
+					check_variable = { flower_draft_slot_2 = 33 }
+					check_variable = { flower_card_copies_33 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 33 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_guerrilla_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 33 }
+					check_variable = { temp_prev_slot_2 = 33 }
+					check_variable = { temp_prev_slot_3 = 33 }
+				}
+			}
+			set_variable = { flower_draft_temp = 33 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 34 }
+					check_variable = { flower_draft_slot_2 = 34 }
+					check_variable = { flower_card_copies_34 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 34 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_magic_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 34 }
+					check_variable = { temp_prev_slot_2 = 34 }
+					check_variable = { temp_prev_slot_3 = 34 }
+				}
+			}
+			set_variable = { flower_draft_temp = 34 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 37 }
+					check_variable = { flower_draft_slot_2 = 37 }
+					check_variable = { flower_card_copies_37 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 37 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_slayer_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 37 }
+					check_variable = { temp_prev_slot_2 = 37 }
+					check_variable = { temp_prev_slot_3 = 37 }
+				}
+			}
+			set_variable = { flower_draft_temp = 37 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 38 }
+					check_variable = { flower_draft_slot_2 = 38 }
+					check_variable = { flower_card_copies_38 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 38 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_corp_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 38 }
+					check_variable = { temp_prev_slot_2 = 38 }
+					check_variable = { temp_prev_slot_3 = 38 }
+				}
+			}
+			set_variable = { flower_draft_temp = 38 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 39 }
+					check_variable = { flower_draft_slot_2 = 39 }
+					check_variable = { flower_card_copies_39 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 39 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_arty_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 39 }
+					check_variable = { temp_prev_slot_2 = 39 }
+					check_variable = { temp_prev_slot_3 = 39 }
+				}
+			}
+			set_variable = { flower_draft_temp = 39 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 40 }
+					check_variable = { flower_draft_slot_2 = 40 }
+					check_variable = { flower_card_copies_40 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 40 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_tank_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 40 }
+					check_variable = { temp_prev_slot_2 = 40 }
+					check_variable = { temp_prev_slot_3 = 40 }
+				}
+			}
+			set_variable = { flower_draft_temp = 40 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 41 }
+					check_variable = { flower_draft_slot_2 = 41 }
+					check_variable = { flower_card_copies_41 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 41 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_air_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 41 }
+					check_variable = { temp_prev_slot_2 = 41 }
+					check_variable = { temp_prev_slot_3 = 41 }
+				}
+			}
+			set_variable = { flower_draft_temp = 41 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 42 }
+					check_variable = { flower_draft_slot_2 = 42 }
+					check_variable = { flower_card_copies_42 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 42 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_air_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 42 }
+					check_variable = { temp_prev_slot_2 = 42 }
+					check_variable = { temp_prev_slot_3 = 42 }
+				}
+			}
+			set_variable = { flower_draft_temp = 42 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 43 }
+					check_variable = { flower_draft_slot_2 = 43 }
+					check_variable = { flower_card_copies_43 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 43 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_wave_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 43 }
+					check_variable = { temp_prev_slot_2 = 43 }
+					check_variable = { temp_prev_slot_3 = 43 }
+				}
+			}
+			set_variable = { flower_draft_temp = 43 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 44 }
+					check_variable = { flower_draft_slot_2 = 44 }
+					check_variable = { flower_card_copies_44 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 44 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_wave_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 44 }
+					check_variable = { temp_prev_slot_2 = 44 }
+					check_variable = { temp_prev_slot_3 = 44 }
+				}
+			}
+			set_variable = { flower_draft_temp = 44 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 45 }
+					check_variable = { flower_draft_slot_2 = 45 }
+					check_variable = { flower_card_copies_45 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 45 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_nightingale_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 45 }
+					check_variable = { temp_prev_slot_2 = 45 }
+					check_variable = { temp_prev_slot_3 = 45 }
+				}
+			}
+			set_variable = { flower_draft_temp = 45 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 46 }
+					check_variable = { flower_draft_slot_2 = 46 }
+					check_variable = { flower_card_copies_46 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 46 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_nightingale_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 46 }
+					check_variable = { temp_prev_slot_2 = 46 }
+					check_variable = { temp_prev_slot_3 = 46 }
+				}
+			}
+			set_variable = { flower_draft_temp = 46 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 47 }
+					check_variable = { flower_draft_slot_2 = 47 }
+					check_variable = { flower_card_copies_47 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 47 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_guerrilla_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 47 }
+					check_variable = { temp_prev_slot_2 = 47 }
+					check_variable = { temp_prev_slot_3 = 47 }
+				}
+			}
+			set_variable = { flower_draft_temp = 47 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 48 }
+					check_variable = { flower_draft_slot_2 = 48 }
+					check_variable = { flower_card_copies_48 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 48 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_undead_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 48 }
+					check_variable = { temp_prev_slot_2 = 48 }
+					check_variable = { temp_prev_slot_3 = 48 }
+				}
+			}
+			set_variable = { flower_draft_temp = 48 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 49 }
+					check_variable = { flower_draft_slot_2 = 49 }
+					check_variable = { flower_card_copies_49 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 49 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_magic_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 49 }
+					check_variable = { temp_prev_slot_2 = 49 }
+					check_variable = { temp_prev_slot_3 = 49 }
+				}
+			}
+			set_variable = { flower_draft_temp = 49 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 50 }
+					check_variable = { flower_draft_slot_2 = 50 }
+					check_variable = { flower_card_copies_50 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 50 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_steampunk_ai }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 50 }
+					check_variable = { temp_prev_slot_2 = 50 }
+					check_variable = { temp_prev_slot_3 = 50 }
+				}
+			}
+			set_variable = { flower_draft_temp = 50 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 51 }
+					check_variable = { flower_draft_slot_2 = 51 }
+					check_variable = { flower_card_copies_51 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 51 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_gambler_active }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 51 }
+					check_variable = { temp_prev_slot_2 = 51 }
+					check_variable = { temp_prev_slot_3 = 51 }
+				}
+			}
+			set_variable = { flower_draft_temp = 51 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 52 }
+					check_variable = { flower_draft_slot_2 = 52 }
+					check_variable = { flower_card_copies_52 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 52 }
+				}
+			}
+			modifier = { factor = 2.5 has_country_flag = flower_roguelike_gambler_active }
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 52 }
+					check_variable = { temp_prev_slot_2 = 52 }
+					check_variable = { temp_prev_slot_3 = 52 }
+				}
+			}
+			set_variable = { flower_draft_temp = 52 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 53 }
+					check_variable = { flower_draft_slot_2 = 53 }
+					check_variable = { flower_card_copies_53 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 53 }
+				}
+			}
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 53 }
+					check_variable = { temp_prev_slot_2 = 53 }
+					check_variable = { temp_prev_slot_3 = 53 }
+				}
+			}
+			set_variable = { flower_draft_temp = 53 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 54 }
+					check_variable = { flower_draft_slot_2 = 54 }
+					check_variable = { flower_card_copies_54 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 54 }
+				}
+			}
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 54 }
+					check_variable = { temp_prev_slot_2 = 54 }
+					check_variable = { temp_prev_slot_3 = 54 }
+				}
+			}
+			set_variable = { flower_draft_temp = 54 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 55 }
+					check_variable = { flower_draft_slot_2 = 55 }
+					check_variable = { flower_card_copies_55 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 55 }
+				}
+			}
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 55 }
+					check_variable = { temp_prev_slot_2 = 55 }
+					check_variable = { temp_prev_slot_3 = 55 }
+				}
+			}
+			set_variable = { flower_draft_temp = 55 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 58 }
+					check_variable = { flower_draft_slot_2 = 58 }
+					check_variable = { flower_card_copies_58 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 58 }
+				}
+			}
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 58 }
+					check_variable = { temp_prev_slot_2 = 58 }
+					check_variable = { temp_prev_slot_3 = 58 }
+				}
+			}
+			set_variable = { flower_draft_temp = 58 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 59 }
+					check_variable = { flower_draft_slot_2 = 59 }
+					check_variable = { flower_card_copies_59 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 59 }
+				}
+			}
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 59 }
+					check_variable = { temp_prev_slot_2 = 59 }
+					check_variable = { temp_prev_slot_3 = 59 }
+				}
+			}
+			set_variable = { flower_draft_temp = 59 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { flower_draft_slot_1 = 60 }
+					check_variable = { flower_draft_slot_2 = 60 }
+					check_variable = { flower_card_copies_60 > 0 }
+					is_in_array = { array = flower_owned_cards_array value = 60 }
+				}
+			}
+			modifier = {
+				factor = 0.1
+				OR = {
+					check_variable = { temp_prev_slot_1 = 60 }
+					check_variable = { temp_prev_slot_2 = 60 }
+					check_variable = { temp_prev_slot_3 = 60 }
+				}
+			}
+			set_variable = { flower_draft_temp = 60 }
+		}
+	}
+	if = {
+		limit = { check_variable = { flower_draft_temp = 0 } }
+		if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 1 } } NOT = { check_variable = { flower_draft_slot_2 = 1 } } check_variable = { flower_card_copies_1 < 1 } } set_variable = { flower_draft_temp = 1 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 2 } } NOT = { check_variable = { flower_draft_slot_2 = 2 } } check_variable = { flower_card_copies_2 < 1 } } set_variable = { flower_draft_temp = 2 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 3 } } NOT = { check_variable = { flower_draft_slot_2 = 3 } } check_variable = { flower_card_copies_3 < 1 } } set_variable = { flower_draft_temp = 3 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 4 } } NOT = { check_variable = { flower_draft_slot_2 = 4 } } check_variable = { flower_card_copies_4 < 1 } } set_variable = { flower_draft_temp = 4 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 5 } } NOT = { check_variable = { flower_draft_slot_2 = 5 } } check_variable = { flower_card_copies_5 < 1 } } set_variable = { flower_draft_temp = 5 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 6 } } NOT = { check_variable = { flower_draft_slot_2 = 6 } } check_variable = { flower_card_copies_6 < 1 } } set_variable = { flower_draft_temp = 6 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 7 } } NOT = { check_variable = { flower_draft_slot_2 = 7 } } check_variable = { flower_card_copies_7 < 1 } } set_variable = { flower_draft_temp = 7 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 8 } } NOT = { check_variable = { flower_draft_slot_2 = 8 } } check_variable = { flower_card_copies_8 < 1 } } set_variable = { flower_draft_temp = 8 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 9 } } NOT = { check_variable = { flower_draft_slot_2 = 9 } } check_variable = { flower_card_copies_9 < 1 } } set_variable = { flower_draft_temp = 9 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 10 } } NOT = { check_variable = { flower_draft_slot_2 = 10 } } check_variable = { flower_card_copies_10 < 1 } } set_variable = { flower_draft_temp = 10 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 11 } } NOT = { check_variable = { flower_draft_slot_2 = 11 } } check_variable = { flower_card_copies_11 < 1 } } set_variable = { flower_draft_temp = 11 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 12 } } NOT = { check_variable = { flower_draft_slot_2 = 12 } } check_variable = { flower_card_copies_12 < 1 } } set_variable = { flower_draft_temp = 12 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 13 } } NOT = { check_variable = { flower_draft_slot_2 = 13 } } check_variable = { flower_card_copies_13 < 1 } } set_variable = { flower_draft_temp = 13 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 14 } } NOT = { check_variable = { flower_draft_slot_2 = 14 } } check_variable = { flower_card_copies_14 < 1 } } set_variable = { flower_draft_temp = 14 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 15 } } NOT = { check_variable = { flower_draft_slot_2 = 15 } } check_variable = { flower_card_copies_15 < 1 } } set_variable = { flower_draft_temp = 15 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 16 } } NOT = { check_variable = { flower_draft_slot_2 = 16 } } check_variable = { flower_card_copies_16 < 1 } } set_variable = { flower_draft_temp = 16 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 17 } } NOT = { check_variable = { flower_draft_slot_2 = 17 } } check_variable = { flower_card_copies_17 < 1 } } set_variable = { flower_draft_temp = 17 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 18 } } NOT = { check_variable = { flower_draft_slot_2 = 18 } } check_variable = { flower_card_copies_18 < 1 } } set_variable = { flower_draft_temp = 18 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 19 } } NOT = { check_variable = { flower_draft_slot_2 = 19 } } check_variable = { flower_card_copies_19 < 1 } } set_variable = { flower_draft_temp = 19 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 20 } } NOT = { check_variable = { flower_draft_slot_2 = 20 } } check_variable = { flower_card_copies_20 < 1 } } set_variable = { flower_draft_temp = 20 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 25 } } NOT = { check_variable = { flower_draft_slot_2 = 25 } } check_variable = { flower_card_copies_25 < 1 } } set_variable = { flower_draft_temp = 25 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 26 } } NOT = { check_variable = { flower_draft_slot_2 = 26 } } check_variable = { flower_card_copies_26 < 1 } } set_variable = { flower_draft_temp = 26 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 27 } } NOT = { check_variable = { flower_draft_slot_2 = 27 } } check_variable = { flower_card_copies_27 < 1 } } set_variable = { flower_draft_temp = 27 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 28 } } NOT = { check_variable = { flower_draft_slot_2 = 28 } } check_variable = { flower_card_copies_28 < 1 } } set_variable = { flower_draft_temp = 28 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 29 } } NOT = { check_variable = { flower_draft_slot_2 = 29 } } check_variable = { flower_card_copies_29 < 1 } } set_variable = { flower_draft_temp = 29 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 30 } } NOT = { check_variable = { flower_draft_slot_2 = 30 } } check_variable = { flower_card_copies_30 < 1 } } set_variable = { flower_draft_temp = 30 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 33 } } NOT = { check_variable = { flower_draft_slot_2 = 33 } } check_variable = { flower_card_copies_33 < 1 } } set_variable = { flower_draft_temp = 33 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 34 } } NOT = { check_variable = { flower_draft_slot_2 = 34 } } check_variable = { flower_card_copies_34 < 1 } } set_variable = { flower_draft_temp = 34 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 37 } } NOT = { check_variable = { flower_draft_slot_2 = 37 } } check_variable = { flower_card_copies_37 < 1 } } set_variable = { flower_draft_temp = 37 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 38 } } NOT = { check_variable = { flower_draft_slot_2 = 38 } } check_variable = { flower_card_copies_38 < 1 } } set_variable = { flower_draft_temp = 38 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 39 } } NOT = { check_variable = { flower_draft_slot_2 = 39 } } check_variable = { flower_card_copies_39 < 1 } } set_variable = { flower_draft_temp = 39 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 40 } } NOT = { check_variable = { flower_draft_slot_2 = 40 } } check_variable = { flower_card_copies_40 < 1 } } set_variable = { flower_draft_temp = 40 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 41 } } NOT = { check_variable = { flower_draft_slot_2 = 41 } } check_variable = { flower_card_copies_41 < 1 } } set_variable = { flower_draft_temp = 41 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 42 } } NOT = { check_variable = { flower_draft_slot_2 = 42 } } check_variable = { flower_card_copies_42 < 1 } } set_variable = { flower_draft_temp = 42 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 43 } } NOT = { check_variable = { flower_draft_slot_2 = 43 } } check_variable = { flower_card_copies_43 < 1 } } set_variable = { flower_draft_temp = 43 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 44 } } NOT = { check_variable = { flower_draft_slot_2 = 44 } } check_variable = { flower_card_copies_44 < 1 } } set_variable = { flower_draft_temp = 44 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 45 } } NOT = { check_variable = { flower_draft_slot_2 = 45 } } check_variable = { flower_card_copies_45 < 1 } } set_variable = { flower_draft_temp = 45 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 46 } } NOT = { check_variable = { flower_draft_slot_2 = 46 } } check_variable = { flower_card_copies_46 < 1 } } set_variable = { flower_draft_temp = 46 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 47 } } NOT = { check_variable = { flower_draft_slot_2 = 47 } } check_variable = { flower_card_copies_47 < 1 } } set_variable = { flower_draft_temp = 47 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 48 } } NOT = { check_variable = { flower_draft_slot_2 = 48 } } check_variable = { flower_card_copies_48 < 1 } } set_variable = { flower_draft_temp = 48 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 49 } } NOT = { check_variable = { flower_draft_slot_2 = 49 } } check_variable = { flower_card_copies_49 < 1 } } set_variable = { flower_draft_temp = 49 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 50 } } NOT = { check_variable = { flower_draft_slot_2 = 50 } } check_variable = { flower_card_copies_50 < 1 } } set_variable = { flower_draft_temp = 50 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 51 } } NOT = { check_variable = { flower_draft_slot_2 = 51 } } check_variable = { flower_card_copies_51 < 1 } } set_variable = { flower_draft_temp = 51 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 52 } } NOT = { check_variable = { flower_draft_slot_2 = 52 } } check_variable = { flower_card_copies_52 < 1 } } set_variable = { flower_draft_temp = 52 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 53 } } NOT = { check_variable = { flower_draft_slot_2 = 53 } } check_variable = { flower_card_copies_53 < 1 } } set_variable = { flower_draft_temp = 53 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 54 } } NOT = { check_variable = { flower_draft_slot_2 = 54 } } check_variable = { flower_card_copies_54 < 1 } } set_variable = { flower_draft_temp = 54 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 55 } } NOT = { check_variable = { flower_draft_slot_2 = 55 } } check_variable = { flower_card_copies_55 < 1 } } set_variable = { flower_draft_temp = 55 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 58 } } NOT = { check_variable = { flower_draft_slot_2 = 58 } } check_variable = { flower_card_copies_58 < 1 } } set_variable = { flower_draft_temp = 58 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 59 } } NOT = { check_variable = { flower_draft_slot_2 = 59 } } check_variable = { flower_card_copies_59 < 1 } } set_variable = { flower_draft_temp = 59 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 60 } } NOT = { check_variable = { flower_draft_slot_2 = 60 } } check_variable = { flower_card_copies_60 < 1 } } set_variable = { flower_draft_temp = 60 } }
+		else = { set_variable = { flower_draft_temp = 2 } }
+	}
+}
+
+#三连奖励发现：抽出3张互不相同且尚未持有的可升级战术卡，以2级对子形态展示
+flower_ai_roll_triple_reward_draft = {
+	set_temp_variable = { temp_prev_slot_1 = flower_draft_slot_1 }
+	set_temp_variable = { temp_prev_slot_2 = flower_draft_slot_2 }
+	set_temp_variable = { temp_prev_slot_3 = flower_draft_slot_3 }
+	set_variable = { flower_draft_slot_1 = 0 }
+	set_variable = { flower_draft_slot_2 = 0 }
+	set_variable = { flower_draft_slot_3 = 0 }
+	flower_ai_pick_one_triple_reward_card = yes
+	set_variable = { flower_draft_slot_1 = flower_draft_temp }
+	flower_ai_pick_one_triple_reward_card = yes
+	set_variable = { flower_draft_slot_2 = flower_draft_temp }
+	flower_ai_pick_one_triple_reward_card = yes
+	set_variable = { flower_draft_slot_3 = flower_draft_temp }
+	set_variable = { flower_draft_slot_1_owned = 1 }
+	set_variable = { flower_draft_slot_2_owned = 1 }
+	set_variable = { flower_draft_slot_3_owned = 1 }
+	clr_country_flag = flower_can_triple_vo_played_this_roll
+}
+
+#开启三连奖励发现（玩家已有面板时入队并优先弹出，AI直接走后台三选一事件）
+flower_ai_open_triple_reward_draft = {
+	if = {
+		limit = { is_ai = no }
+		if = {
+			limit = { check_variable = { flower_draft_gui_mode > 0 } }
+			add_to_variable = { flower_queue_triple_reward = 1 }
+			flower_ai_recalc_pending_drafts = yes
+		}
+		else = {
+			set_country_flag = flower_draft_is_triple_reward
+			flower_ai_roll_triple_reward_draft = yes
+			set_variable = { flower_draft_gui_mode = 2 }
+			flower_ai_recalc_pending_drafts = yes
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = flower_draft_manual_open
+						NOT = { has_country_flag = flower_draft_silent_popup }
+					}
+				}
+				clr_country_flag = flower_anomaly_panel_open
+				clr_country_flag = flower_history_gui_open
+				set_country_flag = flower_roguelike_gui_open
+			}
+			clr_country_flag = flower_draft_manual_open
+		}
+	}
+	else = {
+		set_country_flag = flower_draft_is_triple_reward
+		flower_ai_roll_triple_reward_draft = yes
+		country_event = { id = FLWRG.1 }
+	}
+}
+
+#执行候选位1战术卡效果（接入5槽上限与替换结算，三连奖励发现直接以2级对子入手）
 flower_ai_apply_draft_slot_1 = {
 	set_temp_variable = { temp_grant_card_id = flower_draft_slot_1 }
-	flower_tavern_acquire_card_with_cap = yes
+	if = {
+		limit = { has_country_flag = flower_draft_is_triple_reward }
+		clr_country_flag = flower_draft_is_triple_reward
+		flower_tavern_acquire_pair_card_with_cap = yes
+	}
+	else = {
+		flower_tavern_acquire_card_with_cap = yes
+	}
 }
 
-#执行候选位2战术卡效果（接入5槽上限与替换结算）
+#执行候选位2战术卡效果（接入5槽上限与替换结算，三连奖励发现直接以2级对子入手）
 flower_ai_apply_draft_slot_2 = {
 	set_temp_variable = { temp_grant_card_id = flower_draft_slot_2 }
-	flower_tavern_acquire_card_with_cap = yes
+	if = {
+		limit = { has_country_flag = flower_draft_is_triple_reward }
+		clr_country_flag = flower_draft_is_triple_reward
+		flower_tavern_acquire_pair_card_with_cap = yes
+	}
+	else = {
+		flower_tavern_acquire_card_with_cap = yes
+	}
 }
 
-#执行候选位3战术卡效果（接入5槽上限与替换结算）
+#执行候选位3战术卡效果（接入5槽上限与替换结算，三连奖励发现直接以2级对子入手）
 flower_ai_apply_draft_slot_3 = {
 	set_temp_variable = { temp_grant_card_id = flower_draft_slot_3 }
-	flower_tavern_acquire_card_with_cap = yes
+	if = {
+		limit = { has_country_flag = flower_draft_is_triple_reward }
+		clr_country_flag = flower_draft_is_triple_reward
+		flower_tavern_acquire_pair_card_with_cap = yes
+	}
+	else = {
+		flower_tavern_acquire_card_with_cap = yes
+	}
 }
 
 #检测六大隐藏跨流派共鸣

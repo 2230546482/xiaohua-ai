@@ -1573,7 +1573,14 @@ country_event = {
 				flower_tavern_sell_card_by_id = yes
 				set_temp_variable = { temp_grant_card_id = flower_pending_new_card_id }
 				set_variable = { flower_pending_new_card_id = 0 }
-				flower_tavern_grant_card_by_id = yes
+				if = {
+					limit = { check_variable = { flower_pending_new_card_is_pair > 0 } }
+					set_variable = { flower_pending_new_card_is_pair = 0 }
+					flower_tavern_grant_card_as_pair = yes
+				}
+				else = {
+					flower_tavern_grant_card_by_id = yes
+				}
 			}
 			flower_tavern_pop_next_pending_card = yes
 		}
@@ -1589,7 +1596,14 @@ country_event = {
 				flower_tavern_sell_card_by_id = yes
 				set_temp_variable = { temp_grant_card_id = flower_pending_new_card_id }
 				set_variable = { flower_pending_new_card_id = 0 }
-				flower_tavern_grant_card_by_id = yes
+				if = {
+					limit = { check_variable = { flower_pending_new_card_is_pair > 0 } }
+					set_variable = { flower_pending_new_card_is_pair = 0 }
+					flower_tavern_grant_card_as_pair = yes
+				}
+				else = {
+					flower_tavern_grant_card_by_id = yes
+				}
 			}
 			flower_tavern_pop_next_pending_card = yes
 		}
@@ -1605,7 +1619,14 @@ country_event = {
 				flower_tavern_sell_card_by_id = yes
 				set_temp_variable = { temp_grant_card_id = flower_pending_new_card_id }
 				set_variable = { flower_pending_new_card_id = 0 }
-				flower_tavern_grant_card_by_id = yes
+				if = {
+					limit = { check_variable = { flower_pending_new_card_is_pair > 0 } }
+					set_variable = { flower_pending_new_card_is_pair = 0 }
+					flower_tavern_grant_card_as_pair = yes
+				}
+				else = {
+					flower_tavern_grant_card_by_id = yes
+				}
 			}
 			flower_tavern_pop_next_pending_card = yes
 		}
@@ -1621,7 +1642,14 @@ country_event = {
 				flower_tavern_sell_card_by_id = yes
 				set_temp_variable = { temp_grant_card_id = flower_pending_new_card_id }
 				set_variable = { flower_pending_new_card_id = 0 }
-				flower_tavern_grant_card_by_id = yes
+				if = {
+					limit = { check_variable = { flower_pending_new_card_is_pair > 0 } }
+					set_variable = { flower_pending_new_card_is_pair = 0 }
+					flower_tavern_grant_card_as_pair = yes
+				}
+				else = {
+					flower_tavern_grant_card_by_id = yes
+				}
 			}
 			flower_tavern_pop_next_pending_card = yes
 		}
@@ -1637,24 +1665,52 @@ country_event = {
 				flower_tavern_sell_card_by_id = yes
 				set_temp_variable = { temp_grant_card_id = flower_pending_new_card_id }
 				set_variable = { flower_pending_new_card_id = 0 }
-				flower_tavern_grant_card_by_id = yes
+				if = {
+					limit = { check_variable = { flower_pending_new_card_is_pair > 0 } }
+					set_variable = { flower_pending_new_card_is_pair = 0 }
+					flower_tavern_grant_card_as_pair = yes
+				}
+				else = {
+					flower_tavern_grant_card_by_id = yes
+				}
 			}
 			flower_tavern_pop_next_pending_card = yes
 		}
 	}
 	option = {
 		name = FLWTV.20.e
-		custom_effect_tooltip = FLWTV.20.cashout_tt
-		army_experience = 25
+		if = {
+			limit = { check_variable = { flower_pending_new_card_is_pair > 0 } }
+			custom_effect_tooltip = FLWTV.20.cashout_pair_tt
+		}
+		else = {
+			custom_effect_tooltip = FLWTV.20.cashout_tt
+		}
 		hidden_effect = {
 			set_variable = { flower_pending_new_card_id = 0 }
 			if = {
-				limit = { has_idea = flower_st_econ_ledger }
-				add_to_variable = { ubs_save = 200 }
-				army_experience = 15
+				limit = { check_variable = { flower_pending_new_card_is_pair > 0 } }
+				set_variable = { flower_pending_new_card_is_pair = 0 }
+				if = {
+					limit = { has_idea = flower_st_econ_ledger }
+					add_to_variable = { ubs_save = 350 }
+					army_experience = 55
+				}
+				else = {
+					add_to_variable = { ubs_save = 250 }
+					army_experience = 35
+				}
 			}
 			else = {
-				add_to_variable = { ubs_save = 150 }
+				if = {
+					limit = { has_idea = flower_st_econ_ledger }
+					add_to_variable = { ubs_save = 200 }
+					army_experience = 40
+				}
+				else = {
+					add_to_variable = { ubs_save = 150 }
+					army_experience = 25
+				}
 			}
 			flower_ai_sync_hcp_ui = yes
 			flower_tavern_pop_next_pending_card = yes

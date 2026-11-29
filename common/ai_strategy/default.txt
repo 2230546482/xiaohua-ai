@@ -1928,6 +1928,90 @@ moren_naval_air_production = {
     }
 }
 
+#全球航母持有国舰载机强制配产（避免航母空甲板当滚木）
+flower_ai_carrier_aircraft_production = {
+    allowed = {
+        always = yes
+    }
+    enable = {
+        is_ai = yes
+        has_navy_size = {
+            unit = carrier
+            size > 0
+        }
+        num_of_military_factories > 15
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = unit_ratio
+        id = cv_fighter
+        value = 18
+    }
+    ai_strategy = {
+        type = unit_ratio
+        id = cv_naval_bomber
+        value = 18
+    }
+    ai_strategy = {
+        type = unit_ratio
+        id = cv_cas
+        value = 6
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = cv_fighter
+        value = 120
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = cv_naval_bomber
+        value = 120
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = cv_cas
+        value = 40
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = cv_fighter
+        value = 3
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = cv_naval_bomber
+        value = 3
+    }
+}
+
+#大型航母舰队追加舰载机保底产线
+flower_ai_carrier_aircraft_production_major = {
+    allowed = {
+        always = yes
+    }
+    enable = {
+        is_ai = yes
+        has_navy_size = {
+            unit = carrier
+            size > 3
+        }
+        num_of_military_factories > 45
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = cv_fighter
+        value = 3
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = cv_naval_bomber
+        value = 3
+    }
+}
+
 #战时全力争夺制空权
 moren_wartime_air_superiority = {
     allowed = {
@@ -2040,7 +2124,7 @@ moren_midtier_air_and_aa_defense = {
     }
 }
 
-#后期AI空军规模软上限制动（防止陆军满编后海量军工泄洪暴造几万架飞机）
+#后期AI空军规模软上限制动（兼顾现役部署与仓库库存，防止海量军工泄洪暴造飞机）
 flower_ai_late_air_soft_cap = {
     allowed = {
         always = yes
@@ -2048,7 +2132,10 @@ flower_ai_late_air_soft_cap = {
     enable = {
         is_ai = yes
         NOT = { has_country_flag = flower_roguelike_air_ai }
-        has_deployed_air_force_size = { size > 2800 }
+        OR = {
+            has_deployed_air_force_size = { size > 2800 }
+            has_equipment = { small_plane_airframe > 2400 }
+        }
     }
     abort_when_not_enabled = yes
 
@@ -2098,14 +2185,68 @@ flower_ai_late_air_soft_cap = {
     }
 }
 
-#后期AI空军硬制动（即便走空军流派超过5500架后也停止无止境堆飞机，导流至重装机械化）
+#空军流派专属规模软上限（防空军流派把全部工厂锁死在飞机产线上）
+flower_ai_roguelike_air_soft_cap = {
+    allowed = {
+        always = yes
+    }
+    enable = {
+        is_ai = yes
+        has_country_flag = flower_roguelike_air_ai
+        OR = {
+            has_deployed_air_force_size = { size > 3600 }
+            has_equipment = { small_plane_airframe > 2800 }
+        }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = air_factory_balance
+        value = -80
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = fighter
+        value = -45
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = cas
+        value = -45
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = infantry
+        value = 80
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = artillery
+        value = 60
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = armor
+        value = 50
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = support
+        value = 50
+    }
+}
+
+#后期AI空军硬制动（现役或库存超限后停止堆飞机，导流至重装机械化）
 flower_ai_late_air_hard_cap = {
     allowed = {
         always = yes
     }
     enable = {
         is_ai = yes
-        has_deployed_air_force_size = { size > 5500 }
+        OR = {
+            has_deployed_air_force_size = { size > 5200 }
+            has_equipment = { small_plane_airframe > 4500 }
+        }
     }
     abort_when_not_enabled = yes
 
@@ -2147,6 +2288,75 @@ flower_ai_late_air_hard_cap = {
         type = equipment_production_factor
         id = mechanized
         value = 60
+    }
+}
+
+#全局陆军基础装备缺口熔断（禁止任何国家在缺步枪火炮支援时把工厂全塞给空军）
+flower_ai_land_deficit_air_brake = {
+    allowed = {
+        always = yes
+    }
+    enable = {
+        is_ai = yes
+        num_of_military_factories > 15
+        OR = {
+            has_equipment = { infantry_equipment < 5000 }
+            has_equipment = { artillery_equipment < 200 }
+            has_equipment = { support_equipment < 200 }
+        }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = air_factory_balance
+        value = -65
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = infantry
+        value = 160
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = infantry
+        value = 10
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = artillery
+        value = 90
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = support
+        value = 80
+    }
+}
+
+#中后期工业大国常规装甲保底产线
+moren_armor_production_major = {
+    allowed = {
+        always = yes
+    }
+    enable = {
+        is_ai = yes
+        date > 1938.1.1
+        num_of_military_factories > 40
+        has_tech = basic_medium_tank_chassis
+        NOT = { has_country_flag = flower_roguelike_wave_ai }
+        NOT = { has_country_flag = flower_roguelike_guerrilla_ai }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = equipment_production_factor
+        id = armor
+        value = 90
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = armor
+        value = 6
     }
 }
 

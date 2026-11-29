@@ -27,6 +27,10 @@ flower_ai_recalc_pending_drafts = {
 		add_to_variable = { flower_total_pending_drafts = flower_queue_branch }
 	}
 	if = {
+		limit = { check_variable = { flower_queue_triple_reward > 0 } }
+		add_to_variable = { flower_total_pending_drafts = flower_queue_triple_reward }
+	}
+	if = {
 		limit = { check_variable = { flower_queue_hex > 0 } }
 		add_to_variable = { flower_total_pending_drafts = flower_queue_hex }
 	}
@@ -125,6 +129,7 @@ flower_ai_record_chosen_card = {
 		limit = {
 			is_ai = no
 			NOT = { has_country_flag = flower_auto_meme_sfx_cd }
+			NOT = { check_variable = { flower_skip_card_meme_sfx = 1 } }
 		}
 		set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
 		#词条卡专属音效（仅保留精准对梗原声与纯音效，与自动广播共享50天冷却防刷屏）
@@ -221,6 +226,7 @@ flower_ai_record_chosen_card = {
 		limit = {
 			is_ai = no
 			NOT = { has_country_flag = flower_auto_meme_sfx_cd }
+			NOT = { check_variable = { flower_skip_card_meme_sfx = 1 } }
 		}
 		set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
 		if = {
@@ -283,6 +289,12 @@ flower_ai_pop_next_queued_draft = {
 		}
 		set_variable = { flower_draft_gui_mode = 0 }
 		if = {
+			limit = { check_variable = { flower_queue_triple_reward > 0 } }
+			subtract_from_variable = { flower_queue_triple_reward = 1 }
+			set_country_flag = flower_draft_manual_open
+			flower_ai_open_triple_reward_draft = yes
+		}
+		else_if = {
 			limit = { check_variable = { flower_queue_starter > 0 } }
 			subtract_from_variable = { flower_queue_starter = 1 }
 			set_country_flag = flower_draft_manual_open

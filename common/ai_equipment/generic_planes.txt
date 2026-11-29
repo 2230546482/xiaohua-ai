@@ -253,14 +253,14 @@ AI_fighter = {
 AI_cv_fighter = {
 	category = air
 	roles = {
-		cv_fighter
+		air_cv_fighter
 	}
 	priority = {
 		factor = 1000
 	}
 	great_war_cv_fighter_default = {
 		priority = {
-			factor = 1
+			factor = 100
 			modifier = {
 				has_tech = basic_small_airframe
 				factor = 0 #let's not waste XP here
@@ -296,7 +296,7 @@ AI_cv_fighter = {
 			modules = {
 				fixed_main_weapon_slot = { any_of = { heavy_mg_4x light_mg_4x } }
 				fixed_auxiliary_weapon_slot_1 = light_mg_4x
-				engine_type_slot = engine_2_1x
+				engine_type_slot = { any_of = { engine_2_1x engine_1_1x } }
 				special_type_slot_1 = self_sealing_fuel_tanks_small
 				special_type_slot_2 = armor_plate_small
 			}
@@ -305,6 +305,7 @@ AI_cv_fighter = {
 			heavy_mg_4x
 			light_mg_4x
 			engine_2_1x
+			engine_1_1x
 			self_sealing_fuel_tanks_small
 			armor_plate_small
 		}
@@ -406,6 +407,30 @@ AI_cv_naval_bomber = {
 	priority = {
 		factor = 1000
 	}
+	great_war_cv_naval_bomber_default = {
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = basic_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+		target_variant = {
+			match_value = 1000
+			type = cv_small_plane_naval_bomber_airframe_0
+			modules = {
+				fixed_main_weapon_slot = torpedo_mounting
+				fixed_auxiliary_weapon_slot_1 = empty
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty
+			}
+		}
+		allowed_modules = {
+			torpedo_mounting
+			engine_1_1x
+		}
+	}
 	basic_cv_naval_bomber_default = {
 		priority = {
 			factor = 500
@@ -420,7 +445,7 @@ AI_cv_naval_bomber = {
 			modules = {
 				fixed_main_weapon_slot = torpedo_mounting
 				fixed_auxiliary_weapon_slot_1 = empty
-				engine_type_slot = engine_2_1x
+				engine_type_slot = { any_of = { engine_2_1x engine_1_1x } }
 				special_type_slot_1 = empty
 				special_type_slot_2 = empty
 			}
@@ -428,6 +453,7 @@ AI_cv_naval_bomber = {
 		allowed_modules = {
 			torpedo_mounting
 			engine_2_1x
+			engine_1_1x
 		}
 	}
 	improved_cv_naval_bomber_default = {
@@ -489,7 +515,7 @@ AI_cv_naval_bomber = {
 AI_nav_bomber = {
 	category = air
 	roles = {
-		air_nav_bomber
+		air_naval_bomber
 	}
 	priority = {
 		factor = 1000
@@ -591,6 +617,30 @@ AI_cv_cas = {
 	priority = {
 		factor = 1000
 	}
+	great_war_cv_cas_default = {
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = basic_small_airframe
+				factor = 0
+			}
+		}
+		target_variant = {
+			match_value = 1000
+			type = cv_small_plane_cas_airframe_0
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = empty
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty
+			}
+		}
+		allowed_modules = {
+			bomb_locks
+			engine_1_1x
+		}
+	}
 	basic_cv_cas_default = {
 		priority = {
 			factor = 500
@@ -605,7 +655,7 @@ AI_cv_cas = {
 			modules = {
 				fixed_main_weapon_slot = bomb_locks
 				fixed_auxiliary_weapon_slot_1 = bomb_locks
-				engine_type_slot = engine_2_1x
+				engine_type_slot = { any_of = { engine_2_1x engine_1_1x } }
 				special_type_slot_1 = dive_brakes_small
 				special_type_slot_2 = empty
 			}
@@ -613,6 +663,7 @@ AI_cv_cas = {
 		allowed_modules = {
 			bomb_locks
 			engine_2_1x
+			engine_1_1x
 			dive_brakes_small
 		}
 	}

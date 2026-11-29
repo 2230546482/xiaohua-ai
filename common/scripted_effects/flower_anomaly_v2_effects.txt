@@ -646,7 +646,7 @@ flower_ai_on_state_changed_anomalies_v2 = {
 		}
 	}
 
-	#---畸变12：破城灵魂拷问---
+	#---畸变12：疯狂水世界沿海打捞（占领敌方沿海地区捞运输船、储备与海上装备）---
 	if = {
 		limit = {
 			has_global_flag = flower_anomaly_12_active
@@ -654,35 +654,37 @@ flower_ai_on_state_changed_anomalies_v2 = {
 				has_war_with = FROM
 				NOT = { tag = ZDW }
 				NOT = { tag = WL1 }
-				NOT = { has_country_flag = flower_anom12_interrogate_cd }
+				NOT = { has_country_flag = flower_anom12_salvage_cd }
 			}
 			FROM = {
 				NOT = { tag = ZDW }
 				NOT = { tag = WL1 }
 			}
 			FROM.FROM = {
-				is_core_of = FROM
-				OR = {
-					is_capital = yes
-					check_variable = { state_strategic_value > 19 }
-				}
+				is_coastal = yes
 			}
 		}
 		ROOT = {
-			set_country_flag = { flag = flower_anom12_interrogate_cd days = 90 value = 1 }
-			add_tech_bonus = {
-				name = flower_anom12_interrogate_tech_bonus
-				bonus = 0.50
-				uses = 1
-				category = electronics
-				category = industry
-				category = infantry_weapons
-				category = artillery
-				category = armor
+			set_country_flag = { flag = flower_anom12_salvage_cd days = 60 value = 1 }
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 15
 			}
-		}
-		FROM = {
-			add_timed_idea = { idea = flower_anom12_speechless_idea days = 60 }
+			hidden_effect = {
+				add_to_variable = { ubs_save = 100 }
+				flower_ai_sync_hcp_ui = yes
+			}
+			random_list = {
+				34 = {
+					add_timed_idea = { idea = flower_anom12_filter_idea days = 60 }
+				}
+				33 = {
+					add_timed_idea = { idea = flower_anom12_eel_idea days = 60 }
+				}
+				33 = {
+					add_timed_idea = { idea = flower_anom12_shark_idea days = 60 }
+				}
+			}
 		}
 		if = {
 			limit = { ROOT = { is_ai = no } }
@@ -690,26 +692,7 @@ flower_ai_on_state_changed_anomalies_v2 = {
 				if = {
 					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
 					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
-					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_12_look_eyes" }
-				}
-				set_temp_variable = { temp_alert_id = 926 }
-				set_temp_variable = { temp_tag = ROOT.id }
-				set_temp_variable = { temp_tag2 = FROM.id }
-				flower_ai_push_bottom_right_alert = yes
-			}
-		}
-		if = {
-			limit = {
-				FROM = {
-					is_ai = no
-					NOT = { tag = ROOT }
-				}
-			}
-			FROM = {
-				if = {
-					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
-					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
-					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_12_look_eyes" }
+					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_12_waterworld" }
 				}
 				set_temp_variable = { temp_alert_id = 926 }
 				set_temp_variable = { temp_tag = ROOT.id }

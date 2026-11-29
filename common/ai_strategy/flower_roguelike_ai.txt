@@ -748,39 +748,55 @@ flower_roguelike_tank_ai_strat = {
 	}
 }
 
-#流派五：斯图卡洗头房AI（强化空军产能并设后期机群封顶，二阶同步激活10%-15%王牌伞兵空降旅）
+#流派五：斯图卡洗头房AI（强化空军产能并设现役与库存双重封顶，同时保留陆军基础装备保底）
 flower_roguelike_air_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_country_flag = flower_roguelike_air_ai
-		has_deployed_air_force_size = { size < 5000 }
+		has_deployed_air_force_size = { size < 3500 }
+		has_equipment = { small_plane_airframe < 3000 }
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = air_factory_balance
-		value = 110
+		value = 35
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = fighter
-		value = 100
+		value = 55
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = cas
-		value = 120
+		value = 65
 	}
 	ai_strategy = {
 		type = equipment_production_factor
 		id = fighter
-		value = 110
+		value = 55
 	}
 	ai_strategy = {
 		type = equipment_production_factor
 		id = cas
-		value = 130
+		value = 65
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = 90
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = artillery
+		value = 60
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = support
+		value = 50
 	}
 }
 flower_roguelike_air_s2_heli_strat = {
@@ -1079,47 +1095,49 @@ flower_evo_nightingale_alchemy_ai_strat = {
 	}
 }
 
-#分叉特化AI：空天《斯图卡在线洗头》强化近距支援机（含机群规模上限防爆仓）
+#分叉特化AI：空天《斯图卡在线洗头》强化近距支援机（含现役与库存双重上限防爆仓）
 flower_evo_air_cas_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_idea = flower_evo_air_cas_idea
-		has_deployed_air_force_size = { size < 5200 }
+		has_deployed_air_force_size = { size < 3800 }
+		has_equipment = { small_plane_airframe < 3200 }
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = unit_ratio
 		id = cas
-		value = 130
+		value = 55
 	}
 	ai_strategy = {
 		type = equipment_production_factor
 		id = cas
-		value = 130
+		value = 55
 	}
 }
 
-#分叉特化AI：空天《纯制空不解释》强化战斗机（含机群规模上限防爆仓）
+#分叉特化AI：空天《纯制空不解释》强化战斗机（含现役与库存双重上限防爆仓）
 flower_evo_air_superiority_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_idea = flower_evo_air_superiority_idea
-		has_deployed_air_force_size = { size < 5200 }
+		has_deployed_air_force_size = { size < 3800 }
+		has_equipment = { small_plane_airframe < 3200 }
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = unit_ratio
 		id = fighter
-		value = 130
+		value = 55
 	}
 	ai_strategy = {
 		type = equipment_production_factor
 		id = fighter
-		value = 130
+		value = 55
 	}
 }
 
@@ -1129,23 +1147,24 @@ flower_evo_punk_ufo_ai_strat = {
 	enable = {
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_idea = flower_evo_punk_ufo_idea
-		has_deployed_air_force_size = { size < 4000 }
+		has_deployed_air_force_size = { size < 3500 }
+		has_equipment = { small_plane_airframe < 2500 }
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = air_factory_balance
-		value = 65
+		value = 20
 	}
 	ai_strategy = {
 		type = equipment_production_factor
 		id = fighter
-		value = 85
+		value = 40
 	}
 	ai_strategy = {
 		type = equipment_production_factor
 		id = cas
-		value = 85
+		value = 40
 	}
 }
 

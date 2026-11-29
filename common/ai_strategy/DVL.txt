@@ -391,11 +391,142 @@ DVL_you_should_be_prepared_for_war = {
 	enable = {
 		num_divisions < 350
 		check_variable = { Debt_ratio < 0.85 }
+		has_equipment = { infantry_equipment > 3000 }
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
 		type = force_build_armies
 		value = 100
+	}
+}
+
+#提前抢研中坦底盘，防止被灵装科研挤占导致无坦克可造
+DVL_research_medium_tanks = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		date > 1936.9.1
+		NOT = { has_tech = basic_medium_tank_chassis }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = basic_medium_tank_chassis
+		value = 260
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_tank_chassis
+		value = 200
+	}
+}
+
+DVL_research_improved_medium_tanks = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		date > 1939.1.1
+		has_tech = basic_medium_tank_chassis
+		NOT = { has_tech = improved_medium_tank_chassis }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = improved_medium_tank_chassis
+		value = 260
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_medium_tank_chassis
+		value = 200
+	}
+}
+
+#保障魔导国装甲师编制比例与升级优先级
+DVL_armor_role_boost = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		date > 1937.6.1
+		num_of_military_factories > 25
+		NOT = { has_country_flag = flower_roguelike_wave_ai }
+		NOT = { has_country_flag = flower_roguelike_guerrilla_ai }
+		NOT = { has_country_flag = flower_roguelike_arty_ai }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = special_armor
+		value = 25
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = 20
+	}
+	ai_strategy = {
+		type = template_prio
+		id = special_armor
+		value = 100
+	}
+	ai_strategy = {
+		type = template_prio
+		id = armor
+		value = 100
+	}
+	ai_strategy = {
+		type = build_army
+		id = special_armor
+		value = 160
+	}
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 120
+	}
+}
+
+#恢复并强化魔导国中坦产线
+DVL_tank_production = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		has_tech = basic_medium_tank_chassis
+		NOT = { has_country_flag = flower_roguelike_wave_ai }
+		NOT = { has_country_flag = flower_roguelike_guerrilla_ai }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = 180
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = armor
+		value = 10
+	}
+}
+
+DVL_tank_production_late = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		has_tech = basic_medium_tank_chassis
+		num_of_military_factories > 80
+		NOT = { has_country_flag = flower_roguelike_wave_ai }
+		NOT = { has_country_flag = flower_roguelike_guerrilla_ai }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = armor
+		value = 8
 	}
 }
 

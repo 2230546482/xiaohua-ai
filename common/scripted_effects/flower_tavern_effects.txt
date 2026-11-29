@@ -1303,9 +1303,35 @@ flower_tavern_sync_history_sell_tier = {
 	if = { limit = { check_variable = { flower_history_sell_confirm_tier < 1 } } set_variable = { flower_history_sell_confirm_tier = 1 } }
 }
 
+flower_tavern_on_card_pair = {
+	if = {
+		limit = { is_ai = no }
+		hidden_effect = { scoped_sound_effect = "flower_sfx_bob_pair" }
+	}
+}
+
+#刷出可三连金色候选卡面（持有2张同名卡）时播放鲍勃可三连提示语音（仅当面板对玩家可见且本轮未播过时触发）
+flower_tavern_try_play_can_triple_vo = {
+	if = {
+		limit = {
+			is_ai = no
+			check_variable = { flower_draft_gui_mode = 2 }
+			has_country_flag = flower_roguelike_gui_open
+			NOT = { has_country_flag = flower_draft_is_triple_reward }
+			NOT = { has_country_flag = flower_can_triple_vo_played_this_roll }
+			OR = {
+				check_variable = { flower_draft_slot_1_owned > 1 }
+				check_variable = { flower_draft_slot_2_owned > 1 }
+				check_variable = { flower_draft_slot_3_owned > 1 }
+			}
+		}
+		set_country_flag = flower_can_triple_vo_played_this_roll
+		hidden_effect = { scoped_sound_effect = "flower_sfx_bob_can_triple" }
+	}
+}
+
 flower_tavern_on_card_triple_gold = {
 	add_to_variable = { flower_gold_cards_count = 1 }
-	add_to_variable = { flower_tavern_free_visits = 1 }
 	add_to_variable = { ubs_save = 150 }
 	army_experience = 25
 	if = {
@@ -1320,7 +1346,19 @@ flower_tavern_on_card_triple_gold = {
 	flower_ai_sync_hcp_ui = yes
 	if = {
 		limit = { is_ai = no }
-		hidden_effect = { scoped_sound_effect = "flower_sfx_combo_awakening" }
+		hidden_effect = { scoped_sound_effect = "flower_sfx_bob_triple" }
+		if = {
+			limit = { check_variable = { flower_draft_gui_mode > 0 } }
+			add_to_variable = { flower_queue_triple_reward = 1 }
+			flower_ai_recalc_pending_drafts = yes
+		}
+		else = {
+			set_country_flag = flower_draft_manual_open
+			flower_ai_open_triple_reward_draft = yes
+		}
+	}
+	else = {
+		flower_ai_open_triple_reward_draft = yes
 	}
 }
 
@@ -1475,9 +1513,17 @@ flower_tavern_grant_card_by_id = {
 	flower_tavern_check_is_slot_card = yes
 	if = {
 		limit = { check_variable = { temp_is_slot_card = 1 } }
+		set_temp_variable = { flower_skip_card_meme_sfx = 0 }
+		if = {
+			limit = { check_variable = { flower_force_skip_first_grant_sfx = 1 } }
+			set_temp_variable = { flower_skip_card_meme_sfx = 1 }
+		}
 		if = {
 			limit = { NOT = { is_in_array = { array = flower_owned_cards_array value = temp_grant_card_id } } }
 			add_to_variable = { flower_roguelike_cards_count = 1 }
+		}
+		else = {
+			set_temp_variable = { flower_skip_card_meme_sfx = 1 }
 		}
 		set_temp_variable = { flower_record_card_id = temp_grant_card_id }
 		flower_ai_record_chosen_card = yes
@@ -1495,6 +1541,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_1 = 2 }
 			remove_ideas = flower_relic_night_hunter_idea
 			add_ideas = flower_relic_night_hunter_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_1 = 2 } }
@@ -1522,6 +1569,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_2 = 2 }
 			remove_ideas = flower_relic_supply_wizard_idea
 			add_ideas = flower_relic_supply_wizard_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_2 = 2 } }
@@ -1549,6 +1597,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_3 = 2 }
 			remove_ideas = flower_relic_iron_assembly_idea
 			add_ideas = flower_relic_iron_assembly_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_3 = 2 } }
@@ -1576,6 +1625,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_4 = 2 }
 			remove_ideas = flower_relic_war_homework_idea
 			add_ideas = flower_relic_war_homework_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_4 = 2 } }
@@ -1604,6 +1654,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_5 = 2 }
 			remove_ideas = flower_relic_black_market_dealer_idea
 			add_ideas = flower_relic_black_market_dealer_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_5 = 2 } }
@@ -1631,6 +1682,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_6 = 2 }
 			remove_ideas = flower_relic_specops_bootcamp_idea
 			add_ideas = flower_relic_specops_bootcamp_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_6 = 2 } }
@@ -1659,6 +1711,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_7 = 2 }
 			remove_ideas = flower_relic_marshal_cram_school_idea
 			add_ideas = flower_relic_marshal_cram_school_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_7 = 2 } }
@@ -1687,6 +1740,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_8 = 2 }
 			remove_ideas = flower_relic_bunker_crew_idea
 			add_ideas = flower_relic_bunker_crew_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_8 = 2 } }
@@ -1714,6 +1768,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_9 = 2 }
 			remove_ideas = flower_relic_blitz_staff_idea
 			add_ideas = flower_relic_blitz_staff_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_9 = 2 } }
@@ -1741,6 +1796,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_10 = 2 }
 			remove_ideas = flower_relic_sky_backyard_idea
 			add_ideas = flower_relic_sky_backyard_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_10 = 2 } }
@@ -1768,6 +1824,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_11 = 2 }
 			remove_ideas = flower_relic_field_surgery_idea
 			add_ideas = flower_relic_field_surgery_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_11 = 2 } }
@@ -1795,6 +1852,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_12 = 2 }
 			remove_ideas = flower_relic_fuel_stash_idea
 			add_ideas = flower_relic_fuel_stash_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_12 = 2 } }
@@ -1822,6 +1880,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_13 = 2 }
 			remove_ideas = flower_curse_burn_boats_idea
 			add_ideas = flower_curse_burn_boats_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_13 = 2 } }
@@ -1849,6 +1908,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_14 = 2 }
 			remove_ideas = flower_curse_flesh_alchemy_idea
 			add_ideas = flower_curse_flesh_alchemy_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_14 = 2 } }
@@ -1876,6 +1936,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_15 = 2 }
 			remove_ideas = flower_curse_espresso_march_idea
 			add_ideas = flower_curse_espresso_march_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_15 = 2 } }
@@ -1903,6 +1964,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_16 = 2 }
 			remove_ideas = flower_curse_berserk_trade_idea
 			add_ideas = flower_curse_berserk_trade_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_16 = 2 } }
@@ -1931,6 +1993,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_17 = 2 }
 			remove_ideas = flower_curse_wallstreet_loan_idea
 			add_ideas = flower_curse_wallstreet_loan_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_17 = 2 } }
@@ -1959,6 +2022,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_18 = 2 }
 			remove_ideas = flower_curse_mad_reactor_idea
 			add_ideas = flower_curse_mad_reactor_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_18 = 2 } }
@@ -1986,6 +2050,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_19 = 2 }
 			remove_ideas = flower_curse_no_step_back_idea
 			add_ideas = flower_curse_no_step_back_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_19 = 2 } }
@@ -2013,6 +2078,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_20 = 2 }
 			remove_ideas = flower_curse_overclock_magic_idea
 			add_ideas = flower_curse_overclock_magic_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_20 = 2 } }
@@ -2045,6 +2111,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_25 = 2 }
 			remove_ideas = flower_micro_nightingale_cloak_idea
 			add_ideas = flower_micro_nightingale_cloak_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_25 = 2 } }
@@ -2073,6 +2140,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_26 = 2 }
 			remove_ideas = flower_micro_guerrilla_manual_idea
 			add_ideas = flower_micro_guerrilla_manual_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_26 = 2 } }
@@ -2101,6 +2169,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_27 = 2 }
 			remove_ideas = flower_micro_defib_kit_idea
 			add_ideas = flower_micro_defib_kit_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_27 = 2 } }
@@ -2128,6 +2197,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_28 = 2 }
 			remove_ideas = flower_micro_sanae_charm_idea
 			add_ideas = flower_micro_sanae_charm_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_28 = 2 } }
@@ -2156,6 +2226,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_29 = 2 }
 			remove_ideas = flower_micro_sakuya_watch_idea
 			add_ideas = flower_micro_sakuya_watch_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_29 = 2 } }
@@ -2184,6 +2255,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_30 = 2 }
 			remove_ideas = flower_micro_sky_radar_idea
 			add_ideas = flower_micro_sky_radar_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_30 = 2 } }
@@ -2214,6 +2286,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_33 = 2 }
 			remove_ideas = flower_micro_elf_blessing_idea
 			add_ideas = flower_micro_elf_blessing_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_33 = 2 } }
@@ -2242,6 +2315,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_34 = 2 }
 			remove_ideas = flower_micro_uma_dispatch_idea
 			add_ideas = flower_micro_uma_dispatch_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_34 = 2 } }
@@ -2271,6 +2345,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_37 = 2 }
 			remove_ideas = flower_card37_steal_warehouse_idea
 			add_ideas = flower_card37_steal_warehouse_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_37 = 2 } }
@@ -2299,6 +2374,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_38 = 2 }
 			remove_ideas = flower_card38_build_first_idea
 			add_ideas = flower_card38_build_first_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_38 = 2 } }
@@ -2326,6 +2402,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_39 = 2 }
 			remove_ideas = flower_card39_firepower_phobia_idea
 			add_ideas = flower_card39_firepower_phobia_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_39 = 2 } }
@@ -2353,6 +2430,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_40 = 2 }
 			remove_ideas = flower_card40_gutter_river_idea
 			add_ideas = flower_card40_gutter_river_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_40 = 2 } }
@@ -2380,6 +2458,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_41 = 2 }
 			remove_ideas = flower_card41_ace_combat_idea
 			add_ideas = flower_card41_ace_combat_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_41 = 2 } }
@@ -2407,6 +2486,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_42 = 2 }
 			remove_ideas = flower_card42_justice_rain_idea
 			add_ideas = flower_card42_justice_rain_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_42 = 2 } }
@@ -2434,6 +2514,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_43 = 2 }
 			remove_ideas = flower_card43_rifle_for_all_idea
 			add_ideas = flower_card43_rifle_for_all_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_43 = 2 } }
@@ -2461,6 +2542,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_44 = 2 }
 			remove_ideas = flower_card44_bullets_vs_men_idea
 			add_ideas = flower_card44_bullets_vs_men_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_44 = 2 } }
@@ -2488,6 +2570,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_45 = 2 }
 			remove_ideas = flower_card45_palace_wine_idea
 			add_ideas = flower_card45_palace_wine_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_45 = 2 } }
@@ -2515,6 +2598,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_46 = 2 }
 			remove_ideas = flower_card46_moon_awake_idea
 			add_ideas = flower_card46_moon_awake_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_46 = 2 } }
@@ -2542,6 +2626,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_47 = 2 }
 			remove_ideas = flower_card47_talking_trees_idea
 			add_ideas = flower_card47_talking_trees_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_47 = 2 } }
@@ -2569,6 +2654,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_48 = 2 }
 			remove_ideas = flower_card48_defib_full_hp_idea
 			add_ideas = flower_card48_defib_full_hp_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_48 = 2 } }
@@ -2596,6 +2682,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_49 = 2 }
 			remove_ideas = flower_card49_para_steal_cap_idea
 			add_ideas = flower_card49_para_steal_cap_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_49 = 2 } }
@@ -2623,6 +2710,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_50 = 2 }
 			remove_ideas = flower_card50_newton_coffin_idea
 			add_ideas = flower_card50_newton_coffin_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_50 = 2 } }
@@ -2651,6 +2739,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_51 = 2 }
 			remove_ideas = flower_card51_lord_of_war_idea
 			add_ideas = flower_card51_lord_of_war_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_51 = 2 } }
@@ -2678,6 +2767,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_52 = 2 }
 			remove_ideas = flower_card52_pity_subsidy_idea
 			add_ideas = flower_card52_pity_subsidy_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_52 = 2 } }
@@ -2705,6 +2795,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_53 = 2 }
 			remove_ideas = flower_card53_rich_mines_idea
 			add_ideas = flower_card53_rich_mines_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_53 = 2 } }
@@ -2732,6 +2823,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_54 = 2 }
 			remove_ideas = flower_card54_tractor_factory_idea
 			add_ideas = flower_card54_tractor_factory_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_54 = 2 } }
@@ -2759,6 +2851,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_55 = 2 }
 			remove_ideas = flower_card55_nine_inf_one_art_idea
 			add_ideas = flower_card55_nine_inf_one_art_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_55 = 2 } }
@@ -2788,6 +2881,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_58 = 2 }
 			remove_ideas = flower_card58_how_to_navy_idea
 			add_ideas = flower_card58_how_to_navy_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_58 = 2 } }
@@ -2815,6 +2909,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_59 = 2 }
 			remove_ideas = flower_card59_sealion_rush_idea
 			add_ideas = flower_card59_sealion_rush_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_59 = 2 } }
@@ -2842,6 +2937,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_60 = 2 }
 			remove_ideas = flower_card60_surrender_radio_idea
 			add_ideas = flower_card60_surrender_radio_idea_2
+			flower_tavern_on_card_pair = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_60 = 2 } }
@@ -2860,7 +2956,15 @@ flower_tavern_grant_card_by_id = {
 	flower_tavern_recalc_trinket_dynamics = yes
 }
 
-#依次弹出队列中下一张待替换的战术卡
+#直接授予2级对子起步的战术卡（先静默授1级再升2级对子，仅由第2步播放鲍勃对子干声）
+flower_tavern_grant_card_as_pair = {
+	set_temp_variable = { flower_force_skip_first_grant_sfx = 1 }
+	flower_tavern_grant_card_by_id = yes
+	set_temp_variable = { flower_force_skip_first_grant_sfx = 0 }
+	flower_tavern_grant_card_by_id = yes
+}
+
+#依次弹出队列中下一张待替换的战术卡（保留1级普通与2级对子起步标记）
 flower_tavern_pop_next_pending_card = {
 	if = {
 		limit = {
@@ -2873,7 +2977,22 @@ flower_tavern_pop_next_pending_card = {
 			array = flower_pending_cards_queue
 			index = 0
 		}
-		flower_tavern_acquire_card_with_cap = yes
+		set_temp_variable = { temp_pop_tier = 1 }
+		if = {
+			limit = { check_variable = { flower_pending_cards_tier_queue^num > 0 } }
+			set_temp_variable = { temp_pop_tier = flower_pending_cards_tier_queue^0 }
+			remove_from_array = {
+				array = flower_pending_cards_tier_queue
+				index = 0
+			}
+		}
+		if = {
+			limit = { check_variable = { temp_pop_tier > 1 } }
+			flower_tavern_acquire_pair_card_with_cap = yes
+		}
+		else = {
+			flower_tavern_acquire_card_with_cap = yes
+		}
 	}
 }
 
@@ -2902,9 +3021,11 @@ flower_tavern_acquire_card_with_cap = {
 			if = {
 				limit = { check_variable = { flower_pending_new_card_id > 0 } }
 				add_to_array = { flower_pending_cards_queue = temp_grant_card_id }
+				add_to_array = { flower_pending_cards_tier_queue = 1 }
 			}
 			else = {
 				set_variable = { flower_pending_new_card_id = temp_grant_card_id }
+				set_variable = { flower_pending_new_card_is_pair = 0 }
 				set_variable = { flower_replace_slot_1 = flower_owned_cards_array^0 }
 				set_variable = { flower_replace_slot_2 = flower_owned_cards_array^1 }
 				set_variable = { flower_replace_slot_3 = flower_owned_cards_array^2 }
@@ -2920,6 +3041,53 @@ flower_tavern_acquire_card_with_cap = {
 	}
 	else = {
 		flower_tavern_grant_card_by_id = yes
+	}
+}
+
+#三连奖励发现（直接2级对子起步）获取与5槽上限结算流程
+flower_tavern_acquire_pair_card_with_cap = {
+	set_temp_variable = { temp_card_id = temp_grant_card_id }
+	flower_tavern_check_is_slot_card = yes
+	if = {
+		limit = {
+			check_variable = { temp_is_slot_card = 1 }
+			is_in_array = {
+				array = flower_owned_cards_array
+				value = temp_grant_card_id
+			}
+		}
+		flower_tavern_grant_card_by_id = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { temp_is_slot_card = 1 }
+			check_variable = { flower_owned_cards_array^num > 4 }
+		}
+		if = {
+			limit = { is_ai = no }
+			if = {
+				limit = { check_variable = { flower_pending_new_card_id > 0 } }
+				add_to_array = { flower_pending_cards_queue = temp_grant_card_id }
+				add_to_array = { flower_pending_cards_tier_queue = 2 }
+			}
+			else = {
+				set_variable = { flower_pending_new_card_id = temp_grant_card_id }
+				set_variable = { flower_pending_new_card_is_pair = 1 }
+				set_variable = { flower_replace_slot_1 = flower_owned_cards_array^0 }
+				set_variable = { flower_replace_slot_2 = flower_owned_cards_array^1 }
+				set_variable = { flower_replace_slot_3 = flower_owned_cards_array^2 }
+				set_variable = { flower_replace_slot_4 = flower_owned_cards_array^3 }
+				set_variable = { flower_replace_slot_5 = flower_owned_cards_array^4 }
+				country_event = { id = FLWTV.20 }
+			}
+		}
+		else = {
+			flower_tavern_ai_make_room_for_card = yes
+			flower_tavern_grant_card_as_pair = yes
+		}
+	}
+	else = {
+		flower_tavern_grant_card_as_pair = yes
 	}
 }
 #击败主要敌国截获战术卡与战利品陈列馆拓印小徽章
