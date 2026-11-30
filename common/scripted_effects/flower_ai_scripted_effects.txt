@@ -336,6 +336,7 @@ flower_ai_smart_pick_archetype = {
 			modifier = { factor = 5.5 check_variable = { flower_slayer_stacks > 0 } check_variable = { flower_slayer_stacks < 6 } }
 			modifier = { factor = 1.9 OR = { original_tag = POL original_tag = ROM original_tag = HUN original_tag = BUL original_tag = YUG original_tag = GRE } }
 			modifier = { factor = 1.7 OR = { is_chinese_country = yes original_tag = LHS original_tag = QYJ original_tag = JAP original_tag = RJE original_tag = ITA original_tag = ALS original_tag = TUR original_tag = PAM original_tag = PAU original_tag = BRA original_tag = ARG } }
+			modifier = { factor = 1.6 original_tag = KFL }
 			modifier = { factor = 1.7 has_war = yes }
 			modifier = { factor = 1.4 num_of_factories < 48 }
 			modifier = { factor = 0.12 check_variable = { flower_slayer_stacks > 7 } }
@@ -369,6 +370,7 @@ flower_ai_smart_pick_archetype = {
 			modifier = { factor = 8.0 OR = { has_idea = flower_tank_stage_1_idea has_idea = flower_tank_stage_2_idea } }
 			modifier = { factor = 2.1 OR = { original_tag = KMK original_tag = KNM original_tag = GER original_tag = BAY original_tag = FRG } }
 			modifier = { factor = 1.7 OR = { original_tag = DVL original_tag = FRA original_tag = SOV original_tag = USA original_tag = DEN original_tag = PAU } }
+			modifier = { factor = 8.0 original_tag = XYK }
 			modifier = { factor = 2.2 num_of_factories > 55 }
 			modifier = { factor = 0.1 num_of_factories < 34 }
 			modifier = { factor = 0.08 has_idea = flower_tank_stage_3_idea }
@@ -402,6 +404,7 @@ flower_ai_smart_pick_archetype = {
 			modifier = { factor = 8.0 OR = { has_idea = flower_nightingale_stage_1_idea has_idea = flower_nightingale_stage_2_idea } }
 			modifier = { factor = 2.1 OR = { original_tag = PAO original_tag = SWE original_tag = FIN original_tag = KMK original_tag = KNM } }
 			modifier = { factor = 1.7 OR = { original_tag = PAM original_tag = PAU original_tag = NFA original_tag = JAP original_tag = RJE } }
+			modifier = { factor = 2.0 OR = { original_tag = KFL original_tag = XYK original_tag = ELW original_tag = EWW original_tag = EFC original_tag = ELG original_tag = EDW original_tag = EBS } }
 			modifier = { factor = 1.6 has_manpower < 600000 num_of_factories > 26 }
 			modifier = { factor = 0.25 num_of_factories < 20 }
 			modifier = { factor = 0.08 has_idea = flower_nightingale_stage_3_idea }
@@ -424,6 +427,7 @@ flower_ai_smart_pick_archetype = {
 			modifier = { factor = 8.0 OR = { has_idea = flower_undead_stage_1_idea has_idea = flower_undead_stage_2_idea } }
 			modifier = { factor = 2.1 OR = { original_tag = DVL original_tag = PAO original_tag = LHS original_tag = QYJ } }
 			modifier = { factor = 1.6 OR = { original_tag = TUR original_tag = POL original_tag = ROM original_tag = HUN original_tag = PAJ original_tag = PAN original_tag = PAQ original_tag = PAW original_tag = PAY } }
+			modifier = { factor = 2.0 OR = { original_tag = KFL original_tag = XYK } }
 			modifier = { factor = 1.7 has_manpower < 500000 }
 			modifier = { factor = 1.4 has_war = yes }
 			modifier = { factor = 0.08 has_idea = flower_undead_stage_3_idea }
@@ -435,6 +439,7 @@ flower_ai_smart_pick_archetype = {
 			modifier = { factor = 8.0 OR = { has_idea = flower_magic_stage_1_idea has_idea = flower_magic_stage_2_idea } }
 			modifier = { factor = 2.1 OR = { original_tag = MGU original_tag = JAP original_tag = RJE original_tag = SWE original_tag = ELF original_tag = LAN original_tag = PAU } }
 			modifier = { factor = 1.7 OR = { original_tag = DVL original_tag = ENG original_tag = NFA original_tag = KMK original_tag = PAO original_tag = FIN original_tag = NPT } }
+			modifier = { factor = 2.4 OR = { original_tag = KFL original_tag = XYK original_tag = ELW original_tag = EWW original_tag = EFC original_tag = ELG original_tag = EDW original_tag = EBS } }
 			modifier = { factor = 1.8 num_of_factories > 38 }
 			modifier = { factor = 1.4 num_divisions < 61 }
 			modifier = { factor = 0.3 num_of_factories < 24 }
@@ -447,6 +452,7 @@ flower_ai_smart_pick_archetype = {
 			modifier = { factor = 8.0 OR = { has_idea = flower_steampunk_stage_1_idea has_idea = flower_steampunk_stage_2_idea } }
 			modifier = { factor = 2.1 OR = { original_tag = ELF original_tag = DEN original_tag = NPT original_tag = USA original_tag = ENG original_tag = MGU } }
 			modifier = { factor = 1.6 OR = { original_tag = GER original_tag = BAY original_tag = FRG original_tag = DVL original_tag = FRA original_tag = HOL original_tag = BEL } }
+			modifier = { factor = 2.1 OR = { original_tag = ELW original_tag = EWW original_tag = EFC original_tag = ELG original_tag = EDW original_tag = EBS } }
 			modifier = { factor = 2.1 num_of_factories > 48 }
 			modifier = { factor = 1.5 amount_research_slots > 3 }
 			modifier = { factor = 0.12 num_of_factories < 34 }
@@ -475,7 +481,7 @@ flower_ai_check_archetype_milestones = {
 			}
 			OR = {
 				is_ai = no
-				is_major = yes
+				flower_is_major_or_proxy_combat = yes
 			}
 			NOT = { tag = ZDW }
 			NOT = { tag = WL1 }
@@ -1046,7 +1052,7 @@ flower_ai_trigger_roguelike_wave = {
 		every_country = {
 			limit = {
 				is_ai = yes
-				is_major = yes
+				flower_is_major_or_proxy_combat = yes
 				NOT = { tag = ZDW }
 				NOT = { tag = WL1 }
 			}
@@ -1058,7 +1064,7 @@ flower_ai_trigger_roguelike_wave = {
 			limit = {
 				OR = {
 					is_ai = no
-					is_major = yes
+					flower_is_major_or_proxy_combat = yes
 				}
 				NOT = { tag = ZDW }
 				NOT = { tag = WL1 }
@@ -1368,12 +1374,13 @@ flower_ai_lock_in_anomalies_and_start = {
 				OR = {
 					is_ai = no
 					AND = {
-						is_major = yes
+						flower_is_major_or_proxy_combat = yes
 						NOT = { tag = ZDW }
 						NOT = { tag = WL1 }
 					}
 				}
 			}
+			set_country_flag = flower_proxy_anom5_init
 			country_event = { id = FLWAI.27 days = 1 }
 		}
 	}
@@ -1414,5 +1421,48 @@ flower_ai_lock_in_anomalies_and_start = {
 		set_temp_variable = { temp_tag = ROOT.id }
 		set_temp_variable = { temp_tag2 = THIS.id }
 		flower_ai_push_bottom_right_alert = yes
+	}
+}
+
+#依赖专属附庸tag作战体系的静默补觉醒（局中动态释放后补齐流派、追赶抽牌券与畸变5首次飞升）
+flower_ai_sync_proxy_combat_tag_awakening = {
+	if = {
+		limit = {
+			is_ai = yes
+			flower_is_proxy_combat_tag = yes
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_global_flag = flower_anomaly_1_active
+					has_global_flag = flower_anomaly_4_active
+				}
+				check_variable = { global.flower_roguelike_round > 0 }
+				check_variable = { flower_active_arch_id < 1 }
+				NOT = { has_country_flag = flower_proxy_roguelike_init }
+			}
+			set_country_flag = flower_proxy_roguelike_init
+			flower_ai_smart_pick_archetype = yes
+			if = {
+				limit = { check_variable = { global.flower_roguelike_round > 2 } }
+				add_to_variable = { flower_tavern_free_visits = 2 }
+				add_to_variable = { flower_free_reroll_charges = 2 }
+			}
+			else_if = {
+				limit = { check_variable = { global.flower_roguelike_round > 1 } }
+				add_to_variable = { flower_tavern_free_visits = 1 }
+				add_to_variable = { flower_free_reroll_charges = 1 }
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = flower_anomaly_5_active
+				NOT = { has_country_flag = flower_proxy_anom5_init }
+			}
+			set_country_flag = flower_proxy_anom5_init
+			country_event = { id = FLWAI.27 days = 1 }
+		}
 	}
 }
