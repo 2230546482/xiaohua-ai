@@ -77,6 +77,7 @@ flower_ai_sync_country_anomalies_v2 = {
 			limit = {
 				has_global_flag = flower_anomaly_12_active
 				NOT = { has_idea = flower_anom12_base_idea }
+				NOT = { has_idea = flower_anom12_fortress_idea }
 			}
 			add_ideas = flower_anom12_base_idea
 		}
@@ -323,7 +324,7 @@ flower_ai_tick_anomalies_v2_monthly = {
 			flower_ai_anom9_refresh_state = yes
 		}
 
-		#---畸变10：维护和平状态标记以便再次开战触发扎啤上头---
+		#---畸变10：维护常驻刺猬精神；战时被打到本土或遭围殴破防触发炸刺反击---
 		if = {
 			limit = { has_global_flag = flower_anomaly_10_active }
 			if = {
@@ -334,18 +335,34 @@ flower_ai_tick_anomalies_v2_monthly = {
 				limit = { has_war = no }
 				set_country_flag = flower_anom10_was_at_peace
 			}
+			else_if = {
+				limit = {
+					has_war = yes
+					OR = {
+						has_defensive_war = yes
+						surrender_progress > 0.05
+					}
+					NOT = { has_country_flag = flower_anom10_drunk_cd }
+					NOT = { has_idea = flower_anom10_drunk_idea }
+				}
+				set_country_flag = { flag = flower_anom10_drunk_cd days = 180 value = 1 }
+				add_timed_idea = { idea = flower_anom10_drunk_idea days = 60 }
+			}
 		}
 	}
 }
 
-#畸变10：从和平步入战争瞬间触发60天【开战先干两大杯】（宣战、被宣战、盟友保独入战均即时生效）
+#畸变10：遭人欺负（防御作战或本土遇袭）触发60天【我不跟你们玩了】破防炸刺反击
 flower_ai_anom10_on_enter_war = {
 	if = {
 		limit = {
 			has_global_flag = flower_anomaly_10_active
 			NOT = { tag = ZDW }
 			NOT = { tag = WL1 }
-			has_country_flag = flower_anom10_was_at_peace
+			OR = {
+				has_defensive_war = yes
+				surrender_progress > 0.05
+			}
 			NOT = { has_country_flag = flower_anom10_drunk_cd }
 		}
 		clr_country_flag = flower_anom10_was_at_peace
@@ -362,7 +379,7 @@ flower_ai_anom10_on_enter_war = {
 	}
 }
 
-#畸变10：主动发动【请家长：灭建国进教室！】，灭建国撑腰并扒出敌国全班家长名单
+#畸变10：主动发动【灭建国进教室！】，灭建国撑腰并扒出敌国全班家长名单
 flower_ai_anom10_call_dad = {
 	if = {
 		limit = {
@@ -370,6 +387,7 @@ flower_ai_anom10_call_dad = {
 			NOT = { tag = ZDW }
 			NOT = { tag = WL1 }
 		}
+		add_command_power = 35
 		add_timed_idea = { idea = flower_anom10_jianguo_idea days = 45 }
 		set_temp_variable = { temp_dad_caster = THIS.id }
 		set_temp_variable = { temp_dad_target = THIS.id }
@@ -416,7 +434,8 @@ flower_ai_anom10_call_dad = {
 				NOT = { has_country_flag = flower_anom10_exposed_cd }
 			}
 			set_country_flag = { flag = flower_anom10_exposed_cd days = 150 value = 1 }
-			add_timed_idea = { idea = flower_anom10_exposed_idea days = 45 }
+			remove_idea = flower_anom10_exposed_idea
+			add_timed_idea = { idea = flower_anom10_exposed_idea days = 30 }
 			if = {
 				limit = { is_ai = no }
 				if = {
@@ -436,6 +455,189 @@ flower_ai_anom10_call_dad = {
 			set_temp_variable = { temp_alert_id = 925 }
 			set_temp_variable = { temp_tag = temp_dad_caster }
 			set_temp_variable = { temp_tag2 = temp_dad_target }
+			flower_ai_push_bottom_right_alert = yes
+		}
+	}
+}
+
+#畸变10：主动发动【情报自来也小浣熊】，全图摸清情报并在战时把敌国写进杂口笔记
+flower_ai_anom10_raccoon_note = {
+	if = {
+		limit = {
+			has_global_flag = flower_anomaly_10_active
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+		}
+		add_command_power = 25
+		remove_idea = flower_anom10_raccoon_idea
+		add_timed_idea = { idea = flower_anom10_raccoon_idea days = 60 }
+		set_temp_variable = { temp_note_caster = THIS.id }
+		set_temp_variable = { temp_note_target = THIS.id }
+		if = {
+			limit = { has_war = yes }
+			if = {
+				limit = {
+					any_enemy_country = {
+						NOT = { tag = ZDW }
+						NOT = { tag = WL1 }
+						NOT = { has_country_flag = flower_anom10_zako_note_cd }
+						is_major = yes
+					}
+				}
+				random_enemy_country = {
+					limit = {
+						NOT = { tag = ZDW }
+						NOT = { tag = WL1 }
+						NOT = { has_country_flag = flower_anom10_zako_note_cd }
+						is_major = yes
+					}
+					set_temp_variable = { temp_note_target = THIS.id }
+				}
+			}
+			else_if = {
+				limit = {
+					any_enemy_country = {
+						NOT = { tag = ZDW }
+						NOT = { tag = WL1 }
+						NOT = { has_country_flag = flower_anom10_zako_note_cd }
+					}
+				}
+				random_enemy_country = {
+					limit = {
+						NOT = { tag = ZDW }
+						NOT = { tag = WL1 }
+						NOT = { has_country_flag = flower_anom10_zako_note_cd }
+					}
+					set_temp_variable = { temp_note_target = THIS.id }
+				}
+			}
+			every_enemy_country = {
+				limit = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { has_country_flag = flower_anom10_zako_note_cd }
+				}
+				set_country_flag = { flag = flower_anom10_zako_note_cd days = 150 value = 1 }
+				remove_idea = flower_anom10_zako_note_idea
+				add_timed_idea = { idea = flower_anom10_zako_note_idea days = 45 }
+				if = {
+					limit = { is_ai = no }
+					if = {
+						limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
+						set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
+						hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+					}
+					set_temp_variable = { temp_alert_id = 929 }
+					set_temp_variable = { temp_tag = temp_note_caster }
+					set_temp_variable = { temp_tag2 = THIS.id }
+					flower_ai_push_bottom_right_alert = yes
+				}
+			}
+			if = {
+				limit = { is_ai = no }
+				hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+				set_temp_variable = { temp_alert_id = 929 }
+				set_temp_variable = { temp_tag = temp_note_caster }
+				set_temp_variable = { temp_tag2 = temp_note_target }
+				flower_ai_push_bottom_right_alert = yes
+			}
+		}
+		else_if = {
+			limit = { is_ai = no }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+		}
+	}
+}
+
+#畸变10：主动发动【请进石螺姆67餐厅】，强迫敌国按规则干饭吃不完就把对方配了
+flower_ai_anom10_rest67_peile = {
+	if = {
+		limit = {
+			has_global_flag = flower_anomaly_10_active
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+		}
+		remove_idea = flower_anom10_peile_idea
+		add_timed_idea = { idea = flower_anom10_peile_idea days = 45 }
+		set_temp_variable = { temp_r67_caster = THIS.id }
+		set_temp_variable = { temp_r67_target = THIS.id }
+		if = {
+			limit = {
+				any_enemy_country = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { has_country_flag = flower_anom10_rest67_cd }
+					is_major = yes
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { has_country_flag = flower_anom10_rest67_cd }
+					is_major = yes
+				}
+				set_temp_variable = { temp_r67_target = THIS.id }
+			}
+		}
+		else_if = {
+			limit = {
+				any_enemy_country = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { has_country_flag = flower_anom10_rest67_cd }
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { has_country_flag = flower_anom10_rest67_cd }
+				}
+				set_temp_variable = { temp_r67_target = THIS.id }
+			}
+		}
+		every_enemy_country = {
+			limit = {
+				NOT = { tag = ZDW }
+				NOT = { tag = WL1 }
+				NOT = { has_country_flag = flower_anom10_rest67_cd }
+			}
+			set_country_flag = { flag = flower_anom10_rest67_cd days = 160 value = 1 }
+			remove_idea = flower_anom10_rest67_idea
+			add_timed_idea = { idea = flower_anom10_rest67_idea days = 45 }
+			add_command_power = -35
+			hidden_effect = {
+				if = {
+					limit = { check_variable = { ubs_save > 99 } }
+					subtract_from_variable = { ubs_save = 100 }
+					flower_ai_sync_hcp_ui = yes
+				}
+				else_if = {
+					limit = { check_variable = { ubs_save > 0 } }
+					set_variable = { ubs_save = 0 }
+					flower_ai_sync_hcp_ui = yes
+				}
+			}
+			if = {
+				limit = { is_ai = no }
+				if = {
+					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
+					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
+					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+				}
+				set_temp_variable = { temp_alert_id = 927 }
+				set_temp_variable = { temp_tag = temp_r67_caster }
+				set_temp_variable = { temp_tag2 = THIS.id }
+				flower_ai_push_bottom_right_alert = yes
+			}
+		}
+		if = {
+			limit = { is_ai = no }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+			set_temp_variable = { temp_alert_id = 927 }
+			set_temp_variable = { temp_tag = temp_r67_caster }
+			set_temp_variable = { temp_tag2 = temp_r67_target }
 			flower_ai_push_bottom_right_alert = yes
 		}
 	}
@@ -496,7 +698,19 @@ flower_ai_anom10_bio_snap = {
 			}
 			set_country_flag = { flag = flower_anom10_snapped_cd days = 180 value = 1 }
 			add_timed_idea = { idea = flower_anom10_snapped_idea days = 45 }
-			add_command_power = -30
+			add_command_power = -35
+			hidden_effect = {
+				if = {
+					limit = { check_variable = { ubs_save > 99 } }
+					subtract_from_variable = { ubs_save = 100 }
+					flower_ai_sync_hcp_ui = yes
+				}
+				else_if = {
+					limit = { check_variable = { ubs_save > 0 } }
+					set_variable = { ubs_save = 0 }
+					flower_ai_sync_hcp_ui = yes
+				}
+			}
 			if = {
 				limit = { is_ai = no }
 				if = {
@@ -646,7 +860,7 @@ flower_ai_on_state_changed_anomalies_v2 = {
 		}
 	}
 
-	#---畸变12：疯狂水世界沿海打捞（占领敌方沿海地区捞运输船、储备与海上装备）---
+	#---畸变12：疯狂水世界沿海捞残骸（占领敌方沿海地区顺手捞物资并白捡未持有海上装备）---
 	if = {
 		limit = {
 			has_global_flag = flower_anomaly_12_active
@@ -670,21 +884,39 @@ flower_ai_on_state_changed_anomalies_v2 = {
 				type = convoy
 				amount = 15
 			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 600
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 60
+			}
 			hidden_effect = {
 				add_to_variable = { ubs_save = 100 }
 				flower_ai_sync_hcp_ui = yes
 			}
-			random_list = {
-				34 = {
-					add_timed_idea = { idea = flower_anom12_filter_idea days = 60 }
-				}
-				33 = {
-					add_timed_idea = { idea = flower_anom12_eel_idea days = 60 }
-				}
-				33 = {
-					add_timed_idea = { idea = flower_anom12_shark_idea days = 60 }
-				}
+			if = {
+				limit = { NOT = { has_idea = flower_anom12_filter_idea } }
+				add_ideas = flower_anom12_filter_idea
 			}
+			else_if = {
+				limit = { NOT = { has_idea = flower_anom12_eel_idea } }
+				add_ideas = flower_anom12_eel_idea
+			}
+			else_if = {
+				limit = { NOT = { has_idea = flower_anom12_puffer_idea } }
+				add_ideas = flower_anom12_puffer_idea
+			}
+			else_if = {
+				limit = { NOT = { has_idea = flower_anom12_toad_idea } }
+				add_ideas = flower_anom12_toad_idea
+			}
+			else_if = {
+				limit = { NOT = { has_idea = flower_anom12_shark_idea } }
+				add_ideas = flower_anom12_shark_idea
+			}
+			flower_ai_anom12_check_fortress_upgrade = yes
 		}
 		if = {
 			limit = { ROOT = { is_ai = no } }
@@ -700,5 +932,126 @@ flower_ai_on_state_changed_anomalies_v2 = {
 				flower_ai_push_bottom_right_alert = yes
 			}
 		}
+	}
+}
+
+#畸变12：检测是否已捞齐3件以上海上装备并将破木筏升级为海上移动堡垒
+flower_ai_anom12_check_fortress_upgrade = {
+	set_temp_variable = { anom12_gear_cnt = 0 }
+	if = { limit = { has_idea = flower_anom12_filter_idea } add_to_temp_variable = { anom12_gear_cnt = 1 } }
+	if = { limit = { has_idea = flower_anom12_eel_idea } add_to_temp_variable = { anom12_gear_cnt = 1 } }
+	if = { limit = { has_idea = flower_anom12_puffer_idea } add_to_temp_variable = { anom12_gear_cnt = 1 } }
+	if = { limit = { has_idea = flower_anom12_toad_idea } add_to_temp_variable = { anom12_gear_cnt = 1 } }
+	if = { limit = { has_idea = flower_anom12_shark_idea } add_to_temp_variable = { anom12_gear_cnt = 1 } }
+	if = {
+		limit = {
+			check_variable = { anom12_gear_cnt > 2 }
+			has_idea = flower_anom12_base_idea
+		}
+		swap_ideas = {
+			remove_idea = flower_anom12_base_idea
+			add_idea = flower_anom12_fortress_idea
+		}
+	}
+}
+
+#畸变12：勾起浮木求生箱（海水过滤器->电鳗发电机->捞建材建厂/船坞或储备）
+flower_ai_anom12_salvage_life_crate = {
+	if = {
+		limit = { NOT = { has_idea = flower_anom12_filter_idea } }
+		add_ideas = flower_anom12_filter_idea
+		add_equipment_to_stockpile = { type = convoy amount = 10 }
+		hidden_effect = {
+			add_to_variable = { ubs_save = 50 }
+			flower_ai_sync_hcp_ui = yes
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_idea = flower_anom12_eel_idea } }
+		add_ideas = flower_anom12_eel_idea
+		add_equipment_to_stockpile = { type = convoy amount = 10 }
+		hidden_effect = {
+			add_to_variable = { ubs_save = 100 }
+			flower_ai_sync_hcp_ui = yes
+		}
+	}
+	else = {
+		random_list = {
+			50 = {
+				if = {
+					limit = { any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT is_coastal = yes } }
+					random_owned_controlled_state = {
+						limit = { is_core_of = ROOT is_coastal = yes }
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = dockyard level = 1 instant_build = yes }
+					}
+				}
+				else_if = {
+					limit = { any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT } }
+					random_owned_controlled_state = {
+						limit = { is_core_of = ROOT }
+						add_extra_state_shared_building_slots = 1
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+					}
+				}
+				add_equipment_to_stockpile = { type = convoy amount = 15 }
+			}
+			50 = {
+				add_equipment_to_stockpile = { type = convoy amount = 20 }
+				add_equipment_to_stockpile = { type = support_equipment amount = 100 }
+				hidden_effect = {
+					add_to_variable = { ubs_save = 200 }
+					flower_ai_sync_hcp_ui = yes
+				}
+			}
+		}
+	}
+	flower_ai_anom12_check_fortress_upgrade = yes
+}
+
+#畸变12：勾起沉船军火箱（河豚制氧机->蛤蟆海上战甲->鲨鱼搅拌机->整船军火与经验）
+flower_ai_anom12_salvage_war_crate = {
+	if = {
+		limit = { NOT = { has_idea = flower_anom12_puffer_idea } }
+		add_ideas = flower_anom12_puffer_idea
+		add_equipment_to_stockpile = { type = convoy amount = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 500 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 40 }
+	}
+	else_if = {
+		limit = { NOT = { has_idea = flower_anom12_toad_idea } }
+		add_ideas = flower_anom12_toad_idea
+		add_equipment_to_stockpile = { type = convoy amount = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 500 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 40 }
+	}
+	else_if = {
+		limit = { NOT = { has_idea = flower_anom12_shark_idea } }
+		add_ideas = flower_anom12_shark_idea
+		add_equipment_to_stockpile = { type = convoy amount = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 500 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 40 }
+	}
+	else = {
+		add_equipment_to_stockpile = { type = convoy amount = 15 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 100 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 80 }
+		army_experience = 25
+		navy_experience = 25
+	}
+	flower_ai_anom12_check_fortress_upgrade = yes
+}
+
+#畸变12：勾起漂流物资桶（纯搜运输船、储备、枪支支援、卡车与油料）
+flower_ai_anom12_salvage_supply_barrel = {
+	add_equipment_to_stockpile = { type = convoy amount = 20 }
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 800 }
+	add_equipment_to_stockpile = { type = support_equipment amount = 80 }
+	add_equipment_to_stockpile = { type = motorized_equipment amount = 50 }
+	add_fuel = 15000
+	hidden_effect = {
+		add_to_variable = { ubs_save = 150 }
+		flower_ai_sync_hcp_ui = yes
 	}
 }

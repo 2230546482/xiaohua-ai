@@ -222,8 +222,38 @@ flower_anomaly_v2_ops_cat = {
 		}
 	}
 
-	#畸变10主动决议：【没学过高中生物：响指落到K/2！】
-	flower_anom10_bio_snap_dec = {
+	#畸变10主动决议：【情报自来也小浣熊】（和平与战时均可摸清情报，战时顺手把敌国写进杂口笔记）
+	flower_anom10_raccoon_dec = {
+		icon = flower_dec_thanos
+		visible = {
+			has_global_flag = flower_anomaly_10_active
+		}
+		available = {
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+		}
+		cost = 20
+		days_re_enable = 150
+		complete_effect = {
+			custom_effect_tooltip = flower_anom10_raccoon_dec_tt
+			flower_ai_anom10_raccoon_note = yes
+		}
+		ai_will_do = {
+			base = 5
+			modifier = {
+				add = 20
+				has_war = yes
+				OR = {
+					is_major = yes
+					num_of_factories > 30
+				}
+				has_political_power > 80
+			}
+		}
+	}
+
+	#畸变10主动决议：【请进石螺姆67餐厅】（吃不完就把敌国配了）
+	flower_anom10_rest67_dec = {
 		icon = flower_dec_thanos
 		visible = {
 			has_global_flag = flower_anomaly_10_active
@@ -233,25 +263,86 @@ flower_anomaly_v2_ops_cat = {
 			any_enemy_country = {
 				NOT = { tag = ZDW }
 				NOT = { tag = WL1 }
-				NOT = { has_country_flag = flower_anom10_snapped_cd }
+				NOT = { has_country_flag = flower_anom10_rest67_cd }
 			}
 		}
-		cost = 40
-		days_re_enable = 210
+		cost = 30
+		days_re_enable = 180
 		complete_effect = {
-			custom_effect_tooltip = flower_anom10_bio_snap_tt
-			flower_ai_anom10_bio_snap = yes
+			custom_effect_tooltip = flower_anom10_rest67_dec_tt
+			flower_ai_anom10_rest67_peile = yes
 		}
 		ai_will_do = {
 			base = 0
 			modifier = {
-				add = 20
+				add = 25
 				has_war = yes
 				OR = {
 					is_major = yes
-					num_of_factories > 40
+					num_of_factories > 35
 				}
-				has_political_power > 120
+				has_political_power > 100
+			}
+		}
+	}
+
+	#畸变12主动决议：【抛钩下海捞物资】（和平与战时均可海上求生搜刮漂流箱）
+	flower_anom12_salvage_dec = {
+		icon = flower_dec_waterworld
+		visible = {
+			has_global_flag = flower_anomaly_12_active
+		}
+		available = {
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+		}
+		cost = 10
+		days_re_enable = 75
+		complete_effect = {
+			if = {
+				limit = { is_ai = no }
+				custom_effect_tooltip = flower_anom12_salvage_dec_tt
+				hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_12_waterworld" }
+				country_event = { id = FLWAI.120 }
+			}
+			else = {
+				if = {
+					limit = {
+						OR = {
+							NOT = { has_idea = flower_anom12_filter_idea }
+							NOT = { has_idea = flower_anom12_eel_idea }
+						}
+					}
+					flower_ai_anom12_salvage_life_crate = yes
+				}
+				else_if = {
+					limit = {
+						OR = {
+							NOT = { has_idea = flower_anom12_puffer_idea }
+							NOT = { has_idea = flower_anom12_toad_idea }
+							NOT = { has_idea = flower_anom12_shark_idea }
+						}
+					}
+					flower_ai_anom12_salvage_war_crate = yes
+				}
+				else = {
+					random_list = {
+						35 = { flower_ai_anom12_salvage_life_crate = yes }
+						35 = { flower_ai_anom12_salvage_war_crate = yes }
+						30 = { flower_ai_anom12_salvage_supply_barrel = yes }
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 2.0
+				NOT = { has_idea = flower_anom12_fortress_idea }
+			}
+			modifier = {
+				factor = 0.2
+				has_political_power < 40
 			}
 		}
 	}
