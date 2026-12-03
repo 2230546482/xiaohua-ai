@@ -55,21 +55,17 @@ PixelShader =
 			float y = saturate( v.vAnimData.y );
 			float prog = v.vAnimData.z;
 
-			// Dark metallic groove background
-			float3 trackCol = float3( 0.11f, 0.09f, 0.06f );
-			float borderY = smoothstep( 0.0f, 0.22f, y ) * smoothstep( 1.0f, 0.78f, y );
+			float3 trackCol = float3( 0.08f, 0.07f, 0.055f );
+			float bevelY = smoothstep( 0.0f, 0.25f, y ) * ( 1.0f - smoothstep( 0.75f, 1.0f, y ) );
 
-			// Filled molten gold beam
-			float fillMask = 1.0f - smoothstep( prog - 0.008f, prog + 0.004f, u );
-			float tipGlow = exp( -pow( ( u - prog ) * 36.0f, 2.0f ) ) * step( 0.01f, prog ) * ( 1.0f - step( 0.995f, prog ) * 0.5f );
-			float shimmer = 0.85f + 0.15f * sin( u * 26.0f - Time * 7.5f );
-			float donePulse = step( 0.985f, prog ) * ( 0.16f + 0.16f * sin( Time * 6.0f ) );
+			float fillMask = 1.0f - smoothstep( prog - 0.005f, prog + 0.003f, u );
+			float edgeSpark = exp( -pow( ( u - prog ) * 55.0f, 2.0f ) ) * step( 0.01f, prog ) * ( 1.0f - step( 0.992f, prog ) * 0.55f );
 
-			float3 goldBar = lerp( float3( 0.92f, 0.56f, 0.08f ), float3( 1.00f, 0.88f, 0.28f ), u ) * shimmer + donePulse;
-			float3 sparkCol = float3( 1.00f, 0.98f, 0.80f ) * tipGlow * 1.4f;
+			float3 brassBar = lerp( float3( 0.72f, 0.50f, 0.16f ), float3( 0.98f, 0.80f, 0.28f ), u );
+			float3 tipTint = float3( 1.00f, 0.96f, 0.78f ) * edgeSpark * 0.75f;
 
-			float3 col = lerp( trackCol, goldBar, fillMask ) * ( 0.72f + 0.28f * borderY ) + sparkCol;
-			return float4( saturate( col ), 0.96f ) * Color;
+			float3 col = lerp( trackCol, brassBar, fillMask ) * ( 0.78f + 0.22f * bevelY ) + tipTint;
+			return float4( saturate( col ), 0.98f ) * Color;
 		}
 	]]
 }

@@ -1,8 +1,7 @@
-#畸变6【压力怪的狂欢夜】开场过场动画《黄色集结》与三巨头炫酷解锁界面脚本
+#黄色集结过场与展台
 flower_anom6_play_yellow_rally_cutscene = {
 	if = {
 		limit = { is_ai = no }
-		#若肉鸽开局选牌窗恰好在此时打开，先暂存并隐藏，等过场+三巨头解锁完毕后再无缝弹回
 		if = {
 			limit = { has_country_flag = flower_roguelike_gui_open }
 			set_country_flag = flower_anom6_resume_draft
@@ -14,7 +13,6 @@ flower_anom6_play_yellow_rally_cutscene = {
 		clr_country_flag = flower_stock_gui_open
 		clr_country_flag = flower_badge_hub_open
 		clr_country_flag = flower_anom6_trio_ui_open
-		#切换A/B动态本地化槽位，强制引擎重置帧动画与15秒进度条至第1帧，保证无限次完美重播
 		if = {
 			limit = { check_variable = { flower_yr_cutscene_bank = 1 } }
 			set_variable = { flower_yr_cutscene_bank = 2 }
@@ -33,17 +31,18 @@ flower_anom6_open_trio_unlock_ui = {
 		limit = { is_ai = no }
 		clr_country_flag = flower_anom6_cutscene_open
 		if = {
-			limit = { check_variable = { flower_yr_flash_bank = 1 } }
-			set_variable = { flower_yr_flash_bank = 2 }
+			limit = { check_variable = { flower_yr_thunder_bank = 1 } }
+			set_variable = { flower_yr_thunder_bank = 2 }
 		}
 		else = {
-			set_variable = { flower_yr_flash_bank = 1 }
+			set_variable = { flower_yr_thunder_bank = 1 }
 		}
 		set_country_flag = flower_anom6_trio_ui_open
+		hidden_effect = { scoped_sound_effect = "flower_sfx_combo_awakening" }
 	}
 }
 
-#为玩家或AI招募畸变6【黄色三幻神】将领（主mod中等强度定位，自带专属特质）
+#招募三位将领
 flower_anom6_recruit_yellow_trio = {
 	if = {
 		limit = { NOT = { has_country_flag = flower_anom6_trio_recruited } }

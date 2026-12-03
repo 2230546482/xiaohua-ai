@@ -286,6 +286,41 @@ flower_anomaly_v2_ops_cat = {
 		}
 	}
 
+	#畸变10蚁人奇袭
+	flower_anom10_antman_dec = {
+		icon = flower_dec_antman
+		visible = {
+			has_global_flag = flower_anomaly_10_active
+		}
+		available = {
+			has_war = yes
+			any_enemy_country = {
+				NOT = { tag = ZDW }
+				NOT = { tag = WL1 }
+				NOT = { tag = WRQ }
+				NOT = { has_country_flag = flower_anom10_antman_cd }
+			}
+		}
+		cost = 30
+		days_re_enable = 180
+		complete_effect = {
+			custom_effect_tooltip = flower_anom10_antman_dec_tt
+			flower_ai_anom10_antman_ambush = yes
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 20
+				has_war = yes
+				OR = {
+					flower_is_major_or_proxy_combat = yes
+					num_of_factories > 35
+				}
+				has_political_power > 100
+			}
+		}
+	}
+
 	#畸变12主动决议：【抛钩下海捞物资】
 	flower_anom12_salvage_dec = {
 		icon = flower_dec_waterworld

@@ -685,6 +685,107 @@ flower_ai_anom10_rest67_peile = {
 	}
 }
 
+#畸变10蚁人奇袭效果
+flower_ai_anom10_antman_ambush = {
+	if = {
+		limit = {
+			has_global_flag = flower_anomaly_10_active
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+			NOT = { tag = WRQ }
+		}
+		hidden_effect = { if = { limit = { has_idea = flower_anom10_antman_stealth_idea } remove_ideas = flower_anom10_antman_stealth_idea } }
+		add_timed_idea = { idea = flower_anom10_antman_stealth_idea days = 45 }
+		set_temp_variable = { temp_ant_caster = THIS.id }
+		set_temp_variable = { temp_ant_target = THIS.id }
+		if = {
+			limit = {
+				any_enemy_country = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { tag = WRQ }
+					NOT = { has_country_flag = flower_anom10_antman_cd }
+					is_major = yes
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { tag = WRQ }
+					NOT = { has_country_flag = flower_anom10_antman_cd }
+					is_major = yes
+				}
+				set_temp_variable = { temp_ant_target = THIS.id }
+			}
+		}
+		else_if = {
+			limit = {
+				any_enemy_country = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { tag = WRQ }
+					NOT = { has_country_flag = flower_anom10_antman_cd }
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { tag = WRQ }
+					NOT = { has_country_flag = flower_anom10_antman_cd }
+				}
+				set_temp_variable = { temp_ant_target = THIS.id }
+			}
+		}
+		every_enemy_country = {
+			limit = {
+				NOT = { tag = ZDW }
+				NOT = { tag = WL1 }
+				NOT = { tag = WRQ }
+				NOT = { has_country_flag = flower_anom10_antman_cd }
+			}
+			set_country_flag = { flag = flower_anom10_antman_cd days = 160 value = 1 }
+			hidden_effect = { if = { limit = { has_idea = flower_anom10_antman_boom_idea } remove_ideas = flower_anom10_antman_boom_idea } }
+			add_timed_idea = { idea = flower_anom10_antman_boom_idea days = 45 }
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = PREV
+					arms_factory > 0
+				}
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = arms_factory
+					damage = 1
+				}
+			}
+			if = {
+				limit = { is_ai = no }
+				if = {
+					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
+					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
+					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+				}
+				set_temp_variable = { temp_alert_id = 932 }
+				set_temp_variable = { temp_tag = temp_ant_caster }
+				set_temp_variable = { temp_tag2 = THIS.id }
+				flower_ai_push_bottom_right_alert = yes
+			}
+		}
+		if = {
+			limit = { is_ai = no }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+			set_temp_variable = { temp_alert_id = 932 }
+			set_temp_variable = { temp_tag = temp_ant_caster }
+			set_temp_variable = { temp_tag2 = temp_ant_target }
+			flower_ai_push_bottom_right_alert = yes
+		}
+	}
+}
+
 #畸变10：主动发动【没学过高中生物：响
 flower_ai_anom10_bio_snap = {
 	if = {

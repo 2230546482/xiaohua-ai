@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import importlib.util
+import io
 import json
 import os
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest.mock import patch
 
@@ -464,6 +466,140 @@ class EndpointTests(unittest.TestCase):
         self.assertEqual(captured["body"]["model"], "test-model")
         self.assertEqual(result["title"], "修复逻辑")
         self.assertNotIn("test-key", json.dumps(captured["body"]))
+
+    def test_defaults_use_ishinnkutv_and_gemini_4_carbon(self) -> None:
+        with patch.dict(os.environ, {}, clear=True), patch.object(
+            ai, "_windows_user_env", return_value=""
+        ):
+            self.assertEqual(
+                ai._chat_completions_url(),
+                "https://v6-api.ishinnkutv.top:18300/v1/chat/completions",
+            )
+            self.assertEqual(
+                ai._responses_url(),
+                "https://v6-api.ishinnkutv.top:18300/v1/responses",
+            )
+            self.assertEqual(ai._model_name(), "gemini-4-carbon")
+
+    def test_responses_url_normalization(self) -> None:
+        with patch.dict(
+            os.environ, {"LLM_BASE_URL": "https://v6-api.ishinnkutv.top:18300/v1"}
+        ):
+            self.assertEqual(
+                ai._responses_url(),
+                "https://v6-api.ishinnkutv.top:18300/v1/responses",
+            )
+        with patch.dict(
+            os.environ, {"LLM_BASE_URL": "https://v6-api.ishinnkutv.top:18300"}
+        ):
+            self.assertEqual(
+                ai._responses_url(),
+                "https://v6-api.ishinnkutv.top:18300/v1/responses",
+            )
+        with patch.dict(
+            os.environ,
+            {"LLM_BASE_URL": "https://v6-api.ishinnkutv.top:18300/v1/responses"},
+        ):
+            self.assertEqual(
+                ai._responses_url(),
+                "https://v6-api.ishinnkutv.top:18300/v1/responses",
+            )
+
+    def test_falls_back_to_responses_api_on_404(self) -> None:
+        change = ai.ChangeSet(
+            event_name="pull_request_target",
+            title="测试回退",
+            identifier="PR #3",
+            files=[ai.FileChange("a.py", additions=1, patch="+x = 2")],
+        )
+        urls: list[str] = []
+        captured_body = {}
+
+        def fake_urlopen(request, timeout=0):
+            urls.append(request.full_url)
+            if request.full_url.endswith("/chat/completions"):
+                raise urllib.error.HTTPError(
+                    request.full_url,
+                    404,
+                    "Not Found",
+                    hdrs=None,
+                    fp=io.BytesIO(b'{"error":"not found"}'),
+                )
+            captured_body.update(json.loads(request.data.decode("utf-8")))
+            content = json.dumps(
+                {
+                    "title": "回退成功",
+                    "summary": "通过 responses 接口完成解析。",
+                    "changes": [{"area": "a.py", "description": "更新常量"}],
+                    "impact": [],
+                    "verification": [],
+                    "risks": [],
+                },
+                ensure_ascii=False,
+            )
+            return FakeHttpResponse(
+                {
+                    "output": [
+                        {
+                            "type": "message",
+                            "content": [{"type": "output_text", "text": content}],
+                        }
+                    ]
+                }
+            )
+
+        with patch.dict(
+            os.environ,
+            {
+                "LLM_API_KEY": "test-key",
+                "LLM_BASE_URL": "https://v6-api.ishinnkutv.top:18300/v1",
+                "LLM_MODEL": "gemini-4-carbon",
+            },
+            clear=True,
+        ), patch.object(ai, "_windows_user_env", return_value=""), patch(
+            "urllib.request.urlopen", side_effect=fake_urlopen
+        ):
+            result = ai.call_llm(change)
+
+        self.assertEqual(
+            urls,
+            [
+                "https://v6-api.ishinnkutv.top:18300/v1/chat/completions",
+                "https://v6-api.ishinnkutv.top:18300/v1/responses",
+            ],
+        )
+        self.assertEqual(captured_body["model"], "gemini-4-carbon")
+        self.assertIn("instructions", captured_body)
+        self.assertEqual(result["title"], "回退成功")
+
+    def test_wire_api_responses_calls_responses_directly(self) -> None:
+        urls: list[str] = []
+
+        def fake_urlopen(request, timeout=0):
+            urls.append(request.full_url)
+            return FakeHttpResponse({"output_text": '{"ok": true}'})
+
+        with patch.dict(
+            os.environ,
+            {
+                "LLM_API_KEY": "test-key",
+                "LLM_BASE_URL": "https://v6-api.ishinnkutv.top:18300/v1",
+                "LLM_MODEL": "gemini-4-carbon",
+                "LLM_WIRE_API": "responses",
+            },
+            clear=True,
+        ), patch.object(ai, "_windows_user_env", return_value=""), patch(
+            "urllib.request.urlopen", side_effect=fake_urlopen
+        ):
+            content = ai._chat_completion(
+                [
+                    {"role": "system", "content": "sys"},
+                    {"role": "user", "content": "hi"},
+                ]
+            )
+
+        self.assertEqual(urls, ["https://v6-api.ishinnkutv.top:18300/v1/responses"])
+        self.assertEqual(content, '{"ok": true}')
 
 
 if __name__ == "__main__":

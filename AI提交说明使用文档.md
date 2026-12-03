@@ -21,7 +21,7 @@
 2. 已安装 Git
 3. 已安装 Python 3.10 或更高版本，并且 `python` 命令可用
 4. 先拉取仓库最新代码
-5. 准备 API Key：可以找希尔要团队共用的 DeepSeek Key，也可以用自己的其他厂商 Key；不要发到群文件或提交到仓库
+5. 准备 API Key：可以找希尔要团队共用的默认接口 Key（`https://v6-api.ishinnkutv.top:18300/v1`，默认模型 `gemini-4-carbon`），也可以用自己的其他厂商 Key；不要发到群文件或提交到仓库
 
 ### 步骤
 
@@ -52,14 +52,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/setup_window
 脚本会先显示 API 厂商菜单：
 
 ```text
-1. DeepSeek 官方
-2. 通义千问兼容模式
-3. OpenAI 官方
-4. 智谱 GLM 兼容接口
-5. 自定义 OpenAI 兼容接口
+1. 团队默认接口（ishinnkutv）
+2. DeepSeek 官方
+3. 通义千问兼容模式
+4. OpenAI 官方
+5. 智谱 GLM 兼容接口
+6. 自定义 OpenAI 兼容接口
 ```
 
-默认直接回车就是 `1. DeepSeek 官方`。
+默认直接回车就是 `1. 团队默认接口（ishinnkutv）`（地址 `https://v6-api.ishinnkutv.top:18300/v1`，模型 `gemini-4-carbon`）。
 
 然后脚本会依次：
 
@@ -71,8 +72,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/setup_window
 
 Key 只会存在你的电脑上，不会进入 Git 仓库。
 
-如果团队统一用希尔的 DeepSeek Key，就选 `1` 并粘贴团队 Key。  
-如果想用自己的 API，就选对应厂商，或者选 `5` 自己填 Base URL 和模型名。
+如果团队统一用希尔提供的默认接口 Key，就选 `1` 并粘贴团队 Key。  
+如果想用自己的 API，就选对应厂商，或者选 `6` 自己填 Base URL 和模型名。
 
 #### 3. 新开终端
 
@@ -119,19 +120,20 @@ git log -1
 
 | 选项 | 厂商 | 默认接口 | 默认模型 |
 |---|---|---|---|
-| 1 | DeepSeek 官方 | `https://api.deepseek.com/v1` | `deepseek-chat` |
-| 2 | 通义千问兼容模式 | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` |
-| 3 | OpenAI 官方 | `https://api.openai.com/v1` | `gpt-4o-mini` |
-| 4 | 智谱 GLM 兼容接口 | `https://open.bigmodel.cn/api/paas/v4` | `glm-4-flash` |
-| 5 | 自定义 | 自己填写 | 自己填写 |
+| 1 | 团队默认接口（ishinnkutv） | `https://v6-api.ishinnkutv.top:18300/v1` | `gemini-4-carbon` |
+| 2 | DeepSeek 官方 | `https://api.deepseek.com/v1` | `deepseek-chat` |
+| 3 | 通义千问兼容模式 | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` |
+| 4 | OpenAI 官方 | `https://api.openai.com/v1` | `gpt-4o-mini` |
+| 5 | 智谱 GLM 兼容接口 | `https://open.bigmodel.cn/api/paas/v4` | `glm-4-flash` |
+| 6 | 自定义 | 自己填写 | 自己填写 |
 
 也可以不进入菜单，直接指定：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/setup_windows.ps1 -Provider deepseek
+powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/setup_windows.ps1 -Provider ishinnkutv
 ```
 
-可选 `Provider`：`deepseek`、`qwen`、`openai`、`glm`、`custom`。
+可选 `Provider`：`ishinnkutv`（默认）、`deepseek`、`qwen`、`openai`、`glm`、`custom`。
 
 自定义厂商示例：
 
@@ -238,7 +240,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/setup_window
 
 脚本仍然会保存环境变量，可以先检查：
 
-- 网络是否正常
+- 网络是否正常（默认接口 `v6-api.ishinnkutv.top` 为纯 IPv6 域名，需确认本地网络或代理支持 IPv6）
 - 代理是否影响访问
 - Key 是否复制完整
 - 是否多复制了空格或换行
@@ -293,7 +295,7 @@ python .github/scripts/install_hooks.py
 ```text
 1. git pull
 2. 双击 .github\scripts\setup_windows.cmd
-3. 选择 API 厂商（默认 DeepSeek）
+3. 选择 API 厂商（默认团队接口 ishinnkutv / gemini-4-carbon）
 4. 粘贴对应厂商的 API Key
 5. 新开终端
 6. 正常 git add / git commit

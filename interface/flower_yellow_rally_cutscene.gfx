@@ -1,28 +1,20 @@
 spriteTypes = {
-	#1x1全透明占位贴图（用于动态本地化重置动画状态）
+	#占位贴图
 	spriteType = {
 		name = "GFX_flower_yr_empty"
 		texturefile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_empty.png"
 		alwaystransparent = yes
 	}
-	#全屏暗幕底板与耀金能量氛围Shader
+	#全屏雷暴暗幕
 	corneredTileSpriteType = {
 		name = "GFX_flower_yr_blackout_base"
-		size = { x = 64 y = 64 }
-		textureFile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_blackout_base.png"
-		borderSize = { x = 0 y = 0 }
-		tilingCenter = no
-	}
-	corneredTileSpriteType = {
-		name = "GFX_flower_yr_ambient_aura"
 		size = { x = 256 y = 256 }
-		textureFile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_noise.png"
+		textureFile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_storm_noise.png"
 		borderSize = { x = 0 y = 0 }
 		tilingCenter = no
-		effectFile = "gfx/FX/flower_yr_ambient_aura.shader"
-		alwaystransparent = yes
+		effectFile = "gfx/FX/flower_yr_storm_backdrop.shader"
 	}
-	#过场影院画框与15秒实时鎏金进度条（A/B双槽位保证每次重播从0秒重启）
+	#过场画框与进度条
 	spriteType = {
 		name = "GFX_flower_yr_cinema_frame"
 		texturefile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_cinema_frame.png"
@@ -49,44 +41,51 @@ spriteTypes = {
 		alwaystransparent = yes
 		effectFile = "gfx/FX/flower_yr_progress_bar.shader"
 	}
-	#解锁界面登场耀金冲击波闪光（A/B双槽位保证每次重开均有耀金爆发）
+	#登场天雷劈落
 	frameAnimatedSpriteType = {
-		name = "GFX_flower_yr_reveal_flash"
-		texturefile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_driver_2f.png"
+		name = "GFX_flower_yr_thunder_strike"
+		texturefile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_thunder_2f.png"
 		noOfFrames = 2
-		animation_rate_fps = 0.85
+		animation_rate_fps = 0.75
 		looping = yes
 		pause_on_loop = 3600
 		play_on_show = yes
 		alwaystransparent = yes
-		effectFile = "gfx/FX/flower_yr_reveal_flash.shader"
+		effectFile = "gfx/FX/flower_yr_thunder_strike.shader"
 	}
 	frameAnimatedSpriteType = {
-		name = "GFX_flower_yr_reveal_flash_b"
-		texturefile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_driver_2f.png"
+		name = "GFX_flower_yr_thunder_strike_b"
+		texturefile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_thunder_2f.png"
 		noOfFrames = 2
-		animation_rate_fps = 0.85
+		animation_rate_fps = 0.75
 		looping = yes
 		pause_on_loop = 3600
 		play_on_show = yes
 		alwaystransparent = yes
-		effectFile = "gfx/FX/flower_yr_reveal_flash.shader"
+		effectFile = "gfx/FX/flower_yr_thunder_strike.shader"
 	}
-	#三巨头炫酷解锁界面面板、SSR流光卡框与鎏金按钮
+	#将领展台与按钮
 	spriteType = {
 		name = "GFX_flower_yr_unlock_bg"
 		texturefile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_unlock_bg.png"
 	}
 	spriteType = {
-		name = "GFX_flower_yr_hero_card"
-		texturefile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_hero_card.png"
-		effectFile = "gfx/FX/flower_yr_card_shimmer.shader"
+		name = "GFX_flower_yr_card_feidudu"
+		texturefile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_card_feidudu.png"
+	}
+	spriteType = {
+		name = "GFX_flower_yr_card_naiwa"
+		texturefile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_card_naiwa.png"
+	}
+	spriteType = {
+		name = "GFX_flower_yr_card_niulai"
+		texturefile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_card_niulai.png"
 	}
 	spriteType = {
 		name = "GFX_flower_yr_btn_gold"
 		texturefile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yr_btn_gold.png"
 		noOfFrames = 1
-		effectFile = "gfx/FX/flower_yr_card_shimmer.shader"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
 	}
 	spriteType = {
 		name = "GFX_flower_yr_btn_claimed"
@@ -100,7 +99,7 @@ spriteTypes = {
 		noOfFrames = 1
 		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
 	}
-	#三位将领头像与展示用特质大徽章
+	#将领头像与特质图标
 	spriteType = {
 		name = "GFX_flower_naiwa_portrait"
 		texturefile = "gfx/interface/flower_naiwa.png"
@@ -125,7 +124,7 @@ spriteTypes = {
 		name = "GFX_flower_feidudu_trait_lg"
 		texturefile = "gfx/interface/gui/flower_ui/yellow_rally/flower_feidudu_trait_lg.png"
 	}
-	#《黄色集结》960x480 60切片 Bank A & Bank B（共享同一批DDS文件，零额外磁盘占用，动态本地化切换实现无限次完美从头重播）
+	#过场动画切片
 	frameAnimatedSpriteType = {
 		name = "GFX_flower_yellow_rally_part0"
 		texturefile = "gfx/interface/gui/flower_ui/yellow_rally/flower_yellow_rally_part0.dds"

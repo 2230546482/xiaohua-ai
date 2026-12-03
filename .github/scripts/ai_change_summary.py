@@ -49,6 +49,8 @@ MAX_FILE_PATCH_CHARS_DEFAULT = 12_000
 MAX_DIFF_CHARS_DEFAULT = 60_000
 MAX_PROMPT_CHARS_DEFAULT = 85_000
 MAX_PR_BODY_CHARS = 65_000
+DEFAULT_LLM_BASE_URL = "https://v6-api.ishinnkutv.top:18300/v1"
+DEFAULT_LLM_MODEL = "gemini-4-carbon"
 
 SENSITIVE_FILE_PATTERNS = [
     r"(^|/)\.env($|\.)",
@@ -725,7 +727,7 @@ def _chat_completions_url() -> str:
     """
     base = env(
         "LLM_BASE_URL",
-        "https://api.deepseek.com/v1",
+        DEFAULT_LLM_BASE_URL,
     ).rstrip("/")
     parsed = urllib.parse.urlparse(base)
     if "/chat/completions" in parsed.path:
@@ -733,6 +735,39 @@ def _chat_completions_url() -> str:
     if parsed.path and parsed.path != "/":
         return base + "/chat/completions"
     return base + "/v1/chat/completions"
+
+
+def _responses_url() -> str:
+    """构造 OpenAI Responses API 地址，兼容根域名、/v1 与完整 /responses URL。"""
+    base = env(
+        "LLM_BASE_URL",
+        DEFAULT_LLM_BASE_URL,
+    ).rstrip("/")
+    parsed = urllib.parse.urlparse(base)
+    if "/responses" in parsed.path:
+        return base
+    if "/chat/completions" in parsed.path:
+        idx = base.rfind("/chat/completions")
+        return base[:idx] + "/responses" + base[idx + len("/chat/completions") :]
+    if parsed.path and parsed.path != "/":
+        return base + "/responses"
+    return base + "/v1/responses"
+
+
+def _validate_llm_endpoint(endpoint: str) -> None:
+    parsed_endpoint = urllib.parse.urlparse(endpoint)
+    if parsed_endpoint.scheme not in {"http", "https"}:
+        raise SummaryError("LLM_BASE_URL 必须是 http(s) 地址")
+    if parsed_endpoint.scheme != "https":
+        local_hosts = {"localhost", "127.0.0.1", "::1"}
+        if (
+            parsed_endpoint.hostname not in local_hosts
+            and not env_bool("ALLOW_INSECURE_LLM_URL", False)
+        ):
+            raise SummaryError(
+                "非本机 LLM_BASE_URL 必须使用 HTTPS；"
+                "如确需 HTTP，请显式设置 ALLOW_INSECURE_LLM_URL=true"
+            )
 
 
 def _response_content(response: dict[str, Any]) -> str:
@@ -754,57 +789,86 @@ def _response_content(response: dict[str, Any]) -> str:
     return str(content)
 
 
-def _chat_completion(
+def _responses_api_content(response: dict[str, Any]) -> str:
+    output_text = response.get("output_text")
+    if isinstance(output_text, str) and output_text.strip():
+        return output_text
+    output = response.get("output")
+    if isinstance(output, list):
+        parts: list[str] = []
+        for item in output:
+            if not isinstance(item, dict):
+                continue
+            if item.get("type") == "output_text" and isinstance(item.get("text"), str):
+                parts.append(item["text"])
+                continue
+            content = item.get("content")
+            if isinstance(content, list):
+                for part in content:
+                    if isinstance(part, dict):
+                        part_type = part.get("type")
+                        text = part.get("text")
+                        if isinstance(text, str) and part_type in {
+                            None,
+                            "output_text",
+                            "text",
+                        }:
+                            parts.append(text)
+                    elif isinstance(part, str):
+                        parts.append(part)
+            elif isinstance(content, str):
+                parts.append(content)
+        joined = "".join(parts).strip()
+        if joined:
+            return joined
+    if "choices" in response:
+        return _response_content(response)
+    raise SummaryError("模型 Responses 响应内容为空")
+
+
+def _build_responses_body(
     messages: list[dict[str, str]],
     *,
-    max_tokens: int | None = None,
-    temperature: float = 0.2,
-    json_mode: bool | None = None,
-) -> str:
-    """调用 OpenAI 兼容的 chat/completions 接口并返回文本内容。"""
-    api_key = env("LLM_API_KEY") or env("OPENAI_API_KEY")
-    if not api_key:
-        raise SummaryError("未配置 LLM_API_KEY 或 OPENAI_API_KEY")
-    model = env("LLM_MODEL") or env("OPENAI_MODEL") or "deepseek-chat"
-    if max_tokens is None:
-        max_tokens = env_int("LLM_MAX_TOKENS", 3000, minimum=256)
-    request_body: dict[str, Any] = {
+    model: str,
+    max_tokens: int,
+    temperature: float,
+    json_mode: bool,
+) -> dict[str, Any]:
+    instructions_parts: list[str] = []
+    input_items: list[dict[str, str]] = []
+    for msg in messages:
+        role = str(msg.get("role") or "user")
+        content = str(msg.get("content") or "")
+        if role == "system":
+            instructions_parts.append(content)
+        else:
+            input_items.append({"role": role, "content": content})
+    body: dict[str, Any] = {
         "model": model,
-        "messages": messages,
+        "input": input_items if input_items else "",
+        "max_output_tokens": max_tokens,
         "temperature": temperature,
-        "max_tokens": max_tokens,
         "stream": False,
     }
-    if json_mode is None:
-        json_mode = env_bool("LLM_JSON_MODE", False)
+    if instructions_parts:
+        body["instructions"] = "\n\n".join(instructions_parts)
     if json_mode:
-        request_body["response_format"] = {"type": "json_object"}
+        body["text"] = {"format": {"type": "json_object"}}
+    return body
 
-    endpoint = _chat_completions_url()
-    parsed_endpoint = urllib.parse.urlparse(endpoint)
-    if parsed_endpoint.scheme not in {"http", "https"}:
-        raise SummaryError("LLM_BASE_URL 必须是 http(s) 地址")
-    if parsed_endpoint.scheme != "https":
-        local_hosts = {"localhost", "127.0.0.1", "::1"}
-        if (
-            parsed_endpoint.hostname not in local_hosts
-            and not env_bool("ALLOW_INSECURE_LLM_URL", False)
-        ):
-            raise SummaryError(
-                "非本机 LLM_BASE_URL 必须使用 HTTPS；"
-                "如确需 HTTP，请显式设置 ALLOW_INSECURE_LLM_URL=true"
-            )
 
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-        "User-Agent": "ai-change-summary/1.0",
-    }
-    timeout = env_int("LLM_TIMEOUT_SECONDS", 60, minimum=5)
+def _post_llm_json(
+    endpoint: str,
+    headers: dict[str, str],
+    request_body: dict[str, Any],
+    timeout: int,
+) -> tuple[dict[str, Any] | None, int | None, str]:
+    _validate_llm_endpoint(endpoint)
     body = json.dumps(request_body, ensure_ascii=False).encode("utf-8")
-
     last_error: Exception | None = None
+    last_http_code: int | None = None
+    last_detail = ""
+
     for attempt in range(3):
         request = urllib.request.Request(endpoint, data=body, method="POST")
         for key, value in headers.items():
@@ -815,14 +879,21 @@ def _chat_completion(
             parsed_response = json.loads(raw_response.decode("utf-8"))
             if not isinstance(parsed_response, dict):
                 raise SummaryError("模型 API 返回格式异常")
-            return _response_content(parsed_response)
+            return parsed_response, None, ""
         except urllib.error.HTTPError as exc:
             detail = ""
             try:
                 detail = exc.read().decode("utf-8", errors="replace")
             except Exception:
                 pass
+            finally:
+                try:
+                    exc.close()
+                except Exception:
+                    pass
             detail = redact_secrets(detail)[:500]
+            last_http_code = exc.code
+            last_detail = detail
             last_error = SummaryError(
                 f"模型 API 返回 HTTP {exc.code}" + (f"：{detail}" if detail else "")
             )
@@ -844,9 +915,104 @@ def _chat_completion(
             last_error = exc
             break
 
-    if last_error:
-        raise SummaryError(str(last_error))
-    raise SummaryError("模型 API 调用失败")
+    return None, last_http_code, str(last_error or "模型 API 调用失败")
+
+
+def _should_fallback_to_responses(http_code: int | None, error_text: str) -> bool:
+    if http_code in {404, 405, 501}:
+        return True
+    if http_code in {400, 422}:
+        lowered = error_text.lower()
+        return any(
+            token in lowered
+            for token in ("/responses", "responses api", "chat/completions", "unsupported")
+        )
+    return False
+
+
+def _chat_completion(
+    messages: list[dict[str, str]],
+    *,
+    max_tokens: int | None = None,
+    temperature: float = 0.2,
+    json_mode: bool | None = None,
+) -> str:
+    """调用 OpenAI 兼容接口并返回文本内容，支持 chat/completions 与 responses 回退。"""
+    api_key = env("LLM_API_KEY") or env("OPENAI_API_KEY")
+    if not api_key:
+        raise SummaryError("未配置 LLM_API_KEY 或 OPENAI_API_KEY")
+    model = env("LLM_MODEL") or env("OPENAI_MODEL") or DEFAULT_LLM_MODEL
+    if max_tokens is None:
+        max_tokens = env_int("LLM_MAX_TOKENS", 3000, minimum=256)
+    if json_mode is None:
+        json_mode = env_bool("LLM_JSON_MODE", False)
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "ai-change-summary/1.0",
+    }
+    timeout = env_int("LLM_TIMEOUT_SECONDS", 60, minimum=5)
+
+    wire_api = env("LLM_WIRE_API", "auto").lower()
+    raw_base_path = urllib.parse.urlparse(
+        env("LLM_BASE_URL", DEFAULT_LLM_BASE_URL)
+    ).path
+    use_responses_first = wire_api == "responses" or "/responses" in raw_base_path
+
+    if use_responses_first:
+        responses_body = _build_responses_body(
+            messages,
+            model=model,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            json_mode=json_mode,
+        )
+        parsed, _code, err_msg = _post_llm_json(
+            _responses_url(), headers, responses_body, timeout
+        )
+        if parsed is None:
+            raise SummaryError(err_msg)
+        return _responses_api_content(parsed)
+
+    request_body: dict[str, Any] = {
+        "model": model,
+        "messages": messages,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+        "stream": False,
+    }
+    if json_mode:
+        request_body["response_format"] = {"type": "json_object"}
+
+    parsed, http_code, err_msg = _post_llm_json(
+        _chat_completions_url(), headers, request_body, timeout
+    )
+    if parsed is not None:
+        return _response_content(parsed)
+
+    can_fallback = (
+        wire_api == "auto"
+        and "/chat/completions" not in raw_base_path
+        and _should_fallback_to_responses(http_code, err_msg)
+    )
+    if can_fallback:
+        responses_body = _build_responses_body(
+            messages,
+            model=model,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            json_mode=json_mode,
+        )
+        fallback_parsed, _fb_code, fb_err = _post_llm_json(
+            _responses_url(), headers, responses_body, timeout
+        )
+        if fallback_parsed is not None:
+            return _responses_api_content(fallback_parsed)
+        raise SummaryError(f"{err_msg}；回退 /responses 也失败：{fb_err}")
+
+    raise SummaryError(err_msg)
 
 
 def build_summary_messages(change: ChangeSet) -> list[dict[str, str]]:
@@ -1099,7 +1265,7 @@ def apply_target(
 
 
 def _model_name() -> str:
-    return env("LLM_MODEL") or env("OPENAI_MODEL") or "deepseek-chat"
+    return env("LLM_MODEL") or env("OPENAI_MODEL") or DEFAULT_LLM_MODEL
 
 
 def main() -> int:

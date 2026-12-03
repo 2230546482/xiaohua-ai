@@ -11,12 +11,14 @@
 
 - GitHub Actions Secret：`LLM_API_KEY`（加密保存，不在仓库里）
 - GitHub Actions Variables：
-  - `LLM_BASE_URL` = `https://api.deepseek.com/v1`
-  - `LLM_MODEL` = `deepseek-chat`
+  - `LLM_BASE_URL` = `https://v6-api.ishinnkutv.top:18300/v1`
+  - `LLM_MODEL` = `gemini-4-carbon`
   - `SUMMARY_LANGUAGE` = `zh-CN`
   - `LLM_MAX_TOKENS` = `3000`
 - 本机用户环境变量已设置 `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL`
 - 当前 clone 已执行 `git config core.hooksPath .githooks`
+
+> 注意：`v6-api.ishinnkutv.top` 为纯 IPv6 域名，本地或代理网络需具备 IPv6 出站能力；GitHub 官方托管的 `ubuntu-latest` runner 目前不支持 IPv6 出站，若 Actions 侧访问失败会自动回退为基础文件统计。
 
 ## 本地钩子用法
 
@@ -67,11 +69,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/setup_window
 脚本会显示厂商菜单：
 
 ```text
-1. DeepSeek 官方
-2. 通义千问兼容模式
-3. OpenAI 官方
-4. 智谱 GLM 兼容接口
-5. 自定义 OpenAI 兼容接口
+1. 团队默认接口（ishinnkutv）
+2. DeepSeek 官方
+3. 通义千问兼容模式
+4. OpenAI 官方
+5. 智谱 GLM 兼容接口
+6. 自定义 OpenAI 兼容接口
 ```
 
 选择后脚本会：
@@ -84,9 +87,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/setup_window
 
 本地钩子是每台电脑独立配置的，所以每个人可以：
 
-- 都选 `1`，粘贴团队共用的 DeepSeek Key
+- 都选 `1`（默认），粘贴团队共用的 Key
 - 各自选自己的厂商，粘贴自己的 Key
-- 选 `5`，填任意 OpenAI 兼容的 Base URL 和模型名
+- 选 `6`，填任意 OpenAI 兼容的 Base URL 和模型名
 
 GitHub Actions 是仓库统一配置，只有一套 `LLM_BASE_URL` / `LLM_MODEL` / Secret，不会跟随每个组员本地的厂商选择。
 
@@ -99,8 +102,8 @@ GitHub Actions 是仓库统一配置，只有一套 `LLM_BASE_URL` / `LLM_MODEL`
 ```powershell
 # PowerShell：当前用户永久生效（把 <你的 key> 换成实际值，不要提交）
 [Environment]::SetEnvironmentVariable("LLM_API_KEY", "<你的 key>", "User")
-[Environment]::SetEnvironmentVariable("LLM_BASE_URL", "https://api.deepseek.com/v1", "User")
-[Environment]::SetEnvironmentVariable("LLM_MODEL", "deepseek-chat", "User")
+[Environment]::SetEnvironmentVariable("LLM_BASE_URL", "https://v6-api.ishinnkutv.top:18300/v1", "User")
+[Environment]::SetEnvironmentVariable("LLM_MODEL", "gemini-4-carbon", "User")
 ```
 
 设置后需要新开终端 / 重启 Git GUI 才会读到新环境变量。
@@ -150,8 +153,9 @@ PR 的 AI 区块使用标记保存，重复执行原地替换，人工写在区�
 | 名称 | 默认值 | 说明 |
 | --- | --- | --- |
 | `LLM_API_KEY` | 无 | 必填，只放环境变量/Secret |
-| `LLM_BASE_URL` | DeepSeek 官方接口 | 模型 API 地址 |
-| `LLM_MODEL` | `deepseek-chat` | 模型名 |
+| `LLM_BASE_URL` | `https://v6-api.ishinnkutv.top:18300/v1` | 模型 API 地址 |
+| `LLM_MODEL` | `gemini-4-carbon` | 模型名 |
+| `LLM_WIRE_API` | `auto` | 协议模式：`auto`（优先 `chat/completions`，404/405 自动回退 `responses`）、`chat`、`responses` |
 | `SUMMARY_LANGUAGE` | `zh-CN` | 输出语言 |
 | `LLM_MAX_TOKENS` | `3000` | Action 最大输出 token |
 | `AI_COMMIT_MSG_MAX_TOKENS` | `1800` | 本地钩子最大输出 token |
