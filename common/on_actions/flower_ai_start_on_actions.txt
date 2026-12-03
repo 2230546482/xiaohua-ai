@@ -4,6 +4,18 @@ on_actions = {
             if = {
                 limit = {
                     has_game_rule = {
+                        rule = FLOWER_AI_AIR_CAP_RULE
+                        option = NO_AIR
+                    }
+                }
+                every_country = {
+                    limit = { is_ai = yes }
+                    add_ideas = flower_ai_air_ban_throttle_idea
+                }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
                         rule = FLOWER_AI_SUPER_BOSS_RULE
                         option = SUPER_DVL
                     }
@@ -12,6 +24,8 @@ on_actions = {
                     if = {
                         limit = { is_ai = yes }
                         add_ideas = red_super_gutou
+                        set_country_flag = flower_super_gutou_enabled
+                        set_variable = { DVL_Battle_for_prime_ministers_var = 10 }
                     }
                 }
             }
@@ -26,6 +40,8 @@ on_actions = {
                     if = {
                         limit = { is_ai = yes }
                         add_ideas = red_super_gutou
+                        set_country_flag = flower_super_gutou_enabled
+                        set_variable = { DVL_Battle_for_prime_ministers_var = 10 }
                     }
                 }
                 SOV = {
@@ -201,7 +217,7 @@ on_actions = {
                 flower_ai_recalc_anomaly_ready = yes
                 flower_badge_hub_sync_state = yes
             }
-            #初始化各国工厂数、主要国家身份缓存与黑市契约费
+            #初始化各国工厂数、主要国家身份缓存
             every_country = {
                 set_variable = { flower_cached_factories = num_of_factories }
                 flower_ai_recalc_black_market_cost = yes
@@ -234,7 +250,7 @@ on_actions = {
     #月度补挂难度精神与肉鸽成长推进
     on_monthly = {
         effect = {
-            #全局月份计数推进（用于徽章解锁倒计时精准显示）
+            #全局月份计数推进
             if = {
                 limit = { NOT = { has_global_flag = flower_global_month_tick_cd } }
                 set_global_flag = { flag = flower_global_month_tick_cd days = 25 value = 1 }
@@ -298,7 +314,7 @@ on_actions = {
                     clr_country_flag = flower_cached_is_major
                 }
             }
-            #《基建狂魔的流水账》造厂达标自动叠层返利（满15座触发；拥有词条38降为满10座即触发）
+            #《基建狂魔的流水账》造厂达标自动叠层返利
             if = {
                 limit = {
                     has_country_flag = flower_roguelike_corp_ai
@@ -328,9 +344,9 @@ on_actions = {
                     flower_ai_add_slayer_stack = yes
                 }
             }
-            #依赖专属附庸tag作战体系局中出场静默补觉醒（位于月度肉鸽引擎之前，确保当月即可消费起手券）
+            #依赖专属附庸tag作战体系局中出场静
             flower_ai_sync_proxy_combat_tag_awakening = yes
-            #12大流派里程碑、动态引擎与流派运营月度节点推进（门禁仅限玩家、主要国家或已激活流派国家）
+            #12大流派里程碑、动态引擎与流派运营
             if = {
                 limit = {
                     NOT = { tag = ZDW }
@@ -348,7 +364,7 @@ on_actions = {
                 flower_ai_check_archetype_milestones = yes
                 flower_ai_tick_roguelike_v3_engines = yes
                 flower_tavern_monthly_tick = yes
-                #词条60《赶紧投降早打完早下班》：战时每满120天令随机交战主要敌国挂60天人心涣散
+                #词条60《赶紧投降早打完早下班》
                 if = {
                     limit = {
                         has_country_flag = flower_card_owned_60
@@ -366,7 +382,7 @@ on_actions = {
                     }
                 }
             }
-            #畸变4月度渐进科技同步（仅开启畸变4时执行）
+            #畸变4月度渐进科技同步
             if = {
                 limit = {
                     has_global_flag = flower_anomaly_4_active
@@ -377,13 +393,13 @@ on_actions = {
             }
             #开局畸变7-12月度巡检
             flower_ai_tick_anomalies_v2_monthly = yes
-            #魔导国超位魔法月度兜底补发与濒死绝唱巡检（含旧档哑火自愈）
+            #魔导国超位魔法月度兜底补发与濒死绝唱巡检
             if = {
                 limit = { tag = DVL }
                 flower_ai_dvl_check_player_war_warning = yes
                 flower_ai_check_dvl_desperate_cast = yes
             }
-            #流派九与组合1战时定期补充储备与陆军经验（不额外赠送装备与人力）
+            #流派九与组合1战时定期补充储备与陆军经验
             if = {
                 limit = {
                     has_war = yes
@@ -424,7 +440,7 @@ on_actions = {
                     }
                 }
             }
-            #流派八战时定期施加敌国后勤减益（不额外赠送装备与人力）
+            #流派八战时定期施加敌国后勤减益
             if = {
                 limit = {
                     has_war = yes
@@ -466,7 +482,7 @@ on_actions = {
                     }
                 }
             }
-            #流派七分叉《幽灵后勤快反》每3个月自动补充指挥点数与陆军经验
+            #流派七分叉《幽灵后勤快反》每3个月自
             if = {
                 limit = { has_idea = flower_evo_nightingale_alchemy_idea }
                 add_to_variable = { flower_nightingale_alchemy_months = 1 }
@@ -477,7 +493,7 @@ on_actions = {
                     army_experience = 15
                 }
             }
-            #流派十二《赌徒命运骰子》每 180 天自动重摇随机 Buff 或 Debuff
+            #流派十二《赌徒命运骰子》每180天自
             if = {
                 limit = {
                     has_country_flag = flower_roguelike_gambler_active
@@ -486,7 +502,7 @@ on_actions = {
                 clr_country_flag = flower_gambler_bribed_this_roll
                 flower_ai_roll_gambler_fate = yes
             }
-            #主要AI流派分叉保底觉醒（1938年初自动为未分叉AI触发流派分叉进化）
+            #主要AI流派分叉保底觉醒
             if = {
                 limit = {
                     has_global_flag = flower_anomaly_1_active
@@ -499,7 +515,7 @@ on_actions = {
                 set_country_flag = flower_ai_auto_branch_1938_done
                 flower_ai_open_branch_evolution_event = yes
             }
-            #定时战术抽牌波次（每180天向玩家与主要AI发放1张免费抽牌券与1次免费重抽）
+            #定时战术抽牌波次
             if = {
                 limit = {
                     has_global_flag = flower_anomaly_1_active
@@ -508,7 +524,7 @@ on_actions = {
                 set_global_flag = { flag = flower_roguelike_wave_cd days = 180 value = 1 }
                 flower_ai_trigger_roguelike_wave = yes
             }
-            #【华尔街军火大亨】年度金融风暴事件（全局每年仅触发1次，优先玩家）
+            #【华尔街军火大亨】年度金融风暴事件
             if = {
                 limit = {
                     has_global_flag = flower_anomaly_3_active
@@ -553,7 +569,7 @@ on_actions = {
                     country_event = { id = FLWAI.25 }
                 }
             }
-            #【吴家村老祖下山】年度吴家村宗祠大比持续悟道飞升
+            #【吴家村老祖下山】年度吴家村宗祠大比
             if = {
                 limit = {
                     has_global_flag = flower_anomaly_5_active
@@ -587,7 +603,7 @@ on_actions = {
                     country_event = { id = FLWAI.27 }
                 }
             }
-            #畸变6二阶段：1940年起主要AI国家激活终局强化精神
+            #畸变6二阶段
             if = {
                 limit = {
                     has_global_flag = flower_anomaly_6_active
@@ -645,7 +661,7 @@ on_actions = {
                     add_ideas = red_normal_hard_ai
                 }
             }
-            #为局中新生国家（内战派系/独立释放/傀儡国）自动补齐本局已激活的全局畸变法则精神
+            #为局中新生国家自动补齐本局已激活的全
             if = {
                 limit = {
                     NOT = { tag = ZDW }
@@ -746,7 +762,7 @@ on_actions = {
                     }
                 }
                 clr_country_flag = flower_pao_yield_lock
-                #1. 圣杯流亡营口粮兜底
+                #1.圣杯流亡营口粮兜底
                 if = {
                     limit = {
                         has_country_flag = PAU_grail_camp
@@ -823,7 +839,7 @@ on_actions = {
                     add_ideas = red_normal_hard_ai
                 }
             }
-            #为局中新生国家（内战派系/独立释放/傀儡国）自动补齐本局已激活的全局畸变法则精神
+            #为局中新生国家自动补齐本局已激活的全
             if = {
                 limit = {
                     NOT = { tag = ZDW }
@@ -898,7 +914,7 @@ on_actions = {
                     add_ideas = red_normal_hard_ai
                 }
             }
-            #为局中新生国家（内战派系/独立释放/傀儡国）自动补齐本局已激活的全局畸变法则精神
+            #为局中新生国家自动补齐本局已激活的全
             if = {
                 limit = {
                     NOT = { tag = ZDW }
@@ -972,7 +988,7 @@ on_actions = {
                     add_ideas = red_normal_hard_ai
                 }
             }
-            #为局中新生国家（内战派系/独立释放/傀儡国）自动补齐本局已激活的全局畸变法则精神
+            #为局中新生国家自动补齐本局已激活的全
             if = {
                 limit = {
                     NOT = { tag = ZDW }
@@ -1020,7 +1036,7 @@ on_actions = {
     }
     on_declare_war = {
         effect = {
-            #流派7开战瞬间灯下黑先手窗口与徽章开战先手
+            #流派7开战瞬间灯下黑先手窗口与徽章开
             ROOT = {
                 flower_ai_on_declare_war_v3 = yes
                 flower_badge_on_war_start = yes
@@ -1029,7 +1045,7 @@ on_actions = {
                 flower_ai_on_declare_war_v3 = yes
                 flower_badge_on_war_start = yes
             }
-            #畸变10《从从容容，连滚带爬》和平入战瞬间切入90天连滚带爬
+            #畸变10《从从容容
             ROOT = { flower_ai_anom10_on_enter_war = yes }
             FROM = { flower_ai_anom10_on_enter_war = yes }
             #马奇诺防线魔导国超位魔法触发条件
@@ -1042,10 +1058,7 @@ on_actions = {
                         AND = {
                             ROOT = {
                                 tag = DVL
-                                OR = {
-                                    has_idea = red_super_gutou
-                                    has_idea = red_super_gutou_phase2
-                                }
+                                flower_dvl_has_super_gutou = yes
                             }
                             FROM = {
                                 tag = FRA
@@ -1054,10 +1067,7 @@ on_actions = {
                         AND = {
                             FROM = {
                                 tag = DVL
-                                OR = {
-                                    has_idea = red_super_gutou
-                                    has_idea = red_super_gutou_phase2
-                                }
+                                flower_dvl_has_super_gutou = yes
                             }
                             ROOT = {
                                 tag = FRA
@@ -1066,8 +1076,7 @@ on_actions = {
                     }
                 }
                 set_global_flag = DVL_use_nuke
-                #避免对幻想乡重复触发核爆
-                FRA = { set_country_flag = { flag = flower_gutou_super_magic_nuked days = 730 value = 1 } }
+                FRA = { set_country_flag = { flag = flower_gutou_super_magic_nuked days = 240 value = 1 } }
                 every_country = {
                     limit = {
                         is_ai = no
@@ -1084,73 +1093,90 @@ on_actions = {
                     }
                     flower_ai_push_bottom_right_alert = yes
                 }
+                every_country = {
+                    limit = { is_ai = no }
+                    hidden_effect = { scoped_sound_effect = "flower_sfx_dvl_fallen_down" }
+                }
+                FRA = { add_war_support = -0.15 }
+                28 = {
+                    if = { limit = { infrastructure > 0 } damage_building = { type = infrastructure damage = 4 } }
+                    if = { limit = { arms_factory > 0 } damage_building = { type = arms_factory damage = 3 } }
+                    if = { limit = { industrial_complex > 0 } damage_building = { type = industrial_complex damage = 3 } }
+                    set_state_flag = { flag = flower_dvl_scar_active days = 180 value = 1 }
+                    if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_dvl_fallen_down_scar_mod } } } add_dynamic_modifier = { modifier = flower_dvl_fallen_down_scar_mod } }
+                    if = { limit = { has_global_flag = flower_dvl_scar_fx_4_on } destroy_entity = 90444 }
+                    set_global_flag = flower_dvl_scar_fx_4_on
+                    set_variable = { global.flower_dvl_scar_st_4 = 28 }
+                    set_temp_variable = { t_dvl_fx_state = THIS }
+                    create_entity = { entity = flower_dvl_scar_lingering_entity id = 90444 state = var:t_dvl_fx_state z = 1 scale = 0.72 min_zoom = 1600.0 }
+                    controller = { country_event = { id = FLWAI.946 days = 181 } }
+                }
                 DVL = {
-                    launch_nuke = {
-                        province = 9559
-                        use_nuke = no
-                    }
-                    launch_nuke = {
-                        province = 11502
-                        use_nuke = no
-                    }
-                    launch_nuke = {
-                        province = 3629
-                        use_nuke = no
-                    }
-                    launch_nuke = {
-                        province = 1346
-                        use_nuke = no
-                    }
-                    launch_nuke = {
-                        province = 549
-                        use_nuke = no
-                    }
-                    launch_nuke = {
-                        province = 9503
-                        use_nuke = no
-                    }
-                    launch_nuke = {
-                        province = 6529
-                        use_nuke = no
-                    }
-                    launch_nuke = {
-                        province = 678
-                        use_nuke = no
-                    }
                     if = {
-                        limit = {
-                            ATA = {
-                                exists = yes
-                            }
-                        }
-                        launch_nuke = {
-                            province = 15850
-                            use_nuke = no
-                        }
+                        limit = { has_global_flag = flower_dvl_maginot_fx_on }
+                        destroy_entity = 90431
+                        destroy_entity = 90432
+                        destroy_entity = 90433
+                        destroy_entity = 90434
+                        destroy_entity = 90435
+                        destroy_entity = 90436
+                        destroy_entity = 90437
+                        destroy_entity = 90438
+                        destroy_entity = 90439
+                    }
+                    set_global_flag = flower_dvl_maginot_fx_on
+                    set_global_flag = { flag = flower_dvl_strike_fx_ttl days = 25 value = 1 }
+                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90431 province = 9559 z = 1 scale = 0.50 min_zoom = 1800.0 }
+                    damage_units = { province = 9559 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
+                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90432 province = 11502 z = 1 scale = 0.50 min_zoom = 1800.0 }
+                    damage_units = { province = 11502 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
+                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90433 province = 3629 z = 1 scale = 0.50 min_zoom = 1800.0 }
+                    damage_units = { province = 3629 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
+                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90434 province = 1346 z = 1 scale = 0.50 min_zoom = 1800.0 }
+                    damage_units = { province = 1346 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
+                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90435 province = 549 z = 1 scale = 0.50 min_zoom = 1800.0 }
+                    damage_units = { province = 549 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
+                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90436 province = 9503 z = 1 scale = 0.50 min_zoom = 1800.0 }
+                    damage_units = { province = 9503 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
+                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90437 province = 6529 z = 1 scale = 0.50 min_zoom = 1800.0 }
+                    damage_units = { province = 6529 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
+                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90438 province = 678 z = 1 scale = 0.50 min_zoom = 1800.0 }
+                    damage_units = { province = 678 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
+                    if = {
+                        limit = { ATA = { exists = yes } }
+                        create_entity = { entity = flower_dvl_fallen_down_entity id = 90439 province = 15850 z = 1 scale = 0.50 min_zoom = 1800.0 }
+                        damage_units = { province = 15850 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
                     }
                     else = {
-                        launch_nuke = {
-                            province = 10779
-                            use_nuke = no
-                        }
+                        create_entity = { entity = flower_dvl_fallen_down_entity id = 90439 province = 10779 z = 1 scale = 0.50 min_zoom = 1800.0 }
+                        damage_units = { province = 10779 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
                     }
+                    28 = {
+                        damage_building = { type = bunker province = 9559 damage = 10 }
+                        damage_building = { type = bunker province = 11502 damage = 10 }
+                        damage_building = { type = bunker province = 3629 damage = 10 }
+                        damage_building = { type = bunker province = 1346 damage = 10 }
+                        damage_building = { type = bunker province = 549 damage = 10 }
+                        damage_building = { type = bunker province = 9503 damage = 10 }
+                        damage_building = { type = bunker province = 6529 damage = 10 }
+                        damage_building = { type = bunker province = 678 damage = 10 }
+                    }
+                    country_event = { id = FLWAI.945 days = 25 }
                 }
             }
-            #超级骨头：对宣战的任意玩家国家或主要国家发起21天预警式超位魔法咏唱（可疏散或开启结界反制）
+            #超级骨头
             if = {
                 limit = {
                     ROOT = {
                         tag = DVL
-                        OR = {
-                            has_idea = red_super_gutou
-                            has_idea = red_super_gutou_phase2
-                        }
+                        flower_dvl_has_super_gutou = yes
                     }
                     FROM = {
                         OR = {
                             is_ai = no
                             is_major = yes
                         }
+                        flower_dvl_is_frontline_engaged_target = yes
                         NOT = { has_country_flag = flower_gutou_super_magic_nuked }
                         NOT = { has_country_flag = flower_dvl_warning_active }
                     }
@@ -1163,16 +1189,14 @@ on_actions = {
                 limit = {
                     FROM = {
                         tag = DVL
-                        OR = {
-                            has_idea = red_super_gutou
-                            has_idea = red_super_gutou_phase2
-                        }
+                        flower_dvl_has_super_gutou = yes
                     }
                     ROOT = {
                         OR = {
                             is_ai = no
                             is_major = yes
                         }
+                        flower_dvl_is_frontline_engaged_target = yes
                         NOT = { has_country_flag = flower_gutou_super_magic_nuked }
                         NOT = { has_country_flag = flower_dvl_warning_active }
                     }
@@ -1194,7 +1218,7 @@ on_actions = {
                     flower_ai_push_bottom_right_alert = yes
                 }
             }
-            #首次开战补强：发放1张免费抽牌券（对主要国家开战额外附赠1次免费重抽）
+            #首次开战补强：发放1张免费抽牌券
             if = {
                 limit = {
                     OR = {
@@ -1258,8 +1282,7 @@ on_actions = {
                         is_major = yes
                         OR = {
                             has_idea = red_apocalypse_ai
-                            has_idea = red_super_gutou
-                            has_idea = red_super_gutou_phase2
+                            flower_dvl_has_super_gutou = yes
                         }
                     }
                 }
@@ -1271,7 +1294,7 @@ on_actions = {
                     flower_ai_push_bottom_right_alert = yes
                 }
             }
-            #《记仇小本本》敌国停止抵抗叠层（主要国家+2层无视冷却；战前拥有的工厂总数>=15他国+1层，冷却90天；不含内战敌对方）
+            #《记仇小本本》敌国停止抵抗叠层
             if = {
                 limit = {
                     FROM = { check_variable = { flower_slayer_stacks > 0 } }
@@ -1311,7 +1334,7 @@ on_actions = {
                     }
                 }
             }
-            #流派九《绝境血炉死士团》使敌国停止抵抗时触发战地收编狂潮与战损充能
+            #流派九《绝境血炉死士团》使敌国停止抵
             if = {
                 limit = {
                     FROM = {
@@ -1349,7 +1372,7 @@ on_actions = {
                     army_experience = 25
                 }
             }
-            #畸变2《谁也别想蹲战壕》仅限敌国对我国停止抵抗连杀赏金（主要国家或战前拥有的工厂总数>=15，不含内战敌对方；冷却90天）
+            #畸变2《谁也别想蹲战壕》仅限敌国对我
             if = {
                 limit = {
                     has_global_flag = flower_anomaly_2_active
@@ -1374,7 +1397,7 @@ on_actions = {
                     country_event = { id = FLWAI.28 days = 1 }
                 }
             }
-            #畸变4《这是什么？能吃吗？》击败任意非内战敌国即吸收其镇国特殊科技、独门兵种与已完成的通用特殊项目/隐藏科技（含WL1亡灵，排除ZDW）
+            #畸变4《这是什么？能吃吗？》击败任意
             if = {
                 limit = {
                     has_global_flag = flower_anomaly_4_active
@@ -1406,7 +1429,7 @@ on_actions = {
                     }
                 }
             }
-            #畸变4《这是什么？能吃吗？》敌国对我国停止抵抗叠层、吸收蛊王层数与每180天至多1次额外抽牌
+            #畸变4《这是什么？能吃吗？》敌国对我
             if = {
                 limit = {
                     has_global_flag = flower_anomaly_4_active
@@ -1502,7 +1525,7 @@ on_actions = {
                     }
                 }
             }
-            #畸变6终局悬赏：击败强化AI主要国家时发放储备、层数与额外抽牌奖励
+            #畸变6终局悬赏
             if = {
                 limit = {
                     has_global_flag = flower_anomaly_6_active
@@ -1532,7 +1555,7 @@ on_actions = {
                     country_event = { id = FLWAI.39 days = 1 }
                 }
             }
-            #迫使主要国家停止抵抗时下轮抽牌保底出现卡22流派进阶
+            #迫使主要国家停止抵抗时下轮抽牌保底出
             if = {
                 limit = {
                     OR = {
@@ -1557,7 +1580,7 @@ on_actions = {
                     clr_country_flag = flower_card22_cd
                 }
             }
-            #击败主要敌国截获战术卡与战利品陈列馆拓印小徽章
+            #击败主要敌国截获战术卡与战利品陈列馆
             if = {
                 limit = {
                     OR = {
@@ -1579,7 +1602,7 @@ on_actions = {
                     flower_tavern_trigger_steal_from_defeated = yes
                 }
             }
-            #畸变7：主要国家非内战战败停止抵抗时全局播放《关羽之歌》
+            #畸变7：主要国家非内战战败停止抵抗时
             if = {
                 limit = {
                     has_global_flag = flower_anomaly_7_active
@@ -1590,7 +1613,6 @@ on_actions = {
                 set_temp_variable = { temp_anom7_killer = FROM.id }
                 ROOT = { flower_ai_anom7_major_death_guanyu_song = yes }
             }
-            #记录已停止抵抗状态避免重复计次
             ROOT = {
                 set_country_flag = { flag = flower_recently_capitulated days = 1825 value = 1 }
             }
@@ -1598,7 +1620,7 @@ on_actions = {
     }
     on_annex = {
         effect = {
-            #直接吞并判定（仅限交战且非附庸，排除已停止抵抗国家）
+            #直接吞并判定
             if = {
                 limit = {
                     ROOT = {
@@ -1644,7 +1666,7 @@ on_actions = {
                     }
                 }
             }
-            #畸变4《这是什么？能吃吗？》仅对交战且非附庸、尚未停止抵抗即被直接吞并的非内战敌国吸收镇国特殊科技、独门兵种与已完成的通用特殊项目/隐藏科技
+            #畸变4《这是什么？能吃吗？》仅对交战
             if = {
                 limit = {
                     has_global_flag = flower_anomaly_4_active
@@ -1763,7 +1785,7 @@ on_actions = {
                     }
                 }
             }
-            #交战直接吞并主要敌国时触发截获战术卡与拓印小徽章（排除已停止抵抗国家）
+            #交战直接吞并主要敌国时触发截获战术卡
             if = {
                 limit = {
                     OR = {
@@ -1788,7 +1810,7 @@ on_actions = {
                     flower_tavern_trigger_steal_from_defeated = yes
                 }
             }
-            #畸变7：交战直接吞并非内战主要敌国时全局播放《关羽之歌》（排除和平吞并、国策合并及附庸吞并）
+            #畸变7：交战直接吞并非内战主要敌国时
             if = {
                 limit = {
                     has_global_flag = flower_anomaly_7_active
@@ -1868,7 +1890,7 @@ on_actions = {
             }
         }
     }
-    #畸变10、流派7、徽章开战先手与超级骨头阵营参战入战钩子
+    #畸变10、流派7、徽章开战先手与超级
     on_war_relation_added = {
         effect = {
             ROOT = {
@@ -1883,16 +1905,14 @@ on_actions = {
                 limit = {
                     ROOT = {
                         tag = DVL
-                        OR = {
-                            has_idea = red_super_gutou
-                            has_idea = red_super_gutou_phase2
-                        }
+                        flower_dvl_has_super_gutou = yes
                     }
                     FROM = {
                         OR = {
                             is_ai = no
                             is_major = yes
                         }
+                        flower_dvl_is_frontline_engaged_target = yes
                         NOT = { has_country_flag = flower_gutou_super_magic_nuked }
                         NOT = { has_country_flag = flower_dvl_warning_active }
                     }
@@ -1905,16 +1925,14 @@ on_actions = {
                 limit = {
                     FROM = {
                         tag = DVL
-                        OR = {
-                            has_idea = red_super_gutou
-                            has_idea = red_super_gutou_phase2
-                        }
+                        flower_dvl_has_super_gutou = yes
                     }
                     ROOT = {
                         OR = {
                             is_ai = no
                             is_major = yes
                         }
+                        flower_dvl_is_frontline_engaged_target = yes
                         NOT = { has_country_flag = flower_gutou_super_magic_nuked }
                         NOT = { has_country_flag = flower_dvl_warning_active }
                     }
@@ -1930,7 +1948,7 @@ on_actions = {
             }
         }
     }
-    #占领敌方地区、差异化考核战功与畸变7/9/12钩子
+    #占领敌方地区、差异化考核战功与畸变7
     on_state_control_changed = {
         effect = {
             flower_quest_on_state_captured = yes
@@ -1954,18 +1972,154 @@ on_actions = {
                 }
                 flower_ai_on_state_changed_anomalies_v2 = yes
             }
-            #魔导国战线变动实时检测：丢地达55%投降进度当日即刻触发濒死绝唱，并自愈旧档未落地预警
+            #魔导国战线变动实时检测
+            if = {
+                limit = {
+                    FROM = { tag = DVL }
+                    ROOT = { has_country_flag = flower_dvl_warning_active }
+                }
+                ROOT = {
+                    if = {
+                        limit = {
+                            OR = {
+                                FROM.FROM = { is_capital = yes }
+                                AND = {
+                                    has_variable = flower_dvl_enemy_cap_st
+                                    FROM.FROM = { check_variable = { THIS.id = ROOT.flower_dvl_enemy_cap_st } }
+                                }
+                            }
+                        }
+                        set_variable = { flower_dvl_disrupt_front = 100 }
+                    }
+                    else_if = {
+                        limit = { FROM.FROM = { is_core_of = DVL } }
+                        add_to_variable = { flower_dvl_disrupt_front = 25 }
+                        clamp_variable = { var = flower_dvl_disrupt_front min = 0 max = 50 }
+                    }
+                    else = {
+                        add_to_variable = { flower_dvl_disrupt_front = 15 }
+                        clamp_variable = { var = flower_dvl_disrupt_front min = 0 max = 50 }
+                    }
+                    flower_ai_recalc_dvl_disrupt = yes
+                }
+            }
             if = {
                 limit = {
                     OR = {
                         FROM = { tag = DVL }
-                        ROOT = { tag = DVL }
+                        ROOT = {
+                            OR = {
+                                tag = DVL
+                                is_in_faction_with = DVL
+                                is_subject_of = DVL
+                            }
+                        }
                     }
                 }
                 DVL = {
                     flower_ai_dvl_check_player_war_warning = yes
                     flower_ai_check_dvl_desperate_cast = yes
+                    flower_ai_trigger_dvl_europe_phase3 = yes
                 }
+            }
+        }
+    }
+    #每周轻量化刷新处于超位魔法预警中的国
+    on_weekly = {
+        effect = {
+            if = {
+                limit = { flower_ai_air_cap_rule_enabled = yes }
+                if = {
+                    limit = { is_ai = no }
+                    if = {
+                        limit = { has_idea = flower_ai_air_cap_throttle_idea }
+                        remove_ideas = flower_ai_air_cap_throttle_idea
+                    }
+                    if = {
+                        limit = { has_idea = flower_ai_air_ban_throttle_idea }
+                        remove_ideas = flower_ai_air_ban_throttle_idea
+                    }
+                }
+                else_if = {
+                    limit = {
+                        has_game_rule = {
+                            rule = FLOWER_AI_AIR_CAP_RULE
+                            option = NO_AIR
+                        }
+                    }
+                    if = {
+                        limit = { NOT = { has_idea = flower_ai_air_ban_throttle_idea } }
+                        add_ideas = flower_ai_air_ban_throttle_idea
+                    }
+                }
+                else = {
+                    if = {
+                        limit = {
+                            flower_ai_air_cap_hard_reached = yes
+                            NOT = { has_idea = flower_ai_air_cap_throttle_idea }
+                        }
+                        add_ideas = flower_ai_air_cap_throttle_idea
+                    }
+                    else_if = {
+                        limit = {
+                            has_idea = flower_ai_air_cap_throttle_idea
+                            NOT = { flower_ai_air_cap_soft_reached = yes }
+                        }
+                        remove_ideas = flower_ai_air_cap_throttle_idea
+                    }
+                }
+            }
+            if = {
+                limit = { has_country_flag = flower_dvl_warning_active }
+                flower_ai_recalc_dvl_disrupt = yes
+            }
+            if = {
+                limit = { NOT = { has_global_flag = flower_dvl_linger_sweep_cd } }
+                set_global_flag = { flag = flower_dvl_linger_sweep_cd days = 6 value = 1 }
+                flower_ai_dvl_sync_lingering_fx = yes
+            }
+            if = {
+                limit = {
+                    tag = DVL
+                    flower_dvl_has_super_gutou = yes
+                }
+                if = {
+                    limit = {
+                        is_ai = yes
+                        NOT = { has_country_flag = flower_super_gutou_enabled }
+                    }
+                    set_country_flag = flower_super_gutou_enabled
+                }
+                if = {
+                    limit = {
+                        is_ai = yes
+                        has_country_flag = flower_super_gutou_enabled
+                        NOT = { has_completed_focus = DVL_Under_the_throne }
+                    }
+                    set_variable = { DVL_Battle_for_prime_ministers_var = 10 }
+                }
+                every_country = {
+                    if = {
+                        limit = {
+                            has_war_with = DVL
+                            OR = {
+                                is_neighbor_of = DVL
+                                any_controlled_state = { is_core_of = DVL }
+                            }
+                        }
+                        add_to_variable = { flower_dvl_front_war_weeks = 1 }
+                    }
+                    else_if = {
+                        limit = {
+                            has_variable = flower_dvl_front_war_weeks
+                            NOT = { has_war_with = DVL }
+                        }
+                        clear_variable = flower_dvl_front_war_weeks
+                    }
+                }
+                flower_ai_dvl_check_player_war_warning = yes
+                flower_ai_check_dvl_desperate_cast = yes
+                flower_ai_trigger_dvl_europe_phase3 = yes
             }
         }
     }

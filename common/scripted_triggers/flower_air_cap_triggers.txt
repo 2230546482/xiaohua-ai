@@ -1,0 +1,90 @@
+#AI空军规模上限判定
+flower_ai_air_cap_rule_enabled = {
+	NOT = {
+		has_game_rule = {
+			rule = FLOWER_AI_AIR_CAP_RULE
+			option = DEFAULT
+		}
+	}
+}
+
+#空军产线刹车线
+flower_ai_air_cap_soft_reached = {
+	is_ai = yes
+	OR = {
+		has_game_rule = {
+			rule = FLOWER_AI_AIR_CAP_RULE
+			option = NO_AIR
+		}
+		AND = {
+			has_game_rule = {
+				rule = FLOWER_AI_AIR_CAP_RULE
+				option = CAP_1000
+			}
+			OR = {
+				has_deployed_air_force_size = { size > 850 }
+				has_equipment = { small_plane_airframe > 500 }
+				has_equipment = { small_plane_cas_airframe > 300 }
+			}
+		}
+		AND = {
+			has_game_rule = {
+				rule = FLOWER_AI_AIR_CAP_RULE
+				option = CAP_2000
+			}
+			OR = {
+				has_deployed_air_force_size = { size > 1750 }
+				has_equipment = { small_plane_airframe > 1000 }
+				has_equipment = { small_plane_cas_airframe > 600 }
+			}
+		}
+		AND = {
+			has_game_rule = {
+				rule = FLOWER_AI_AIR_CAP_RULE
+				option = CAP_3500
+			}
+			OR = {
+				has_deployed_air_force_size = { size > 3150 }
+				has_equipment = { small_plane_airframe > 1800 }
+				has_equipment = { small_plane_cas_airframe > 1000 }
+			}
+		}
+	}
+}
+
+#空军扩产熔断线
+flower_ai_air_cap_hard_reached = {
+	is_ai = yes
+	OR = {
+		AND = {
+			has_game_rule = {
+				rule = FLOWER_AI_AIR_CAP_RULE
+				option = CAP_1000
+			}
+			OR = {
+				has_deployed_air_force_size = { size > 1000 }
+				has_equipment = { small_plane_airframe > 750 }
+			}
+		}
+		AND = {
+			has_game_rule = {
+				rule = FLOWER_AI_AIR_CAP_RULE
+				option = CAP_2000
+			}
+			OR = {
+				has_deployed_air_force_size = { size > 2000 }
+				has_equipment = { small_plane_airframe > 1400 }
+			}
+		}
+		AND = {
+			has_game_rule = {
+				rule = FLOWER_AI_AIR_CAP_RULE
+				option = CAP_3500
+			}
+			OR = {
+				has_deployed_air_force_size = { size > 3500 }
+				has_equipment = { small_plane_airframe > 2400 }
+			}
+		}
+	}
+}

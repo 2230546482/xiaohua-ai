@@ -1,4 +1,3 @@
-#安全兜底：防止强平、平仓或倒贴分红把国家储备扣成负数（缺口自动转入债务）
 flower_stk_clamp_negative_cash = {
 	if = {
 		limit = { check_variable = { ubs_save < 0 } }
@@ -9,9 +8,9 @@ flower_stk_clamp_negative_cash = {
 	}
 }
 
-#老实赚钱很枯燥吧：全球交易所实盘炒股核心引擎
+#老实赚钱很枯燥吧：全球交易所实盘炒股
 
-#初始化全球股市价格、历史走势、大盘风向与下月传闻
+#初始化全球股市价格、历史走势、大盘风
 flower_stock_init_market = {
 	set_variable = { global.flower_stk_1_price = 100 }
 	set_variable = { global.flower_stk_1_prev = 100 }
@@ -49,7 +48,7 @@ flower_stock_init_market = {
 	}
 }
 
-#重算本国 4 只股票均价、单股浮盈与账户总浮盈
+#重算本国4只股票均价、单股浮盈与账户
 flower_stock_recalc_country_pnl = {
 	set_variable = { flower_stk_unrealized_pnl = 0 }
 
@@ -160,7 +159,7 @@ flower_stock_recalc_country_pnl = {
 	round_variable = flower_stk_realized_pnl
 }
 
-#检查股神降世 / 天台常客里程碑
+#检查股神降世/天台常客里程碑
 flower_stock_check_milestones = {
 	if = {
 		limit = {
@@ -207,7 +206,7 @@ flower_stock_check_milestones = {
 flower_stock_check_margin_calls = {
 	set_temp_variable = { did_margin_call = 0 }
 
-	#---杠杆多头爆仓强平（持仓市值跌破融资负债本金时强制斩仓还债）---
+	#杠杆多头爆仓强平
 	if = {
 		limit = {
 			check_variable = { flower_stk_1_shares > 0 }
@@ -420,7 +419,7 @@ flower_stock_check_margin_calls = {
 	}
 }
 
-#每月初全局跳价、周期轮动、半年分红与爆仓结算
+#每月初全局跳价、周期轮动、半年分红
 flower_stock_monthly_tick = {
 	#若未初始化则安全补全
 	if = {
@@ -428,7 +427,7 @@ flower_stock_monthly_tick = {
 		flower_stock_init_market = yes
 	}
 
-	#记录历史走势（前月 <- 上月 <- 今月）
+	#记录历史走势
 	set_variable = { global.flower_stk_1_prev2 = global.flower_stk_1_prev }
 	set_variable = { global.flower_stk_1_prev = global.flower_stk_1_price }
 	set_variable = { global.flower_stk_2_prev2 = global.flower_stk_2_prev }
@@ -438,7 +437,7 @@ flower_stock_monthly_tick = {
 	set_variable = { global.flower_stk_4_prev2 = global.flower_stk_4_prev }
 	set_variable = { global.flower_stk_4_prev = global.flower_stk_4_price }
 
-	#1. 依据上月周期与世界紧张度，推演本月大盘风向（牛熊具备惯性，也会反转）
+	#1.依据上月周期与世界紧张度
 	set_temp_variable = { prev_hint = global.flower_stk_hint }
 	random_list = {
 		#1 = 超级大牛市
@@ -479,14 +478,14 @@ flower_stock_monthly_tick = {
 		}
 	}
 
-	#大盘基础乘数偏移（单位：百分点）
+	#大盘基础乘数偏移
 	set_temp_variable = { macro_bias = 0 }
 	if = { limit = { check_variable = { global.flower_stk_regime = 1 } } set_temp_variable = { macro_bias = 9 } }
 	else_if = { limit = { check_variable = { global.flower_stk_regime = 2 } } set_temp_variable = { macro_bias = 4 } }
 	else_if = { limit = { check_variable = { global.flower_stk_regime = 4 } } set_temp_variable = { macro_bias = -6 } }
 	else_if = { limit = { check_variable = { global.flower_stk_regime = 5 } } set_temp_variable = { macro_bias = -15 } }
 
-	#2. 军工防务 (WAR)：紧跟全球紧张度、大战局势与AI大户资金流
+	#2.军工防务
 	set_temp_variable = { d1 = macro_bias }
 	clamp_variable = { var = global.flower_stk_ai_flow_1 min = -5 max = 5 }
 	add_to_temp_variable = { d1 = global.flower_stk_ai_flow_1 }
@@ -523,7 +522,7 @@ flower_stock_monthly_tick = {
 	if = { limit = { check_variable = { global.flower_stk_1_price < 30 } } set_variable = { global.flower_stk_1_price = 30 } }
 	if = { limit = { check_variable = { global.flower_stk_1_price > 550 } } set_variable = { global.flower_stk_1_price = 550 } }
 
-	#3. 基建重工 (IND)：稳健蓝筹，抗跌慢涨，半年派息 8 HCP/股
+	#3.基建重工
 	set_temp_variable = { d2 = macro_bias }
 	multiply_temp_variable = { d2 = 0.55 }
 	clamp_variable = { var = global.flower_stk_ai_flow_2 min = -4 max = 4 }
@@ -558,7 +557,7 @@ flower_stock_monthly_tick = {
 	if = { limit = { check_variable = { global.flower_stk_2_price < 45 } } set_variable = { global.flower_stk_2_price = 45 } }
 	if = { limit = { check_variable = { global.flower_stk_2_price > 380 } } set_variable = { global.flower_stk_2_price = 380 } }
 
-	#4. 科技飞碟 (UFO)：高弹性成长股，牛市领涨，泡沫破裂大跌
+	#4.科技飞碟
 	set_temp_variable = { d3 = macro_bias }
 	multiply_temp_variable = { d3 = 1.35 }
 	clamp_variable = { var = global.flower_stk_ai_flow_3 min = -5 max = 5 }
@@ -594,7 +593,7 @@ flower_stock_monthly_tick = {
 	if = { limit = { check_variable = { global.flower_stk_3_price < 25 } } set_variable = { global.flower_stk_3_price = 25 } }
 	if = { limit = { check_variable = { global.flower_stk_3_price > 680 } } set_variable = { global.flower_stk_3_price = 680 } }
 
-	#5. 黑市期货 (FUT)：超高波动妖股，庄家拉盘与暴力砸盘并存
+	#5.黑市期货
 	set_temp_variable = { d4 = macro_bias }
 	multiply_temp_variable = { d4 = 1.1 }
 	clamp_variable = { var = global.flower_stk_ai_flow_4 min = -6 max = 6 }
@@ -629,10 +628,10 @@ flower_stock_monthly_tick = {
 	if = { limit = { check_variable = { global.flower_stk_4_price < 15 } } set_variable = { global.flower_stk_4_price = 15 } }
 	if = { limit = { check_variable = { global.flower_stk_4_price > 750 } } set_variable = { global.flower_stk_4_price = 750 } }
 
-	#计算真实涨跌幅百分比（供红涨绿跌/绿涨红跌清晰标注）
+	#计算真实涨跌幅百分比
 	flower_stock_recalc_global_changes = yes
 
-	#6. 生成下月市场风声/内幕信号（约 75% 命中，保留真实博弈与反转感）
+	#6.生成下月市场风声/内幕信号
 	random_list = {
 		20 = {
 			modifier = { factor = 1.8 threat > 0.35 }
@@ -657,12 +656,12 @@ flower_stock_monthly_tick = {
 		}
 	}
 
-	#7.基建重工每6个月派发10储备/股现金分红（做空者需倒贴派息）
+	#7.基建重工每6个月派发10储备/股
 	add_to_variable = { global.flower_stk_month_cnt = 1 }
 	if = {
 		limit = { check_variable = { global.flower_stk_month_cnt > 5 } }
 		set_variable = { global.flower_stk_month_cnt = 0 }
-		#基建重工派息除权：股价同步下调10点（保底不低于30）并实时刷新涨跌幅
+		#基建重工派息除权
 		subtract_from_variable = { global.flower_stk_2_price = 10 }
 		if = { limit = { check_variable = { global.flower_stk_2_price < 30 } } set_variable = { global.flower_stk_2_price = 30 } }
 		flower_stock_recalc_global_changes = yes
@@ -683,7 +682,7 @@ flower_stock_monthly_tick = {
 		}
 	}
 
-	#8. 结算玩家及全部持仓AI爆仓、浮盈与里程碑
+	#8.结算玩家及全部持仓AI爆仓、浮盈
 	every_country = {
 		limit = {
 			OR = {
@@ -711,7 +710,7 @@ flower_stock_monthly_tick = {
 	}
 }
 
-#重算 4 只股票月度涨跌幅（供跳价或事件拉盘/砸盘后实时刷新）
+#重算4只股票月度涨跌幅
 flower_stock_recalc_global_changes = {
 	if = {
 		limit = { check_variable = { global.flower_stk_1_prev > 0 } }
@@ -747,9 +746,7 @@ flower_stock_recalc_global_changes = {
 	}
 }
 
-#==============================================================================
-#个股交易指令：买1手 / 买5手 / 2x杠杆买2手 / 卖1手 / 清多仓 / 空1手 / 空5手 / 平空仓
-#==============================================================================
+#个股交易指令
 
 #---股票1：军工防务---
 flower_stk_1_buy_1 = {
@@ -1179,7 +1176,7 @@ flower_stk_4_cover_all = {
 	}
 }
 
-#一键全部平仓（多空全清）
+#一键全部平仓
 flower_stk_liquidate_everything = {
 	flower_stk_1_sell_all = yes
 	flower_stk_1_cover_all = yes
@@ -1191,7 +1188,7 @@ flower_stk_liquidate_everything = {
 	flower_stk_4_cover_all = yes
 }
 
-#盈利购厂：花 500 HCP 瞬建 1 座军工 + 1 座民工（60天冷却）
+#盈利购厂
 flower_stk_buy_factory_action = {
 	if = {
 		limit = {
@@ -1261,11 +1258,9 @@ flower_stk_buy_factory_action = {
 	}
 }
 
-#==============================================================================
-#AI证券交易逻辑（与玩家共用资金、多空、杠杆强平与盈利购厂规则）
-#==============================================================================
+#AI证券交易逻辑
 flower_stock_ai_monthly_trade = {
-	#0. 首次参股时按国情与性格分配投资风格：1=战火军工派 2=稳健蓝筹派 3=杠杆赌狗派
+	#0.首次参股时按国情与性格分配投资风格
 	if = {
 		limit = { check_variable = { flower_ai_stk_style < 1 } }
 		random_list = {
@@ -1284,7 +1279,7 @@ flower_stock_ai_monthly_trade = {
 		}
 	}
 
-	#1. 先按真实行情执行空头爆仓强平、重算浮盈、检查【一代股神】与【天台排队中】里程碑
+	#1.先按真实行情执行空头爆仓强平、重
 	flower_stock_check_margin_calls = yes
 	flower_stock_recalc_country_pnl = yes
 	flower_stock_check_milestones = yes
@@ -1329,7 +1324,7 @@ flower_stock_ai_monthly_trade = {
 		}
 	}
 
-	#2. 盈利购厂：真赚到钱且留足安全垫，按同一冷却规则扣 500 HCP 瞬建 1军+1民
+	#2.盈利购厂
 	if = {
 		limit = {
 			NOT = { has_country_flag = flower_stk_buy_factory_cd }
@@ -1339,7 +1334,7 @@ flower_stock_ai_monthly_trade = {
 		flower_stk_buy_factory_action = yes
 	}
 
-	#3. 主动止盈 & 风险平仓（多头高抛 / 空头见好就收 / 熔断预警逃顶）
+	#3.主动止盈&风险平仓
 	#---股票1：军工防务---
 	if = {
 		limit = {
@@ -1526,7 +1521,7 @@ flower_stock_ai_monthly_trade = {
 				}
 				if = { limit = { check_variable = { flower_stk_4_shares > 0 } } add_to_variable = { global.flower_stk_ai_flow_4 = 1 } }
 			}
-			#融券做空（熊市、熔断预警或高位时触发）
+			#融券做空
 			12 = {
 				modifier = { factor = 3.2 check_variable = { global.flower_stk_hint = 6 } }
 				modifier = { factor = 2.4 check_variable = { global.flower_stk_hint = 3 } }

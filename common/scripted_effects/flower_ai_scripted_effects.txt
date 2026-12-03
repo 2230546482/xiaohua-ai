@@ -1,4 +1,4 @@
-#刷新萌心经济系统HCP存款/负债溢出与顶栏银行图标
+#刷新萌心经济系统HCP存款/负债溢出
 flower_ai_sync_hcp_ui = {
 	if = {
 		limit = { check_variable = { ubs_save < 0 } }
@@ -11,7 +11,7 @@ flower_ai_sync_hcp_ui = {
 	UBS_bank_icon_frames = yes
 }
 
-#重算玩家当前待选肉鸽总轮次（供悬浮窗与抽牌面板队列显示）
+#重算玩家当前待选肉鸽总轮次
 flower_ai_recalc_pending_drafts = {
 	set_variable = { flower_total_pending_drafts = 0 }
 	if = {
@@ -34,7 +34,7 @@ flower_ai_recalc_pending_drafts = {
 		limit = { check_variable = { flower_queue_hex > 0 } }
 		add_to_variable = { flower_total_pending_drafts = flower_queue_hex }
 	}
-	#同步流派进阶分支卡面专属图标帧号（25帧精灵条 GFX_flower_branch_card_icons）
+	#同步流派进阶分支卡面专属图标帧号
 	if = {
 		limit = { check_variable = { flower_branch_id = 1 } }
 		set_variable = { flower_branch_opt1_frame = 1 }
@@ -108,7 +108,7 @@ flower_ai_recalc_pending_drafts = {
 	}
 }
 
-#记录玩家已选词条卡牌ID到动态图鉴数组（用于【已选卡牌图鉴】面板，同时为人类玩家播放对应词条的代表性热梗音效）
+#记录玩家已选词条卡牌ID到动态图鉴数组
 flower_ai_record_chosen_card = {
 	if = {
 		limit = {
@@ -132,39 +132,39 @@ flower_ai_record_chosen_card = {
 			NOT = { check_variable = { flower_skip_card_meme_sfx = 1 } }
 		}
 		set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
-		#词条卡专属音效（仅保留精准对梗原声与纯音效，与自动广播共享50天冷却防刷屏）
+		#词条卡专属音效
 		if = {
-			#卡1大意了没有闪（马保国原声）
+			#卡1大意了没有闪
 			limit = { check_variable = { flower_record_card_id = 1 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_ma_baoguo" }
 		}
 		else_if = {
-			#卡4对面开全图挂了（潜行警报纯音效）
+			#卡4对面开全图挂了
 			limit = { check_variable = { flower_record_card_id = 4 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_mgs_alert" }
 		}
 		else_if = {
-			#卡9从从容容总参谋部（王世坚原声）
+			#卡9从从容容总参谋部
 			limit = { check_variable = { flower_record_card_id = 9 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_wang_shijian" }
 		}
 		else_if = {
-			#卡10全图绿空谁问你了（机炮扫射纯音效）
+			#卡10全图绿空谁问你了
 			limit = { check_variable = { flower_record_card_id = 10 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_5_air" }
 		}
 		else_if = {
-			#卡11战地华佗还能抢救（电击器除颤纯音效）
+			#卡11战地华佗还能抢救
 			limit = { check_variable = { flower_record_card_id = 11 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_defib" }
 		}
 		else_if = {
-			#卡27复活吧我的爱人（唐三原声）
+			#卡27复活吧我的爱人
 			limit = { check_variable = { flower_record_card_id = 27 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_heroes_revive" }
 		}
 		else_if = {
-			#卡17凭本事借的钱与卡24义父的租借法案（收银机进账纯音效）
+			#卡17凭本事借的钱与卡24义父的租借法案
 			limit = {
 				OR = {
 					check_variable = { flower_record_card_id = 17 }
@@ -174,7 +174,7 @@ flower_ai_record_chosen_card = {
 			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stonks_money" }
 		}
 		else_if = {
-			#卡18这科研正常吗与卡50牛顿的棺材板按不住了（刘海柱给我干哪来了原声）
+			#卡18这科研正常吗与卡50牛顿的棺材
 			limit = {
 				OR = {
 					check_variable = { flower_record_card_id = 18 }
@@ -184,12 +184,12 @@ flower_ai_record_chosen_card = {
 			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_11_steampunk" }
 		}
 		else_if = {
-			#卡19回答我为什么不冲（回答我原声）
+			#卡19回答我为什么不冲
 			limit = { check_variable = { flower_record_card_id = 19 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_12_look_eyes" }
 		}
 		else_if = {
-			#卡23赛博盲盒拆一发与卡52非酋保底救助金（老虎机纯音效）
+			#卡23赛博盲盒拆一发与卡52非酋保底
 			limit = {
 				OR = {
 					check_variable = { flower_record_card_id = 23 }
@@ -199,22 +199,22 @@ flower_ai_record_chosen_card = {
 			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_12_gambler" }
 		}
 		else_if = {
-			#卡25午夜消音突袭包（潜行警报纯音效）
+			#卡25午夜消音突袭包
 			limit = { check_variable = { flower_record_card_id = 25 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_7_nightingale" }
 		}
 		else_if = {
-			#卡26敌后破坏手册（潜行暗门纯音效）
+			#卡26敌后破坏手册
 			limit = { check_variable = { flower_record_card_id = 26 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_8_guerrilla" }
 		}
 		else_if = {
-			#卡28早苗开过光的炮弹（东方魔炮纯音效）
+			#卡28早苗开过光的炮弹
 			limit = { check_variable = { flower_record_card_id = 28 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_touhou_spark" }
 		}
 		else_if = {
-			#卡29银怀表极速穿插手册（东方咲夜时停原声）
+			#卡29银怀表极速穿插手册
 			limit = { check_variable = { flower_record_card_id = 29 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_sakuya_world" }
 		}
@@ -230,47 +230,47 @@ flower_ai_record_chosen_card = {
 		}
 		set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
 		if = {
-			#卡34全军狂奔加速鞋（正宗曼波原声）
+			#卡34全军狂奔加速鞋
 			limit = { check_variable = { flower_record_card_id = 34 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_mambo" }
 		}
 		else_if = {
-			#卡36这合理吗满地图纸（王境泽真香原声）
+			#卡36这合理吗满地图纸
 			limit = { check_variable = { flower_record_card_id = 36 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_zhenxiang" }
 		}
 		else_if = {
-			#卡37战利品的事能算偷吗（李云龙经典抢装备原声）
+			#卡37战利品的事能算偷吗
 			limit = { check_variable = { flower_record_card_id = 37 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_lj_loot" }
 		}
 		else_if = {
-			#卡39火力不足恐惧症（重炮轰鸣纯音效）
+			#卡39火力不足恐惧症
 			limit = { check_variable = { flower_record_card_id = 39 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_3_arty" }
 		}
 		else_if = {
-			#卡40排水渠过河大法（头文字D漂移原声）
+			#卡40排水渠过河大法
 			limit = { check_variable = { flower_record_card_id = 40 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_deja_vu" }
 		}
 		else_if = {
-			#卡42天降正义专业户（斯图卡俯冲尖啸纯音效）
+			#卡42天降正义专业户
 			limit = { check_variable = { flower_record_card_id = 42 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stuka_shampoo" }
 		}
 		else_if = {
-			#卡44看你子弹多还是我人多（万人战吼纯音效）
+			#卡44看你子弹多还是我人多
 			limit = { check_variable = { flower_record_card_id = 44 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_6_wave" }
 		}
 		else_if = {
-			#卡48电击器一下就满血（电击除颤纯音效）
+			#卡48电击器一下就满血
 			limit = { check_variable = { flower_record_card_id = 48 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_defib" }
 		}
 		else_if = {
-			#卡57施泰纳真的带着救兵来了（施泰纳进攻原声）
+			#卡57施泰纳真的带着救兵来了
 			limit = { check_variable = { flower_record_card_id = 57 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_steiner_heroes" }
 		}
@@ -280,7 +280,7 @@ flower_ai_record_chosen_card = {
 	}
 }
 
-#弹出下一轮待选界面（批量保阶转型期间保留当前未完成界面，防止误吞抽牌队列）
+#弹出下一轮待选界面
 flower_ai_pop_next_queued_draft = {
 	if = {
 		limit = {
@@ -327,7 +327,7 @@ flower_ai_pop_next_queued_draft = {
 }
 
 
-#AI智能流派决策引擎（严格遵循本局5/12开放池，按国情、工厂/人力/储备择优选择流派）
+#AI智能流派决策引擎
 flower_ai_smart_pick_archetype = {
 	random_list = {
 		#流派1：战地扒装备
@@ -471,7 +471,7 @@ flower_ai_smart_pick_archetype = {
 	}
 }
 
-#12大流派成长里程碑月度检测（达成经营或作战目标发放1张免费抽牌券与经验、储备，不额外赠送装备）
+#12大流派成长里程碑月度检测
 flower_ai_check_archetype_milestones = {
 	if = {
 		limit = {
@@ -510,7 +510,7 @@ flower_ai_check_archetype_milestones = {
 			flower_ai_sync_hcp_ui = yes
 			add_to_variable = { flower_tavern_free_visits = 1 }
 		}
-		#流派3里程碑：战时库存火炮达1500门或总师数达50
+		#流派3里程碑
 		if = {
 			limit = {
 				has_country_flag = flower_roguelike_arty_ai
@@ -525,7 +525,7 @@ flower_ai_check_archetype_milestones = {
 			army_experience = 50
 			add_to_variable = { flower_tavern_free_visits = 1 }
 		}
-		#流派4里程碑：战时拥有6个装甲师或流派升至二阶以上
+		#流派4里程碑
 		if = {
 			limit = {
 				has_country_flag = flower_roguelike_tank_ai
@@ -541,7 +541,7 @@ flower_ai_check_archetype_milestones = {
 			army_experience = 50
 			add_to_variable = { flower_tavern_free_visits = 1 }
 		}
-		#流派5里程碑：战时部署千架机群或流派升至二阶以上
+		#流派5里程碑
 		if = {
 			limit = {
 				has_country_flag = flower_roguelike_air_ai
@@ -613,7 +613,7 @@ flower_ai_check_archetype_milestones = {
 			army_experience = 50
 			add_to_variable = { flower_tavern_free_visits = 1 }
 		}
-		#流派10里程碑：战时王牌特种流派达二阶以上（或拥有4科研槽且达二阶以上）
+		#流派10里程碑：战时王牌特种流派达二
 		if = {
 			limit = {
 				has_country_flag = flower_roguelike_magic_ai
@@ -632,7 +632,7 @@ flower_ai_check_archetype_milestones = {
 			add_command_power = 40
 			add_to_variable = { flower_tavern_free_visits = 1 }
 		}
-		#流派11里程碑：科研槽达5个或战时飞碟流派达二阶以上
+		#流派11里程碑
 		if = {
 			limit = {
 				has_country_flag = flower_roguelike_steampunk_ai
@@ -719,7 +719,7 @@ flower_ai_push_bottom_right_alert = {
 	}
 }
 
-#安全新增科研槽（上限6槽）
+#安全新增科研槽
 flower_ai_add_research_slot_capped = {
 	if = {
 		limit = { amount_research_slots < 6 }
@@ -830,14 +830,14 @@ flower_ai_recalc_slayer_book = {
 
 flower_ai_add_slayer_stack = {
 	add_to_variable = { flower_slayer_stacks = 1 }
-	#战地拾荒：结算装备缴获比例系数与陆军经验加成，不额外生成装备与工厂
+	#战地拾荒
 	army_experience = 10
 	if = {
 		limit = { has_idea = flower_evo_slayer_dismantle_idea }
 		add_to_variable = { ubs_save = 150 }
 		flower_ai_sync_hcp_ui = yes
 	}
-	#战术卡37《战利品的事能算偷吗》：每次累积层数额外发放200储备
+	#战术卡37《战利品的事能算偷吗》
 	if = {
 		limit = { has_country_flag = flower_card_owned_37 }
 		add_to_variable = { ubs_save = 200 }
@@ -846,7 +846,7 @@ flower_ai_add_slayer_stack = {
 	flower_ai_recalc_slayer_book = yes
 }
 
-#《基建狂魔的流水账》叠层重算与突破检测（属性上限10层，每层+2%）
+#《基建狂魔的流水账》叠层重算与突破检测
 flower_ai_recalc_builder_ledger = {
 	if = {
 		limit = {
@@ -887,7 +887,7 @@ flower_ai_add_builder_stack = {
 		limit = { has_idea = flower_evo_corp_megaproject_idea }
 		flower_ai_corp_prospect_mineral = yes
 	}
-	#词条38：每次叠层为随机核心州扩建2个建筑槽位并升级1级基础设施
+	#词条38
 	if = {
 		limit = { has_country_flag = flower_card_owned_38 }
 		random_owned_controlled_state = {
@@ -938,7 +938,7 @@ flower_ai_add_devour_stack = {
 }
 
 
-#赌徒流派专属：命运骰子随机抽取 180 天强力正面 Buff（64%）或刺激负面 Debuff（36%）
+#赌徒流派专属
 flower_ai_roll_gambler_fate = {
 	remove_ideas = {
 		flower_gambler_buff_godhand_idea
@@ -1022,7 +1022,7 @@ flower_ai_roll_gambler_fate = {
 			}
 		}
 	}
-	#词条52《非酋保底救助金》：摇出负面骰子自动补贴+150储备资金与+25政治点数
+	#词条52《非酋保底救助金》
 	if = {
 		limit = {
 			has_country_flag = flower_card_owned_52
@@ -1039,7 +1039,7 @@ flower_ai_roll_gambler_fate = {
 	}
 }
 
-#触发一轮全局选牌波次（第1轮从本局开放流派池选择核心流派，第2轮起玩家与主要AI同步获得1张免费抽牌券）
+#触发一轮全局选牌波次
 flower_ai_trigger_roguelike_wave = {
 	flower_tavern_roll_open_pool = yes
 	add_to_variable = { global.flower_roguelike_round = 1 }
@@ -1075,7 +1075,7 @@ flower_ai_trigger_roguelike_wave = {
 	}
 }
 
-#清理当前国家已投出的全部开局畸变选票（1~12号统一安全退票）
+#清理当前国家已投出的全部开局畸变选票
 flower_ai_clear_own_anomaly_votes = {
 	if = { limit = { has_country_flag = flower_voted_card_1 } clr_country_flag = flower_voted_card_1 if = { limit = { check_variable = { global.flower_anomaly_vote_1 > 0 } } subtract_from_variable = { global.flower_anomaly_vote_1 = 1 } } }
 	if = { limit = { has_country_flag = flower_voted_card_2 } clr_country_flag = flower_voted_card_2 if = { limit = { check_variable = { global.flower_anomaly_vote_2 > 0 } } subtract_from_variable = { global.flower_anomaly_vote_2 = 1 } } }
@@ -1092,7 +1092,7 @@ flower_ai_clear_own_anomaly_votes = {
 	set_variable = { flower_own_voted_count = 0 }
 }
 
-#同步单国混沌畸变AI适应性补偿（超出3个上限每多开1个全局AI获得梯度补偿，玩家国家不享此项）
+#同步单国混沌畸变AI适应性补偿
 flower_ai_sync_chaos_ai_compensation = {
 	if = {
 		limit = {
@@ -1114,7 +1114,7 @@ flower_ai_sync_chaos_ai_compensation = {
 	}
 }
 
-#重算玩家已选畸变数与全局有票畸变种类数（用于多选3槽上限及混沌补偿预览）
+#重算玩家已选畸变数与全局有票畸变种类数
 flower_ai_recalc_anomaly_counts = {
 	set_variable = { global.flower_voted_anomaly_types = 0 }
 	if = { limit = { check_variable = { global.flower_anomaly_vote_1 > 0 } } add_to_variable = { global.flower_voted_anomaly_types = 1 } }
@@ -1217,7 +1217,6 @@ flower_ai_recalc_anomaly_ready = {
 	}
 }
 
-#辅助：按得票最高顺位挑出1项尚未激活的畸变（用于精选多选上限3个结算）
 flower_ai_pick_one_top_unpicked_anomaly = {
 	set_temp_variable = { pick_max = 0 }
 	set_temp_variable = { pick_id = 0 }
@@ -1281,7 +1280,7 @@ flower_ai_lock_in_anomalies_and_start = {
 	}
 	else_if = {
 		limit = { has_global_flag = flower_anomaly_multi_mode }
-		#精选多选模式：严格上限最多开启得票最高的3项畸变
+		#精选多选模式
 		flower_ai_pick_one_top_unpicked_anomaly = yes
 		flower_ai_pick_one_top_unpicked_anomaly = yes
 		flower_ai_pick_one_top_unpicked_anomaly = yes
@@ -1289,7 +1288,7 @@ flower_ai_lock_in_anomalies_and_start = {
 	else = {
 		flower_ai_pick_one_top_unpicked_anomaly = yes
 	}
-	#统计实际选中的畸变个数并计算混沌模式AI适应性补偿（超出3个每多开1个全局AI获得梯度补偿）
+	#统计实际选中的畸变个数并计算混沌模式
 	set_variable = { global.flower_active_anomaly_count = 0 }
 	if = { limit = { has_global_flag = flower_anomaly_1_picked } add_to_variable = { global.flower_active_anomaly_count = 1 } }
 	if = { limit = { has_global_flag = flower_anomaly_2_picked } add_to_variable = { global.flower_active_anomaly_count = 1 } }
@@ -1411,7 +1410,7 @@ flower_ai_lock_in_anomalies_and_start = {
 	}
 	else_if = {
 		limit = { has_global_flag = flower_anomaly_4_active }
-		#单开畸变4《这是什么？能吃吗？》时，开局同样发放第1轮12大流派底座选秀，后续词条全靠吞并猎杀以战养抽
+		#单开畸变4《这是什么？能吃吗？》时
 		flower_ai_trigger_roguelike_wave = yes
 	}
 	every_country = {
@@ -1424,7 +1423,7 @@ flower_ai_lock_in_anomalies_and_start = {
 	}
 }
 
-#依赖专属附庸tag作战体系的静默补觉醒（局中动态释放后补齐流派、追赶抽牌券与畸变5首次飞升）
+#依赖专属附庸tag作战体系的静默补觉醒
 flower_ai_sync_proxy_combat_tag_awakening = {
 	if = {
 		limit = {

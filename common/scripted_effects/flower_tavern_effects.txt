@@ -1,8 +1,6 @@
-#流派与徽章核心系统：开局5/12流派池、动态任务目标、小徽章与大徽章候选、流派大成、5槽战术卡管理、流派转型、击败截获战术卡与AI自动运营
+#流派与徽章核心系统
 
-#===============================================================================
-#一、开局5/12随机流派池（全图玩家与AI共享；规则选FULL_12则全开放）
-#===============================================================================
+#一、开局5/12随机流派池
 #将领特质与技能等级授予辅助效果
 flower_ai_grant_leader_wanrendi = {
 	if = {
@@ -255,11 +253,9 @@ flower_tavern_roll_open_pool = {
 	}
 }
 
-#===============================================================================
-#二、三维动态目标计算（年份时间倍率 × 国力体量比例 × 累计完成轮次）
-#===============================================================================
+#二、三维动态目标计算
 flower_tavern_calc_dynamic_goals = {
-	#维度1：按年份持续递增的时间系数（1936=1.00至1943+=3.10）
+	#维度1：按年份持续递增的时间系数
 	set_variable = { flower_quest_time_mult = 1.00 }
 	set_variable = { flower_quest_diff_pct = 100 }
 	set_variable = { flower_quest_diff_stars = 1 }
@@ -306,7 +302,7 @@ flower_tavern_calc_dynamic_goals = {
 		set_variable = { flower_quest_diff_stars = 2 }
 	}
 
-	#维度2：四项差异化考核指标（军用工厂/民用工厂/陆军师/战时攻占地区/攻占工业地区/空军扩编/军火订单/储备净增长）
+	#维度2：四项差异化考核指标
 	set_temp_variable = { t_fac_base = num_of_factories }
 	multiply_temp_variable = { t_fac_base = 0.12 }
 	add_to_temp_variable = { t_fac_base = 3 }
@@ -316,7 +312,7 @@ flower_tavern_calc_dynamic_goals = {
 	if = { limit = { check_variable = { flower_dyn_fac_delta < 3 } } set_variable = { flower_dyn_fac_delta = 3 } }
 	if = { limit = { check_variable = { flower_dyn_fac_delta > 120 } } set_variable = { flower_dyn_fac_delta = 120 } }
 
-	#军用工厂扩建增量（用于1937小徽章考核）
+	#军用工厂扩建增量
 	set_temp_variable = { t_mil_base = num_of_military_factories }
 	multiply_temp_variable = { t_mil_base = 0.15 }
 	add_to_temp_variable = { t_mil_base = 3 }
@@ -326,7 +322,7 @@ flower_tavern_calc_dynamic_goals = {
 	if = { limit = { check_variable = { flower_dyn_mil_delta < 3 } } set_variable = { flower_dyn_mil_delta = 3 } }
 	if = { limit = { check_variable = { flower_dyn_mil_delta > 45 } } set_variable = { flower_dyn_mil_delta = 45 } }
 
-	#民用工厂扩建增量（用于黑市净入账契约）
+	#民用工厂扩建增量
 	set_temp_variable = { t_civ_base = num_of_civilian_factories }
 	multiply_temp_variable = { t_civ_base = 0.14 }
 	add_to_temp_variable = { t_civ_base = 3 }
@@ -336,7 +332,7 @@ flower_tavern_calc_dynamic_goals = {
 	if = { limit = { check_variable = { flower_dyn_civ_delta < 3 } } set_variable = { flower_dyn_civ_delta = 3 } }
 	if = { limit = { check_variable = { flower_dyn_civ_delta > 45 } } set_variable = { flower_dyn_civ_delta = 45 } }
 
-	#现役陆军师扩编增量（用于1937小徽章考核）
+	#现役陆军师扩编增量
 	set_temp_variable = { t_div_base = num_divisions }
 	multiply_temp_variable = { t_div_base = 0.25 }
 	add_to_temp_variable = { t_div_base = 6 }
@@ -346,7 +342,7 @@ flower_tavern_calc_dynamic_goals = {
 	if = { limit = { check_variable = { flower_dyn_div_delta < 6 } } set_variable = { flower_dyn_div_delta = 6 } }
 	if = { limit = { check_variable = { flower_dyn_div_delta > 60 } } set_variable = { flower_dyn_div_delta = 60 } }
 
-	#控制地区净增（用于半年扩张军令状）
+	#控制地区净增
 	set_temp_variable = { t_st_base = num_controlled_states }
 	multiply_temp_variable = { t_st_base = 0.10 }
 	if = { limit = { check_variable = { t_st_base > 10 } } set_temp_variable = { t_st_base = 10 } }
@@ -357,7 +353,7 @@ flower_tavern_calc_dynamic_goals = {
 	if = { limit = { check_variable = { flower_dyn_state_delta < 3 } } set_variable = { flower_dyn_state_delta = 3 } }
 	if = { limit = { check_variable = { flower_dyn_state_delta > 35 } } set_variable = { flower_dyn_state_delta = 35 } }
 
-	#战时实占敌方地区数（用于1937小徽章考核与黑市动态悬赏）
+	#战时实占敌方地区数
 	set_temp_variable = { t_cap_base = flower_quest_time_mult }
 	multiply_temp_variable = { t_cap_base = 2 }
 	add_to_temp_variable = { t_cap_base = 2 }
@@ -366,7 +362,7 @@ flower_tavern_calc_dynamic_goals = {
 	if = { limit = { check_variable = { flower_dyn_cap_goal < 3 } } set_variable = { flower_dyn_cap_goal = 3 } }
 	if = { limit = { check_variable = { flower_dyn_cap_goal > 10 } } set_variable = { flower_dyn_cap_goal = 10 } }
 
-	#战时攻占敌方带工厂工业重镇数（用于半年扩张军令状）
+	#战时攻占敌方带工厂工业重镇数
 	set_temp_variable = { t_ind_base = flower_quest_time_mult }
 	add_to_temp_variable = { t_ind_base = 1 }
 	set_variable = { flower_dyn_ind_cap_goal = t_ind_base }
@@ -374,7 +370,7 @@ flower_tavern_calc_dynamic_goals = {
 	if = { limit = { check_variable = { flower_dyn_ind_cap_goal < 2 } } set_variable = { flower_dyn_ind_cap_goal = 2 } }
 	if = { limit = { check_variable = { flower_dyn_ind_cap_goal > 6 } } set_variable = { flower_dyn_ind_cap_goal = 6 } }
 
-	#黑市契约签约后国库储备净增长目标（50整档取整）
+	#黑市契约签约后国库储备净增长目标
 	set_temp_variable = { t_hcp_step = flower_quest_time_mult }
 	multiply_temp_variable = { t_hcp_step = 7 }
 	round_temp_variable = t_hcp_step
@@ -383,7 +379,7 @@ flower_tavern_calc_dynamic_goals = {
 	set_variable = { flower_dyn_bm_hcp_delta = t_hcp_step }
 	multiply_variable = { flower_dyn_bm_hcp_delta = 50 }
 
-	#黑市动态悬赏军火订单数量（按年份与工厂总数分级，交付时扣减库存）
+	#黑市动态悬赏军火订单数量
 	set_variable = { flower_dyn_order_tier = 1 }
 	set_variable = { flower_dyn_order_inf = 1000 }
 	set_variable = { flower_dyn_order_art = 100 }
@@ -400,7 +396,7 @@ flower_tavern_calc_dynamic_goals = {
 		set_variable = { flower_dyn_order_art = 200 }
 	}
 
-	#黑市动态悬赏现役空军扩编目标（高于当前已部署空军规模）
+	#黑市动态悬赏现役空军扩编目标
 	set_variable = { flower_dyn_air_next_goal = 200 }
 	if = { limit = { has_deployed_air_force_size = { size > 2599 } } set_variable = { flower_dyn_air_next_goal = 4000 } }
 	else_if = { limit = { has_deployed_air_force_size = { size > 1899 } } set_variable = { flower_dyn_air_next_goal = 3000 } }
@@ -410,7 +406,6 @@ flower_tavern_calc_dynamic_goals = {
 	else_if = { limit = { has_deployed_air_force_size = { size > 299 } } set_variable = { flower_dyn_air_next_goal = 700 } }
 	else_if = { limit = { has_deployed_air_force_size = { size > 149 } } set_variable = { flower_dyn_air_next_goal = 400 } }
 
-	#预估下一轮各任务赏金（随轮次递增，用于任务页签即时预览，不奖励陆军经验）
 	set_temp_variable = { t_b_rnd = flower_bounty_round }
 	if = { limit = { check_variable = { t_b_rnd > 5 } } set_temp_variable = { t_b_rnd = 5 } }
 	set_variable = { flower_bounty_reward_hcp = t_b_rnd }
@@ -435,7 +430,7 @@ flower_tavern_calc_dynamic_goals = {
 	set_variable = { flower_bm_disp_round = flower_bm_round }
 	add_to_variable = { flower_bm_disp_round = 1 }
 
-	#计算1939大徽章基准价格（按工厂规模、贵宾折扣徽章与已持有常驻战术卡减免计算）
+	#计算1939大徽章基准价格
 	set_temp_variable = { t_size = 1 }
 	if = { limit = { num_of_factories > 69 } set_temp_variable = { t_size = 3 } }
 	else_if = { limit = { num_of_factories > 29 } set_temp_variable = { t_size = 2 } }
@@ -458,7 +453,7 @@ flower_tavern_calc_dynamic_goals = {
 		round_variable = flower_lt_std_cost
 		round_variable = flower_lt_cheap_cost
 	}
-	#每持有1张常驻战术卡，1939大徽章标准价立减50储备（上限减250储备，保底150）
+	#每持有1张常驻战术卡
 	set_temp_variable = { t_card_disc = flower_owned_cards_array^num }
 	if = { limit = { check_variable = { t_card_disc > 5 } } set_temp_variable = { t_card_disc = 5 } }
 	if = { limit = { check_variable = { t_card_disc < 0 } } set_temp_variable = { t_card_disc = 0 } }
@@ -472,11 +467,9 @@ flower_tavern_calc_dynamic_goals = {
 	if = { limit = { check_variable = { flower_lt_cheap_cost < 100 } } set_variable = { flower_lt_cheap_cost = 100 } }
 }
 
-#===============================================================================
-#三、中期流派转型（保留当前流派阶段、已建工厂、科技、经验与库存）
-#===============================================================================
+#三、中期流派转型
 flower_tavern_clear_current_archetype = {
-	#记录当前流派阶段（1/2/3），转型后恢复对应阶段
+	#记录当前流派阶段，转型后恢复对应阶段
 	set_variable = { flower_pivot_saved_stage = 1 }
 	if = {
 		limit = {
@@ -656,7 +649,7 @@ flower_tavern_clear_current_archetype = {
 	set_variable = { flower_active_arch_id = 0 }
 }
 
-#中期转型后按原阶段恢复流派等级并开启对应分支选择
+#中期转型后按原阶段恢复流派等级并开启
 flower_tavern_apply_saved_stage_after_pivot = {
 	set_country_flag = flower_pivot_batch_upgrading
 	if = {
@@ -772,9 +765,7 @@ flower_tavern_apply_saved_stage_after_pivot = {
 	flower_tavern_check_golden_synthesis = yes
 }
 
-#===============================================================================
-#四、流派大成检测（集齐同流派核心、小徽章与大徽章后自动晋升流派大成）
-#===============================================================================
+#四、流派大成检测
 flower_tavern_check_golden_synthesis = {
 	set_temp_variable = { t_gold_new = 0 }
 	if = { limit = { has_country_flag = flower_roguelike_slayer_ai has_idea = flower_st_arch_1 has_idea = flower_lt_arch_1 NOT = { has_idea = flower_gold_arch_1 } } add_ideas = flower_gold_arch_1 set_temp_variable = { t_gold_new = 1 } }
@@ -804,10 +795,7 @@ flower_tavern_check_golden_synthesis = {
 	}
 }
 
-#===============================================================================
-#五、1937小徽章与1939大徽章4张候选生成
-#===============================================================================
-#辅助：从当前局开放池挑1个与 temp_exclude_arch 不同的流派号(1..12)存入 flower_tavern_tmp_arch
+#五、1937小徽章与1939大徽章4
 flower_tavern_pick_open_arch_excluding = {
 	set_variable = { flower_tavern_tmp_arch = 0 }
 	random_list = {
@@ -836,7 +824,7 @@ flower_tavern_pick_open_arch_excluding = {
 	}
 }
 
-#生成1937小徽章4张候选：候选1=本流派/候选2=池内另一流派/候选3=经济、混编、特殊/候选4=低价、诅咒
+#生成1937小徽章4张候选
 flower_tavern_roll_small_trinkets = {
 	flower_tavern_calc_dynamic_goals = yes
 	if = {
@@ -869,7 +857,7 @@ flower_tavern_roll_small_trinkets = {
 	}
 }
 
-#生成1939大徽章4张候选：候选1=优先匹配已持同源小徽章/候选2=池内另一流派/候选3=经济、混编、特殊/候选4=低价、诅咒
+#生成1939大徽章4张候选
 flower_tavern_roll_large_trinkets = {
 	flower_tavern_calc_dynamic_goals = yes
 	set_variable = { flower_lt_slot_1 = 0 }
@@ -915,7 +903,7 @@ flower_tavern_roll_large_trinkets = {
 	}
 }
 
-#支付大徽章标准费用或半价费用（储备不足改付高额政治点数）
+#支付大徽章标准费用或半价费用
 flower_tavern_pay_lt_std = {
 	flower_tavern_calc_dynamic_goals = yes
 	if = {
@@ -940,11 +928,9 @@ flower_tavern_pay_lt_cheap = {
 	}
 }
 
-#===============================================================================
-#六、徽章动态修正月度重算（全军混编参谋部、国防公债、特战战术挂板）
-#===============================================================================
+#六、徽章动态修正月度重算
 flower_tavern_recalc_trinket_dynamics = {
-	#1.全军混编参谋部：检测现役步兵/炮兵/装甲/空军/特种活跃兵种维度，分1-3档5%整档（每档+5%攻防突破、+10%协同性）
+	#1.全军混编参谋部
 	if = {
 		limit = { has_idea = flower_lt_hyb_lightfang }
 		if = {
@@ -979,7 +965,7 @@ flower_tavern_recalc_trinket_dynamics = {
 		set_variable = { flower_lightfang_crd_var = t_lf }
 		multiply_variable = { flower_lightfang_crd_var = 0.10 }
 	}
-	#2.国防公债认购书：每400储备提供+5%工厂产出与建设速度，上限4层
+	#2.国防公债认购书
 	if = {
 		limit = { has_idea = flower_lt_econ_bonds }
 		if = {
@@ -996,7 +982,7 @@ flower_tavern_recalc_trinket_dynamics = {
 		set_variable = { flower_bonds_bld_var = t_bn }
 		multiply_variable = { flower_bonds_bld_var = 0.05 }
 	}
-	#3.特战战术挂板：每持有1张常驻战术卡计1层，每张金色战术卡额外计1层（进攻与防御上限4层+20%，特种部队容量上限5层+75%）
+	#3.特战战术挂板
 	if = {
 		limit = { has_idea = flower_lt_port_magnetic }
 		if = {
@@ -1017,7 +1003,7 @@ flower_tavern_recalc_trinket_dynamics = {
 		set_variable = { flower_mag_cap_var = t_mg_cap }
 		multiply_variable = { flower_mag_cap_var = 0.15 }
 	}
-	#4.徽章与常驻战术卡配合加成（同时持有徽章与战术卡时按1-3级提供+5%/+10%/+15%陆军组织度恢复与工厂产出）
+	#4.徽章与常驻战术卡配合加成
 	set_temp_variable = { t_badge_cnt = 0 }
 	if = { limit = { has_country_flag = flower_st_claimed } add_to_temp_variable = { t_badge_cnt = 1 } }
 	if = { limit = { has_country_flag = flower_lt_claimed } add_to_temp_variable = { t_badge_cnt = 1 } }
@@ -1089,9 +1075,7 @@ flower_tavern_recalc_trinket_dynamics = {
 	}
 }
 
-#===============================================================================
-#七、5槽战术卡与三连合成系统：升级状态同步、分级出售、同名升级、三连合成奖励与击败截获战术卡
-#===============================================================================
+#七、5槽战术卡与三连合成系统
 flower_tavern_sync_draft_slot_tiers = {
 	set_variable = { flower_draft_slot_1_owned = 0 }
 	if = { limit = { check_variable = { flower_draft_slot_1 = 1 } } set_variable = { flower_draft_slot_1_owned = flower_card_copies_1 } }
@@ -1310,7 +1294,7 @@ flower_tavern_on_card_pair = {
 	}
 }
 
-#刷出可三连金色候选卡面（持有2张同名卡）时播放鲍勃可三连提示语音（仅当面板对玩家可见且本轮未播过时触发）
+#刷出可三连金色候选卡面时播放鲍勃可三
 flower_tavern_try_play_can_triple_vo = {
 	if = {
 		limit = {
@@ -1362,7 +1346,7 @@ flower_tavern_on_card_triple_gold = {
 	}
 }
 
-#判断 temp_card_id 是否为占据5槽位之一的常驻战术卡（输出 temp_is_slot_card = 1/0）
+#判断temp_card_id是否为占
 flower_tavern_check_is_slot_card = {
 	set_temp_variable = { temp_is_slot_card = 1 }
 	if = {
@@ -1384,7 +1368,7 @@ flower_tavern_check_is_slot_card = {
 	}
 }
 
-#按ID出售单张常驻战术卡（清除对应民族精神与计数，按1张/2张/金色卡分级返还储备，持有旧货当铺账本额外提高返还）
+#按ID出售单张常驻战术卡
 flower_tavern_sell_card_by_id = {
 	if = {
 		limit = {
@@ -1464,7 +1448,7 @@ flower_tavern_sell_card_by_id = {
 	}
 }
 
-#AI满5槽自动腾出1个低优先槽位（优先卖1张未成对的和平经济卡，绝不盲目拆金色卡）
+#AI满5槽自动腾出1个低优先槽位
 flower_tavern_ai_make_room_for_card = {
 	if = {
 		limit = { check_variable = { flower_owned_cards_array^num > 4 } }
@@ -1507,7 +1491,7 @@ flower_tavern_ai_make_room_for_card = {
 	}
 }
 
-#按ID应用单张战术卡（支持1张基础、2张成对、3张合成金色战术卡，同名卡自动合并升级）
+#按ID应用单张战术卡
 flower_tavern_grant_card_by_id = {
 	set_temp_variable = { temp_card_id = temp_grant_card_id }
 	flower_tavern_check_is_slot_card = yes
@@ -2956,7 +2940,7 @@ flower_tavern_grant_card_by_id = {
 	flower_tavern_recalc_trinket_dynamics = yes
 }
 
-#直接授予2级对子起步的战术卡（先静默授1级再升2级对子，仅由第2步播放鲍勃对子干声）
+#直接授予2级对子起步的战术卡
 flower_tavern_grant_card_as_pair = {
 	set_temp_variable = { flower_force_skip_first_grant_sfx = 1 }
 	flower_tavern_grant_card_by_id = yes
@@ -2964,7 +2948,7 @@ flower_tavern_grant_card_as_pair = {
 	flower_tavern_grant_card_by_id = yes
 }
 
-#依次弹出队列中下一张待替换的战术卡（保留1级普通与2级对子起步标记）
+#依次弹出队列中下一张待替换的战术卡
 flower_tavern_pop_next_pending_card = {
 	if = {
 		limit = {
@@ -2996,7 +2980,7 @@ flower_tavern_pop_next_pending_card = {
 	}
 }
 
-#战术卡获取与5槽上限结算流程（已有同名卡直接合并升级，满5槽时进入替换选择）
+#战术卡获取与5槽上限结算流程
 flower_tavern_acquire_card_with_cap = {
 	set_temp_variable = { temp_card_id = temp_grant_card_id }
 	flower_tavern_check_is_slot_card = yes
@@ -3044,7 +3028,7 @@ flower_tavern_acquire_card_with_cap = {
 	}
 }
 
-#三连奖励发现（直接2级对子起步）获取与5槽上限结算流程
+#三连奖励发现获取与5槽上限结算流程
 flower_tavern_acquire_pair_card_with_cap = {
 	set_temp_variable = { temp_card_id = temp_grant_card_id }
 	flower_tavern_check_is_slot_card = yes
@@ -3090,7 +3074,7 @@ flower_tavern_acquire_pair_card_with_cap = {
 		flower_tavern_grant_card_as_pair = yes
 	}
 }
-#击败主要敌国截获战术卡与战利品陈列馆拓印小徽章
+#击败主要敌国截获战术卡与战利品陈列馆
 flower_tavern_trigger_steal_from_defeated = {
 	if = {
 		limit = {
@@ -3141,7 +3125,7 @@ flower_tavern_trigger_steal_from_defeated = {
 					}
 				}
 			}
-			#大徽章【战利品陈列馆】：额外获取战败主要敌国持有的非诅咒小徽章，无可获取项时改为发放300储备与35陆军经验
+			#大徽章【战利品陈列馆】
 			if = {
 				limit = { PREV = { has_idea = flower_lt_port_museum } }
 				set_temp_variable = { t_copied_st = 0 }
@@ -3205,9 +3189,7 @@ flower_tavern_trigger_steal_from_defeated = {
 	}
 }
 
-#===============================================================================
-#八、月度节点调度与AI流派徽章自动运营（1937小徽章、1939大徽章、1939+流派转型、1941超大徽章）
-#===============================================================================
+#八、月度节点调度与AI流派徽章自动运营
 flower_tavern_monthly_tick = {
 	if = {
 		limit = {
@@ -3276,7 +3258,7 @@ flower_tavern_monthly_tick = {
 		if = { limit = { has_country_flag = flower_card_owned_59 check_variable = { flower_card_copies_59 < 1 } } set_variable = { flower_card_copies_59 = 1 } }
 		if = { limit = { has_country_flag = flower_card_owned_60 check_variable = { flower_card_copies_60 < 1 } } set_variable = { flower_card_copies_60 = 1 } }
 
-		#1.1937年6月：开启1937小徽章战备考核（军用工厂扩建/现役陆军师扩编/战时攻占敌方地区）
+		#1.1937年6月：开启1937小徽
 		if = {
 			limit = {
 				date > 1937.5.31
@@ -3301,7 +3283,7 @@ flower_tavern_monthly_tick = {
 			}
 		}
 
-		#2.检测1937小徽章考核达标状态：玩家通过总览面板4张候选领取，AI通过后台事件领取
+		#2.检测1937小徽章考核达标状态
 		if = {
 			limit = {
 				has_country_flag = flower_st_task_assigned
@@ -3321,7 +3303,7 @@ flower_tavern_monthly_tick = {
 				country_event = { id = FLWTV.2 }
 			}
 		}
-		#2.5：玩家有悬赏、军令状或黑市契约达标可领取时显示悬浮栏提示
+		#2.5
 		if = {
 			limit = {
 				is_ai = no
@@ -3330,7 +3312,7 @@ flower_tavern_monthly_tick = {
 			set_country_flag = flower_badge_hub_alert
 		}
 
-		#4.1939年6月：生成1939大徽章4张候选（玩家通过总览面板选购，AI通过后台事件选购）
+		#4.1939年6月：生成1939大徽
 		if = {
 			limit = {
 				date > 1939.5.31
@@ -3364,7 +3346,7 @@ flower_tavern_monthly_tick = {
 			country_event = { id = FLWTV.3 }
 		}
 
-		#4.5：1941年1月开放玩家1941超大徽章选配并显示悬浮栏提示
+		#4.5
 		if = {
 			limit = {
 				is_ai = no
@@ -3378,7 +3360,7 @@ flower_tavern_monthly_tick = {
 			flower_badge_hub_sync_state = yes
 		}
 
-		#5.1939年起AI经济流派中期主动转型（工厂>60且处于交战，按国情切换至开放池作战流派）
+		#5.1939年起AI经济流派中期主动转型
 		if = {
 			limit = {
 				is_ai = yes
@@ -3480,7 +3462,7 @@ flower_tavern_monthly_tick = {
 			flower_tavern_apply_saved_stage_after_pivot = yes
 		}
 
-		#6.1941年1月起AI满足储备与政治点数条件时选配1941超大徽章
+		#6.1941年1月起AI满足储备与政
 		if = {
 			limit = {
 				is_ai = yes
@@ -3496,7 +3478,7 @@ flower_tavern_monthly_tick = {
 			country_event = { id = FLWTV.4 }
 		}
 
-		#7.AI消耗免费抽牌券抽取战术卡（每180天发放1次，与玩家同步）
+		#7.AI消耗免费抽牌券抽取战术卡
 		if = {
 			limit = {
 				is_ai = yes

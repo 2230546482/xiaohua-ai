@@ -1,0 +1,7038 @@
+#!gfx:interface\generic_goals.gfx
+#!gfx:interface\adorable_heart_goals.gfx
+#!gfx:interface\ICON_SOV.gfx
+#!gfx:interface\ICON_UKR.gfx
+#!gfx:interface\ICON_GEU.gfx
+#!gfx:interface\ICON_GER.gfx
+#!gfx:interface\ICON_FRA.gfx
+#!gfx:interface\ICON_DVL.gfx
+focus_tree = {
+	id = DVL_nationalist_focus
+	country = {
+		base = 0
+		modifier = {
+			add = 10
+			tag = DVL
+		}
+	}
+	default = no
+	continuous_focus_position = {
+		x = 700
+		y = 1800
+	}
+	shortcut = {
+		name = BAY_economy_shortcut
+		target = DVL_Characteristic_economic_system
+		scroll_wheel_factor = 1
+		trigger = {
+		}
+	}
+	shortcut = {
+		name = BAY_diplomacy_shortcut
+		target = DVL_Ministry_of_Foreign_Affairs
+		scroll_wheel_factor = 1
+		trigger = {
+		}
+	}
+	shortcut = {
+		name = BAY_politics_shortcut
+		target = DVL_Under_the_throne
+		scroll_wheel_factor = 1
+		trigger = {
+		}
+	}
+	shortcut = {
+		name = BAY_army_shortcut
+		target = DVL_Defense
+		scroll_wheel_factor = 1
+		trigger = {
+		}
+	}
+	shared_focus = DVL_Defense
+###  外交  ###
+	#魔导国国家外交部
+	focus = {
+		id = DVL_Ministry_of_Foreign_Affairs
+		icon = GFX_goal_generic_foreign_diplomacy
+		x = 10
+		y = 0
+		cost = 3
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_change_tt
+			}
+			unlock_decision_category_tooltip = DVL_Unit_Germany
+		}
+	}
+	#巴伐利亚事务
+	focus = {
+		id = DVL_Bavarian_affairs
+		icon = GFX_DVL_Bavarian_affairs
+		prerequisite = {
+			focus = DVL_Ministry_of_Foreign_Affairs
+		}
+		relative_position_id = DVL_Ministry_of_Foreign_Affairs
+		x = -4
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 50
+		}
+		available = {
+		}
+		bypass = { BAY = { exists = no } }
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			if = {
+				limit = { country_exists = BAY }
+				add_collaboration = {
+					target = BAY
+					value = 0.2
+				}
+			}
+		}
+	}
+	#安排作战计划
+	focus = {
+		id = DVL_Bavarian_Arrange_battle_plan
+		icon = GFX_DVL_Bavarian_Arrange_battle_plan
+		prerequisite = {
+			focus = DVL_Bavarian_affairs
+		}
+		relative_position_id = DVL_Bavarian_affairs
+		mutually_exclusive = {
+			focus = DVL_Bavarian_Dispatch_of_intelligence_officers
+		}
+		x = -1
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 50
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		bypass = { BAY = { exists = no } }
+		completion_reward = {
+			BAY = {
+				add_to_variable = {
+					var = DVL_War_Progress_Var
+					value = 10
+					tooltip = DVL_War_Progress_Var_add10_tt
+				}
+				clamp_variable = {
+					var = DVL_War_Progress_Var
+					min = 0
+					max = 100
+				}
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = -0.05
+			}
+		}
+	}
+	#战前准备
+	focus = {
+		id = DVL_Bavarian_Pre_war_preparations
+		icon = GFX_DVL_Bavarian_Pre_war_preparations
+		prerequisite = {
+			focus = DVL_Bavarian_Arrange_battle_plan
+		}
+		relative_position_id = DVL_Bavarian_Arrange_battle_plan
+		x = 0
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 50
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		bypass = { BAY = { exists = no } }
+		completion_reward = {
+			BAY = {
+				add_to_variable = {
+					var = DVL_War_Progress_Var
+					value = 15
+					tooltip = DVL_War_Progress_Var_add15_tt
+				}
+				clamp_variable = {
+					var = DVL_War_Progress_Var
+					min = 0
+					max = 100
+				}
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = -0.05
+			}
+		}
+	}
+	#派遣情报人员
+	focus = {
+		id = DVL_Bavarian_Dispatch_of_intelligence_officers
+		icon = GFX_DVL_Bavarian_Dispatch_of_intelligence_officers
+		prerequisite = {
+			focus = DVL_Bavarian_affairs
+		}
+		relative_position_id = DVL_Bavarian_affairs
+		mutually_exclusive = {
+			focus = DVL_Bavarian_Arrange_battle_plan
+		}
+		x = 1
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 0
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		bypass = { BAY = { exists = no } }
+		completion_reward = {
+			BAY = {
+				add_to_variable = {
+					var = DVL_Infiltrate_Progress_Var
+					value = 10
+					tooltip = DVL_Infiltrate_Progress_Var_add10_tt
+				}
+				clamp_variable = {
+					var = DVL_Infiltrate_Progress_Var
+					min = 0
+					max = 100
+				}
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = 0.05
+			}
+		}
+	}
+	#渗透宣传
+	focus = {
+		id = DVL_Bavarian_Infiltrate_propaganda
+		icon = GFX_DVL_Bavarian_Infiltrate_propaganda
+		prerequisite = {
+			focus = DVL_Bavarian_Dispatch_of_intelligence_officers
+		}
+		relative_position_id = DVL_Bavarian_Dispatch_of_intelligence_officers
+		x = 0
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 50
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		bypass = { BAY = { exists = no } }
+		completion_reward = {
+			BAY = {
+				add_to_variable = {
+					var = DVL_Infiltrate_Progress_Var
+					value = 15
+					tooltip = DVL_Infiltrate_Progress_Var_add15_tt
+				}
+				clamp_variable = {
+					var = DVL_Infiltrate_Progress_Var
+					min = 0
+					max = 100
+				}
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = 0.05
+			}
+		}
+	}
+	#石勒苏益格-荷尔斯泰因事务
+	focus = {
+		id = DVL_Schleswig_Holstein_affairs
+		icon = GFX_DVL_Schleswig_Holstein_affairs
+		prerequisite = {
+			focus = DVL_Ministry_of_Foreign_Affairs
+		}
+		relative_position_id = DVL_Ministry_of_Foreign_Affairs
+		x = 0
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			if = {
+				limit = { country_exists = SHL }
+				add_collaboration = {
+					target = SHL
+					value = 0.2
+				}
+			}
+		}
+	}
+	#安排作战计划
+	focus = {
+		id = DVL_Schleswig_Holstein_Arrange_battle_plan
+		icon = GFX_DVL_Schleswig_Holstein_Arrange_battle_plan
+		prerequisite = {
+			focus = DVL_Schleswig_Holstein_affairs
+		}
+		relative_position_id = DVL_Schleswig_Holstein_affairs
+		mutually_exclusive = {
+			focus = DVL_Schleswig_Holstein_Dispatch_of_intelligence_officers
+		}
+		x = -1
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			effect_tooltip = {
+				SHL = {
+					add_to_variable = {
+						var = DVL_War_Progress_Var
+						value = 10
+						tooltip = DVL_War_Progress_Var_add10_tt
+					}
+					clamp_variable = {
+						var = DVL_War_Progress_Var
+						min = 0
+						max = 100
+					}
+				}
+				add_power_balance_value = {
+					id = Anzi_human_nature_bop
+					value = -0.05
+				}
+			}
+		}
+	}
+	#战前准备
+	focus = {
+		id = DVL_Schleswig_Holstein_Pre_war_preparations
+		icon = GFX_DVL_Schleswig_Holstein_Pre_war_preparations
+		prerequisite = {
+			focus = DVL_Schleswig_Holstein_Arrange_battle_plan
+		}
+		relative_position_id = DVL_Schleswig_Holstein_Arrange_battle_plan
+		x = 0
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			effect_tooltip = {
+				SHL = {
+					add_to_variable = {
+						var = DVL_War_Progress_Var
+						value = 15
+						tooltip = DVL_War_Progress_Var_add15_tt
+					}
+					clamp_variable = {
+						var = DVL_War_Progress_Var
+						min = 0
+						max = 100
+					}
+				}
+				add_power_balance_value = {
+					id = Anzi_human_nature_bop
+					value = -0.05
+				}
+			}
+		}
+	}
+	#派遣情报人员
+	focus = {
+		id = DVL_Schleswig_Holstein_Dispatch_of_intelligence_officers
+		icon = GFX_DVL_Schleswig_Holstein_Dispatch_of_intelligence_officers
+		prerequisite = {
+			focus = DVL_Schleswig_Holstein_affairs
+		}
+		relative_position_id = DVL_Schleswig_Holstein_affairs
+		mutually_exclusive = {
+			focus = DVL_Schleswig_Holstein_Arrange_battle_plan
+		}
+		x = 1
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			effect_tooltip = {
+				SHL = {
+					add_to_variable = {
+						var = DVL_Infiltrate_Progress_Var
+						value = 10
+						tooltip = DVL_Infiltrate_Progress_Var_add10_tt
+					}
+					clamp_variable = {
+						var = DVL_Infiltrate_Progress_Var
+						min = 0
+						max = 100
+					}
+				}
+				add_power_balance_value = {
+					id = Anzi_human_nature_bop
+					value = 0.05
+				}
+			}
+		}
+	}
+	#渗透宣传
+	focus = {
+		id = DVL_Schleswig_Holstein_Infiltrate_propaganda
+		icon = GFX_DVL_Schleswig_Holstein_Infiltrate_propaganda
+		prerequisite = {
+			focus = DVL_Schleswig_Holstein_Dispatch_of_intelligence_officers
+		}
+		relative_position_id = DVL_Schleswig_Holstein_Dispatch_of_intelligence_officers
+		x = 0
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			effect_tooltip = {
+				SHL = {
+					add_to_variable = {
+						var = DVL_Infiltrate_Progress_Var
+						value = 15
+						tooltip = DVL_Infiltrate_Progress_Var_add15_tt
+					}
+					clamp_variable = {
+						var = DVL_Infiltrate_Progress_Var
+						min = 0
+						max = 100
+					}
+				}
+				add_power_balance_value = {
+					id = Anzi_human_nature_bop
+					value = 0.05
+				}
+			}
+		}
+	}
+	#莱茵兰事务
+	focus = {
+		id = DVL_Rhineland_affairs
+		icon = GFX_DVL_Rhineland_affairs
+		prerequisite = {
+			focus = DVL_Ministry_of_Foreign_Affairs
+		}
+		relative_position_id = DVL_Ministry_of_Foreign_Affairs
+		x = 4
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 50
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		bypass = { RHI = { exists = no } }
+		completion_reward = {
+			if = {
+				limit = { country_exists = RHI }
+				add_collaboration = {
+					target = RHI
+					value = 0.2
+				}
+			}
+		}
+	}
+	#安排作战计划
+	focus = {
+		id = DVL_Rhineland_Arrange_battle_plan
+		icon = GFX_DVL_Rhineland_Arrange_battle_plan
+		prerequisite = {
+			focus = DVL_Rhineland_affairs
+		}
+		relative_position_id = DVL_Rhineland_affairs
+		mutually_exclusive = {
+			focus = DVL_Rhineland_Dispatch_of_intelligence_officers
+		}
+		x = -1
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 50
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		bypass = { RHI = { exists = no } }
+		completion_reward = {
+			RHI = {
+				add_to_variable = {
+					var = DVL_War_Progress_Var
+					value = 10
+					tooltip = DVL_War_Progress_Var_add10_tt
+				}
+				clamp_variable = {
+					var = DVL_War_Progress_Var
+					min = 0
+					max = 100
+				}
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = -0.05
+			}
+		}
+	}
+	#战前准备
+	focus = {
+		id = DVL_Rhineland_Pre_war_preparations
+		icon = GFX_DVL_Rhineland_Pre_war_preparations
+		prerequisite = {
+			focus = DVL_Rhineland_Arrange_battle_plan
+		}
+		relative_position_id = DVL_Rhineland_Arrange_battle_plan
+		x = 0
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 50
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		bypass = { RHI = { exists = no } }
+		completion_reward = {
+			RHI = {
+				add_to_variable = {
+					var = DVL_War_Progress_Var
+					value = 15
+					tooltip = DVL_War_Progress_Var_add15_tt
+				}
+				clamp_variable = {
+					var = DVL_War_Progress_Var
+					min = 0
+					max = 100
+				}
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = -0.05
+			}
+		}
+	}
+	#派遣情报人员
+	focus = {
+		id = DVL_Rhineland_Dispatch_of_intelligence_officers
+		icon = GFX_DVL_Rhineland_Dispatch_of_intelligence_officers
+		prerequisite = {
+			focus = DVL_Rhineland_affairs
+		}
+		relative_position_id = DVL_Rhineland_affairs
+		mutually_exclusive = {
+			focus = DVL_Rhineland_Arrange_battle_plan
+		}
+		x = 1
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 0
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		bypass = { RHI = { exists = no } }
+		completion_reward = {
+			RHI = {
+				add_to_variable = {
+					var = DVL_Infiltrate_Progress_Var
+					value = 10
+					tooltip = DVL_Infiltrate_Progress_Var_add10_tt
+				}
+				clamp_variable = {
+					var = DVL_Infiltrate_Progress_Var
+					min = 0
+					max = 100
+				}
+				add_power_balance_value = {
+					id = Anzi_human_nature_bop
+					value = 0.05
+				}
+			}
+		}
+	}
+	#渗透宣传
+	focus = {
+		id = DVL_Rhineland_Infiltrate_propaganda
+		icon = GFX_DVL_Rhineland_Infiltrate_propaganda
+		prerequisite = {
+			focus = DVL_Rhineland_Dispatch_of_intelligence_officers
+		}
+		relative_position_id = DVL_Rhineland_Dispatch_of_intelligence_officers
+		x = 0
+		y = 1
+		cost = 3
+		ai_will_do = {
+			base = 50
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		bypass = { RHI = { exists = no } }
+		completion_reward = {
+			RHI = {
+				add_to_variable = {
+					var = DVL_Infiltrate_Progress_Var
+					value = 15
+					tooltip = DVL_Infiltrate_Progress_Var_add15_tt
+				}
+				clamp_variable = {
+					var = DVL_Infiltrate_Progress_Var
+					min = 0
+					max = 100
+				}
+				add_power_balance_value = {
+					id = Anzi_human_nature_bop
+					value = 0.05
+				}
+			}
+		}
+	}
+	#巴哈斯事务
+	focus = {
+		id = DVL_CZE_affairs
+		icon = GFX_DVL_CZE_affairs
+		prerequisite = {
+			focus = DVL_Bavarian_Pre_war_preparations
+			focus = DVL_Bavarian_Infiltrate_propaganda
+		}
+		prerequisite = {
+			focus = DVL_Schleswig_Holstein_Pre_war_preparations
+			focus = DVL_Schleswig_Holstein_Infiltrate_propaganda
+		}
+		prerequisite = {
+			focus = DVL_Rhineland_Pre_war_preparations
+			focus = DVL_Rhineland_Infiltrate_propaganda
+		}
+		relative_position_id = DVL_Schleswig_Holstein_Pre_war_preparations
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 50
+		}
+		available = {
+			CZE = { is_subject_of = ROOT }
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			activate_targeted_decision = {
+				target = CZE
+				decision = DVL_integration_FROM
+			}
+		}
+	}
+	#整合巴哈斯制造商
+	focus = {
+		id = DVL_integrate_czech_manufacturers
+		icon = GFX_focus_PER_czech_tanks
+		prerequisite = { focus = DVL_CZE_affairs }
+		x = 0
+		y = 1
+		relative_position_id = DVL_CZE_affairs
+		cost = 5
+		ai_will_do = {
+			base = 50
+		}
+		available = {
+			9 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		completion_reward = {
+			unlock_military_industrial_organization_tooltip = mio:CZE_skoda_works_german_organization
+			mio:CZE_skoda_works_german_organization = {
+				add_mio_size = 2
+				add_mio_funds_gain_factor = 0.25
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			unlock_military_industrial_organization_tooltip = mio:CZE_ceska_zbrojovka_uhersky_brod_organization
+			mio:CZE_ceska_zbrojovka_uhersky_brod_organization = {
+				add_mio_size = 2
+				add_mio_funds_gain_factor = 0.25
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			unlock_military_industrial_organization_tooltip = mio:CZE_bohmische_mahrische_maschinenfabrik_ag_german_organization
+			mio:CZE_bohmische_mahrische_maschinenfabrik_ag_german_organization = {
+				add_mio_size = 2
+				add_mio_funds_gain_factor = 0.25
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			unlock_military_industrial_organization_tooltip = mio:CZE_avia_german_organization
+			mio:CZE_avia_german_organization = {
+				add_mio_size = 2
+				add_mio_funds_gain_factor = 0.25
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_timed_idea = { idea = CZE_integrate_czech_manufacturers_GER_idea_aat days = 180 }
+		}
+	}
+	#世界征服计划
+	focus = {
+		id = DVL_Plan_for_World_Conquest
+		icon = GFX_generic_army_professionalism
+		prerequisite = {
+			focus = DVL_CZE_affairs
+		}
+		relative_position_id = DVL_CZE_affairs
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 1000
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_ideas = DVL_Plan_for_World_Conquest_idea
+			every_state = {
+				limit = {
+					or = {
+						has_state_flag = G_GER
+						state = 759
+						state = 160
+						region = 38
+						region = 155
+					}
+					ROOT = {
+						not = {
+							any_allied_country = {
+								owns_state = PREV.PREV
+								PREV.PREV = { is_core_of = PREV }
+							}
+						}
+					}
+				}
+				add_claim_by_ROOT_if_has_no_core = yes
+				enable_state_integration_50_compliance = yes
+			}
+		}
+	}
+	#战争策划部
+	focus = {
+		id = DVL_War_Planning_Department
+		icon = GFX_goal_generic_army_mobilization
+		prerequisite = {
+			focus = DVL_CZE_affairs
+		}
+		relative_position_id = DVL_CZE_affairs
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 1000
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_ideas = DVL_War_Planning_Department_idea
+		}
+	}
+	#刺向西方
+	focus = {
+		id = DVL_Thorn_to_the_West
+		icon = GFX_DVL_Thorn_to_the_West
+		prerequisite = {
+			focus = DVL_War_Planning_Department
+		}
+		prerequisite = {
+			focus = DVL_Plan_for_World_Conquest
+		}
+		relative_position_id = DVL_War_Planning_Department
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 3
+				date > 1940.1.1
+			}
+			modifier = {
+				factor = 3
+				date > 1940.3.1
+			}
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
+			}
+		}
+		available = {
+			OR = { date > 1939.9.1 AND = { is_ai = yes has_country_flag = flower_super_gutou_enabled } }
+			is_subject = no
+			NOT = { is_in_faction_with = FRA }
+			NOT = { is_in_faction_with = KMK }
+			NOT = { is_in_faction_with = KNM }
+		}
+		bypass = {
+			OR = { date > 1939.9.1 AND = { is_ai = yes has_country_flag = flower_super_gutou_enabled } }
+			FRA = {
+				OR = {
+					is_in_faction_with = ROOT
+					is_subject_of = ROOT
+					has_war_with = ROOT
+					exists = no
+				}
+			}
+			KMK = {
+				OR = {
+					is_in_faction_with = ROOT
+					is_subject_of = ROOT
+					has_war_with = ROOT
+					exists = no
+				}
+			}
+			KNM = {
+				OR = {
+					is_in_faction_with = ROOT
+					is_subject_of = ROOT
+					has_war_with = ROOT
+					exists = no
+				}
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			if = {
+				limit = { not = { has_global_flag = second_weltkrieg_has_started } }
+				custom_effect_tooltip = this_will_lead_to_second_weltkrieg
+			}
+			declare_war_on = { target = FRA type = annex_everything }
+			declare_war_on = { target = KMK type = annex_everything }
+			declare_war_on = { target = KNM type = annex_everything }
+			if = {
+				limit = {
+					FRA = {
+						exists = yes
+						not = { is_in_faction_with = ENG }
+						has_idea = ENG_protect_FRA
+					}
+				}
+				custom_effect_tooltip = ENG_may_add_to_war
+				hidden_effect = {
+					ENG = {
+						country_event = {
+							id = FRA_Gensokyo.071
+							days = 1
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					KMK = {
+						exists = yes
+						not = { is_in_faction_with = ENG }
+						has_idea = ENG_protect_FRA
+					}
+				}
+				custom_effect_tooltip = ENG_may_add_to_war
+				hidden_effect = {
+					ENG = {
+						country_event = {
+							id = FRA_Gensokyo.071
+							days = 1
+						}
+					}
+				}
+			}
+		}
+		will_lead_to_war_with = KNM
+		will_lead_to_war_with = KMK
+		will_lead_to_war_with = FRA
+	}
+	#最终许愿
+	focus = {
+		id = DVL_Finally_make_a_wish
+		icon = GFX_goal_attack_ENG
+		prerequisite = {
+			focus = DVL_Thorn_to_the_West
+		}
+		relative_position_id = DVL_Thorn_to_the_West
+		x = 1
+		y = 2
+		cost = 5
+		ai_will_do = {
+			base = 0
+			modifier = {
+				NOT = {
+					any_home_area_neighbor_country = {
+						has_war_with = ROOT
+						not = { tag = DEN }
+						not = { tag = ITA }
+						not = { tag = ALS }
+					}
+				}
+				add = 30
+			}
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
+			}
+		}
+		available = {
+			is_subject = no
+			NOT = { is_in_faction_with = ENG }
+		}
+		bypass = {
+			ENG = {
+				OR = {
+					is_in_faction_with = ROOT
+					is_subject_of = ROOT
+					has_war_with = ROOT
+					exists = no
+				}
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			declare_war_on = { target = ENG type = annex_everything }
+			if = {
+				limit = { not = { has_global_flag = second_weltkrieg_has_started } }
+				custom_effect_tooltip = this_will_lead_to_second_weltkrieg
+			}
+		}
+		will_lead_to_war_with = ENG
+	}
+	#蛇杖之刺
+	focus = {
+		id = DVL_stinger_of_serpent_staff
+		icon = GFX_DVL_stinger_of_serpent_staff
+		prerequisite = {
+			focus = DVL_Finally_make_a_wish
+		}
+		relative_position_id = DVL_Finally_make_a_wish
+		mutually_exclusive = {
+			focus = DVL_The_tide_of_wreckage
+		}
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_war_with = ENG
+			has_army_manpower = { size > 999999 }
+			custom_trigger_tooltip = {
+				tooltip = GER_sea_lion_eq_trigger_tt
+				check_variable = { num_equipment_in_armies_k@infantry_equipment > 90 }
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			custom_effect_tooltip = {
+				localization_key = unlock_air_raids
+				RAID = DVL_big_ben_bombing
+			}
+			unlock_decision_tooltip = DVL_slaughter_London
+			set_country_flag = DVL_slaughter_London_flag
+			set_country_flag = GER_goring_launches_the_blitz_flag
+			add_timed_idea = {
+				idea = DVL_stinger_of_serpent_staff_idea
+				days = 180
+			}
+		}
+	}
+	#骸人之潮
+	focus = {
+		id = DVL_The_tide_of_wreckage
+		icon = GFX_DVL_The_tide_of_wreckage
+		prerequisite = {
+			focus = DVL_Finally_make_a_wish
+		}
+		relative_position_id = DVL_Finally_make_a_wish
+		mutually_exclusive = {
+			focus = DVL_stinger_of_serpent_staff
+		}
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_war_with = ENG
+			has_army_manpower = { size > 999999 }
+			custom_trigger_tooltip = {
+				tooltip = GER_sea_lion_eq_trigger_tt
+				check_variable = { num_equipment_in_armies_k@infantry_equipment > 90 }
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			custom_effect_tooltip = {
+				localization_key = unlock_air_raids
+				RAID = DVL_big_ben_bombing
+			}
+			unlock_decision_tooltip = DVL_slaughter_London
+			set_country_flag = DVL_slaughter_London_flag
+			set_country_flag = GER_goring_launches_the_blitz_flag
+			add_timed_idea = {
+				idea = DVL_The_tide_of_wreckage_idea
+				days = 180
+			}
+		}
+	}
+	#游止汐落
+	focus = {
+		id = DVL_attack_NPT
+		icon = GFX_focus_spa_strengthen_the_supreme_reality_of_spain
+		prerequisite = {
+			focus = DVL_Thorn_to_the_West
+		}
+		relative_position_id = DVL_Thorn_to_the_West
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 0
+			modifier = {
+				NOT = {
+					any_home_area_neighbor_country = {
+						has_war_with = ROOT
+						not = { tag = DEN }
+						not = { tag = ITA }
+						not = { tag = ALS }
+					}
+				}
+				add = 30
+			}
+			modifier = {
+				GER = { is_faction_leader = yes }
+				NOT = {
+					has_war_with = GER
+				}
+				factor = 0.1
+			}
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
+			}
+		}
+		available = {
+			is_subject = no
+		}
+		bypass = {
+			41 = {
+				owner = {
+					OR = {
+						is_in_faction_with = ROOT
+						has_war_with = ROOT
+					}
+				}
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			if = {
+				limit = {
+					NPT = {
+						NOT = {
+							OR = {
+								is_in_faction_with = ROOT
+								has_war_with = ROOT
+								exists = no
+							}
+						}
+					}
+				}
+				activate_targeted_decision = {
+					target = NPT
+					decision = DVL_attck_FROM
+				}
+			}
+			if = {
+				limit = {
+					BLA = {
+						NOT = {
+							OR = {
+								is_in_faction_with = ROOT
+								has_war_with = ROOT
+								exists = no
+							}
+						}
+					}
+				}
+				activate_targeted_decision = {
+					target = BLA
+					decision = DVL_attck_FROM
+				}
+			}
+			if = {
+				limit = {
+					ARF = {
+						NOT = {
+							OR = {
+								is_in_faction_with = ROOT
+								has_war_with = ROOT
+								exists = no
+							}
+						}
+					}
+				}
+				activate_targeted_decision = {
+					target = ARF
+					decision = DVL_attck_FROM
+				}
+			}
+			if = {
+				limit = {
+					MOR = {
+						controls_state = 41
+						NOT = {
+							OR = {
+								is_in_faction_with = ROOT
+								has_war_with = ROOT
+								exists = no
+							}
+						}
+					}
+				}
+				activate_targeted_decision = {
+					target = MOR
+					decision = DVL_attck_FROM
+				}
+			}
+		}
+		will_lead_to_war_with = NPT
+		will_lead_to_war_with = BLA
+		will_lead_to_war_with = ARF
+		will_lead_to_war_with = MOR
+	}
+	#斩草除根
+	focus = {
+		id = DVL_Chop_grass_and_eradicate_roots
+		icon = GFX_r56_goal_GER_anschluss
+		prerequisite = {
+			focus = DVL_War_Planning_Department
+		}
+		prerequisite = {
+			focus = DVL_Plan_for_World_Conquest
+		}
+		relative_position_id = DVL_War_Planning_Department
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 0
+			modifier = {
+				NOT = {
+					any_home_area_neighbor_country = {
+						has_war_with = ROOT
+						not = { tag = DEN }
+						not = { tag = ITA }
+						not = { tag = ALS }
+					}
+				}
+				add = 100
+			}
+			modifier = {
+				NOT = { has_country_flag = flower_super_gutou_enabled }
+				NOT = { has_global_flag = second_weltkrieg_has_started }
+				factor = 0
+			}
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
+			}
+		}
+		available = {
+			OR = { date > 1939.9.1 AND = { is_ai = yes has_country_flag = flower_super_gutou_enabled } }
+			is_subject = no
+			NOT = { is_in_faction_with = GER }
+		}
+		bypass = {
+			OR = { date > 1939.9.1 AND = { is_ai = yes has_country_flag = flower_super_gutou_enabled } }
+			GER = {
+				OR = {
+					is_in_faction_with = ROOT
+					is_subject_of = ROOT
+					has_war_with = ROOT
+					exists = no
+				}
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			if = {
+				limit = { not = { has_global_flag = second_weltkrieg_has_started } }
+				custom_effect_tooltip = this_will_lead_to_second_weltkrieg
+			}
+			declare_war_on = { target = GER type = annex_everything }
+		}
+		will_lead_to_war_with = GER
+	}
+	#汽笛永寂
+	focus = {
+		id = DVL_Removal_of_European_tumors
+		icon = GFX_focus_SWI_helvetic_junta
+		prerequisite = {
+			focus = DVL_Chop_grass_and_eradicate_roots
+			focus = DVL_Thorn_to_the_West
+		}
+		relative_position_id = DVL_Chop_grass_and_eradicate_roots
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 0
+			modifier = {
+				NOT = {
+					any_home_area_neighbor_country = {
+						has_war_with = ROOT
+						not = { tag = DEN }
+						not = { tag = ITA }
+						not = { tag = ALS }
+					}
+				}
+				add = 30
+			}
+			modifier = {
+				GER = { is_faction_leader = yes }
+				NOT = {
+					has_war_with = GER
+				}
+				factor = 0.1
+			}
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
+			}
+		}
+		available = {
+			is_subject = no
+			NOT = { is_in_faction_with = TRB }
+		}
+		bypass = {
+			TRB = {
+				OR = {
+					is_in_faction_with = ROOT
+					is_subject_of = ROOT
+					has_war_with = ROOT
+					exists = no
+				}
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			declare_war_on = { target = TRB type = annex_everything }
+		}
+		will_lead_to_war_with = TRB
+	}
+	#祓除引信
+	focus = {
+		id = DVL_Purify_the_fuse
+		icon = GFX_goal_generic_flames_of_rebellion
+		prerequisite = {
+			focus = DVL_Chop_grass_and_eradicate_roots
+		}
+		relative_position_id = DVL_Chop_grass_and_eradicate_roots
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 0
+			modifier = {
+				NOT = {
+					any_home_area_neighbor_country = {
+						has_war_with = ROOT
+						not = { tag = DEN }
+						not = { tag = ITA }
+						not = { tag = ALS }
+					}
+				}
+				add = 30
+			}
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			activate_targeted_decision = {
+				target = ROM
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = BUL
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = GRE
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = KVO
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = MAC
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = ALB
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = HUN
+				decision = DVL_attck_FROM
+			}
+		}
+	}
+	#七丘烈火
+	focus = {
+		id = DVL_Advance_into_Rome
+		icon = GFX_goal_attack_ITA
+		prerequisite = {
+			focus = DVL_Chop_grass_and_eradicate_roots
+		}
+		relative_position_id = DVL_Chop_grass_and_eradicate_roots
+		x = 0
+		y = 2
+		cost = 5
+		ai_will_do = {
+			base = 0
+			modifier = {
+				NOT = {
+					any_home_area_neighbor_country = {
+						has_war_with = ROOT
+						not = { tag = DEN }
+						not = { tag = ITA }
+						not = { tag = ALS }
+					}
+				}
+				add = 30
+			}
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
+			}
+		}
+		available = {
+			is_subject = no
+			NOT = { is_in_faction_with = ALS }
+			NOT = { is_in_faction_with = ITA }
+		}
+		bypass = {
+			ALS = {
+				OR = {
+					is_in_faction_with = ROOT
+					is_subject_of = ROOT
+					has_war_with = ROOT
+					exists = no
+				}
+			}
+			ITA = {
+				OR = {
+					is_in_faction_with = ROOT
+					is_subject_of = ROOT
+					has_war_with = ROOT
+					exists = no
+				}
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			declare_war_on = { target = ALS type = annex_everything }
+			declare_war_on = { target = ITA type = annex_everything }
+			if = {
+				limit = {
+					RCE = {
+						NOT = {
+							OR = {
+								is_in_faction_with = ROOT
+								has_war_with = ROOT
+								exists = no
+							}
+						}
+					}
+				}
+				activate_targeted_decision = {
+					target = RCE
+					decision = DVL_attck_FROM
+				}
+			}
+		}
+		will_lead_to_war_with = ALS
+		will_lead_to_war_with = ITA
+	}
+	#北境黄昏
+	focus = {
+		id = DVL_Northern_Dusk
+		icon = GFX_GRU_scandinavia
+		prerequisite = {
+			focus = DVL_War_Planning_Department
+		}
+		prerequisite = {
+			focus = DVL_Plan_for_World_Conquest
+		}
+		relative_position_id = DVL_War_Planning_Department
+		x = 6
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 0
+			modifier = {
+				NOT = {
+					any_home_area_neighbor_country = {
+						has_war_with = ROOT
+						not = { tag = DEN }
+						not = { tag = ITA }
+						not = { tag = ALS }
+					}
+				}
+				add = 30
+			}
+			modifier = {
+				NOT = { has_country_flag = flower_super_gutou_enabled }
+				NOT = { has_global_flag = second_weltkrieg_has_started }
+				factor = 0
+			}
+			modifier = {
+				GER = { is_faction_leader = yes }
+				NOT = {
+					has_war_with = GER
+				}
+				factor = 0.1
+			}
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
+			}
+		}
+		available = {
+			is_subject = no
+			has_global_flag = second_weltkrieg_has_started
+		}
+		bypass = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			activate_targeted_decision = {
+				target = DEN
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = NOR
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = SWE
+				decision = DVL_attck_FROM
+			}
+		}
+	}
+	#安魂弥撒
+	focus = {
+		id = DVL_Requiem_Mass
+		icon = GFX_focus_POL_the_four_year_plan
+		prerequisite = {
+			focus = DVL_War_Planning_Department
+		}
+		prerequisite = {
+			focus = DVL_Plan_for_World_Conquest
+		}
+		relative_position_id = DVL_War_Planning_Department
+		x = 3
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 0
+			modifier = {
+				NOT = {
+					any_home_area_neighbor_country = {
+						has_war_with = ROOT
+						not = { tag = DEN }
+						not = { tag = ITA }
+						not = { tag = ALS }
+					}
+				}
+				add = 30
+			}
+			modifier = {
+				NOT = { has_country_flag = flower_super_gutou_enabled }
+				NOT = { has_global_flag = second_weltkrieg_has_started }
+				factor = 0
+			}
+			modifier = {
+				NOT = { has_country_flag = flower_super_gutou_enabled }
+				POL = { is_in_third_international = yes }
+				date < 1941.6.1
+				factor = 0
+			}
+			modifier = {
+				GER = { is_faction_leader = yes }
+				NOT = {
+					has_war_with = GER
+				}
+				factor = 0.1
+			}
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
+			}
+		}
+		available = {
+			OR = { date > 1939.9.1 AND = { is_ai = yes has_country_flag = flower_super_gutou_enabled } }
+			is_subject = no
+			NOT = { is_in_faction_with = POL }
+		}
+		bypass = {
+			OR = { date > 1939.9.1 AND = { is_ai = yes has_country_flag = flower_super_gutou_enabled } }
+			POL = {
+				OR = {
+					is_in_faction_with = ROOT
+					is_subject_of = ROOT
+					has_war_with = ROOT
+					exists = no
+				}
+			}
+			BAL = {
+				OR = {
+					is_in_faction_with = ROOT
+					is_subject_of = ROOT
+					has_war_with = ROOT
+					exists = no
+				}
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			if = {
+				limit = { not = { has_global_flag = second_weltkrieg_has_started } }
+				custom_effect_tooltip = this_will_lead_to_second_weltkrieg
+			}
+			declare_war_on = { target = POL type = annex_everything }
+			activate_targeted_decision = {
+				target = BAL
+				decision = DVL_attck_FROM
+			}
+			if = {
+				limit = {
+					BLR = {
+						exists = yes
+						is_subject = no
+					}
+				}
+				activate_targeted_decision = {
+					target = BLR
+					decision = DVL_attck_FROM
+				}
+			}
+		}
+		will_lead_to_war_with = POL
+	}
+	#再无红十月
+	focus = {
+		id = DVL_No_more_Red_October
+		icon = GFX_focus_attack_soviet
+		prerequisite = {
+			focus = DVL_Requiem_Mass
+		}
+		relative_position_id = DVL_Requiem_Mass
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 0
+			modifier = {
+				NOT = { has_country_flag = flower_super_gutou_enabled }
+					any_home_area_neighbor_country = {
+						has_war_with = ROOT
+						not = { tag = DEN }
+						not = { tag = ITA }
+						not = { tag = ALS }
+					}
+				factor = 0
+			}
+			modifier = {
+				date > 1941.5.1
+				add = 30000
+			}
+			modifier = {
+				NOT = { has_country_flag = flower_super_gutou_enabled }
+				NOT = { has_completed_focus = DVL_Chop_grass_and_eradicate_roots }
+				factor = 0
+			}
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 60
+			}
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				NOT = { has_global_flag = flower_dvl_europe_conquered_fired }
+				NOT = { has_completed_focus = DVL_Advance_into_Rome }
+				factor = 0.2
+			}
+		}
+		available = {
+			is_subject = no
+		}
+		bypass = {
+			SOV = {
+				OR = {
+					is_in_faction_with = ROOT
+					has_war_with = ROOT
+					exists = no
+				}
+			}
+			UKR = {
+				OR = {
+					is_in_faction_with = ROOT
+					has_war_with = ROOT
+					exists = no
+				}
+			}
+		}
+		completion_reward = {
+			declare_war_on = { target = SOV type = annex_everything }
+			if = {
+				limit = {
+					UKR = {
+						controls_state = 219
+						NOT = {
+							OR = {
+								is_in_faction_with = ROOT
+								has_war_with = ROOT
+								exists = no
+							}
+						}
+					}
+				}
+				activate_targeted_decision = {
+					target = UKR
+					decision = DVL_attck_FROM
+				}
+			}
+			custom_effect_tooltip = {
+				localization_key = unlock_air_raids
+				RAID = DVL_kremlin_bombing
+			}
+			add_timed_idea = {
+				idea = DVL_Osiris_ruling
+				days = 400
+			}
+		}
+		will_lead_to_war_with = SOV
+	}
+	#亚洲战略
+	focus = {
+		id = DVL_Asia_Strategy
+		icon = GFX_focus_usa_focus_on_asia
+		prerequisite = {
+			focus = DVL_No_more_Red_October
+		}
+		relative_position_id = DVL_No_more_Red_October
+		x = -2
+		y = 2
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_ideas = DVL_Asia_Strategy_idea
+		}
+	}
+	#亲近神州
+	focus = {
+		id = DVL_Get_close_to_CHI
+		icon = GFX_befriend_CHI
+		prerequisite = {
+			focus = DVL_Asia_Strategy
+		}
+		relative_position_id = DVL_Asia_Strategy
+		mutually_exclusive = {
+			focus = DVL_Get_close_to_ROC
+			focus = DVL_Get_close_to_JAP
+		}
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			is_faction_leader = yes
+			CHI = {
+				is_subject = no
+				or = {
+					has_government = fascism
+					has_government = neutrality
+				}
+				not = { has_war_with = ROOT }
+				not = { is_in_faction_with = ROOT }
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			activate_targeted_decision = {
+				target = CHI
+				decision = DVL_diplo_invite_Chinese_country
+			}
+			activate_targeted_decision = {
+				target = CHI
+				decision = DVL_diplo_support_Chinese_country
+			}
+		}
+	}
+	#亲近国民党
+	focus = {
+		id = DVL_Get_close_to_ROC
+		icon = GFX_befriend_ROC
+		prerequisite = {
+			focus = DVL_Asia_Strategy
+		}
+		relative_position_id = DVL_Asia_Strategy
+		mutually_exclusive = {
+			focus = DVL_Get_close_to_CHI
+			focus = DVL_Get_close_to_JAP
+		}
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			is_faction_leader = yes
+			ROC = {
+				is_subject = no
+				has_government = fascism
+				not = { has_war_with = ROOT }
+				not = { is_in_faction_with = ROOT }
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			activate_targeted_decision = {
+				target = ROC
+				decision = DVL_diplo_invite_Chinese_country
+			}
+			activate_targeted_decision = {
+				target = ROC
+				decision = DVL_diplo_support_Chinese_country
+			}
+		}
+	}
+	#亲近樱花
+	focus = {
+		id = DVL_Get_close_to_JAP
+		icon = GFX_befriend_JAP
+		prerequisite = {
+			focus = DVL_Asia_Strategy
+		}
+		relative_position_id = DVL_Asia_Strategy
+		mutually_exclusive = {
+			focus = DVL_Get_close_to_CHI
+			focus = DVL_Get_close_to_ROC
+		}
+		x = -4
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 0
+		}
+		available = {
+			is_faction_leader = yes
+			JAP = {
+				is_subject = no
+				has_government = fascism
+				not = { has_war_with = ROOT }
+				not = { is_in_faction_with = ROOT }
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			activate_targeted_decision = {
+				target = JAP
+				decision = DVL_diplo_invite_FROM
+			}
+		}
+	}
+	#跨过博斯普鲁斯
+	focus = {
+		id = DVL_Cross_the_Bosphorus
+		icon = GFX_focus_TUR_the_montreux_convention
+		prerequisite = {
+			focus = DVL_Purify_the_fuse
+		}
+		relative_position_id = DVL_Purify_the_fuse
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 0
+			modifier = {
+				NOT = {
+					any_home_area_neighbor_country = {
+						has_war_with = ROOT
+						not = { tag = DEN }
+						not = { tag = ITA }
+						not = { tag = ALS }
+					}
+				}
+				add = 0
+			}
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
+			}
+		}
+		available = {
+			or = {  ##君宝
+				controls_state = 773
+				any_allied_country = { controls_state = 773 }
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			activate_targeted_decision = {
+				target = TUR
+				decision = DVL_attck_FROM
+			}
+		}
+	}
+	#进军阿非利加
+	focus = {
+		id = DVL_Marching_into_Africa
+		icon = GFX_focus_generic_africa_liberation
+		prerequisite = {
+			focus = DVL_attack_NPT
+			focus = DVL_Finally_make_a_wish
+		}
+		relative_position_id = DVL_attack_NPT
+		x = 0
+		y = 3
+		cost = 5
+		ai_will_do = {
+			base = 10
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
+			}
+		}
+		available = {
+			or = {
+				any_controlled_state = { is_on_continent = africa }
+				any_allied_country = { any_controlled_state = { is_on_continent = africa } }
+				118 = { is_controlled_by_ROOT_or_ally = yes }
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			activate_targeted_decision = {
+				target = MOR
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = LIB
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = LBA
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = EGY
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = SAF
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = COG
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = ZIM
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = EAS
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = ETH
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = AOI
+				decision = DVL_attck_FROM
+			}
+		}
+	}
+	#平定欧亚
+	focus = {
+		id = DVL_Pacify_Eurasia
+		icon = GFX_focus_GER_create_asian_reichskommissariat
+		prerequisite = {
+			focus = DVL_Finally_make_a_wish
+		}
+		prerequisite = {
+			focus = DVL_No_more_Red_October
+		}
+		relative_position_id = DVL_No_more_Red_October
+		x = 0
+		y = 3
+		cost = 5
+		ai_will_do = {
+			base = 10
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
+			}
+		}
+		available = {
+			16 = { is_controlled_by_ROOT_or_ally = yes }
+			10 = { is_controlled_by_ROOT_or_ally = yes }
+			4 = { is_controlled_by_ROOT_or_ally = yes }
+			2 = { is_controlled_by_ROOT_or_ally = yes }
+			219 = { is_controlled_by_ROOT_or_ally = yes }
+			773 = { is_controlled_by_ROOT_or_ally = yes }
+			41 = { is_controlled_by_ROOT_or_ally = yes }
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			activate_targeted_decision = {
+				target = SIB
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = EAM
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = TAM
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = PER
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = AFG
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = LAN
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = YEM
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = PAL
+				decision = DVL_attck_FROM
+			}
+			activate_targeted_decision = {
+				target = RAJ
+				decision = DVL_attck_FROM
+			}
+		}
+	}
+	#最终圣战
+	focus = {
+		id = DVL_Global_Strategy
+		icon = GFX_r56_goal_GER_european_reich
+		prerequisite = {
+			focus = DVL_Pacify_Eurasia
+		}
+		relative_position_id = DVL_Pacify_Eurasia
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 0
+			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
+			}
+		}
+		available = {
+			ENG = {
+				or = {
+					exists = no
+					is_subject = yes
+				}
+			}
+			SOV = {
+				or = {
+					exists = no
+					is_subject = yes
+				}
+			}
+			is_subject = no
+			is_major = yes
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			custom_effect_tooltip = DVL_Global_Strategy_tt
+			every_other_country = {
+				limit = {
+					is_ally_of_ROOT = no
+					not = { has_war_with = ROOT }
+				}
+				ROOT = { declare_war_on = { target = PREV type = annex_everything } }
+			}
+			add_ideas = DVL_Global_Strategy_idea
+			hidden_effect = {
+				every_country = {
+					limit = { is_ai = no }
+					news_event = {
+						id = WizardCountry_news.001
+					}
+				}
+				clear_array = global.indu_countries
+				set_variable = { global.indu_countries_index = 0 }
+				set_variable = { global.indu_countries_index_anti_DVL = 0 }
+				every_country = {
+					add_to_array = {
+						global.indu_countries = THIS
+					}
+				}
+				get_sorted_scored_countries = {
+					scorer = industy_rank_scorer
+					array = global.indu_countries
+				}
+				# Set up ranking positions
+				for_each_scope_loop = {
+					array = global.indu_countries
+					add_to_variable = {
+						global.indu_countries_index = 1
+					}
+					set_variable = {
+						indu_ranking = global.indu_countries_index
+					}
+					if = {
+						limit = { has_war_with = ROOT }
+						add_to_variable = {
+							global.indu_countries_index_anti_DVL = 1
+						}
+						set_variable = {
+							indu_ranking_anti_DVL = global.indu_countries_index_anti_DVL
+						}
+					}
+				}
+				clear_variable = global.indu_countries_index
+
+				every_other_country = {
+					limit = {
+						is_ally_of_ROOT = no
+						has_war_with = ROOT
+						check_variable = { indu_ranking_anti_DVL = 1 }
+					}
+					country_event = {
+						id = WizardCountry.063
+						days = 10
+					}
+				}
+			}
+		}
+	}
+###  经济  ###
+	#魔导国特色经济体系
+	focus = {
+		id = DVL_Characteristic_economic_system
+		icon = GFX_goal_generic_price_controls
+		x = 36
+		y = 0
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					has_country_flag = flower_super_gutou_enabled
+				}
+				complete_national_focus = DVL_Aculaire_scheme
+				set_variable = { DVL.DVL_Minister_of_Economy_Var = 2 }
+				remove_ideas = DVL_None_Minister_of_Economy_idea
+				add_ideas = DVL_Aculaire_Aykulelu_Aikulea_political_idea
+			}
+			else = {
+				country_event = { id = WizardCountry.004 }
+			}
+			hidden_effect = {
+				country_event = { id = WizardCountry.065 days = 7 }
+			}
+		}
+	}
+	#哈耶克方案
+	focus = {
+		id = DVL_Hayek_scheme
+		icon = GFX_DVL_Hayek_scheme
+		prerequisite = {
+			focus = DVL_Characteristic_economic_system
+		}
+		relative_position_id = DVL_Characteristic_economic_system
+		mutually_exclusive = {
+			focus = DVL_Aculaire_scheme
+		}
+		x = -8
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+			always = no
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = will_be_bypass
+			add_to_variable = {
+				var = jobless_rate_monthly
+				value = 0.5
+				tooltip = jobless_rate_monthly_up_05_tt
+			}
+			add_to_variable = {
+				var = undead_substitution_rate_monthly
+				value = 1
+				tooltip = undead_substitution_rate_monthly_up_1_tt
+			}
+		}
+	}
+	#开放自由市场
+	focus = {
+		id = DVL_Open_free_markets
+		icon = GFX_goal_free_trade
+		prerequisite = {
+			focus = DVL_Hayek_scheme
+		}
+		relative_position_id = DVL_Hayek_scheme
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_to_variable = {
+				var = jobless_rate_monthly
+				value = 0.25
+				tooltip = jobless_rate_monthly_up_025_tt
+			}
+			add_to_variable = {
+				var = undead_substitution_rate_monthly
+				value = 0.5
+				tooltip = undead_substitution_rate_monthly_up_05_tt
+			}
+			add_ideas = DVL_Open_free_markets_idea
+		}
+	}
+	#注资消费市场
+	focus = {
+		id = DVL_Inject_capital_into_consumer_market
+		icon = GFX_goal_generic_gold_money
+		prerequisite = {
+			focus = DVL_Open_free_markets
+		}
+		relative_position_id = DVL_Open_free_markets
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			swap_ideas = {
+				remove_idea = DVL_Open_free_markets_idea
+				add_idea = DVL_Open_free_markets_idea_1
+			}
+		}
+	}
+	#放权资本家
+	focus = {
+		id = DVL_Decentralized_capitalists
+		icon = GFX_goal_generic_foreign_diplomacy2
+		prerequisite = {
+			focus = DVL_Hayek_scheme
+		}
+		relative_position_id = DVL_Hayek_scheme
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_to_variable = {
+				var = jobless_rate_monthly
+				value = 0.25
+				tooltip = jobless_rate_monthly_up_025_tt
+			}
+			add_to_variable = {
+				var = undead_substitution_rate_monthly
+				value = 0.5
+				tooltip = undead_substitution_rate_monthly_up_05_tt
+			}
+			add_ideas = DVL_Decentralized_capitalists_idea
+		}
+	}
+	#收缩行政干预
+	focus = {
+		id = DVL_Shrink_administrative_intervention
+		icon = GFX_goal_communist_visible_hand
+		prerequisite = {
+			focus = DVL_Decentralized_capitalists
+		}
+		relative_position_id = DVL_Decentralized_capitalists
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_ideas = DVL_Shrink_administrative_intervention_idea
+		}
+	}
+	#与世界接轨
+	focus = {
+		id = DVL_Connect_with_world
+		icon = GFX_goal_generic_large_fleet
+		prerequisite = {
+			focus = DVL_Hayek_scheme
+		}
+		relative_position_id = DVL_Hayek_scheme
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_ideas = DVL_Connect_with_world_idea
+		}
+	}
+	#出口先进工业品
+	focus = {
+		id = DVL_Export_advanced_industrial_products
+		icon = GFX_goal_generic_civilian_production
+		prerequisite = {
+			focus = DVL_Connect_with_world
+		}
+		relative_position_id = DVL_Connect_with_world
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_ideas = DVL_Export_advanced_industrial_products_idea
+		}
+	}
+	#有限干预
+	focus = {
+		id = DVL_Limited_intervention
+		icon = GFX_goal_generic_Controlled_Economy
+		prerequisite = {
+			focus = DVL_Inject_capital_into_consumer_market
+		}
+		prerequisite = {
+			focus = DVL_Export_advanced_industrial_products
+		}
+		prerequisite = {
+			focus = DVL_Shrink_administrative_intervention
+		}
+		relative_position_id = DVL_Export_advanced_industrial_products
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			swap_ideas = {
+				remove_idea = DVL_Shrink_administrative_intervention_idea
+				add_idea = DVL_Limited_intervention_idea
+			}
+		}
+	}
+	#市场自由化
+	focus = {
+		id = DVL_Market_liberalization
+		icon = GFX_generic_financial_markets
+		prerequisite = {
+			focus = DVL_Limited_intervention
+		}
+		relative_position_id = DVL_Limited_intervention
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			swap_ideas = {
+				remove_idea = DVL_Open_free_markets_idea_1
+				add_idea = DVL_Market_liberalization_idea
+			}
+		}
+	}
+	#无形的大手
+	focus = {
+		id = DVL_Invisible_big_hands
+		icon = GFX_goal_generic_growing_economy
+		prerequisite = {
+			focus = DVL_Market_liberalization
+		}
+		relative_position_id = DVL_Market_liberalization
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_to_variable = {
+				var = jobless_rate_monthly
+				value = 0.25
+				tooltip = jobless_rate_monthly_up_025_tt
+			}
+			add_to_variable = {
+				var = undead_substitution_rate_monthly
+				value = 0.5
+				tooltip = undead_substitution_rate_monthly_up_05_tt
+			}
+			swap_ideas = {
+				remove_idea = DVL_Market_liberalization_idea
+				add_idea = DVL_Market_liberalization_idea_1
+			}
+		}
+	}
+	#国企改革
+	focus = {
+		id = DVL_Reform_of_state_owned_enterprises
+		icon = GFX_goal_fire_paper_peoples
+		prerequisite = {
+			focus = DVL_Limited_intervention
+		}
+		relative_position_id = DVL_Limited_intervention
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	#工业特许权
+	focus = {
+		id = DVL_Industrial_concessions
+		icon = GFX_goal_generic_industrial_plan
+		prerequisite = {
+			focus = DVL_Reform_of_state_owned_enterprises
+		}
+		relative_position_id = DVL_Reform_of_state_owned_enterprises
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_ideas = DVL_Industrial_concessions_idea
+		}
+	}
+	#艾库莱尔方案
+	focus = {
+		id = DVL_Aculaire_scheme
+		icon = GFX_DVL_Aculaire_scheme
+		prerequisite = {
+			focus = DVL_Characteristic_economic_system
+		}
+		relative_position_id = DVL_Characteristic_economic_system
+		mutually_exclusive = {
+			focus = DVL_Hayek_scheme
+		}
+		x = 8
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+			always = no
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = will_be_bypass
+			add_to_variable = {
+				var = jobless_rate
+				value = 5
+				tooltip = jobless_rate_up_5_tt
+			}
+			add_to_variable = {
+				var = undead_substitution_rate
+				value = 10
+				tooltip = undead_substitution_rate_up_10_tt
+			}
+			DVL_Calculate_Undead_Economy = yes
+		}
+	}
+	#组建计划委员会
+	focus = {
+		id = DVL_Formation_of_planning_committee
+		icon = GFX_focus_continuous_extraction
+		prerequisite = {
+			focus = DVL_Aculaire_scheme
+		}
+		relative_position_id = DVL_Aculaire_scheme
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_ideas = DVL_Formation_of_planning_committee_idea
+		}
+	}
+	#集中工业化
+	focus = {
+		id = DVL_Centralized_industrialization
+		icon = GFX_goal_generic_light_industry
+		prerequisite = {
+			focus = DVL_Formation_of_planning_committee
+		}
+		relative_position_id = DVL_Formation_of_planning_committee
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			swap_ideas = {
+				remove_idea = DVL_Formation_of_planning_committee_idea
+				add_idea = DVL_Formation_of_planning_committee_idea_1
+			}
+		}
+	}
+	#分配亡灵
+	focus = {
+		id = DVL_Assign_undead
+		icon = GFX_goal_generic_warfighting_technology
+		prerequisite = {
+			focus = DVL_Aculaire_scheme
+		}
+		relative_position_id = DVL_Aculaire_scheme
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			custom_effect_tooltip = DVL_Assign_undead_TT
+		}
+	}
+	#产线升级
+	focus = {
+		id = DVL_Production_line_upgrade
+		icon = GFX_goal_generic_munitions_factories
+		prerequisite = {
+			focus = DVL_Assign_undead
+		}
+		relative_position_id = DVL_Assign_undead
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_to_variable = {
+				var = jobless_rate
+				value = 1
+				tooltip = jobless_rate_up_1_tt
+			}
+			add_to_variable = {
+				var = undead_substitution_rate
+				value = 2
+				tooltip = undead_substitution_rate_up_2_tt
+			}
+			DVL_Calculate_Undead_Economy = yes
+			add_ideas = DVL_Production_line_upgrade_idea
+		}
+	}
+	#统一调配工作
+	focus = {
+		id = DVL_Unified_deployment_work
+		icon = GFX_goal_generic_industrial_plan
+		prerequisite = {
+			focus = DVL_Aculaire_scheme
+		}
+		relative_position_id = DVL_Aculaire_scheme
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			custom_effect_tooltip = DVL_Unified_deployment_work_TT
+			hidden_effect = {
+				add_dynamic_modifier = { modifier = DVL_Unified_deployment_work_modifier }
+			}
+		}
+	}
+	#分配生产任务
+	focus = {
+		id = DVL_Assign_production_tasks
+		icon = GFX_goal_generic_industrial_planning
+		prerequisite = {
+			focus = DVL_Unified_deployment_work
+		}
+		relative_position_id = DVL_Unified_deployment_work
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_ideas = DVL_Assign_production_tasks_idea
+		}
+	}
+	#高效经济核算
+	focus = {
+		id = DVL_Efficient_economic_accounting
+		icon = GFX_goal_generic_land_seizure
+		prerequisite = {
+			focus = DVL_Centralized_industrialization
+		}
+		prerequisite = {
+			focus = DVL_Production_line_upgrade
+		}
+		prerequisite = {
+			focus = DVL_Assign_production_tasks
+		}
+		relative_position_id = DVL_Production_line_upgrade
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			custom_effect_tooltip = DVL_Efficient_economic_accounting_TT
+			effect_tooltip = {
+				swap_ideas = {
+					remove_idea = DVL_Efficient_economic_accounting_idea_0
+					add_idea = DVL_Efficient_economic_accounting_idea
+				}
+			}
+			hidden_effect = {
+				remove_ideas = DVL_Formation_of_planning_committee_idea_1
+				remove_ideas = DVL_Production_line_upgrade_idea
+				remove_ideas = DVL_Assign_production_tasks_idea
+				add_ideas = DVL_Efficient_economic_accounting_idea
+			}
+		}
+	}
+	#扩大国企规模
+	focus = {
+		id = DVL_Expand_scale_of_state_owned_enterprises
+		icon = GFX_goal_generic_building_our_industry
+		prerequisite = {
+			focus = DVL_Efficient_economic_accounting
+		}
+		relative_position_id = DVL_Efficient_economic_accounting
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			custom_effect_tooltip = DVL_Expand_scale_of_state_owned_enterprises_TT
+		}
+	}
+	#合并小型企业
+	focus = {
+		id = DVL_Incorporate_small_businesses
+		icon = GFX_goal_generic_construction_tools
+		prerequisite = {
+			focus = DVL_Expand_scale_of_state_owned_enterprises
+		}
+		relative_position_id = DVL_Expand_scale_of_state_owned_enterprises
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_ideas = DVL_Incorporate_small_businesses_idea
+		}
+	}
+	#提高福利待遇
+	focus = {
+		id = DVL_Improve_welfare_benefits
+		icon = GFX_goal_communist_visible_hand
+		prerequisite = {
+			focus = DVL_Efficient_economic_accounting
+		}
+		relative_position_id = DVL_Efficient_economic_accounting
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			swap_ideas = {
+				remove_idea = DVL_Efficient_economic_accounting_idea
+				add_idea = DVL_Efficient_economic_accounting_idea_1
+			}
+		}
+	}
+	#激发积极性
+	focus = {
+		id = DVL_Inspire_motivation
+		icon = GFX_goal_pp
+		prerequisite = {
+			focus = DVL_Improve_welfare_benefits
+		}
+		relative_position_id = DVL_Improve_welfare_benefits
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			swap_ideas = {
+				remove_idea = DVL_Efficient_economic_accounting_idea_1
+				add_idea = DVL_Efficient_economic_accounting_idea_2
+			}
+		}
+	}
+	#建设德意志
+	focus = {
+		id = DVL_Building_Germany
+		icon = GFX_goal_proving_grounds
+		prerequisite = {
+			focus = DVL_Characteristic_economic_system
+		}
+		relative_position_id = DVL_Characteristic_economic_system
+		x = 0
+		y = 2
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			random_owned_controlled_state = {
+				limit = { infrastructure < 5 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { infrastructure < 5 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { infrastructure < 5 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { infrastructure < 5 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { infrastructure < 5 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	#魔导国国家科研部
+	focus = {
+		id = DVL_Ministry_of_Scientific_Research
+		icon = GFX_goal_generic_military_research
+		prerequisite = {
+			focus = DVL_Building_Germany
+		}
+		relative_position_id = DVL_Building_Germany
+		x = 0
+		y = 1
+		cost = 6
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_research_slot = 1
+		}
+	}
+	#源翠石提炼
+	focus = {
+		id = DVL_Refining_Originium
+		icon = GFX_AH_ORI
+		prerequisite = {
+			focus = DVL_Ministry_of_Scientific_Research
+		}
+		relative_position_id = DVL_Ministry_of_Scientific_Research
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 2
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_tech_bonus = {
+				name = DVL_Refining_Originium
+				bonus = 1
+				uses = 1
+				category = magic_army_tech
+			}
+			if = {
+				limit = {
+					has_full_control_of_state = 66
+				}
+				66 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = Alchemy_Workshop
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			modify_building_resources = {
+				building = Alchemy_Workshop
+				resource = originium
+				amount = 2
+			}
+		}
+	}
+	#合成化炼油
+	focus = {
+		id = DVL_Synthetic_Refining
+		icon = GFX_goal_generic_basic_oil
+		prerequisite = {
+			focus = DVL_Ministry_of_Scientific_Research
+		}
+		relative_position_id = DVL_Ministry_of_Scientific_Research
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 2
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_tech_bonus = {
+				name = DVL_Synthetic_Refining
+				bonus = 3.0
+				uses = 1
+				category = synth_resources
+			}
+			if = {
+				limit = {
+					has_full_control_of_state = 65
+				}
+				65 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = synthetic_refinery
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			modify_building_resources = {
+				building = synthetic_refinery
+				resource = rubber
+				amount = 2
+			}
+		}
+	}
+	#先进工业设施
+	focus = {
+		id = DVL_State_of_art_industrial_facilities
+		icon = GFX_goal_generic_machinery
+		prerequisite = {
+			focus = DVL_Ministry_of_Scientific_Research
+		}
+		relative_position_id = DVL_Ministry_of_Scientific_Research
+		x = 0
+		y = 2
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_tech_bonus = {
+				name = DVL_State_of_art_industrial_facilities
+				bonus = 0.5
+				uses = 2
+				category = industry
+			}
+			add_ideas = DVL_State_of_art_industrial_facilities_idea
+		}
+	}
+	#工业区改造
+	focus = {
+		id = DVL_Renovation_of_industrial_zones
+		icon = GFX_goal_generic_land_seizure
+		prerequisite = {
+			focus = DVL_Building_Germany
+		}
+		relative_position_id = DVL_Building_Germany
+		x = -4
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_tech_bonus = {
+				name = DVL_Renovation_of_industrial_zones
+				bonus = 1
+				uses = 1
+				category = industry
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	#重启莱茵兰工业区
+	focus = {
+		id = DVL_Restart_of_Rhineland_industrial_area
+		icon = GFX_goal_generic_war_factory
+		prerequisite = {
+			focus = DVL_Renovation_of_industrial_zones
+		}
+		relative_position_id = DVL_Renovation_of_industrial_zones
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+			controls_state = 42
+			controls_state = 51
+			controls_state = 781
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_to_variable = {
+				var = jobless_rate
+				value = -2
+				tooltip = jobless_rate_down_2_tt
+			}
+			DVL_Calculate_Undead_Economy = yes
+			42 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = DVL_Rhineland_industrial_area_modifier
+				}
+			}
+			51 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = DVL_Rhineland_industrial_area_modifier
+				}
+			}
+			781 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = DVL_Rhineland_industrial_area_modifier
+				}
+			}
+		}
+	}
+	#扩建鲁尔矿区
+	focus = {
+		id = DVL_Expansion_of_Ruhr_mine
+		icon = GFX_goal_generic_construction_tools
+		prerequisite = {
+			focus = DVL_Restart_of_Rhineland_industrial_area
+		}
+		relative_position_id = DVL_Restart_of_Rhineland_industrial_area
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+			controls_state = 42
+			controls_state = 51
+			controls_state = 781
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_resource = {
+				type = aluminium
+				amount = 10
+				state = 42
+			}
+			add_resource = {
+				type = steel
+				amount = 50
+				state = 42
+			}
+			add_resource = {
+				type = steel
+				amount = 20
+				state = 51
+			}
+			add_resource = {
+				type = steel
+				amount = 5
+				state = 781
+			}
+		}
+	}
+	#西里西亚工业区扩建
+	focus = {
+		id = DVL_Expansion_of_Silesian_industrial_zone
+		icon = GFX_goal_generic_building_our_industry
+		prerequisite = {
+			focus = DVL_Renovation_of_industrial_zones
+		}
+		relative_position_id = DVL_Renovation_of_industrial_zones
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+			controls_state = 66
+			controls_state = 67
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_to_variable = {
+				var = jobless_rate
+				value = -2
+				tooltip = jobless_rate_down_2_tt
+			}
+			DVL_Calculate_Undead_Economy = yes
+			66 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = DVL_Silesian_industrial_area_modifier
+				}
+			}
+			67 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = DVL_Silesian_industrial_area_modifier
+				}
+			}
+		}
+	}
+	#东部协同发展
+	focus = {
+		id = DVL_Coordinated_development_in_east
+		icon = GFX_goal_generic_construction3
+		prerequisite = {
+			focus = DVL_Expansion_of_Silesian_industrial_zone
+		}
+		relative_position_id = DVL_Expansion_of_Silesian_industrial_zone
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+			controls_state = 66
+			controls_state = 67
+			controls_state = 68
+			controls_state = 63
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			66 = {
+				add_dynamic_modifier = {
+					modifier = DVL_Coordinated_development_in_east_modifier
+				}
+			}
+			67 = {
+				add_dynamic_modifier = {
+					modifier = DVL_Coordinated_development_in_east_modifier
+				}
+			}
+			68 = {
+				add_dynamic_modifier = {
+					modifier = DVL_Coordinated_development_in_east_modifier
+				}
+			}
+			63 = {
+				add_dynamic_modifier = {
+					modifier = DVL_Coordinated_development_in_east_modifier
+				}
+			}
+			68 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			63 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	#农业改革
+	focus = {
+		id = DVL_Agrarian_reform
+		icon = GFX_goal_generic_wheat
+		prerequisite = {
+			focus = DVL_Building_Germany
+		}
+		relative_position_id = DVL_Building_Germany
+		x = 4
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_ideas = DVL_Agrarian_reform_idea
+		}
+	}
+	#巴伐利亚乡村改造
+	focus = {
+		id = DVL_Bavarian_countryside_rehabilitation
+		icon = GFX_goal_generic_agriculture
+		prerequisite = {
+			focus = DVL_Agrarian_reform
+		}
+		relative_position_id = DVL_Agrarian_reform
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+			controls_state = 50
+			controls_state = 52
+			controls_state = 53
+			controls_state = 54
+			controls_state = 780
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_to_variable = {
+				var = jobless_rate
+				value = -2
+				tooltip = jobless_rate_down_2_tt
+			}
+			DVL_Calculate_Undead_Economy = yes
+			50 = {
+				increase_state_category_by_one_level = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			52 = {
+				increase_state_category_by_one_level = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			53 = {
+				increase_state_category_by_one_level = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			54 = {
+				increase_state_category_by_one_level = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			780 = {
+				increase_state_category_by_one_level = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	#贯通南德意志
+	focus = {
+		id = DVL_Through_South_Germany
+		icon = GFX_goal_generic_seize_railway
+		prerequisite = {
+			focus = DVL_Bavarian_countryside_rehabilitation
+		}
+		relative_position_id = DVL_Bavarian_countryside_rehabilitation
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+			controls_state = 50
+			controls_state = 52
+			controls_state = 53
+			controls_state = 54
+			controls_state = 780
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			# add_to_variable = {
+			# 	var = undead_substitution_rate
+			# 	value = 3
+			# 	tooltip = undead_substitution_rate_up_3_tt
+			# }
+			50 = {
+				if = {
+					limit = { infrastructure < 5 }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = DVL_Through_South_Germany_modifier
+				}
+			}
+			52 = {
+				if = {
+					limit = { infrastructure < 5 }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = DVL_Through_South_Germany_modifier
+				}
+			}
+			53 = {
+				if = {
+					limit = { infrastructure < 5 }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = DVL_Through_South_Germany_modifier
+				}
+			}
+			54 = {
+				if = {
+					limit = { infrastructure < 5 }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = DVL_Through_South_Germany_modifier
+				}
+			}
+			780 = {
+				if = {
+					limit = { infrastructure < 5 }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = DVL_Through_South_Germany_modifier
+				}
+			}
+		}
+	}
+	#推动农业机械化
+	focus = {
+		id = DVL_Promote_mechanization_of_agriculture
+		icon = GFX_goal_generic_farm_tractor
+		prerequisite = {
+			focus = DVL_Agrarian_reform
+		}
+		relative_position_id = DVL_Agrarian_reform
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_to_variable = {
+				var = jobless_rate
+				value = 1
+				tooltip = jobless_rate_up_1_tt
+			}
+			add_to_variable = {
+				var = undead_substitution_rate
+				value = 2
+				tooltip = undead_substitution_rate_up_2_tt
+			}
+			swap_ideas = {
+				remove_idea = DVL_Agrarian_reform_idea
+				add_idea = DVL_Promote_mechanization_of_agriculture_idea
+			}
+			DVL_Calculate_Undead_Economy = yes
+		}
+	}
+	#提高农业补贴
+	focus = {
+		id = DVL_Increase_agricultural_subsidies
+		icon = GFX_goal_generic_gold_money
+		prerequisite = {
+			focus = DVL_Promote_mechanization_of_agriculture
+		}
+		relative_position_id = DVL_Promote_mechanization_of_agriculture
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = {
+				var = adorable_heart_focus_var
+				value = 0.25
+				tooltip = adorable_heart_focus_var_add_025
+			}
+			add_to_variable = {
+				var = jobless_rate
+				value = 3
+			}
+			add_ideas = DVL_Increase_agricultural_subsidies_idea
+			DVL_Calculate_Undead_Economy = yes
+		}
+	}
+###  政治  ###
+	#王座之下
+	focus = {
+		id = DVL_Under_the_throne
+		icon = GFX_DVL_Under_the_throne
+		x = 62
+		y = 0
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			always = no
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = will_be_bypass
+			remove_ideas = DVL_open_showdown_between_prime_ministers
+		}
+	}
+	#宰相迪米乌哥斯
+	focus = {
+		id = DVL_prime_ministers_Demiurge
+		icon = GFX_DVL_prime_ministers_Demiurge
+		prerequisite = {
+			focus = DVL_Under_the_throne
+		}
+		relative_position_id = DVL_Under_the_throne
+		x = -6
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			always = no
+		}
+		allow_branch = {
+			not = { has_country_flag = DVL_prime_ministers_ATRI }
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = will_be_bypass
+		}
+	}
+	#征服者同盟
+	focus = {
+		id = DVL_Conquistador_League
+		icon = GFX_goal_wargaming
+		prerequisite = {
+			focus = DVL_prime_ministers_Demiurge
+		}
+		relative_position_id = DVL_prime_ministers_Demiurge
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			is_faction_leader = yes
+			is_subject = no
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_war_support = 0.25
+			set_faction_name = Conquistador_League
+		}
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Conquistador_League
+			}
+		}
+	}
+	#莫非王土
+	focus = {
+		id = DVL_All_king_land
+		icon = GFX_DVL_All_king_land
+		prerequisite = {
+			focus = DVL_Conquistador_League
+		}
+		relative_position_id = DVL_Conquistador_League
+		x = -1
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_All_king_land
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_Gradually_accepted_rule
+				add_idea = DVL_All_king_land_idea
+			}
+		}
+	}
+	#莫非王臣
+	focus = {
+		id = DVL_All_king_courtier
+		icon = GFX_DVL_All_king_courtier
+		prerequisite = {
+			focus = DVL_Conquistador_League
+		}
+		relative_position_id = DVL_Conquistador_League
+		x = 1
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			has_completed_focus = DVL_All_king_land
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_All_king_courtier
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_All_king_land_idea
+				add_idea = DVL_All_king_courtier_idea
+			}
+		}
+	}
+	#一步到位
+	focus = {
+		id = DVL_One_step_at_a_time
+		icon = GFX_DVL_One_step_at_a_time
+		prerequisite = {
+			focus = DVL_All_king_land
+		}
+		prerequisite = {
+			focus = DVL_All_king_courtier
+		}
+		relative_position_id = DVL_All_king_land
+		x = 1
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = DVL_Demiurge_be_prime_ministers
+				has_idea = DVL_Demiurge_idea
+			}
+			has_completed_focus = DVL_Plan_for_World_Conquest
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_One_step_at_a_time
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = DVL_One_step_at_a_time_tt
+			swap_ideas = {
+				remove_idea = DVL_Plan_for_World_Conquest_idea
+				add_idea = DVL_Plan_for_World_Conquest_idea_1
+			}
+			hidden_effect = {
+				every_state = {
+					add_claim_by_ROOT_if_has_no_core = yes
+				}
+			}
+			custom_effect_tooltip = DVL_One_step_at_a_time_ttt
+			every_country = {
+				limit = {
+					not = { has_country_flag = is_special_vassals }
+					is_subject_of = ROOT
+				}
+				ROOT = {
+					annex_country = {
+						target = PREV
+						transfer_troops = yes
+					}
+				}
+			}
+		}
+	}
+	#扩建“两脚羊”牧场
+	focus = {
+		id = DVL_Expanse_two_legged_sheep_pasture
+		icon = GFX_goal_generic_farming
+		prerequisite = {
+			focus = DVL_prime_ministers_Demiurge
+		}
+		relative_position_id = DVL_prime_ministers_Demiurge
+		x = -3
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Expanse_two_legged_sheep_pasture
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_Expanse_two_legged_sheep_pasture_idea
+			hidden_effect = {
+				country_event = { id = WizardCountry.058 }
+			}
+		}
+	}
+	#武装魔导部队
+	focus = {
+		id = DVL_Armed_Wizard_troops
+		icon = GFX_DVL_Armed_Wizard_troops
+		prerequisite = {
+			focus = DVL_Expanse_two_legged_sheep_pasture
+		}
+		relative_position_id = DVL_Expanse_two_legged_sheep_pasture
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Armed_Wizard_troops
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_Armed_Wizard_troops_idea
+		}
+	}
+	#精锐御前部队
+	focus = {
+		id = DVL_Elite_Imperial_Troops
+		icon = GFX_focus_AFG_royal_guard
+		prerequisite = {
+			focus = DVL_Armed_Wizard_troops
+		}
+		relative_position_id = DVL_Armed_Wizard_troops
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Elite_Imperial_Troops
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_Armed_Wizard_troops_idea
+				add_idea = DVL_Elite_Imperial_Troops_idea
+			}
+		}
+	}
+	#糖果与大棒
+	focus = {
+		id = DVL_Candy_with_sticks
+		icon = GFX_goal_generic_revolt
+		prerequisite = {
+			focus = DVL_prime_ministers_Demiurge
+			focus = DVL_prime_ministers_Albedo
+		}
+		relative_position_id = DVL_prime_ministers_Demiurge
+		x = 3
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			if = {
+				limit = { has_completed_focus = DVL_prime_ministers_Albedo }
+				has_completed_focus = DVL_Monitor_population
+				has_country_flag = DVL_prime_ministers_Albedo_flag
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Candy_with_sticks
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_stability = 0.1
+			add_political_power = -50
+		}
+	}
+	#安抚国民
+	focus = {
+		id = DVL_Reassure_the_people
+		icon = GFX_goal_communist_visible_hand
+		prerequisite = {
+			focus = DVL_Candy_with_sticks
+		}
+		relative_position_id = DVL_Candy_with_sticks
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Reassure_the_people
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_Reassure_the_people_idea
+		}
+	}
+	#“王朝社会主义”
+	focus = {
+		id = DVL_Dynasty_Socialism
+		icon = GFX_goal_generic_socialism_fist
+		prerequisite = {
+			focus = DVL_Reassure_the_people
+		}
+		relative_position_id = DVL_Reassure_the_people
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Dynasty_Socialism
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_Reassure_the_people_idea
+				add_idea = DVL_Dynasty_Socialism_idea
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = 0.05
+			}
+		}
+	}
+	#为了王的愿景
+	focus = {
+		id = DVL_For_king_vision
+		icon = GFX_DVL_For_king_vision
+		prerequisite = {
+			focus = DVL_One_step_at_a_time
+		}
+		prerequisite = {
+			focus = DVL_Elite_Imperial_Troops
+		}
+		prerequisite = {
+			focus = DVL_Dynasty_Socialism
+		}
+		relative_position_id = DVL_One_step_at_a_time
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_For_king_vision
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = DVL_For_king_vision_TT
+			effect_tooltip = {
+				swap_ideas = {
+					remove_idea = DVL_For_king_vision_idea_0
+					add_idea = DVL_For_king_vision_idea
+				}
+			}
+			hidden_effect = {
+				remove_ideas = DVL_All_king_courtier_idea
+				remove_ideas = DVL_Expanse_two_legged_sheep_pasture_idea
+				remove_ideas = DVL_Elite_Imperial_Troops_idea
+				remove_ideas = DVL_Dynasty_Socialism_idea
+				add_ideas = DVL_For_king_vision_idea
+			}
+		}
+	}
+	#宰相雅儿贝德
+	focus = {
+		id = DVL_prime_ministers_Albedo
+		icon = GFX_DVL_prime_ministers_Albedo
+		prerequisite = {
+			focus = DVL_Under_the_throne
+		}
+		relative_position_id = DVL_Under_the_throne
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			always = no
+		}
+		allow_branch = {
+			not = { has_country_flag = DVL_prime_ministers_ATRI }
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = will_be_bypass
+		}
+	}
+	#扩大情报部门
+	focus = {
+		id = DVL_Expand_intelligence_sector
+		icon = GFX_generic_espionage
+		prerequisite = {
+			focus = DVL_prime_ministers_Albedo
+			focus = DVL_prime_ministers_Sebas_Tian
+		}
+		relative_position_id = DVL_prime_ministers_Albedo
+		x = 3
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Expand_intelligence_sector
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_Expand_intelligence_sector_idea
+		}
+	}
+	#思维审查扩大化
+	focus = {
+		id = DVL_Expansion_of_thinking_review
+		icon = GFX_goal_decryption
+		prerequisite = {
+			focus = DVL_Expand_intelligence_sector
+		}
+		relative_position_id = DVL_Expand_intelligence_sector
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Expansion_of_thinking_review
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_Expand_intelligence_sector_idea
+				add_idea = DVL_Expand_intelligence_sector_idea_1
+			}
+			hidden_effect = {
+				country_event = {
+					id = WizardCountry.072
+				}
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = -0.05
+			}
+		}
+	}
+	#监控民众
+	focus = {
+		id = DVL_Monitor_population
+		icon = GFX_goal_crush_resistance
+		prerequisite = {
+			focus = DVL_Expansion_of_thinking_review
+		}
+		relative_position_id = DVL_Expansion_of_thinking_review
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Monitor_population
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_Expand_intelligence_sector_idea_1
+				add_idea = DVL_Expand_intelligence_sector_idea_2
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = -0.05
+			}
+		}
+	}
+	#帝王术
+	focus = {
+		id = DVL_Imperialism
+		icon = GFX_goal_generic_election_rigged
+		prerequisite = {
+			focus = DVL_prime_ministers_Albedo
+		}
+		relative_position_id = DVL_prime_ministers_Albedo
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			if = {
+				limit = { has_completed_focus = DVL_prime_ministers_Albedo }
+				has_completed_focus = DVL_Monitor_population
+				has_country_flag = DVL_prime_ministers_Albedo_flag
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Imperialism
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_Gradually_accepted_rule
+				add_idea = DVL_Gradually_accepted_rule_1
+			}
+			add_stability = 0.15
+			hidden_effect = {
+				country_event = { id = WizardCountry.096 days = 2 }
+			}
+		}
+	}
+	#释放善意信号
+	focus = {
+		id = DVL_Send_signal_of_goodwill
+		icon = GFX_goal_generic_aristocratic_cooperation
+		prerequisite = {
+			focus = DVL_Imperialism
+		}
+		relative_position_id = DVL_Imperialism
+		x = -1
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Send_signal_of_goodwill
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_Gradually_accepted_rule_1
+				add_idea = DVL_Send_signal_of_goodwill_idea
+			}
+		}
+	}
+	#积极外交
+	focus = {
+		id = DVL_Active_diplomacy
+		icon = GFX_goal_european_african_diplomacy
+		prerequisite = {
+			focus = DVL_Imperialism
+		}
+		relative_position_id = DVL_Imperialism
+		x = 1
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Active_diplomacy
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			ENG = {
+				if = {
+					limit = {
+						exists = yes
+						not = { has_war_with = ROOT }
+					}
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = DVL_Active_diplomacy
+					}
+				}
+			}
+			ENG = {
+				if = {
+					limit = {
+						exists = yes
+						not = { has_war_with = ROOT }
+					}
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = DVL_Active_diplomacy
+					}
+				}
+			}
+			FRA = {
+				if = {
+					limit = {
+						exists = yes
+						not = { has_war_with = ROOT }
+					}
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = DVL_Active_diplomacy
+					}
+				}
+			}
+			KMK = {
+				if = {
+					limit = {
+						exists = yes
+						not = { has_war_with = ROOT }
+					}
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = DVL_Active_diplomacy
+					}
+				}
+			}
+			ITA = {
+				if = {
+					limit = {
+						exists = yes
+						not = { has_war_with = ROOT }
+					}
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = DVL_Active_diplomacy
+					}
+				}
+			}
+			ALS = {
+				if = {
+					limit = {
+						exists = yes
+						not = { has_war_with = ROOT }
+					}
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = DVL_Active_diplomacy
+					}
+				}
+			}
+			SOV = {
+				if = {
+					limit = {
+						exists = yes
+						not = { has_war_with = ROOT }
+					}
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = DVL_Active_diplomacy
+					}
+				}
+			}
+			UKR = {
+				if = {
+					limit = {
+						exists = yes
+						not = { has_war_with = ROOT }
+					}
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = DVL_Active_diplomacy
+					}
+				}
+			}
+			JAP = {
+				if = {
+					limit = {
+						exists = yes
+						not = { has_war_with = ROOT }
+					}
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = DVL_Active_diplomacy
+					}
+				}
+			}
+		}
+	}
+	#纳萨力克直属总督
+	focus = {
+		id = DVL_Nasalik_direct_Governor
+		icon = GFX_goal_generic_banking_legislation
+		prerequisite = {
+			focus = DVL_Send_signal_of_goodwill
+		}
+		prerequisite = {
+			focus = DVL_Active_diplomacy
+		}
+		relative_position_id = DVL_Send_signal_of_goodwill
+		x = 1
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Nasalik_direct_Governor
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = DVL_Nasalik_direct_Governor_tt
+		}
+	}
+	#万邦归心
+	focus = {
+		id = DVL_All_nations_return_to_heart
+		icon = GFX_DVL_All_nations_return_to_heart
+		prerequisite = {
+			focus = DVL_Dynasty_Socialism
+		}
+		prerequisite = {
+			focus = DVL_Nasalik_direct_Governor
+		}
+		prerequisite = {
+			focus = DVL_Monitor_population
+		}
+		relative_position_id = DVL_Nasalik_direct_Governor
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_All_nations_return_to_heart
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_Send_signal_of_goodwill_idea
+				add_idea = DVL_All_nations_return_to_hearts
+			}
+		}
+	}
+	#宰相塞巴斯·蒂安
+	focus = {
+		id = DVL_prime_ministers_Sebas_Tian
+		icon = GFX_DVL_prime_ministers_Sebas_Tian
+		prerequisite = {
+			focus = DVL_Under_the_throne
+		}
+		relative_position_id = DVL_Under_the_throne
+		x = 6
+		y = 1
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			always = no
+		}
+		allow_branch = {
+			not = { has_country_flag = DVL_prime_ministers_ATRI }
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = will_be_bypass
+		}
+	}
+	#缓解政治暴力
+	focus = {
+		id = DVL_Alleviate_political_violence
+		icon = GFX_generic_trial
+		prerequisite = {
+			focus = DVL_prime_ministers_Sebas_Tian
+		}
+		relative_position_id = DVL_prime_ministers_Sebas_Tian
+		x = 3
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Alleviate_political_violence
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_stability = 0.2
+			add_popularity = { ideology = communism popularity = 0.05 }
+			add_popularity = { ideology = democratic popularity = 0.1 }
+			add_popularity = { ideology = neutrality popularity = 0.05 }
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = 0.05
+			}
+		}
+	}
+	#民生委员会
+	focus = {
+		id = DVL_Livelihood_Committee
+		icon = GFX_goal_generic_liberty
+		prerequisite = {
+			focus = DVL_Alleviate_political_violence
+		}
+		relative_position_id = DVL_Alleviate_political_violence
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Livelihood_Committee
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_stability = 0.1
+			add_political_power = 50
+			set_party_name = {
+				ideology = democratic
+				long_name = DVL_Livelihood_Committee_party
+				name = DVL_Livelihood_Committee_party
+			}
+			hidden_effect = {
+				set_party_name = {
+					ideology = democratic
+					long_name = DVL_Livelihood_Committee_party_long
+					name = DVL_Livelihood_Committee_party
+				}
+				country_event = {
+					id = WizardCountry.075
+					days = 5
+				}
+			}
+			add_popularity = { ideology = democratic popularity = 0.1 }
+			add_popularity = { ideology = communism popularity = -0.1 }
+			add_popularity = { ideology = neutrality popularity = 0.1 }
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = 0.1
+			}
+		}
+	}
+	#完美的制度
+	focus = {
+		id = DVL_Perfect_system
+		icon = GFX_focus_AUS_lawmaking_leniency
+		prerequisite = {
+			focus = DVL_Livelihood_Committee
+		}
+		relative_position_id = DVL_Livelihood_Committee
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Perfect_system
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_popularity = { ideology = fascism popularity = 0.1 }
+			add_ideas = DVL_Perfect_system_idea
+		}
+	}
+	#扩大自治权
+	focus = {
+		id = DVL_Expand_autonomy
+		icon = GFX_goal_generic_balanced_budget
+		prerequisite = {
+			focus = DVL_prime_ministers_Sebas_Tian
+		}
+		relative_position_id = DVL_prime_ministers_Sebas_Tian
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Expand_autonomy
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = DVL_Expand_autonomy_tt
+			swap_ideas = {
+				remove_idea = DVL_Gradually_accepted_rule
+				add_idea = DVL_Gradually_accepted_rule_1
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = 0.05
+			}
+		}
+	}
+	#促进经济协同
+	focus = {
+		id = DVL_Promote_economic_synergy
+		icon = GFX_DVL_Anzi_Confederate_Trade_Fair
+		prerequisite = {
+			focus = DVL_Expand_autonomy
+		}
+		relative_position_id = DVL_Expand_autonomy
+		x = -1
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Promote_economic_synergy
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			set_country_flag = DVL_Promote_economic_synergy
+			set_variable = { global.num_of_Berlin_Economic_Agreement = 0 }
+			clear_array = global.Berlin_Economic_Agreement_member
+			add_ideas = DVL_Berlin_Economic_Agreement
+			custom_effect_tooltip = DVL_Promote_economic_synergy_tt
+			hidden_effect = {
+				add_dynamic_modifier = {
+					modifier = DVL_Berlin_Economic_Agreement_leader
+				}
+				every_country = {
+					limit = { is_subject_of = ROOT }
+					add_ideas = DVL_Berlin_Economic_Agreement
+				}
+			}
+		}
+	}
+	#纳萨力克科研学会
+	focus = {
+		id = DVL_Nasalik_Scientific_Research_Society_foucs
+		icon = GFX_DVL_Nasalik_Scientific_Research_Society
+		prerequisite = {
+			focus = DVL_Expand_autonomy
+		}
+		relative_position_id = DVL_Expand_autonomy
+		x = 1
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			has_completed_focus = DVL_Promote_economic_synergy
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Nasalik_Scientific_Research_Society_foucs
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			DVL_Berlin_Economic_Agreement_effect = yes
+			custom_effect_tooltip = DVL_Nasalik_Scientific_Research_Society_foucs_tt
+		}
+	}
+	#万王之王
+	focus = {
+		id = DVL_King_of_kings
+		icon = GFX_focus_generic_home_defense
+		prerequisite = {
+			focus = DVL_Promote_economic_synergy
+		}
+		prerequisite = {
+			focus = DVL_Nasalik_Scientific_Research_Society_foucs
+		}
+		relative_position_id = DVL_Promote_economic_synergy
+		x = 1
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_King_of_kings
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_Gradually_accepted_rule_1
+				add_idea = DVL_King_of_kings_idea
+			}
+		}
+	}
+	#联邦帝国
+	focus = {
+		id = DVL_Federal_Empire
+		icon = GFX_focus_generic_improve_the_administration
+		prerequisite = {
+			focus = DVL_King_of_kings
+		}
+		prerequisite = {
+			focus = DVL_Perfect_system
+		}
+		prerequisite = {
+			focus = DVL_Monitor_population
+		}
+		relative_position_id = DVL_King_of_kings
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			10 = { is_controlled_by_ROOT_or_ally = yes }
+			is_faction_leader = yes
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Federal_Empire
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			set_faction_name = Ainz_Ooal_Gown_Imperial_Commonwealth
+			custom_effect_tooltip = DVL_Federal_Empire_tt
+			effect_tooltip = {
+				swap_ideas = {
+					remove_idea = DVL_Berlin_Economic_Agreement
+					add_idea = DVL_Berlin_Economic_Agreement_1
+				}
+			}
+			hidden_effect = {
+				every_country = {
+					limit = { has_idea = DVL_Berlin_Economic_Agreement }
+					swap_ideas = {
+						remove_idea = DVL_Berlin_Economic_Agreement
+						add_idea = DVL_Berlin_Economic_Agreement_1
+					}
+					set_variable = { economy_faction_var = 3 }
+				}
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = 0.05
+			}
+		}
+		cancelable = no
+		select_effect = {
+			country_event = {
+				id = WizardCountry.077
+				days = 1
+			}
+		}
+	}
+	#罪域的骨终为王
+	focus = {
+		id = DVL_Anzi_new_order
+		icon = GFX_focus_AFG_retire_the_uncles
+		prerequisite = {
+			focus = DVL_For_king_vision
+			focus = DVL_All_nations_return_to_heart
+			focus = DVL_Federal_Empire
+		}
+		relative_position_id = DVL_Under_the_throne
+		x = 0
+		y = 6
+		cost = 8
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		allow_branch = {
+			not = { has_country_flag = DVL_prime_ministers_ATRI }
+		}
+		available = {
+			count_triggers = {
+				amount = 4
+				16 = { is_controlled_by_ROOT_or_subject = yes }
+				126 = { is_controlled_by_ROOT_or_subject = yes }
+				10 = { is_controlled_by_ROOT_or_subject = yes }
+				4 = { is_controlled_by_ROOT_or_subject = yes }
+				2 = { is_controlled_by_ROOT_or_subject = yes }
+				219 = { is_controlled_by_ROOT_or_subject = yes }
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Anzi_new_order
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_research_slot = 1
+			add_ideas = DVL_Domination_of_four_seas
+			hidden_effect = {
+				if = {
+					limit = {
+						is_ai = no
+						has_completed_focus = DVL_prime_ministers_Sebas_Tian
+						has_country_flag = AH_achievements_vampire_of_dead_country
+						power_balance_value = {
+							id = Anzi_human_nature_bop
+							value > 0.8
+						}
+					}
+					country_event = {
+						id = WizardCountry.100
+					}
+				}
+			}
+		}
+	}
+	#严格社会等级
+	focus = {
+		id = DVL_Strict_social_hierarchy
+		icon = GFX_focus_generic_public_works_A
+		prerequisite = {
+			focus = DVL_Anzi_new_order
+		}
+		relative_position_id = DVL_Anzi_new_order
+		x = -6
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			has_completed_focus = DVL_For_king_vision
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Strict_social_hierarchy
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_For_king_vision_idea
+				add_idea = DVL_For_king_vision_idea_1
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = -0.1
+			}
+		}
+	}
+	#“永恒支配层”
+	focus = {
+		id = DVL_Eternal_Domination
+		icon = GFX_goal_generic_war_of_words
+		prerequisite = {
+			focus = DVL_Strict_social_hierarchy
+		}
+		relative_position_id = DVL_Strict_social_hierarchy
+		x = -1
+		y = 2
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Eternal_Domination
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_Eternal_Domination_idea
+		}
+	}
+	#“永恒之环”
+	focus = {
+		id = DVL_Eternal_Circle
+		icon = GFX_goal_generic_warfighting_technology
+		prerequisite = {
+			focus = DVL_Strict_social_hierarchy
+		}
+		relative_position_id = DVL_Strict_social_hierarchy
+		x = -2
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Eternal_Circle
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_Eternal_Circle_idea
+		}
+	}
+	#“血肉齿轮”
+	focus = {
+		id = DVL_Flesh_gear
+		icon = GFX_goal_generic_expanded_production
+		prerequisite = {
+			focus = DVL_Strict_social_hierarchy
+		}
+		relative_position_id = DVL_Strict_social_hierarchy
+		x = 2
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Flesh_gear
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_Flesh_gear_idea
+		}
+	}
+	#“永恒燃料”
+	focus = {
+		id = DVL_Eternal_fuel
+		icon = GFX_goal_generic_destroy_socdem
+		prerequisite = {
+			focus = DVL_Strict_social_hierarchy
+		}
+		relative_position_id = DVL_Strict_social_hierarchy
+		x = 1
+		y = 2
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Eternal_fuel
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_Eternal_fuel_idea
+		}
+	}
+	#井然有序
+	focus = {
+		id = DVL_in_apple_pie_order
+		icon = GFX_goal_generic_peasant_army
+		prerequisite = {
+			focus = DVL_Eternal_Domination
+		}
+		prerequisite = {
+			focus = DVL_Eternal_Circle
+		}
+		prerequisite = {
+			focus = DVL_Flesh_gear
+		}
+		prerequisite = {
+			focus = DVL_Eternal_fuel
+		}
+		relative_position_id = DVL_Eternal_Domination
+		x = 1
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_in_apple_pie_order
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_stability = 0.1
+			add_political_power = 50
+		}
+	}
+	#万世帝国
+	focus = {
+		id = DVL_Eternal_Empire
+		icon = GFX_DVL_Eternal_Empire
+		prerequisite = {
+			focus = DVL_in_apple_pie_order
+		}
+		relative_position_id = DVL_in_apple_pie_order
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			has_country_leader = {
+				ruling_only = yes
+				character = DVL_Ainz_Ooal_Gown
+			}
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Eternal_Empire
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ruler_traits = {
+				remove = DVL_Wizard_King
+				add = DVL_Eternal_Emperor
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = -0.1
+			}
+		}
+	}
+	#一切如故
+	focus = {
+		id = DVL_all_as_usual
+		icon = GFX_goal_generic_expanded_production
+		prerequisite = {
+			focus = DVL_Anzi_new_order
+		}
+		relative_position_id = DVL_Anzi_new_order
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			has_completed_focus = DVL_All_nations_return_to_heart
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_all_as_usual
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_all_as_usual_idea
+		}
+	}
+	#审判之火
+	focus = {
+		id = DVL_The_Flame_of_Judgment
+		icon = GFX_goal_superior_firepower
+		prerequisite = {
+			focus = DVL_all_as_usual
+		}
+		relative_position_id = DVL_all_as_usual
+		x = -2
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_The_Flame_of_Judgment
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_The_Flame_of_Judgment_idea
+			add_tech_bonus = {
+				name = DVL_The_Flame_of_Judgment
+				bonus = 1
+				uses = 1
+				category = artillery
+				ahead_reduction = 1
+			}
+		}
+	}
+	#恶魔之翼
+	focus = {
+		id = DVL_Devil_Wings
+		icon = GFX_DVL_Devil_Wings
+		prerequisite = {
+			focus = DVL_all_as_usual
+		}
+		relative_position_id = DVL_all_as_usual
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Devil_Wings
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_Devil_Wings_idea
+			add_tech_bonus = {
+				name = DVL_Devil_Wings
+				bonus = 1
+				uses = 1
+				category = jet_technology
+				ahead_reduction = 1
+			}
+		}
+	}
+	#黎明无声
+	focus = {
+		id = DVL_Dawn_silent
+		icon = GFX_DVL_Dawn_silent
+		prerequisite = {
+			focus = DVL_all_as_usual
+		}
+		relative_position_id = DVL_all_as_usual
+		x = 2
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Dawn_silent
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_Dawn_silent_idea
+			add_tech_bonus = {
+				name = DVL_Dawn_silent
+				bonus = 1
+				uses = 1
+				category = rocketry
+				ahead_reduction = 1
+			}
+		}
+	}
+	#君临天下
+	focus = {
+		id = DVL_Reign_supreme_in_world
+		icon = GFX_DVL_Reign_supreme_in_world
+		prerequisite = {
+			focus = DVL_The_Flame_of_Judgment
+		}
+		prerequisite = {
+			focus = DVL_Devil_Wings
+		}
+		prerequisite = {
+			focus = DVL_Dawn_silent
+		}
+		relative_position_id = DVL_Devil_Wings
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Reign_supreme_in_world
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_All_nations_return_to_hearts
+				add_idea = DVL_Reign_supreme_in_world_idea
+			}
+			every_controlled_state = {
+				limit = { not = { is_core_of = ROOT } }
+				add_compliance = 25
+			}
+			every_subject_country = {
+				every_controlled_state = {
+					limit = { not = { is_core_of = PREV } }
+					add_compliance = 25
+				}
+			}
+		}
+	}
+	#唯一至尊
+	focus = {
+		id = DVL_The_only_supreme
+		icon = GFX_goal_generic_parliament
+		prerequisite = {
+			focus = DVL_Reign_supreme_in_world
+		}
+		relative_position_id = DVL_Reign_supreme_in_world
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_The_only_supreme
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_country_leader_trait = DVL_The_only_supreme_trait
+			hidden_effect = {
+				country_event = { id = WizardCountry.099 days = 2 }
+			}
+		}
+	}
+	#神怒
+	focus = {
+		id = DVL_God_angry
+		icon = GFX_focus_GER_wunderwaffe_inner_circle
+		prerequisite = {
+			focus = DVL_The_only_supreme
+		}
+		relative_position_id = DVL_The_only_supreme
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			is_special_project_completed = sp:sp_nuclear_bomb
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_God_angry
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			set_country_flag = GER_refine_nuclear
+            custom_effect_tooltip = RAJ_bathe_in_hellfire_desc_tt
+		}
+	}
+	#慈悲之王
+	focus = {
+		id = DVL_The_King_of_Mercy
+		icon = GFX_DVL_The_King_of_Mercy
+		prerequisite = {
+			focus = DVL_Anzi_new_order
+		}
+		relative_position_id = DVL_Anzi_new_order
+		x = 6
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			has_completed_focus = DVL_Federal_Empire
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_The_King_of_Mercy
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			hidden_effect = {
+				country_event = {
+					id = WizardCountry.081
+					days = 1
+				}
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = 0.05
+			}
+			swap_ruler_traits = {
+				remove = DVL_Wizard_King
+				add = DVL_The_King_of_Mercy
+			}
+			add_popularity = { ideology = neutrality popularity = 0.1 }
+		}
+	}
+	#人民之声
+	focus = {
+		id = DVL_Voice_of_People
+		icon = GFX_goal_generic_socdem_2
+		prerequisite = {
+			focus = DVL_The_King_of_Mercy
+		}
+		relative_position_id = DVL_The_King_of_Mercy
+		x = -1
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Voice_of_People
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_Voice_of_People_idea
+		}
+	}
+	#皇帝内阁
+	focus = {
+		id = DVL_Emperor_Cabinet
+		icon = GFX_goal_generic_multipartism
+		prerequisite = {
+			focus = DVL_The_King_of_Mercy
+		}
+		relative_position_id = DVL_The_King_of_Mercy
+		x = 1
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Emperor_Cabinet
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_Emperor_Cabinet_idea
+		}
+	}
+	#有限民主尝试
+	focus = {
+		id = DVL_Limited_democratic_attempts
+		icon = GFX_goal_constitutional_monarchy
+		prerequisite = {
+			focus = DVL_Voice_of_People
+		}
+		prerequisite = {
+			focus = DVL_Emperor_Cabinet
+		}
+		relative_position_id = DVL_Voice_of_People
+		x = 1
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Limited_democratic_attempts
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			hidden_effect = {
+				country_event = {
+					id = WizardCountry.082
+					days = 1
+				}
+			}
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = 0.1
+			}
+			add_popularity = { ideology = neutrality popularity = 0.1 }
+			add_popularity = { ideology = democratic popularity = 0.1 }
+		}
+	}
+	#永恒的哲人王
+	focus = {
+		id = DVL_The_eternal_philosopher_king
+		icon = GFX_DVL_The_eternal_philosopher_king
+		prerequisite = {
+			focus = DVL_Limited_democratic_attempts
+		}
+		relative_position_id = DVL_Limited_democratic_attempts
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_The_eternal_philosopher_king
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ruler_traits = {
+				remove = DVL_The_King_of_Mercy
+				add = DVL_Eternal_Philosopher_King
+			}
+		}
+	}
+	#纳萨力克乌托邦
+	focus = {
+		id = DVL_Nasalik_Utopia
+		icon = GFX_goal_generic_socdem
+		prerequisite = {
+			focus = DVL_The_eternal_philosopher_king
+		}
+		relative_position_id = DVL_The_eternal_philosopher_king
+		x = 0
+		y = 1
+		cost = 4
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Nasalik_Utopia
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_King_of_kings_idea
+				add_idea = DVL_utopia_idea
+			}
+			set_politics = { ruling_party = neutrality }
+			set_party_name = { ideology = neutrality long_name = DVL_fascism_party name = DVL_fascism_party }
+			add_power_balance_value = {
+				id = Anzi_human_nature_bop
+				value = 0.15
+			}
+			DVL_Ainz_Ooal_Gown = {
+				add_country_leader_role = {
+					country_leader = {
+						desc = "DVL_Ainz_Ooal_Gown_Utopian_desc"
+						ideology = Ainzism_Utopian_subideology
+						traits = { DVL_Eternal_Philosopher_King }
+						expire = "1999.1.1.1"
+						id = -1
+					}
+					promote_leader = yes
+				}
+			}
+			add_popularity = { ideology = neutrality popularity = 0.2 }
+			hidden_effect = {
+				set_party_name = { ideology = neutrality long_name = DVL_fascism_party_long name = DVL_fascism_party }
+				country_event = {
+					id = WizardCountry.083
+					days = 1
+				}
+			}
+		}
+	}
+	#宰相亚托莉
+	focus = {
+		id = DVL_prime_ministers_ATRI
+		icon = GFX_DVL_prime_ministers_ATRI
+		prerequisite = {
+			focus = DVL_Under_the_throne
+		}
+		relative_position_id = DVL_Under_the_throne
+		x = 0
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			always = no
+		}
+		allow_branch = {
+			has_country_flag = DVL_prime_ministers_ATRI
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = will_be_bypass
+		}
+	}
+	#主脑计划
+	focus = {
+		id = DVL_Mastermind_Program
+		icon = GFX_DVL_Mastermind_Program
+		prerequisite = {
+			focus = DVL_prime_ministers_ATRI
+		}
+		relative_position_id = DVL_prime_ministers_ATRI
+		x = 0
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Mastermind_Program
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = it_is_danger
+			unlock_decision_category_tooltip = DVL_ATRI_Plan
+			add_breakthrough_points = {
+				specialization = specialization_nuclear
+				value = 5
+			}
+		}
+	}
+	#推动晶体管研究
+	focus = {
+		id = DVL_Advancing_transistor_research
+		icon = GFX_DVL_Advancing_transistor_research
+		prerequisite = {
+			focus = DVL_Mastermind_Program
+		}
+		relative_position_id = DVL_Mastermind_Program
+		x = -1
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Advancing_transistor_research
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = it_is_danger
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_PROJECT
+				PROJECT = sp_transistor
+			}
+		}
+	}
+	#推进仿生神经网络研究
+	focus = {
+		id = DVL_Advancing_biomimetic_neural_network_research
+		icon = GFX_DVL_Advancing_biomimetic_neural_network_research
+		prerequisite = {
+			focus = DVL_Mastermind_Program
+		}
+		relative_position_id = DVL_Mastermind_Program
+		x = 1
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Advancing_biomimetic_neural_network_research
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = it_is_danger
+			add_ideas = DVL_biomimetic_neural_network
+		}
+	}
+	#启动亚托莉逆向研究
+	focus = {
+		id = DVL_Initiation_of_ATRI_Reverse_Study
+		icon = GFX_DVL_Initiation_of_ATRI_Reverse_Study
+		prerequisite = {
+			focus = DVL_Advancing_transistor_research
+		}
+		prerequisite = {
+			focus = DVL_Advancing_biomimetic_neural_network_research
+		}
+		relative_position_id = DVL_Advancing_transistor_research
+		x = 1
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Initiation_of_ATRI_Reverse_Study
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = it_is_danger
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_PROJECT
+				PROJECT = sp_ATRI_reverse_study
+			}
+		}
+	}
+	#推动控制论研究
+	focus = {
+		id = DVL_Promote_cybernetic_research
+		icon = GFX_DVL_Promote_cybernetic_research
+		prerequisite = {
+			focus = DVL_prime_ministers_ATRI
+		}
+		relative_position_id = DVL_prime_ministers_ATRI
+		x = -3
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Promote_cybernetic_research
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = it_is_danger
+			add_ideas = DVL_Cybernetics_idea
+		}
+	}
+	#掌控经济
+	focus = {
+		id = DVL_Take_control_of_economy
+		icon = GFX_DVL_Take_control_of_economy
+		prerequisite = {
+			focus = DVL_Promote_cybernetic_research
+		}
+		relative_position_id = DVL_Promote_cybernetic_research
+		x = 0
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Take_control_of_economy
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = it_is_danger
+			swap_ideas = {
+				remove_idea = DVL_Cybernetics_idea
+				add_idea = DVL_Cybernetics_idea_1
+			}
+		}
+	}
+	#重建德累斯顿研究所
+	focus = {
+		id = DVL_Rebuilding_of_Dresden_Institute
+		icon = GFX_DVL_Rebuilding_of_Dresden_Institute
+		prerequisite = {
+			focus = DVL_Take_control_of_economy
+		}
+		relative_position_id = DVL_Take_control_of_economy
+		x = 0
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Rebuilding_of_Dresden_Institute
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = it_is_danger
+			swap_ideas = {
+				remove_idea = DVL_Cybernetics_idea_1
+				add_idea = DVL_Cybernetics_idea_2
+			}
+		}
+	}
+	#天网计划
+	focus = {
+		id = DVL_Project_Skynet
+		icon = GFX_DVL_Project_Skynet
+		prerequisite = {
+			focus = DVL_prime_ministers_ATRI
+		}
+		relative_position_id = DVL_prime_ministers_ATRI
+		x = 3
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Project_Skynet
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_stability = 0.15
+			add_popularity = { ideology = fascism popularity = 0.15 }
+			custom_effect_tooltip = it_is_danger
+		}
+	}
+	#保护国民
+	focus = {
+		id = DVL_Protecting_people
+		icon = GFX_DVL_Protecting_people
+		prerequisite = {
+			focus = DVL_Project_Skynet
+		}
+		relative_position_id = DVL_Project_Skynet
+		x = 0
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Protecting_people
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_stability = 0.1
+			add_war_support = 0.1
+			add_political_power = 100
+			custom_effect_tooltip = it_is_danger
+		}
+	}
+	#消灭不安定因素
+	focus = {
+		id = DVL_Eliminate_instability
+		icon = GFX_DVL_Eliminate_instability
+		prerequisite = {
+			focus = DVL_Protecting_people
+		}
+		relative_position_id = DVL_Protecting_people
+		x = 0
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Eliminate_instability
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_Eliminate_instability_idea
+			custom_effect_tooltip = it_is_danger
+		}
+	}
+	#整合欧洲科研力量
+	focus = {
+		id = DVL_Integrating_European_research_force
+		icon = GFX_DVL_Integrating_European_research_force
+		prerequisite = {
+			focus = DVL_Rebuilding_of_Dresden_Institute
+		}
+		prerequisite = {
+			focus = DVL_Initiation_of_ATRI_Reverse_Study
+		}
+		prerequisite = {
+			focus = DVL_Eliminate_instability
+		}
+		relative_position_id = DVL_Initiation_of_ATRI_Reverse_Study
+		x = 0
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			count_triggers = {
+				amount = 4
+				or = {  ##人里
+					controls_state = 16
+					any_subject_country = { controls_state = 16 }
+				}
+				or = {  ##伦敦
+					controls_state = 126
+					any_subject_country = { controls_state = 126 }
+				}
+				or = {  ##华沙
+					controls_state = 10
+					any_subject_country = { controls_state = 10 }
+				}
+				or = {  ##维也纳
+					controls_state = 4
+					any_subject_country = { controls_state = 4 }
+				}
+				or = {  ##罗马
+					controls_state = 2
+					any_subject_country = { controls_state = 2 }
+				}
+				or = {  ##莫斯科
+					controls_state = 219
+					any_subject_country = { controls_state = 219 }
+				}
+			}
+			has_country_flag = DVL_ATRI_Plan_first_Phase
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Integrating_European_research_force
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_research_slot = 1
+			swap_ideas = {
+				remove_idea = DVL_biomimetic_neural_network
+				add_idea = DVL_biomimetic_neural_network_1
+			}
+			custom_effect_tooltip = it_is_danger
+		}
+	}
+	#普及“电幕”
+	focus = {
+		id = DVL_Popularization_of_electric_screens
+		icon = GFX_DVL_Popularization_of_electric_screens
+		prerequisite = {
+			focus = DVL_Integrating_European_research_force
+		}
+		relative_position_id = DVL_Integrating_European_research_force
+		x = 0
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			is_special_project_completed = sp:sp_ATRI_reverse_study
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Popularization_of_electric_screens
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = it_is_danger
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_PROJECT
+				PROJECT = sp_electric_screens
+			}
+		}
+	}
+	#人工智能项目
+	focus = {
+		id = DVL_Artificial_Intelligence_Project
+		icon = GFX_DVL_Artificial_Intelligence_Project
+		prerequisite = {
+			focus = DVL_Integrating_European_research_force
+		}
+		relative_position_id = DVL_Integrating_European_research_force
+		x = -2
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			is_special_project_completed = sp:sp_ATRI_reverse_study
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Artificial_Intelligence_Project
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = it_is_danger
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_PROJECT
+				PROJECT = sp_artificial_intelligence
+			}
+		}
+	}
+	#仿生人项目
+	focus = {
+		id = DVL_android_project
+		icon = GFX_DVL_android_project
+		prerequisite = {
+			focus = DVL_Integrating_European_research_force
+		}
+		relative_position_id = DVL_Integrating_European_research_force
+		x = 2
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			is_special_project_completed = sp:sp_ATRI_reverse_study
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_android_project
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = it_is_danger
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_PROJECT
+				PROJECT = sp_android
+			}
+		}
+	}
+	#推广量产型亚托莉
+	focus = {
+		id = DVL_Promote_mass_produced_ATRI
+		icon = GFX_DVL_Promote_mass_produced_ATRI
+		prerequisite = {
+			focus = DVL_Artificial_Intelligence_Project
+		}
+		prerequisite = {
+			focus = DVL_Popularization_of_electric_screens
+		}
+		prerequisite = {
+			focus = DVL_android_project
+		}
+		relative_position_id = DVL_Popularization_of_electric_screens
+		x = 0
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Promote_mass_produced_ATRI
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			unlock_decision_tooltip = DVL_ATRI_Plan_2nd_Phase
+			custom_effect_tooltip = it_is_danger
+		}
+	}
+	#算力跃进
+	focus = {
+		id = DVL_Computing_power_leaps
+		icon = GFX_DVL_Computing_power_leaps
+		prerequisite = {
+			focus = DVL_Promote_mass_produced_ATRI
+		}
+		relative_position_id = DVL_Promote_mass_produced_ATRI
+		x = 2
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Computing_power_leaps
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = it_is_danger
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_PROJECT
+				PROJECT = sp_computing_power_leaps
+			}
+		}
+	}
+	#构建神经网络连结
+	focus = {
+		id = DVL_Build_neural_network_connections
+		icon = GFX_DVL_Build_neural_network_connections
+		prerequisite = {
+			focus = DVL_Promote_mass_produced_ATRI
+		}
+		relative_position_id = DVL_Promote_mass_produced_ATRI
+		x = 0
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+			has_completed_focus = DVL_Computing_power_leaps
+			has_completed_focus = DVL_Leap_forward_in_materials_science
+			is_special_project_completed = sp:sp_materials_science
+			is_special_project_completed = sp:sp_computing_power_leaps
+			has_country_flag = DVL_ATRI_Plan_2nd_Phase
+			
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Build_neural_network_connections
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_country_leader_trait = DVL_Mastermind
+			custom_effect_tooltip = it_is_danger
+		}
+	}
+	#材料学跃进
+	focus = {
+		id = DVL_Leap_forward_in_materials_science
+		icon = GFX_DVL_Leap_forward_in_materials_science
+		prerequisite = {
+			focus = DVL_Promote_mass_produced_ATRI
+		}
+		relative_position_id = DVL_Promote_mass_produced_ATRI
+		x = -2
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Leap_forward_in_materials_science
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			custom_effect_tooltip = it_is_danger
+			custom_effect_tooltip = {
+				localization_key = SP_UNLOCK_PROJECT
+				PROJECT = sp_materials_science
+			}
+		}
+	}
+	#保护性监视国民
+	focus = {
+		id = DVL_Protective_surveillance_of_nationals
+		icon = GFX_DVL_Protective_surveillance_of_nationals
+		prerequisite = {
+			focus = DVL_Leap_forward_in_materials_science
+		}
+		prerequisite = {
+			focus = DVL_Build_neural_network_connections
+		}
+		prerequisite = {
+			focus = DVL_Computing_power_leaps
+		}
+		relative_position_id = DVL_Leap_forward_in_materials_science
+		x = 0
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Protective_surveillance_of_nationals
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_electric_screens_idea
+				add_idea = DVL_Protective_surveillance_of_nationals_idea
+			}
+			custom_effect_tooltip = DVL_Protective_surveillance_of_nationals_TT
+			hidden_effect = {
+				every_state = { add_core_of_ROOT = yes }
+			}
+			custom_effect_tooltip = DVL_One_step_at_a_time_ttt
+			every_country = {
+				limit = {
+					not = { has_country_flag = is_special_vassals }
+					is_subject_of = ROOT
+				}
+				ROOT = {
+					annex_country = {
+						target = PREV
+						transfer_troops = yes
+					}
+				}
+			}
+			custom_effect_tooltip = it_is_danger
+		}
+	}
+	#控制经济发展规律
+	focus = {
+		id = DVL_Control_laws_of_economic_development
+		icon = GFX_DVL_Control_laws_of_economic_development
+		prerequisite = {
+			focus = DVL_Leap_forward_in_materials_science
+		}
+		prerequisite = {
+			focus = DVL_Build_neural_network_connections
+		}
+		prerequisite = {
+			focus = DVL_Computing_power_leaps
+		}
+		relative_position_id = DVL_Build_neural_network_connections
+		x = 0
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Control_laws_of_economic_development
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			swap_ideas = {
+				remove_idea = DVL_Cybernetics_idea_2
+				add_idea = DVL_Cybernetics_idea_3
+			}
+			custom_effect_tooltip = it_is_danger
+		}
+	}
+	#人工智能辅助作战
+	focus = {
+		id = DVL_Artificial_intelligence_assists_in_combat
+		icon = GFX_DVL_Artificial_intelligence_assists_in_combat
+		prerequisite = {
+			focus = DVL_Leap_forward_in_materials_science
+		}
+		prerequisite = {
+			focus = DVL_Build_neural_network_connections
+		}
+		prerequisite = {
+			focus = DVL_Computing_power_leaps
+		}
+		relative_position_id = DVL_Computing_power_leaps
+		x = 0
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Artificial_intelligence_assists_in_combat
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_ideas = DVL_Artificial_intelligence_assists_in_combat_idea
+			custom_effect_tooltip = it_is_danger
+		}
+	}
+	#拯救地球
+	focus = {
+		id = DVL_Save_the_planet
+		icon = GFX_DVL_Save_the_planet
+		prerequisite = {
+			focus = DVL_Protective_surveillance_of_nationals
+		}
+		prerequisite = {
+			focus = DVL_Control_laws_of_economic_development
+		}
+		prerequisite = {
+			focus = DVL_Artificial_intelligence_assists_in_combat
+		}
+		relative_position_id = DVL_Control_laws_of_economic_development
+		x = 0
+		y = 1
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				not = { check_variable = { adorable_heart_focus_var < 1 } }
+				factor = 1000
+			}
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		cancel_if_invalid = yes
+		select_effect = {
+			if = {
+				limit = { not = { check_variable = { adorable_heart_focus_var < 1 } } }
+				add_to_variable = { adorable_heart_focus_var = -1 }
+				complete_national_focus = DVL_Save_the_planet
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = Generic_complete_if_focus_var_up_to_1
+			add_country_leader_trait = DVL_Save_the_planet_trait
+			custom_effect_tooltip = Does_earth_include_me
+		}
+	}
+###  军事  ###
+}

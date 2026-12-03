@@ -1,8 +1,31 @@
-#12大肉鸽流派专属主动运营决议、黑市6个月净收入契约与魔导国超位魔法21天预警反制
+#12大肉鸽流派专属主动运营决议、黑市
 flower_roguelike_ops_cat = {
 
-	#魔导国超位魔法21天咏唱倒计时预警（倒计时结束即对锁定州降下超位魔法）
+	#魔导国超位魔法一阶段
 	flower_dvl_super_magic_warning_mission = {
+		icon = flower_dec_dvl_magic
+		allowed = { always = yes }
+		activation = { always = no }
+		available = { always = no }
+		is_good = no
+		days_mission_timeout = 30
+		selectable_mission = no
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = DVL }
+				DVL = { exists = no }
+			}
+		}
+		cancel_effect = {
+			flower_ai_clear_dvl_warning_state = yes
+		}
+		timeout_effect = {
+			flower_ai_execute_dvl_magic_strike = yes
+		}
+	}
+
+	#魔导国超位魔法二阶段濒死绝唱
+	flower_dvl_shub_warning_mission = {
 		icon = flower_dec_dvl_magic
 		allowed = { always = yes }
 		activation = { always = no }
@@ -17,40 +40,117 @@ flower_roguelike_ops_cat = {
 			}
 		}
 		cancel_effect = {
-			clr_country_flag = flower_dvl_warning_active
-			clr_country_flag = flower_dvl_magic_countered
+			flower_ai_clear_dvl_warning_state = yes
 		}
 		timeout_effect = {
 			flower_ai_execute_dvl_magic_strike = yes
 		}
 	}
 
-	#魔导国超位魔法玩家反制决议：启动防空结界与紧急疏散（偏转前2处核心落点并获得90天抢修加成）
-	flower_dvl_magic_counter_dec = {
+	#反制手段A：高频电磁干扰与假坐标诱饵
+	flower_dvl_op_jamming_dec = {
 		icon = flower_dec_dvl_ward
+		priority = 99
 		visible = {
 			has_country_flag = flower_dvl_warning_active
-			NOT = { has_country_flag = flower_dvl_magic_countered }
+			NOT = { has_country_flag = flower_dvl_op_jam_done }
 			has_war_with = DVL
 		}
 		available = {
-			command_power > 49.99
-			has_political_power > 49.99
+			OR = {
+				AND = {
+					command_power > 29.99
+					has_air_experience > 24.99
+				}
+				AND = {
+					command_power > 39.99
+					NOT = { check_variable = { ubs_save < 200 } }
+				}
+			}
 		}
 		ai_will_do = {
-			base = 100
+			base = 45
+			modifier = { factor = 1.6 has_air_experience > 40 }
+			modifier = { factor = 0 check_variable = { flower_dvl_disrupt > 79 } }
 		}
 		complete_effect = {
-			add_command_power = -50
-			add_political_power = -50
-			hidden_effect = {
-				set_country_flag = flower_dvl_magic_countered
-			}
-			custom_effect_tooltip = flower_dvl_magic_counter_dec_tt
+			custom_effect_tooltip = flower_dvl_op_jamming_dec_tt
+			flower_ai_dvl_op_jamming = yes
 		}
 	}
 
-	#总控1：开启战术卡抽取（优先消耗免费抽牌券，否则付100政治点数或250储备；持有旧货当铺账本时付费减半且冷却缩至60天）
+	#反制手段B：特种斩首袭扰法阵节点
+	flower_dvl_op_commando_dec = {
+		icon = flower_dec_op_specops
+		priority = 98
+		visible = {
+			has_country_flag = flower_dvl_warning_active
+			NOT = { has_country_flag = flower_dvl_op_cmd_done }
+			has_war_with = DVL
+		}
+		available = {
+			command_power > 34.99
+			has_manpower > 2499
+			has_equipment = { infantry_equipment > 749 }
+		}
+		ai_will_do = {
+			base = 35
+			modifier = { factor = 1.5 has_manpower > 200000 }
+			modifier = { factor = 0 check_variable = { flower_dvl_disrupt > 79 } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = flower_dvl_op_commando_dec_tt
+			flower_ai_dvl_op_commando = yes
+		}
+	}
+
+	#反制手段C：逆向魔导解析与反制结界
+	flower_dvl_op_arcane_dec = {
+		icon = flower_dec_dvl_ward
+		priority = 97
+		visible = {
+			has_country_flag = flower_dvl_warning_active
+			NOT = { has_country_flag = flower_dvl_op_arc_done }
+			has_war_with = DVL
+		}
+		available = {
+			has_political_power > 39.99
+			NOT = { check_variable = { ubs_save < 250 } }
+		}
+		ai_will_do = {
+			base = 40
+			modifier = { factor = 1.6 OR = { has_tech = magic_weapons1 has_intelligence_agency = yes } }
+			modifier = { factor = 0 check_variable = { flower_dvl_disrupt > 79 } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = flower_dvl_op_arcane_dec_tt
+			flower_ai_dvl_op_arcane = yes
+		}
+	}
+
+	#反制手段D：全国民防疏散与掩体抢修
+	flower_dvl_op_civil_dec = {
+		icon = flower_dec_dvl_ward
+		priority = 96
+		visible = {
+			has_country_flag = flower_dvl_warning_active
+			NOT = { has_country_flag = flower_dvl_op_civ_done }
+			has_war_with = DVL
+		}
+		available = {
+			has_political_power > 29.99
+		}
+		ai_will_do = {
+			base = 50
+			modifier = { factor = 0 check_variable = { flower_dvl_disrupt > 89 } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = flower_dvl_op_civil_dec_tt
+			flower_ai_dvl_op_civil = yes
+		}
+	}
+
+	#总控1：开启战术卡抽取
 	flower_tavern_refresh_dec = {
 		icon = flower_dec_draft_cat
 		priority = 95
@@ -130,7 +230,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#总控2：打开徽章与考核总览GUI（查看1937小徽章考核实时进度与领奖）
+	#总控2：打开徽章与考核总览GUI
 	flower_tavern_buy_small_trinket_dec = {
 		icon = flower_dec_draft_branch
 		priority = 94
@@ -155,7 +255,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#总控3：在徽章与考核总览GUI中继续选购1939大徽章
+	#总控3：在徽章与考核总览GUI中继续
 	flower_tavern_reopen_lt_dec = {
 		icon = flower_dec_draft_branch
 		priority = 93
@@ -180,7 +280,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#总控4：1938+中期流派转型（保留当前流派阶段、已建工厂、科技与库存；持有灵活转产许可证免费且冷却缩至180天）
+	#总控4：1938+中期流派转型
 	flower_tavern_pivot_dec = {
 		icon = flower_dec_draft_hiss
 		priority = 92
@@ -227,7 +327,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#总控5：接取黑市动态悬赏（按阶段×体量×轮次生成180天军火交付/实战夺地/空军扩编任务，结束后冷却180天）
+	#总控5：接取黑市动态悬赏
 	flower_tavern_open_bounty_dec = {
 		icon = flower_dec_black_market
 		priority = 91
@@ -260,7 +360,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#总控6：打开徽章与考核总览GUI加冕1941超大徽章（500储备+100政治点数，四选一终局加成）
+	#总控6：打开徽章与考核总览GUI加冕
 	flower_tavern_1941_crown_dec = {
 		icon = flower_dec_diff_up
 		priority = 90
@@ -289,7 +389,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#黑市6个月净收入契约（现结或允许1.2倍高利贷负债，流派12享8折贵宾价与加注选项）
+	#黑市6个月净收入契约
 	flower_op_black_market_contract = {
 		icon = flower_dec_black_market
 		visible = {
@@ -336,7 +436,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#流派1：战地回炉车间（拆解1500步兵装备兑换火炮、支援装备、燃油与记仇小本本层数）
+	#流派1：战地回炉车间
 	flower_op_slayer_salvage = {
 		icon = flower_dec_op_slayer
 		visible = {
@@ -385,7 +485,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#流派2：下达半年生产指标（扩建军用工厂/扩建民用工厂/提升生产效率三选一，分支2B达标附带本土勘探资源）
+	#流派2：下达半年生产指标
 	flower_op_corp_five_year_plan = {
 		icon = flower_dec_op_corp
 		visible = {
@@ -416,7 +516,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#流派3：炮兵饱和弹幕总攻（分支3A同步破坏交战敌方前线要塞与铁路）
+	#流派3：炮兵饱和弹幕总攻
 	flower_op_arty_barrage = {
 		icon = flower_dec_op_arty
 		visible = {
@@ -497,7 +597,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#流派4：按下银怀表：时停穿插（分支4A同步给主要交战敌国挂30天时间凝滞减益）
+	#流派4：按下银怀表：时停穿插
 	flower_op_tank_timestop = {
 		icon = flower_dec_op_tank
 		visible = {
@@ -572,7 +672,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#流派5：全空域护航与机场压制（分支5A破坏敌方前线空军基地并施加45天空域瘫痪）
+	#流派5：全空域护航与机场压制
 	flower_op_air_carpet = {
 		icon = flower_dec_op_air
 		visible = {
@@ -633,7 +733,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#流派6：切换战时总动员姿态（扩军/死守/整补三态实时切换）
+	#流派6：切换战时总动员姿态
 	flower_op_wave_stance = {
 		icon = flower_dec_op_wave
 		visible = {
@@ -674,7 +774,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#流派7：子夜奇袭令（分支7A同步致盲主要敌国情报60天并获得1次科技研究加成）
+	#流派7：子夜奇袭令
 	flower_op_nightingale_raid = {
 		icon = flower_dec_op_night
 		visible = {
@@ -756,7 +856,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#流派8：发动敌后后勤破坏（削弱敌国后勤90天，分支8A同步破坏沦陷区铁路并提升抵抗度）
+	#流派8：发动敌后后勤破坏
 	flower_op_guerrilla_sabotage = {
 		icon = flower_dec_op_guerrilla
 		visible = {
@@ -829,7 +929,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#流派9：开启战地血炉调度（伤兵归队/战地强攻/战时轮班，分支9B解锁高阶强攻选项）
+	#流派9：开启战地血炉调度
 	flower_op_undead_furnace = {
 		icon = flower_dec_op_undead
 		visible = {
@@ -859,7 +959,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#流派10：特种司令部调令（将领地形特训/特种部队强攻二选一）
+	#流派10：特种司令部调令
 	flower_op_magic_rift = {
 		icon = flower_dec_op_specops
 		visible = {
@@ -909,7 +1009,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#流派11：疯狂实验室专项课题（分支11A可额外开启原型机选配，否则选择常规科研课题）
+	#流派11：疯狂实验室专项课题
 	flower_op_punk_expedition = {
 		icon = flower_dec_op_science
 		visible = {
@@ -949,7 +1049,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#流派12：黑市筹码操作（购买保险/重掷骰子，分支12B可将负面效果转移给敌国，分支12C可用储备采购战备）
+	#流派12：黑市筹码操作
 	flower_op_gambler_chips = {
 		icon = flower_dec_op_gambler
 		visible = {
