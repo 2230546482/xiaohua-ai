@@ -1392,6 +1392,7 @@ flower_ai_lock_in_anomalies_and_start = {
 				NOT = { tag = WL1 }
 			}
 			add_ideas = flower_anomaly_nightmare_ai_idea
+			flower_anom6_recruit_yellow_trio = yes
 		}
 	}
 	#激活开局畸变7-12初始法则
@@ -1420,6 +1421,17 @@ flower_ai_lock_in_anomalies_and_start = {
 		set_temp_variable = { temp_tag = ROOT.id }
 		set_temp_variable = { temp_tag2 = THIS.id }
 		flower_ai_push_bottom_right_alert = yes
+	}
+	#畸变6【压力怪的狂欢夜】开场播放《黄色集结》过场动画与专属BGM，播完解锁三巨头UI
+	if = {
+		limit = { has_global_flag = flower_anomaly_6_active }
+		every_country = {
+			limit = {
+				is_ai = no
+				NOT = { has_country_flag = flower_anom6_cutscene_played }
+			}
+			flower_anom6_play_yellow_rally_cutscene = yes
+		}
 	}
 }
 
@@ -1462,6 +1474,13 @@ flower_ai_sync_proxy_combat_tag_awakening = {
 			}
 			set_country_flag = flower_proxy_anom5_init
 			country_event = { id = FLWAI.27 days = 1 }
+		}
+		if = {
+			limit = {
+				has_global_flag = flower_anomaly_6_active
+				NOT = { has_country_flag = flower_anom6_trio_recruited }
+			}
+			flower_anom6_recruit_yellow_trio = yes
 		}
 	}
 }

@@ -1,0 +1,98 @@
+#畸变6【压力怪的狂欢夜】开场过场动画《黄色集结》与三巨头炫酷解锁界面脚本
+flower_anom6_play_yellow_rally_cutscene = {
+	if = {
+		limit = { is_ai = no }
+		#若肉鸽开局选牌窗恰好在此时打开，先暂存并隐藏，等过场+三巨头解锁完毕后再无缝弹回
+		if = {
+			limit = { has_country_flag = flower_roguelike_gui_open }
+			set_country_flag = flower_anom6_resume_draft
+			clr_country_flag = flower_roguelike_gui_open
+		}
+		clr_country_flag = flower_anomaly_panel_open
+		set_country_flag = flower_anomaly_panel_minimized
+		clr_country_flag = flower_history_gui_open
+		clr_country_flag = flower_stock_gui_open
+		clr_country_flag = flower_badge_hub_open
+		clr_country_flag = flower_anom6_trio_ui_open
+		#切换A/B动态本地化槽位，强制引擎重置帧动画与15秒进度条至第1帧，保证无限次完美重播
+		if = {
+			limit = { check_variable = { flower_yr_cutscene_bank = 1 } }
+			set_variable = { flower_yr_cutscene_bank = 2 }
+		}
+		else = {
+			set_variable = { flower_yr_cutscene_bank = 1 }
+		}
+		set_country_flag = flower_anom6_cutscene_played
+		set_country_flag = flower_anom6_cutscene_open
+		scoped_play_song = "flower_yellow_rally_bgm"
+	}
+}
+
+flower_anom6_open_trio_unlock_ui = {
+	if = {
+		limit = { is_ai = no }
+		clr_country_flag = flower_anom6_cutscene_open
+		if = {
+			limit = { check_variable = { flower_yr_flash_bank = 1 } }
+			set_variable = { flower_yr_flash_bank = 2 }
+		}
+		else = {
+			set_variable = { flower_yr_flash_bank = 1 }
+		}
+		set_country_flag = flower_anom6_trio_ui_open
+	}
+}
+
+#为玩家或AI招募畸变6【黄色三幻神】将领（主mod中等强度定位，自带专属特质）
+flower_anom6_recruit_yellow_trio = {
+	if = {
+		limit = { NOT = { has_country_flag = flower_anom6_trio_recruited } }
+		set_country_flag = flower_anom6_trio_recruited
+		create_corps_commander = {
+			name = "奶蛙"
+			gfx = "GFX_flower_naiwa"
+			traits = { flower_naiwa_trait }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		create_corps_commander = {
+			name = "牛来"
+			gfx = "GFX_flower_niulai"
+			traits = { flower_niulai_trait }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		create_corps_commander = {
+			name = "肥嘟嘟"
+			gfx = "GFX_flower_feidudu"
+			traits = { flower_feidudu_trait }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+}
+
+flower_anom6_close_trio_ui = {
+	clr_country_flag = flower_anom6_trio_ui_open
+	clr_country_flag = flower_anom6_cutscene_open
+	if = {
+		limit = {
+			has_country_flag = flower_anom6_resume_draft
+			check_variable = { flower_draft_gui_mode > 0 }
+		}
+		clr_country_flag = flower_anom6_resume_draft
+		set_country_flag = flower_roguelike_gui_open
+	}
+	else = {
+		clr_country_flag = flower_anom6_resume_draft
+	}
+}

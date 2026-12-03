@@ -816,8 +816,8 @@ hua_lunyi_decisions_categories = {
         }
     }
 
-    #DEBUG：一键验收吴家村勋章 + 孩子们武直/湖人航空MIO
-    flower_debug_verify_changes_dec = {
+    #DEBUG：启动吴家村老祖下山
+    flower_debug_start_wujiacun_dec = {
         icon = flower_dec_dock_xiaohua
         priority = 99
         allowed = {
@@ -833,7 +833,6 @@ hua_lunyi_decisions_categories = {
         fire_only_once = no
         ai_will_do = { base = 0 }
         complete_effect = {
-            #1. 开启畸变5【吴家村老祖下山】并测试6枚原创师级勋章
             set_global_flag = flower_anomaly_5_active
             if = {
                 limit = { NOT = { has_idea = flower_anomaly_heroes_idea } }
@@ -860,7 +859,26 @@ hua_lunyi_decisions_categories = {
                     unit_medals = flower_wujiacun_medal_ancestor
                 }
             }
-            #2. 开启畸变11【孩子们，我回来了】并同步直升机SP、武直科技与洛杉矶湖人航空MIO
+        }
+    }
+
+    #DEBUG：启动孩子们，我回来了（牢大 & 佐巴杨 + 武直 + 洛杉矶湖人航空）
+    flower_debug_start_manba_dec = {
+        icon = flower_dec_dock_xiaohua
+        priority = 98
+        allowed = {
+            always = yes
+        }
+        visible = {
+            is_ai = no
+            is_debug = yes
+        }
+        available = {
+            always = yes
+        }
+        fire_only_once = no
+        ai_will_do = { base = 0 }
+        complete_effect = {
             set_global_flag = flower_anomaly_11_active
             flower_ai_sync_country_anomalies_v2 = yes
             if = {
@@ -878,6 +896,63 @@ hua_lunyi_decisions_categories = {
                 type = siege_helicopter_equipment_0
                 amount = 100
             }
+        }
+    }
+
+    #畸变6【压力怪的狂欢夜】随时重开《黄色集结》三巨头解锁界面（未领取或重温过场动画）
+    flower_anom6_open_yellow_rally_ui_dec = {
+        icon = flower_dec_dock_xiaohua
+        priority = 96
+        allowed = {
+            always = yes
+        }
+        visible = {
+            is_ai = no
+            has_global_flag = flower_anomaly_6_active
+        }
+        available = {
+            always = yes
+        }
+        fire_only_once = no
+        ai_will_do = { base = 0 }
+        complete_effect = {
+            flower_anom6_open_trio_unlock_ui = yes
+        }
+    }
+
+    #DEBUG：启动压力怪的狂欢夜（《黄色集结》过场动画 + BGM + 三巨头炫酷解锁UI + AI同步启用三将领）
+    flower_debug_start_nightmare_dec = {
+        icon = flower_dec_dock_xiaohua
+        priority = 97
+        allowed = {
+            always = yes
+        }
+        visible = {
+            is_ai = no
+            is_debug = yes
+        }
+        available = {
+            always = yes
+        }
+        fire_only_once = no
+        ai_will_do = { base = 0 }
+        complete_effect = {
+            set_global_flag = flower_anomaly_6_active
+            set_global_flag = flower_anomaly_1_active
+            every_country = {
+                limit = {
+                    is_ai = yes
+                    NOT = { tag = ZDW }
+                    NOT = { tag = WL1 }
+                }
+                if = {
+                    limit = { NOT = { has_idea = flower_anomaly_nightmare_ai_idea } }
+                    add_ideas = flower_anomaly_nightmare_ai_idea
+                }
+                flower_anom6_recruit_yellow_trio = yes
+            }
+            clr_country_flag = flower_anom6_cutscene_played
+            flower_anom6_play_yellow_rally_cutscene = yes
         }
     }
 }
