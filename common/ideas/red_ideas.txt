@@ -2147,6 +2147,17 @@ ideas = {
                     PAM = { exists = yes is_ai = yes }
                 }
             }
+            cancel = {
+                OR = {
+                    is_ai = no
+                    NOT = { PAO = { is_ai = no } }
+                    has_war_with = PAO
+                    AND = {
+                        NOT = { PAU = { exists = yes is_ai = yes } }
+                        NOT = { PAM = { exists = yes is_ai = yes } }
+                    }
+                }
+            }
             modifier = {
                 army_speed_factor = 0.15
                 org_loss_when_moving = -0.25
@@ -2176,6 +2187,19 @@ ideas = {
                     exists = yes
                     is_ai = yes
                     NOT = { has_war_with = PAO }
+                }
+            }
+            cancel = {
+                OR = {
+                    is_ai = no
+                    NOT = { PAO = { is_ai = no } }
+                    NOT = {
+                        LHS = {
+                            exists = yes
+                            is_ai = yes
+                            NOT = { has_war_with = PAO }
+                        }
+                    }
                 }
             }
             modifier = {

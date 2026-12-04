@@ -1423,6 +1423,10 @@ on_actions = {
                             is_ai = no
                             is_in_faction_with = FROM
                             has_war_with = ROOT
+                            OR = {
+                                is_neighbor_of = ROOT
+                                any_controlled_state = { is_owned_by = ROOT }
+                            }
                         }
                         set_temp_variable = { temp_devour_victim = ROOT.id }
                         flower_ai_absorb_defeated_nation_special_techs = yes
@@ -1453,8 +1457,18 @@ on_actions = {
                         ROOT = { check_variable = { flower_devour_stacks > 2 } }
                     }
                     FROM = {
-                        add_to_variable = { flower_devour_stacks = ROOT.flower_devour_stacks }
+                        set_temp_variable = { t_dev_inh = ROOT.flower_devour_stacks }
+                        divide_temp_variable = { t_dev_inh = 2 }
+                        round_temp_variable = t_dev_inh
+                        if = { limit = { check_variable = { t_dev_inh < 1 } } set_temp_variable = { t_dev_inh = 1 } }
+                        if = { limit = { check_variable = { t_dev_inh > 3 } } set_temp_variable = { t_dev_inh = 3 } }
+                        add_to_variable = { flower_devour_stacks = t_dev_inh }
                         flower_ai_recalc_devour_mod = yes
+                        add_to_variable = { ubs_save = 250 }
+                        army_experience = 35
+                        add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 }
+                        add_equipment_to_stockpile = { type = artillery_equipment amount = 500 }
+                        flower_ai_sync_hcp_ui = yes
                     }
                     ROOT = {
                         set_variable = { flower_devour_stacks = 0 }
@@ -1713,8 +1727,18 @@ on_actions = {
                         FROM = { check_variable = { flower_devour_stacks > 2 } }
                     }
                     ROOT = {
-                        add_to_variable = { flower_devour_stacks = FROM.flower_devour_stacks }
+                        set_temp_variable = { t_dev_inh = FROM.flower_devour_stacks }
+                        divide_temp_variable = { t_dev_inh = 2 }
+                        round_temp_variable = t_dev_inh
+                        if = { limit = { check_variable = { t_dev_inh < 1 } } set_temp_variable = { t_dev_inh = 1 } }
+                        if = { limit = { check_variable = { t_dev_inh > 3 } } set_temp_variable = { t_dev_inh = 3 } }
+                        add_to_variable = { flower_devour_stacks = t_dev_inh }
                         flower_ai_recalc_devour_mod = yes
+                        add_to_variable = { ubs_save = 250 }
+                        army_experience = 35
+                        add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 }
+                        add_equipment_to_stockpile = { type = artillery_equipment amount = 500 }
+                        flower_ai_sync_hcp_ui = yes
                     }
                     FROM = {
                         set_variable = { flower_devour_stacks = 0 }

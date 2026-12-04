@@ -552,7 +552,7 @@ flower_roguelike_ops_cat = {
 				add_equipment_to_stockpile = { type = artillery_equipment amount = -100 }
 				hidden_effect = {
 					every_enemy_country = {
-						limit = { is_major = yes }
+						limit = { any_controlled_state = { any_neighbor_state = { is_controlled_by = ROOT } } }
 						random_controlled_state = {
 							limit = { any_neighbor_state = { is_controlled_by = ROOT } }
 							damage_building = { type = rail_way damage = 2 }
@@ -574,7 +574,7 @@ flower_roguelike_ops_cat = {
 				custom_effect_tooltip = flower_op_arty_demolish_tt
 				hidden_effect = {
 					every_enemy_country = {
-						limit = { is_major = yes }
+						limit = { any_controlled_state = { any_neighbor_state = { is_controlled_by = ROOT } } }
 						random_controlled_state = {
 							limit = {
 								any_neighbor_state = { is_controlled_by = ROOT }
@@ -644,27 +644,38 @@ flower_roguelike_ops_cat = {
 					if = {
 						limit = {
 							any_enemy_country = {
+								is_neighbor_of = ROOT
 								is_major = yes
 								NOT = { has_idea = flower_enemy_timestopped_idea }
 							}
 						}
 						random_enemy_country = {
 							limit = {
+								is_neighbor_of = ROOT
 								is_major = yes
 								NOT = { has_idea = flower_enemy_timestopped_idea }
 							}
-							add_timed_idea = {
-								idea = flower_enemy_timestopped_idea
-								days = 30
+							add_timed_idea = { idea = flower_enemy_timestopped_idea days = 30 }
+						}
+					}
+					else_if = {
+						limit = {
+							any_enemy_country = {
+								NOT = { has_idea = flower_enemy_timestopped_idea }
+								OR = { is_neighbor_of = ROOT num_of_factories > 30 }
 							}
+						}
+						random_enemy_country = {
+							limit = {
+								NOT = { has_idea = flower_enemy_timestopped_idea }
+								OR = { is_neighbor_of = ROOT num_of_factories > 30 }
+							}
+							add_timed_idea = { idea = flower_enemy_timestopped_idea days = 30 }
 						}
 					}
 					else = {
 						random_enemy_country = {
-							add_timed_idea = {
-								idea = flower_enemy_timestopped_idea
-								days = 30
-							}
+							add_timed_idea = { idea = flower_enemy_timestopped_idea days = 30 }
 						}
 					}
 				}
@@ -711,21 +722,38 @@ flower_roguelike_ops_cat = {
 				limit = { has_idea = flower_evo_air_cas_idea }
 				custom_effect_tooltip = flower_op_air_crush_enemy_tt
 				hidden_effect = {
-					random_enemy_country = {
-						limit = {
-							OR = {
-								is_major = yes
-								any_controlled_state = { air_base > 0 }
+					if = {
+						limit = { any_enemy_country = { is_neighbor_of = ROOT is_major = yes any_controlled_state = { air_base > 0 } } }
+						random_enemy_country = {
+							limit = { is_neighbor_of = ROOT is_major = yes any_controlled_state = { air_base > 0 } }
+							add_timed_idea = { idea = flower_enemy_airspace_crushed_idea days = 45 }
+							random_controlled_state = {
+								limit = { air_base > 0 }
+								damage_building = { type = air_base damage = 2 }
+								if = { limit = { anti_air_building > 0 } damage_building = { type = anti_air_building damage = 2 } }
 							}
 						}
-						add_timed_idea = {
-							idea = flower_enemy_airspace_crushed_idea
-							days = 45
+					}
+					else_if = {
+						limit = { any_enemy_country = { any_controlled_state = { air_base > 0 } OR = { is_neighbor_of = ROOT num_of_factories > 30 } } }
+						random_enemy_country = {
+							limit = { any_controlled_state = { air_base > 0 } OR = { is_neighbor_of = ROOT num_of_factories > 30 } }
+							add_timed_idea = { idea = flower_enemy_airspace_crushed_idea days = 45 }
+							random_controlled_state = {
+								limit = { air_base > 0 }
+								damage_building = { type = air_base damage = 2 }
+								if = { limit = { anti_air_building > 0 } damage_building = { type = anti_air_building damage = 2 } }
+							}
 						}
-						random_controlled_state = {
-							limit = { air_base > 0 }
-							damage_building = { type = air_base damage = 2 }
-							if = { limit = { anti_air_building > 0 } damage_building = { type = anti_air_building damage = 2 } }
+					}
+					else = {
+						random_enemy_country = {
+							add_timed_idea = { idea = flower_enemy_airspace_crushed_idea days = 45 }
+							random_controlled_state = {
+								limit = { air_base > 0 }
+								damage_building = { type = air_base damage = 2 }
+								if = { limit = { anti_air_building > 0 } damage_building = { type = anti_air_building damage = 2 } }
+							}
 						}
 					}
 				}
@@ -805,20 +833,26 @@ flower_roguelike_ops_cat = {
 			if = {
 				limit = { has_country_flag = flower_card_owned_45 }
 				add_command_power = 25
-				random_enemy_country = {
-					limit = { OR = { is_major = yes NOT = { has_idea = flower_card45_radio_jammed_idea } } }
-					add_timed_idea = { idea = flower_card45_radio_jammed_idea days = 60 }
-					ROOT = {
-						steal_random_tech_bonus = {
-							folder = infantry_folder
-							folder = industry_folder
-							folder = electronics_folder
-							bonus = 1.0
-							name = flower_night_stolen_tech_bonus
-							target = PREV
-							dynamic = yes
-							uses = 1
-						}
+				if = {
+					limit = { any_enemy_country = { is_neighbor_of = ROOT is_major = yes NOT = { has_idea = flower_card45_radio_jammed_idea } } }
+					random_enemy_country = {
+						limit = { is_neighbor_of = ROOT is_major = yes NOT = { has_idea = flower_card45_radio_jammed_idea } }
+						add_timed_idea = { idea = flower_card45_radio_jammed_idea days = 60 }
+						ROOT = { steal_random_tech_bonus = { folder = infantry_folder folder = industry_folder folder = electronics_folder bonus = 1.0 name = flower_night_stolen_tech_bonus target = PREV dynamic = yes uses = 1 } }
+					}
+				}
+				else_if = {
+					limit = { any_enemy_country = { NOT = { has_idea = flower_card45_radio_jammed_idea } OR = { is_neighbor_of = ROOT num_of_factories > 30 } } }
+					random_enemy_country = {
+						limit = { NOT = { has_idea = flower_card45_radio_jammed_idea } OR = { is_neighbor_of = ROOT num_of_factories > 30 } }
+						add_timed_idea = { idea = flower_card45_radio_jammed_idea days = 60 }
+						ROOT = { steal_random_tech_bonus = { folder = infantry_folder folder = industry_folder folder = electronics_folder bonus = 1.0 name = flower_night_stolen_tech_bonus target = PREV dynamic = yes uses = 1 } }
+					}
+				}
+				else = {
+					random_enemy_country = {
+						add_timed_idea = { idea = flower_card45_radio_jammed_idea days = 60 }
+						ROOT = { steal_random_tech_bonus = { folder = infantry_folder folder = industry_folder folder = electronics_folder bonus = 1.0 name = flower_night_stolen_tech_bonus target = PREV dynamic = yes uses = 1 } }
 					}
 				}
 			}
@@ -826,29 +860,26 @@ flower_roguelike_ops_cat = {
 				limit = { has_idea = flower_evo_nightingale_blood_idea }
 				custom_effect_tooltip = flower_op_night_blind_steal_tt
 				hidden_effect = {
-					random_enemy_country = {
-						limit = {
-							OR = {
-								is_major = yes
-								NOT = { has_idea = flower_enemy_intel_blind_idea }
-							}
+					if = {
+						limit = { any_enemy_country = { is_neighbor_of = ROOT is_major = yes NOT = { has_idea = flower_enemy_intel_blind_idea } } }
+						random_enemy_country = {
+							limit = { is_neighbor_of = ROOT is_major = yes NOT = { has_idea = flower_enemy_intel_blind_idea } }
+							add_timed_idea = { idea = flower_enemy_intel_blind_idea days = 60 }
+							ROOT = { steal_random_tech_bonus = { folder = infantry_folder folder = artillery_folder folder = industry_folder folder = electronics_folder bonus = 1.25 name = flower_night_stolen_tech_bonus target = PREV dynamic = yes uses = 1 } }
 						}
-						add_timed_idea = {
-							idea = flower_enemy_intel_blind_idea
-							days = 60
+					}
+					else_if = {
+						limit = { any_enemy_country = { NOT = { has_idea = flower_enemy_intel_blind_idea } OR = { is_neighbor_of = ROOT num_of_factories > 30 } } }
+						random_enemy_country = {
+							limit = { NOT = { has_idea = flower_enemy_intel_blind_idea } OR = { is_neighbor_of = ROOT num_of_factories > 30 } }
+							add_timed_idea = { idea = flower_enemy_intel_blind_idea days = 60 }
+							ROOT = { steal_random_tech_bonus = { folder = infantry_folder folder = artillery_folder folder = industry_folder folder = electronics_folder bonus = 1.25 name = flower_night_stolen_tech_bonus target = PREV dynamic = yes uses = 1 } }
 						}
-						ROOT = {
-							steal_random_tech_bonus = {
-								folder = infantry_folder
-								folder = artillery_folder
-								folder = industry_folder
-								folder = electronics_folder
-								bonus = 1.25
-								name = flower_night_stolen_tech_bonus
-								target = PREV
-								dynamic = yes
-								uses = 1
-							}
+					}
+					else = {
+						random_enemy_country = {
+							add_timed_idea = { idea = flower_enemy_intel_blind_idea days = 60 }
+							ROOT = { steal_random_tech_bonus = { folder = infantry_folder folder = artillery_folder folder = industry_folder folder = electronics_folder bonus = 1.25 name = flower_night_stolen_tech_bonus target = PREV dynamic = yes uses = 1 } }
 						}
 					}
 				}
@@ -885,27 +916,38 @@ flower_roguelike_ops_cat = {
 			if = {
 				limit = {
 					any_enemy_country = {
+						is_neighbor_of = ROOT
 						is_major = yes
 						NOT = { has_idea = flower_op_guerrilla_sabotaged_idea }
 					}
 				}
 				random_enemy_country = {
 					limit = {
+						is_neighbor_of = ROOT
 						is_major = yes
 						NOT = { has_idea = flower_op_guerrilla_sabotaged_idea }
 					}
-					add_timed_idea = {
-						idea = flower_op_guerrilla_sabotaged_idea
-						days = 90
+					add_timed_idea = { idea = flower_op_guerrilla_sabotaged_idea days = 90 }
+				}
+			}
+			else_if = {
+				limit = {
+					any_enemy_country = {
+						NOT = { has_idea = flower_op_guerrilla_sabotaged_idea }
+						OR = { is_neighbor_of = ROOT num_of_factories > 30 }
 					}
+				}
+				random_enemy_country = {
+					limit = {
+						NOT = { has_idea = flower_op_guerrilla_sabotaged_idea }
+						OR = { is_neighbor_of = ROOT num_of_factories > 30 }
+					}
+					add_timed_idea = { idea = flower_op_guerrilla_sabotaged_idea days = 90 }
 				}
 			}
 			else = {
 				random_enemy_country = {
-					add_timed_idea = {
-						idea = flower_op_guerrilla_sabotaged_idea
-						days = 90
-					}
+					add_timed_idea = { idea = flower_op_guerrilla_sabotaged_idea days = 90 }
 				}
 			}
 			if = {

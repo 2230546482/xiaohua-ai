@@ -8,6 +8,15 @@ flower_stk_clamp_negative_cash = {
 	}
 }
 
+flower_stock_calc_pos_cap = {
+	set_temp_variable = { t_stk_cap = num_of_factories }
+	divide_temp_variable = { t_stk_cap = 2 }
+	round_temp_variable = t_stk_cap
+	add_to_temp_variable = { t_stk_cap = 20 }
+	if = { limit = { check_variable = { t_stk_cap < 20 } } set_temp_variable = { t_stk_cap = 20 } }
+	if = { limit = { check_variable = { t_stk_cap > 250 } } set_temp_variable = { t_stk_cap = 250 } }
+}
+
 #老实赚钱很枯燥吧：全球交易所实盘炒股
 
 #初始化全球股市价格、历史走势、大盘风
@@ -214,8 +223,10 @@ flower_stock_check_margin_calls = {
 		}
 		set_temp_variable = { l_val = flower_stk_1_shares }
 		multiply_temp_variable = { l_val = global.flower_stk_1_price }
+		set_temp_variable = { l_req = flower_stk_1_loan }
+		multiply_temp_variable = { l_req = 1.30 }
 		if = {
-			limit = { NOT = { check_variable = { l_val > flower_stk_1_loan } } }
+			limit = { NOT = { check_variable = { l_val > l_req } } }
 			set_temp_variable = { l_pnl = l_val }
 			subtract_from_temp_variable = { l_pnl = flower_stk_1_cost }
 			add_to_variable = { ubs_save = l_val }
@@ -241,8 +252,10 @@ flower_stock_check_margin_calls = {
 		}
 		set_temp_variable = { l_val = flower_stk_2_shares }
 		multiply_temp_variable = { l_val = global.flower_stk_2_price }
+		set_temp_variable = { l_req = flower_stk_2_loan }
+		multiply_temp_variable = { l_req = 1.30 }
 		if = {
-			limit = { NOT = { check_variable = { l_val > flower_stk_2_loan } } }
+			limit = { NOT = { check_variable = { l_val > l_req } } }
 			set_temp_variable = { l_pnl = l_val }
 			subtract_from_temp_variable = { l_pnl = flower_stk_2_cost }
 			add_to_variable = { ubs_save = l_val }
@@ -268,8 +281,10 @@ flower_stock_check_margin_calls = {
 		}
 		set_temp_variable = { l_val = flower_stk_3_shares }
 		multiply_temp_variable = { l_val = global.flower_stk_3_price }
+		set_temp_variable = { l_req = flower_stk_3_loan }
+		multiply_temp_variable = { l_req = 1.30 }
 		if = {
-			limit = { NOT = { check_variable = { l_val > flower_stk_3_loan } } }
+			limit = { NOT = { check_variable = { l_val > l_req } } }
 			set_temp_variable = { l_pnl = l_val }
 			subtract_from_temp_variable = { l_pnl = flower_stk_3_cost }
 			add_to_variable = { ubs_save = l_val }
@@ -295,8 +310,10 @@ flower_stock_check_margin_calls = {
 		}
 		set_temp_variable = { l_val = flower_stk_4_shares }
 		multiply_temp_variable = { l_val = global.flower_stk_4_price }
+		set_temp_variable = { l_req = flower_stk_4_loan }
+		multiply_temp_variable = { l_req = 1.30 }
 		if = {
-			limit = { NOT = { check_variable = { l_val > flower_stk_4_loan } } }
+			limit = { NOT = { check_variable = { l_val > l_req } } }
 			set_temp_variable = { l_pnl = l_val }
 			subtract_from_temp_variable = { l_pnl = flower_stk_4_cost }
 			add_to_variable = { ubs_save = l_val }
@@ -398,7 +415,11 @@ flower_stock_check_margin_calls = {
 		flower_stk_clamp_negative_cash = yes
 	flower_ai_sync_hcp_ui = yes
 		if = {
-			limit = { NOT = { has_idea = flower_stock_rooftop_idea } }
+			limit = {
+				NOT = { has_country_flag = flower_stock_rooftop_cd }
+				NOT = { has_idea = flower_stock_rooftop_idea }
+			}
+			set_country_flag = { flag = flower_stock_rooftop_cd days = 365 value = 1 }
 			add_timed_idea = {
 				idea = flower_stock_rooftop_idea
 				days = 180
@@ -494,7 +515,7 @@ flower_stock_monthly_tick = {
 	else_if = { limit = { threat > 0.40 } add_to_temp_variable = { d1 = 4 } }
 	else_if = { limit = { threat < 0.20 } add_to_temp_variable = { d1 = -2 } }
 	if = { limit = { check_variable = { global.flower_stk_1_price > 360 } } add_to_temp_variable = { d1 = -5 } }
-	else_if = { limit = { check_variable = { global.flower_stk_1_price < 60 } } add_to_temp_variable = { d1 = 5 } }
+	else_if = { limit = { check_variable = { global.flower_stk_1_price < 60 } } add_to_temp_variable = { d1 = 2 } }
 	random_list = {
 		18 = {
 			modifier = { factor = 3.0 check_variable = { prev_hint = 1 } }
@@ -529,7 +550,7 @@ flower_stock_monthly_tick = {
 	add_to_temp_variable = { d2 = global.flower_stk_ai_flow_2 }
 	set_variable = { global.flower_stk_ai_flow_2 = 0 }
 	if = { limit = { check_variable = { global.flower_stk_2_price > 260 } } add_to_temp_variable = { d2 = -4 } }
-	else_if = { limit = { check_variable = { global.flower_stk_2_price < 75 } } add_to_temp_variable = { d2 = 4 } }
+	else_if = { limit = { check_variable = { global.flower_stk_2_price < 75 } } add_to_temp_variable = { d2 = 2 } }
 	random_list = {
 		16 = {
 			modifier = { factor = 2.8 check_variable = { prev_hint = 2 } }
@@ -565,7 +586,7 @@ flower_stock_monthly_tick = {
 	set_variable = { global.flower_stk_ai_flow_3 = 0 }
 	if = { limit = { date > 1938.6.1 } add_to_temp_variable = { d3 = 3 } }
 	if = { limit = { check_variable = { global.flower_stk_3_price > 420 } } add_to_temp_variable = { d3 = -8 } }
-	else_if = { limit = { check_variable = { global.flower_stk_3_price < 60 } } add_to_temp_variable = { d3 = 7 } }
+	else_if = { limit = { check_variable = { global.flower_stk_3_price < 60 } } add_to_temp_variable = { d3 = 3 } }
 	random_list = {
 		18 = {
 			modifier = { factor = 0.35 check_variable = { prev_hint = 3 } }
@@ -600,7 +621,7 @@ flower_stock_monthly_tick = {
 	add_to_temp_variable = { d4 = global.flower_stk_ai_flow_4 }
 	set_variable = { global.flower_stk_ai_flow_4 = 0 }
 	if = { limit = { check_variable = { global.flower_stk_4_price > 280 } } add_to_temp_variable = { d4 = -12 } }
-	else_if = { limit = { check_variable = { global.flower_stk_4_price < 45 } } add_to_temp_variable = { d4 = 12 } }
+	else_if = { limit = { check_variable = { global.flower_stk_4_price < 45 } } add_to_temp_variable = { d4 = 4 } }
 	random_list = {
 		16 = {
 			modifier = { factor = 3.0 check_variable = { prev_hint = 4 } }
@@ -656,13 +677,16 @@ flower_stock_monthly_tick = {
 		}
 	}
 
-	#7.基建重工每6个月派发10储备/股
+	#7.基建重工每6个月按股价10%派息除权
 	add_to_variable = { global.flower_stk_month_cnt = 1 }
 	if = {
 		limit = { check_variable = { global.flower_stk_month_cnt > 5 } }
 		set_variable = { global.flower_stk_month_cnt = 0 }
-		#基建重工派息除权
-		subtract_from_variable = { global.flower_stk_2_price = 10 }
+		set_temp_variable = { t_div2 = global.flower_stk_2_price }
+		multiply_temp_variable = { t_div2 = 0.10 }
+		round_temp_variable = t_div2
+		if = { limit = { check_variable = { t_div2 < 1 } } set_temp_variable = { t_div2 = 1 } }
+		subtract_from_variable = { global.flower_stk_2_price = t_div2 }
 		if = { limit = { check_variable = { global.flower_stk_2_price < 30 } } set_variable = { global.flower_stk_2_price = 30 } }
 		flower_stock_recalc_global_changes = yes
 		every_country = {
@@ -674,11 +698,11 @@ flower_stock_monthly_tick = {
 			}
 			set_temp_variable = { net_ind = flower_stk_2_shares }
 			subtract_from_temp_variable = { net_ind = flower_stk_2_short }
-			multiply_temp_variable = { net_ind = 10 }
+			multiply_temp_variable = { net_ind = t_div2 }
 			add_to_variable = { ubs_save = net_ind }
 			add_to_variable = { flower_stk_realized_pnl = net_ind }
 			flower_stk_clamp_negative_cash = yes
-	flower_ai_sync_hcp_ui = yes
+			flower_ai_sync_hcp_ui = yes
 		}
 	}
 
@@ -696,6 +720,23 @@ flower_stock_monthly_tick = {
 				check_variable = { flower_stk_3_short > 0 }
 				check_variable = { flower_stk_4_short > 0 }
 			}
+		}
+		set_temp_variable = { t_stk_fee = flower_stk_1_loan }
+		add_to_temp_variable = { t_stk_fee = flower_stk_2_loan }
+		add_to_temp_variable = { t_stk_fee = flower_stk_3_loan }
+		add_to_temp_variable = { t_stk_fee = flower_stk_4_loan }
+		add_to_temp_variable = { t_stk_fee = flower_stk_1_short_basis }
+		add_to_temp_variable = { t_stk_fee = flower_stk_2_short_basis }
+		add_to_temp_variable = { t_stk_fee = flower_stk_3_short_basis }
+		add_to_temp_variable = { t_stk_fee = flower_stk_4_short_basis }
+		if = {
+			limit = { check_variable = { t_stk_fee > 0 } }
+			multiply_temp_variable = { t_stk_fee = 0.02 }
+			round_temp_variable = t_stk_fee
+			if = { limit = { check_variable = { t_stk_fee < 1 } } set_temp_variable = { t_stk_fee = 1 } }
+			subtract_from_variable = { ubs_save = t_stk_fee }
+			subtract_from_variable = { flower_stk_realized_pnl = t_stk_fee }
+			flower_stk_clamp_negative_cash = yes
 		}
 		flower_stock_check_margin_calls = yes
 		flower_stock_recalc_country_pnl = yes
@@ -750,9 +791,13 @@ flower_stock_recalc_global_changes = {
 
 #---股票1：军工防务---
 flower_stk_1_buy_1 = {
+	flower_stock_calc_pos_cap = yes
 	set_temp_variable = { px = global.flower_stk_1_price }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < px } } }
+		limit = {
+			check_variable = { flower_stk_1_shares < t_stk_cap }
+			NOT = { check_variable = { ubs_save < px } }
+		}
 		subtract_from_variable = { ubs_save = px }
 		add_to_variable = { flower_stk_1_shares = 1 }
 		add_to_variable = { flower_stk_1_cost = px }
@@ -762,10 +807,16 @@ flower_stk_1_buy_1 = {
 	}
 }
 flower_stk_1_buy_5 = {
+	flower_stock_calc_pos_cap = yes
+	set_temp_variable = { t_after = flower_stk_1_shares }
+	add_to_temp_variable = { t_after = 5 }
 	set_temp_variable = { px = global.flower_stk_1_price }
 	multiply_temp_variable = { px = 5 }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < px } } }
+		limit = {
+			NOT = { check_variable = { t_after > t_stk_cap } }
+			NOT = { check_variable = { ubs_save < px } }
+		}
 		subtract_from_variable = { ubs_save = px }
 		add_to_variable = { flower_stk_1_shares = 5 }
 		add_to_variable = { flower_stk_1_cost = px }
@@ -775,9 +826,15 @@ flower_stk_1_buy_5 = {
 	}
 }
 flower_stk_1_lev_2 = {
+	flower_stock_calc_pos_cap = yes
+	set_temp_variable = { t_after = flower_stk_1_shares }
+	add_to_temp_variable = { t_after = 2 }
 	set_temp_variable = { px = global.flower_stk_1_price }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < px } } }
+		limit = {
+			NOT = { check_variable = { t_after > t_stk_cap } }
+			NOT = { check_variable = { ubs_save < px } }
+		}
 		subtract_from_variable = { ubs_save = px }
 		add_to_variable = { ubs_load = px }
 		add_to_variable = { flower_stk_1_loan = px }
@@ -818,13 +875,17 @@ flower_stk_1_sell_all = {
 	}
 }
 flower_stk_1_short_1 = {
+	flower_stock_calc_pos_cap = yes
 	set_temp_variable = { px = global.flower_stk_1_price }
 	set_temp_variable = { m = px }
 	multiply_temp_variable = { m = 0.5 }
 	round_temp_variable = m
 	if = { limit = { check_variable = { m < 1 } } set_temp_variable = { m = 1 } }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < m } } }
+		limit = {
+			check_variable = { flower_stk_1_short < t_stk_cap }
+			NOT = { check_variable = { ubs_save < m } }
+		}
 		subtract_from_variable = { ubs_save = m }
 		add_to_variable = { flower_stk_1_short = 1 }
 		add_to_variable = { flower_stk_1_short_basis = px }
@@ -857,9 +918,13 @@ flower_stk_1_cover_all = {
 
 #---股票2：基建重工---
 flower_stk_2_buy_1 = {
+	flower_stock_calc_pos_cap = yes
 	set_temp_variable = { px = global.flower_stk_2_price }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < px } } }
+		limit = {
+			check_variable = { flower_stk_2_shares < t_stk_cap }
+			NOT = { check_variable = { ubs_save < px } }
+		}
 		subtract_from_variable = { ubs_save = px }
 		add_to_variable = { flower_stk_2_shares = 1 }
 		add_to_variable = { flower_stk_2_cost = px }
@@ -869,10 +934,16 @@ flower_stk_2_buy_1 = {
 	}
 }
 flower_stk_2_buy_5 = {
+	flower_stock_calc_pos_cap = yes
+	set_temp_variable = { t_after = flower_stk_2_shares }
+	add_to_temp_variable = { t_after = 5 }
 	set_temp_variable = { px = global.flower_stk_2_price }
 	multiply_temp_variable = { px = 5 }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < px } } }
+		limit = {
+			NOT = { check_variable = { t_after > t_stk_cap } }
+			NOT = { check_variable = { ubs_save < px } }
+		}
 		subtract_from_variable = { ubs_save = px }
 		add_to_variable = { flower_stk_2_shares = 5 }
 		add_to_variable = { flower_stk_2_cost = px }
@@ -882,9 +953,15 @@ flower_stk_2_buy_5 = {
 	}
 }
 flower_stk_2_lev_2 = {
+	flower_stock_calc_pos_cap = yes
+	set_temp_variable = { t_after = flower_stk_2_shares }
+	add_to_temp_variable = { t_after = 2 }
 	set_temp_variable = { px = global.flower_stk_2_price }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < px } } }
+		limit = {
+			NOT = { check_variable = { t_after > t_stk_cap } }
+			NOT = { check_variable = { ubs_save < px } }
+		}
 		subtract_from_variable = { ubs_save = px }
 		add_to_variable = { ubs_load = px }
 		add_to_variable = { flower_stk_2_loan = px }
@@ -925,13 +1002,17 @@ flower_stk_2_sell_all = {
 	}
 }
 flower_stk_2_short_1 = {
+	flower_stock_calc_pos_cap = yes
 	set_temp_variable = { px = global.flower_stk_2_price }
 	set_temp_variable = { m = px }
 	multiply_temp_variable = { m = 0.5 }
 	round_temp_variable = m
 	if = { limit = { check_variable = { m < 1 } } set_temp_variable = { m = 1 } }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < m } } }
+		limit = {
+			check_variable = { flower_stk_2_short < t_stk_cap }
+			NOT = { check_variable = { ubs_save < m } }
+		}
 		subtract_from_variable = { ubs_save = m }
 		add_to_variable = { flower_stk_2_short = 1 }
 		add_to_variable = { flower_stk_2_short_basis = px }
@@ -964,9 +1045,13 @@ flower_stk_2_cover_all = {
 
 #---股票3：科技飞碟---
 flower_stk_3_buy_1 = {
+	flower_stock_calc_pos_cap = yes
 	set_temp_variable = { px = global.flower_stk_3_price }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < px } } }
+		limit = {
+			check_variable = { flower_stk_3_shares < t_stk_cap }
+			NOT = { check_variable = { ubs_save < px } }
+		}
 		subtract_from_variable = { ubs_save = px }
 		add_to_variable = { flower_stk_3_shares = 1 }
 		add_to_variable = { flower_stk_3_cost = px }
@@ -976,10 +1061,16 @@ flower_stk_3_buy_1 = {
 	}
 }
 flower_stk_3_buy_5 = {
+	flower_stock_calc_pos_cap = yes
+	set_temp_variable = { t_after = flower_stk_3_shares }
+	add_to_temp_variable = { t_after = 5 }
 	set_temp_variable = { px = global.flower_stk_3_price }
 	multiply_temp_variable = { px = 5 }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < px } } }
+		limit = {
+			NOT = { check_variable = { t_after > t_stk_cap } }
+			NOT = { check_variable = { ubs_save < px } }
+		}
 		subtract_from_variable = { ubs_save = px }
 		add_to_variable = { flower_stk_3_shares = 5 }
 		add_to_variable = { flower_stk_3_cost = px }
@@ -989,9 +1080,15 @@ flower_stk_3_buy_5 = {
 	}
 }
 flower_stk_3_lev_2 = {
+	flower_stock_calc_pos_cap = yes
+	set_temp_variable = { t_after = flower_stk_3_shares }
+	add_to_temp_variable = { t_after = 2 }
 	set_temp_variable = { px = global.flower_stk_3_price }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < px } } }
+		limit = {
+			NOT = { check_variable = { t_after > t_stk_cap } }
+			NOT = { check_variable = { ubs_save < px } }
+		}
 		subtract_from_variable = { ubs_save = px }
 		add_to_variable = { ubs_load = px }
 		add_to_variable = { flower_stk_3_loan = px }
@@ -1032,13 +1129,17 @@ flower_stk_3_sell_all = {
 	}
 }
 flower_stk_3_short_1 = {
+	flower_stock_calc_pos_cap = yes
 	set_temp_variable = { px = global.flower_stk_3_price }
 	set_temp_variable = { m = px }
 	multiply_temp_variable = { m = 0.5 }
 	round_temp_variable = m
 	if = { limit = { check_variable = { m < 1 } } set_temp_variable = { m = 1 } }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < m } } }
+		limit = {
+			check_variable = { flower_stk_3_short < t_stk_cap }
+			NOT = { check_variable = { ubs_save < m } }
+		}
 		subtract_from_variable = { ubs_save = m }
 		add_to_variable = { flower_stk_3_short = 1 }
 		add_to_variable = { flower_stk_3_short_basis = px }
@@ -1071,9 +1172,13 @@ flower_stk_3_cover_all = {
 
 #---股票4：黑市期货---
 flower_stk_4_buy_1 = {
+	flower_stock_calc_pos_cap = yes
 	set_temp_variable = { px = global.flower_stk_4_price }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < px } } }
+		limit = {
+			check_variable = { flower_stk_4_shares < t_stk_cap }
+			NOT = { check_variable = { ubs_save < px } }
+		}
 		subtract_from_variable = { ubs_save = px }
 		add_to_variable = { flower_stk_4_shares = 1 }
 		add_to_variable = { flower_stk_4_cost = px }
@@ -1083,10 +1188,16 @@ flower_stk_4_buy_1 = {
 	}
 }
 flower_stk_4_buy_5 = {
+	flower_stock_calc_pos_cap = yes
+	set_temp_variable = { t_after = flower_stk_4_shares }
+	add_to_temp_variable = { t_after = 5 }
 	set_temp_variable = { px = global.flower_stk_4_price }
 	multiply_temp_variable = { px = 5 }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < px } } }
+		limit = {
+			NOT = { check_variable = { t_after > t_stk_cap } }
+			NOT = { check_variable = { ubs_save < px } }
+		}
 		subtract_from_variable = { ubs_save = px }
 		add_to_variable = { flower_stk_4_shares = 5 }
 		add_to_variable = { flower_stk_4_cost = px }
@@ -1096,9 +1207,15 @@ flower_stk_4_buy_5 = {
 	}
 }
 flower_stk_4_lev_2 = {
+	flower_stock_calc_pos_cap = yes
+	set_temp_variable = { t_after = flower_stk_4_shares }
+	add_to_temp_variable = { t_after = 2 }
 	set_temp_variable = { px = global.flower_stk_4_price }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < px } } }
+		limit = {
+			NOT = { check_variable = { t_after > t_stk_cap } }
+			NOT = { check_variable = { ubs_save < px } }
+		}
 		subtract_from_variable = { ubs_save = px }
 		add_to_variable = { ubs_load = px }
 		add_to_variable = { flower_stk_4_loan = px }
@@ -1139,13 +1256,17 @@ flower_stk_4_sell_all = {
 	}
 }
 flower_stk_4_short_1 = {
+	flower_stock_calc_pos_cap = yes
 	set_temp_variable = { px = global.flower_stk_4_price }
 	set_temp_variable = { m = px }
 	multiply_temp_variable = { m = 0.5 }
 	round_temp_variable = m
 	if = { limit = { check_variable = { m < 1 } } set_temp_variable = { m = 1 } }
 	if = {
-		limit = { NOT = { check_variable = { ubs_save < m } } }
+		limit = {
+			check_variable = { flower_stk_4_short < t_stk_cap }
+			NOT = { check_variable = { ubs_save < m } }
+		}
 		subtract_from_variable = { ubs_save = m }
 		add_to_variable = { flower_stk_4_short = 1 }
 		add_to_variable = { flower_stk_4_short_basis = px }
