@@ -2,12 +2,14 @@
 """本地 prepare-commit-msg 钩子：判断提交信息是否像 111 这样的占位符。
 
 流程：
-1. 只在提交信息为空或明显是占位符时才调用外部 API，避免每次提交都花钱；
+1. 只在提交信息为空或明显是占位符时才调用外部模型，避免每次提交都耗时/花钱；
 2. 让模型判断 is_meaningless，并生成中文 subject/body；
 3. 仅当模型明确判定为占位符时才改写提交信息文件；
-4. API 不可用时永远保留原提交信息，不阻塞 git commit。
+4. 后端不可用时永远保留原提交信息，不阻塞 git commit。
 
-密钥只从环境变量读取：LLM_API_KEY / LLM_BASE_URL / LLM_MODEL。
+支持两种后端（通过环境变量 AI_COMMIT_MSG_BACKEND 选择，默认 api）：
+- api：调用 OpenAI 兼容接口，密钥只从环境变量读取（LLM_API_KEY / LLM_BASE_URL / LLM_MODEL）；
+- codex：调用当前机器已安装的 Codex CLI（codex exec），沿用当前用户本机 Codex 配置。
 """
 
 from __future__ import annotations
@@ -15,8 +17,10 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -35,6 +39,153 @@ TRAILER_RE = re.compile(
     r"Change-Id):[^\n]*$"
 )
 HTML_TAG_RE = re.compile(r"</?[A-Za-z][^>]*>")
+CODEX_REASONING_EFFORTS = {"minimal", "low", "medium", "high", "xhigh", "ultra"}
+
+
+def commit_backend() -> str:
+    return common.env("AI_COMMIT_MSG_BACKEND", "api").lower() or "api"
+
+
+def resolve_codex_bin() -> str:
+    configured = common.env("AI_COMMIT_MSG_CODEX_BIN")
+    if configured:
+        candidate = Path(configured)
+        if candidate.is_file():
+            return str(candidate)
+        found = shutil.which(configured)
+        if found:
+            return found
+        raise RuntimeError(f"AI_COMMIT_MSG_CODEX_BIN 不可用：{configured}")
+
+    names = (
+        ("codex.exe", "codex.cmd", "codex.bat", "codex")
+        if os.name == "nt"
+        else ("codex",)
+    )
+    for name in names:
+        found = shutil.which(name)
+        if found:
+            return found
+    raise RuntimeError(
+        "未找到可用的 codex 可执行文件（请加入 PATH 或设置 AI_COMMIT_MSG_CODEX_BIN）"
+    )
+
+
+def build_codex_env() -> dict[str, str]:
+    env_map = dict(os.environ)
+    no_proxy = common.env("AI_COMMIT_MSG_CODEX_NO_PROXY")
+    if no_proxy:
+        if no_proxy == "*":
+            for proxy_key in (
+                "HTTP_PROXY",
+                "HTTPS_PROXY",
+                "ALL_PROXY",
+                "http_proxy",
+                "https_proxy",
+                "all_proxy",
+            ):
+                env_map.pop(proxy_key, None)
+            env_map["NO_PROXY"] = "*"
+            env_map["no_proxy"] = "*"
+        else:
+            existing = env_map.get("NO_PROXY") or env_map.get("no_proxy") or ""
+            merged = f"{existing},{no_proxy}" if existing else no_proxy
+            env_map["NO_PROXY"] = merged
+            env_map["no_proxy"] = merged
+    return env_map
+
+
+def build_codex_cmd(codex_bin: str, workdir: Path, out_file: Path) -> list[str]:
+    cmd = [
+        codex_bin,
+        "exec",
+        "-s",
+        "read-only",
+        "-C",
+        str(workdir),
+        "--skip-git-repo-check",
+        "--ephemeral",
+        "--color",
+        "never",
+        "-o",
+        str(out_file),
+    ]
+    effort = common.env("AI_COMMIT_MSG_CODEX_REASONING_EFFORT", "low").lower()
+    if effort and effort in CODEX_REASONING_EFFORTS:
+        cmd.extend(["-c", f"model_reasoning_effort={effort}"])
+    model = common.env("AI_COMMIT_MSG_CODEX_MODEL")
+    if model:
+        cmd.extend(["-m", model])
+    cmd.append("-")
+    return cmd
+
+
+def build_codex_prompt(messages: list[dict[str, str]]) -> str:
+    sections: list[str] = []
+    for msg in messages:
+        content = str(msg.get("content") or "").strip()
+        if content:
+            sections.append(content)
+    sections.append(
+        "执行要求：严禁调用任何工具、命令、网络或读取文件，只依据上面已提供的材料，"
+        "直接输出唯一一个合法的 JSON 对象。"
+    )
+    return "\n\n".join(sections)
+
+
+def generate_with_codex(messages: list[dict[str, str]]) -> str:
+    codex_bin = resolve_codex_bin()
+    timeout = common.env_int(
+        "AI_COMMIT_MSG_CODEX_TIMEOUT",
+        common.env_int("LLM_TIMEOUT_SECONDS", 90, minimum=10),
+        minimum=10,
+    )
+    prompt = build_codex_prompt(messages)
+    env_map = build_codex_env()
+
+    with tempfile.TemporaryDirectory(prefix="ai_commit_codex_") as tmp_dir:
+        tmp_path = Path(tmp_dir)
+        workdir = tmp_path / "work"
+        workdir.mkdir(parents=True, exist_ok=True)
+        out_file = tmp_path / "last_message.txt"
+        cmd = build_codex_cmd(codex_bin, workdir, out_file)
+        try:
+            completed = subprocess.run(
+                cmd,
+                input=prompt,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                encoding="utf-8",
+                errors="replace",
+                env=env_map,
+                timeout=timeout,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError(f"codex exec 超时（>{timeout}s）") from exc
+        except OSError as exc:
+            raise RuntimeError(f"无法启动 codex：{exc}") from exc
+
+        output_text = ""
+        if out_file.exists():
+            try:
+                output_text = out_file.read_text(encoding="utf-8", errors="replace").strip()
+            except OSError:
+                output_text = ""
+
+        if completed.returncode != 0 and not output_text:
+            detail = common.redact_secrets(
+                (completed.stderr or completed.stdout or "").strip()
+            )[:300]
+            raise RuntimeError(
+                f"codex exec 失败（exit={completed.returncode}）"
+                + (f"：{detail}" if detail else "")
+            )
+        if not output_text:
+            output_text = (completed.stdout or "").strip()
+        if not output_text:
+            raise RuntimeError("codex exec 未返回任何内容")
+        return output_text
 
 
 def log(message: str) -> None:
@@ -254,8 +405,19 @@ def main(argv: list[str]) -> int:
     if not is_suspicious_message(current_message):
         return 0
 
-    if not (common.env("LLM_API_KEY") or common.env("OPENAI_API_KEY")):
-        log("AI 提交说明：未配置 LLM_API_KEY，保留原提交信息")
+    backend = commit_backend()
+    if backend == "api":
+        if not (common.env("LLM_API_KEY") or common.env("OPENAI_API_KEY")):
+            log("AI 提交说明：未配置 LLM_API_KEY，保留原提交信息")
+            return 0
+    elif backend == "codex":
+        try:
+            resolve_codex_bin()
+        except RuntimeError as exc:
+            log(f"AI 提交说明：{exc}，保留原提交信息")
+            return 0
+    else:
+        log(f"AI 提交说明：不支持的 AI_COMMIT_MSG_BACKEND={backend!r}，保留原提交信息")
         return 0
 
     try:
@@ -268,13 +430,17 @@ def main(argv: list[str]) -> int:
         return 0
 
     try:
-        content = common._chat_completion(
-            build_messages(current_message, staged_files, omitted),
-            max_tokens=common.env_int(
-                "AI_COMMIT_MSG_MAX_TOKENS", 1800, minimum=256
-            ),
-            temperature=0.2,
-        )
+        messages = build_messages(current_message, staged_files, omitted)
+        if backend == "codex":
+            content = generate_with_codex(messages)
+        else:
+            content = common._chat_completion(
+                messages,
+                max_tokens=common.env_int(
+                    "AI_COMMIT_MSG_MAX_TOKENS", 1800, minimum=256
+                ),
+                temperature=0.2,
+            )
         raw = common.extract_json_object(content)
         if not common._as_bool(raw.get("is_meaningless"), default=False):
             return 0

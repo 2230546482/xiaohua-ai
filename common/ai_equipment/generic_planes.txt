@@ -167,22 +167,23 @@ AI_fighter = {
 			match_value = 2000
 			type = small_plane_airframe_2
 			modules = {
-				fixed_main_weapon_slot = { any_of = { heavy_mg_4x light_mg_4x } }
-				fixed_auxiliary_weapon_slot_1 = { any_of = { heavy_mg_4x light_mg_4x } }
-                fixed_auxiliary_weapon_slot_2 = { any_of = { heavy_mg_4x light_mg_4x } }
+				fixed_main_weapon_slot = { any_of = { aircraft_cannon_1_2x heavy_mg_4x light_mg_4x } }
+				fixed_auxiliary_weapon_slot_1 = { any_of = { heavy_mg_4x aircraft_cannon_1_2x light_mg_4x } }
+				fixed_auxiliary_weapon_slot_2 = { any_of = { heavy_mg_4x light_mg_4x } }
 				engine_type_slot = engine_3_1x
 				special_type_slot_1 = self_sealing_fuel_tanks_small
 				special_type_slot_2 = fuel_tanks_small
-                special_type_slot_3 = armor_plate_small
+				special_type_slot_3 = armor_plate_small
 			}
 		}
 		allowed_modules = {
+			aircraft_cannon_1_2x
 			heavy_mg_4x
 			light_mg_4x
 			engine_3_1x
-            self_sealing_fuel_tanks_small
+			self_sealing_fuel_tanks_small
 			fuel_tanks_small
-            armor_plate_small
+			armor_plate_small
 		}
 	}
 	advanced_fighter_default = {
@@ -719,6 +720,136 @@ AI_cv_cas = {
 			dive_brakes_small
 			self_sealing_fuel_tanks_small
 			armor_plate_small
+		}
+	}
+}
+
+AI_tactical_bomber = {
+	category = air
+	roles = {
+		air_tactical_bomber
+	}
+	priority = {
+		factor = 1800
+		modifier = {
+			num_of_factories < 45
+			factor = 0
+		}
+	}
+	gw_tac_bomber_default = {
+		priority = {
+			factor = 100
+			modifier = {
+				has_tech = basic_medium_airframe
+				factor = 0
+			}
+		}
+		target_variant = {
+			match_value = 2000
+			type = medium_plane_airframe_0
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = empty
+				engine_type_slot = engine_1_2x
+				special_type_slot_1 = fuel_tanks_medium
+				special_type_slot_2 = empty
+			}
+		}
+		allowed_modules = {
+			medium_bomb_bay
+			engine_1_2x
+			fuel_tanks_medium
+		}
+	}
+	basic_tac_bomber_default = {
+		priority = {
+			factor = 200
+			modifier = {
+				has_tech = improved_medium_airframe
+				factor = 0
+			}
+		}
+		target_variant = {
+			match_value = 3000
+			type = medium_plane_airframe_1
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = medium_bomb_bay
+				engine_type_slot = engine_2_2x
+				special_type_slot_1 = fuel_tanks_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+			}
+		}
+		allowed_modules = {
+			medium_bomb_bay
+			engine_2_2x
+			fuel_tanks_medium
+			self_sealing_fuel_tanks_medium
+		}
+	}
+	improved_tac_bomber_default = {
+		priority = {
+			factor = 300
+			modifier = {
+				has_tech = advanced_medium_airframe
+				factor = 0
+			}
+		}
+		target_variant = {
+			match_value = 4000
+			type = medium_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_2 = { any_of = { heavy_bomb_locks bomb_locks } }
+				engine_type_slot = engine_3_2x
+				special_type_slot_1 = fuel_tanks_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+				special_type_slot_3 = { any_of = { hmg_defense_turret_2x lmg_defense_turret_2x } }
+			}
+		}
+		allowed_modules = {
+			medium_bomb_bay
+			heavy_bomb_locks
+			bomb_locks
+			engine_3_2x
+			fuel_tanks_medium
+			self_sealing_fuel_tanks_medium
+			hmg_defense_turret_2x
+			lmg_defense_turret_2x
+		}
+	}
+	advanced_tac_bomber_default = {
+		priority = {
+			factor = 400
+		}
+		target_variant = {
+			match_value = 5000
+			type = medium_plane_airframe_3
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_2 = { any_of = { heavy_bomb_locks bomb_locks } }
+				fixed_auxiliary_weapon_slot_3 = { any_of = { heavy_bomb_locks bomb_locks } }
+				engine_type_slot = engine_4_2x
+				special_type_slot_1 = fuel_tanks_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+				special_type_slot_3 = { any_of = { cannon_defense_turret_2x hmg_defense_turret_2x } }
+				special_type_slot_4 = { any_of = { air_ground_radar_2 air_ground_radar_1 armor_plate_medium } }
+			}
+		}
+		allowed_modules = {
+			medium_bomb_bay
+			heavy_bomb_locks
+			bomb_locks
+			engine_4_2x
+			fuel_tanks_medium
+			self_sealing_fuel_tanks_medium
+			cannon_defense_turret_2x
+			hmg_defense_turret_2x
+			air_ground_radar_2
+			air_ground_radar_1
+			armor_plate_medium
 		}
 	}
 }

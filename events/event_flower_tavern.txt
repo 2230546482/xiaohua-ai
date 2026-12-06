@@ -1004,7 +1004,45 @@ country_event = {
 			}
 		}
 		ai_chance = {
-			base = 25
+			base = 20
+			modifier = {
+				factor = 2.6
+				has_country_flag = flower_roguelike_corp_ai
+			}
+			modifier = {
+				factor = 2.2
+				OR = {
+					AND = {
+						has_country_flag = flower_roguelike_air_ai
+						has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR }
+					}
+					AND = {
+						has_country_flag = flower_roguelike_wave_ai
+						has_manpower < 250000
+					}
+					AND = {
+						has_country_flag = flower_roguelike_guerrilla_ai
+						num_of_factories > 65
+					}
+				}
+			}
+			modifier = {
+				factor = 0.5
+				OR = {
+					AND = { has_country_flag = flower_roguelike_slayer_ai has_idea = flower_st_arch_1 }
+					AND = { has_country_flag = flower_roguelike_corp_ai has_idea = flower_st_arch_2 }
+					AND = { has_country_flag = flower_roguelike_arty_ai has_idea = flower_st_arch_3 }
+					AND = { has_country_flag = flower_roguelike_tank_ai has_idea = flower_st_arch_4 }
+					AND = { has_country_flag = flower_roguelike_air_ai has_idea = flower_st_arch_5 }
+					AND = { has_country_flag = flower_roguelike_wave_ai has_idea = flower_st_arch_6 }
+					AND = { has_country_flag = flower_roguelike_nightingale_ai has_idea = flower_st_arch_7 }
+					AND = { has_country_flag = flower_roguelike_guerrilla_ai has_idea = flower_st_arch_8 }
+					AND = { has_country_flag = flower_roguelike_undead_ai has_idea = flower_st_arch_9 }
+					AND = { has_country_flag = flower_roguelike_magic_ai has_idea = flower_st_arch_10 }
+					AND = { has_country_flag = flower_roguelike_steampunk_ai has_idea = flower_st_arch_11 }
+					AND = { has_country_flag = flower_roguelike_gambler_active has_idea = flower_st_arch_12 }
+				}
+			}
 		}
 		custom_effect_tooltip = FLWTV_pay_lt_std_tt
 		hidden_effect = { flower_tavern_pay_lt_std = yes }
@@ -1311,246 +1349,6 @@ country_event = {
 		ai_chance = { base = 25 }
 		add_ideas = flower_crown_master_tactician
 		hidden_effect = { set_temp_variable = { temp_crown_slot = 4 } flower_badge_on_claim_crown = yes }
-	}
-}
-
-#中期流派转型事件
-country_event = {
-	id = FLWTV.10
-	title = FLWTV.10.t
-	desc = FLWTV.10.d
-	picture = GFX_KMK.0098
-	is_triggered_only = yes
-
-	option = {
-		name = FLWTV.10.arch_1
-		trigger = {
-			NOT = { check_variable = { flower_active_arch_id = 1 } }
-			OR = {
-				has_global_flag = flower_pool_arch_1
-				NOT = { has_global_flag = flower_tavern_pool_rolled }
-			}
-		}
-		ai_chance = { base = 20 }
-		custom_effect_tooltip = FLWTV.10.pivot_tt
-		hidden_effect = {
-			set_country_flag = flower_pivot_batch_upgrading
-			flower_tavern_clear_current_archetype = yes
-			flower_ai_pick_archetype_1 = yes
-			flower_tavern_apply_saved_stage_after_pivot = yes
-		}
-	}
-	option = {
-		name = FLWTV.10.arch_2
-		trigger = {
-			NOT = { check_variable = { flower_active_arch_id = 2 } }
-			OR = {
-				has_global_flag = flower_pool_arch_2
-				NOT = { has_global_flag = flower_tavern_pool_rolled }
-			}
-		}
-		ai_chance = { base = 20 }
-		custom_effect_tooltip = FLWTV.10.pivot_tt
-		hidden_effect = {
-			set_country_flag = flower_pivot_batch_upgrading
-			flower_tavern_clear_current_archetype = yes
-			flower_ai_pick_archetype_2 = yes
-			flower_tavern_apply_saved_stage_after_pivot = yes
-		}
-	}
-	option = {
-		name = FLWTV.10.arch_3
-		trigger = {
-			NOT = { check_variable = { flower_active_arch_id = 3 } }
-			OR = {
-				has_global_flag = flower_pool_arch_3
-				NOT = { has_global_flag = flower_tavern_pool_rolled }
-			}
-		}
-		ai_chance = { base = 20 }
-		custom_effect_tooltip = FLWTV.10.pivot_tt
-		hidden_effect = {
-			set_country_flag = flower_pivot_batch_upgrading
-			flower_tavern_clear_current_archetype = yes
-			flower_ai_pick_archetype_3 = yes
-			flower_tavern_apply_saved_stage_after_pivot = yes
-		}
-	}
-	option = {
-		name = FLWTV.10.arch_4
-		trigger = {
-			NOT = { check_variable = { flower_active_arch_id = 4 } }
-			OR = {
-				has_global_flag = flower_pool_arch_4
-				NOT = { has_global_flag = flower_tavern_pool_rolled }
-			}
-		}
-		ai_chance = { base = 20 }
-		custom_effect_tooltip = FLWTV.10.pivot_tt
-		hidden_effect = {
-			set_country_flag = flower_pivot_batch_upgrading
-			flower_tavern_clear_current_archetype = yes
-			flower_ai_pick_archetype_4 = yes
-			flower_tavern_apply_saved_stage_after_pivot = yes
-		}
-	}
-	option = {
-		name = FLWTV.10.arch_5
-		trigger = {
-			NOT = { check_variable = { flower_active_arch_id = 5 } }
-			OR = {
-				has_global_flag = flower_pool_arch_5
-				NOT = { has_global_flag = flower_tavern_pool_rolled }
-			}
-		}
-		ai_chance = { base = 20 }
-		custom_effect_tooltip = FLWTV.10.pivot_tt
-		hidden_effect = {
-			set_country_flag = flower_pivot_batch_upgrading
-			flower_tavern_clear_current_archetype = yes
-			flower_ai_pick_archetype_5 = yes
-			flower_tavern_apply_saved_stage_after_pivot = yes
-		}
-	}
-	option = {
-		name = FLWTV.10.arch_6
-		trigger = {
-			NOT = { check_variable = { flower_active_arch_id = 6 } }
-			OR = {
-				has_global_flag = flower_pool_arch_6
-				NOT = { has_global_flag = flower_tavern_pool_rolled }
-			}
-		}
-		ai_chance = { base = 20 }
-		custom_effect_tooltip = FLWTV.10.pivot_tt
-		hidden_effect = {
-			set_country_flag = flower_pivot_batch_upgrading
-			flower_tavern_clear_current_archetype = yes
-			flower_ai_pick_archetype_6 = yes
-			flower_tavern_apply_saved_stage_after_pivot = yes
-		}
-	}
-	option = {
-		name = FLWTV.10.arch_7
-		trigger = {
-			NOT = { check_variable = { flower_active_arch_id = 7 } }
-			OR = {
-				has_global_flag = flower_pool_arch_7
-				NOT = { has_global_flag = flower_tavern_pool_rolled }
-			}
-		}
-		ai_chance = { base = 20 }
-		custom_effect_tooltip = FLWTV.10.pivot_tt
-		hidden_effect = {
-			set_country_flag = flower_pivot_batch_upgrading
-			flower_tavern_clear_current_archetype = yes
-			flower_ai_pick_archetype_7 = yes
-			flower_tavern_apply_saved_stage_after_pivot = yes
-		}
-	}
-	option = {
-		name = FLWTV.10.arch_8
-		trigger = {
-			NOT = { check_variable = { flower_active_arch_id = 8 } }
-			OR = {
-				has_global_flag = flower_pool_arch_8
-				NOT = { has_global_flag = flower_tavern_pool_rolled }
-			}
-		}
-		ai_chance = { base = 20 }
-		custom_effect_tooltip = FLWTV.10.pivot_tt
-		hidden_effect = {
-			set_country_flag = flower_pivot_batch_upgrading
-			flower_tavern_clear_current_archetype = yes
-			flower_ai_pick_archetype_8 = yes
-			flower_tavern_apply_saved_stage_after_pivot = yes
-		}
-	}
-	option = {
-		name = FLWTV.10.arch_9
-		trigger = {
-			NOT = { check_variable = { flower_active_arch_id = 9 } }
-			OR = {
-				has_global_flag = flower_pool_arch_9
-				NOT = { has_global_flag = flower_tavern_pool_rolled }
-			}
-		}
-		ai_chance = { base = 20 }
-		custom_effect_tooltip = FLWTV.10.pivot_tt
-		hidden_effect = {
-			set_country_flag = flower_pivot_batch_upgrading
-			flower_tavern_clear_current_archetype = yes
-			flower_ai_pick_archetype_9 = yes
-			flower_tavern_apply_saved_stage_after_pivot = yes
-		}
-	}
-	option = {
-		name = FLWTV.10.arch_10
-		trigger = {
-			NOT = { check_variable = { flower_active_arch_id = 10 } }
-			OR = {
-				has_global_flag = flower_pool_arch_10
-				NOT = { has_global_flag = flower_tavern_pool_rolled }
-			}
-		}
-		ai_chance = { base = 20 }
-		custom_effect_tooltip = FLWTV.10.pivot_tt
-		hidden_effect = {
-			set_country_flag = flower_pivot_batch_upgrading
-			flower_tavern_clear_current_archetype = yes
-			flower_ai_pick_archetype_10 = yes
-			flower_tavern_apply_saved_stage_after_pivot = yes
-		}
-	}
-	option = {
-		name = FLWTV.10.arch_11
-		trigger = {
-			NOT = { check_variable = { flower_active_arch_id = 11 } }
-			OR = {
-				has_global_flag = flower_pool_arch_11
-				NOT = { has_global_flag = flower_tavern_pool_rolled }
-			}
-		}
-		ai_chance = { base = 20 }
-		custom_effect_tooltip = FLWTV.10.pivot_tt
-		hidden_effect = {
-			set_country_flag = flower_pivot_batch_upgrading
-			flower_tavern_clear_current_archetype = yes
-			flower_ai_pick_archetype_11 = yes
-			flower_tavern_apply_saved_stage_after_pivot = yes
-		}
-	}
-	option = {
-		name = FLWTV.10.arch_12
-		trigger = {
-			NOT = { check_variable = { flower_active_arch_id = 12 } }
-			OR = {
-				has_global_flag = flower_pool_arch_12
-				NOT = { has_global_flag = flower_tavern_pool_rolled }
-			}
-		}
-		ai_chance = { base = 20 }
-		custom_effect_tooltip = FLWTV.10.pivot_tt
-		hidden_effect = {
-			set_country_flag = flower_pivot_batch_upgrading
-			flower_tavern_clear_current_archetype = yes
-			flower_ai_pick_archetype_12 = yes
-			flower_tavern_apply_saved_stage_after_pivot = yes
-		}
-	}
-	option = {
-		name = FLWTV.10.cancel
-		ai_chance = { factor = 0 }
-		custom_effect_tooltip = FLWTV.10.cancel_tt
-		hidden_effect = {
-			clr_country_flag = flower_pivot_cd
-			if = {
-				limit = { NOT = { has_idea = flower_lt_econ_pivot } }
-				add_political_power = 150
-				add_to_variable = { ubs_save = 250 }
-				flower_ai_sync_hcp_ui = yes
-			}
-		}
 	}
 }
 

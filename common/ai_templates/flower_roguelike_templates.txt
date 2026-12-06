@@ -11,7 +11,13 @@ flower_roguelike_slayer_templates = {
 		}
 	}
 	flower_slayer_assault_tpl = {
-		upgrade_prio = { factor = 6600 }
+		upgrade_prio = {
+			factor = 6600
+			modifier = {
+				factor = 0
+				is_special_project_completed = sp:sp_land_military_engineering_vehicles
+			}
+		}
 		enable = {
 			has_country_flag = flower_roguelike_slayer_ai
 		}
@@ -27,6 +33,37 @@ flower_roguelike_slayer_templates = {
 			}
 			support = {
 				engineer = 1
+				recon = 1
+				artillery = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = flower_slayer_assault_ae_tpl
+		target_min_match = 0.75
+	}
+	flower_slayer_assault_ae_tpl = {
+		upgrade_prio = { factor = 7000 }
+		enable = {
+			is_special_project_completed = sp:sp_land_military_engineering_vehicles
+			has_country_flag = flower_roguelike_slayer_ai
+		}
+		can_upgrade_in_field = {
+			has_equipment = { armored_support_vehicle > 120 }
+		}
+		target_template = {
+			regiments = {
+				infantry = 9
+				artillery_brigade = 3
+				anti_tank_brigade = 1
+			}
+			regimental_support = {
+				fire_support = 4
+				anti_air_battery = 1
+			}
+			support = {
+				assault_engineer = 1
 				recon = 1
 				artillery = 1
 				field_hospital = 1
@@ -90,6 +127,10 @@ flower_roguelike_corp_templates = {
 			factor = 6600
 			modifier = {
 				factor = 0
+				has_tech = sp_armored_engineer_tech
+			}
+			modifier = {
+				factor = 0
 				has_tech = main_battle_tank_chassis
 			}
 		}
@@ -120,11 +161,57 @@ flower_roguelike_corp_templates = {
 			}
 		}
 		replace_at_match = 0.85
+		replace_with = flower_corp_heavy_are_tpl
+		target_min_match = 0.75
+	}
+	flower_corp_heavy_are_tpl = {
+		upgrade_prio = {
+			factor = 6900
+			modifier = {
+				factor = 0
+				has_tech = main_battle_tank_chassis
+			}
+		}
+		enable = {
+			has_tech = sp_armored_engineer_tech
+			has_country_flag = flower_roguelike_corp_ai
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+			NOT = { has_tech = main_battle_tank_chassis }
+		}
+		can_upgrade_in_field = {
+			has_equipment = { armored_support_vehicle > 80 }
+			has_equipment = { mechanized_equipment > 500 }
+		}
+		target_template = {
+			regiments = {
+				mechanized = 10
+				medium_armor = 8
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				armored_engineer = 1
+				recon = 1
+				maintenance_company = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.85
 		replace_with = flower_corp_modern_tpl
 		target_min_match = 0.75
 	}
 	flower_corp_modern_tpl = {
-		upgrade_prio = { factor = 7200 }
+		upgrade_prio = {
+			factor = 7200
+			modifier = {
+				factor = 0
+				has_tech = sp_armored_engineer_tech
+			}
+		}
 		enable = {
 			has_country_flag = flower_roguelike_corp_ai
 			has_tech = main_battle_tank_chassis
@@ -144,6 +231,39 @@ flower_roguelike_corp_templates = {
 			}
 			support = {
 				engineer = 1
+				recon = 1
+				maintenance_company = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = flower_corp_modern_are_tpl
+		target_min_match = 0.75
+	}
+	flower_corp_modern_are_tpl = {
+		upgrade_prio = { factor = 7600 }
+		enable = {
+			has_tech = sp_armored_engineer_tech
+			has_country_flag = flower_roguelike_corp_ai
+			has_tech = main_battle_tank_chassis
+			has_tech = mechanised_infantry
+		}
+		can_upgrade_in_field = {
+			has_equipment = { armored_support_vehicle > 80 }
+			has_equipment = { modern_tank_chassis > 400 }
+		}
+		target_template = {
+			regiments = {
+				mechanized = 10
+				modern_armor = 8
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				armored_engineer = 1
 				recon = 1
 				maintenance_company = 1
 				field_hospital = 1
@@ -215,6 +335,10 @@ flower_roguelike_zero_arty_templates = {
 			factor = 7200
 			modifier = {
 				factor = 0
+				is_special_project_completed = sp:sp_land_military_engineering_vehicles
+			}
+			modifier = {
+				factor = 0
 				has_idea = flower_evo_arty_mobile_idea
 				has_tech = motorised_infantry
 			}
@@ -243,9 +367,56 @@ flower_roguelike_zero_arty_templates = {
 				logistics_company = 1
 			}
 		}
+		replace_at_match = 0.85
+		replace_with = flower_zero_arty_infantry_ae_tpl
+		target_min_match = 0.75
+	}
+	flower_zero_arty_infantry_ae_tpl = {
+		upgrade_prio = {
+			factor = 7450
+			modifier = {
+				factor = 0
+				has_idea = flower_evo_arty_mobile_idea
+				has_tech = motorised_infantry
+			}
+		}
+		enable = {
+			is_special_project_completed = sp:sp_land_military_engineering_vehicles
+			has_country_flag = flower_roguelike_arty_ai
+			has_idea = flower_arty_stage_3_idea
+			has_tech = rocket_artillery
+			NOT = { has_idea = flower_evo_arty_mobile_idea }
+		}
+		can_upgrade_in_field = {
+			has_equipment = { armored_support_vehicle > 120 }
+		}
+		target_template = {
+			regiments = {
+				infantry = 9
+				artillery_brigade = 3
+				rocket_artillery_brigade = 2
+			}
+			regimental_support = {
+				fire_support = 4
+				anti_air_battery = 1
+			}
+			support = {
+				assault_engineer = 1
+				artillery = 1
+				rocket_artillery = 1
+				recon = 1
+				logistics_company = 1
+			}
+		}
 	}
 	flower_arty_mobile_tpl = {
-		upgrade_prio = { factor = 7600 }
+		upgrade_prio = {
+			factor = 7600
+			modifier = {
+				factor = 0
+				has_tech = sp_armored_engineer_tech
+			}
+		}
 		enable = {
 			has_country_flag = flower_roguelike_arty_ai
 			has_idea = flower_evo_arty_mobile_idea
@@ -263,6 +434,39 @@ flower_roguelike_zero_arty_templates = {
 			}
 			support = {
 				engineer = 1
+				artillery = 1
+				mot_recon = 1
+				signal_company = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = flower_arty_mobile_are_tpl
+		target_min_match = 0.75
+	}
+	flower_arty_mobile_are_tpl = {
+		upgrade_prio = { factor = 7900 }
+		enable = {
+			has_tech = sp_armored_engineer_tech
+			has_country_flag = flower_roguelike_arty_ai
+			has_idea = flower_evo_arty_mobile_idea
+			has_tech = motorised_infantry
+			has_tech = interwar_artillery
+		}
+		can_upgrade_in_field = {
+			has_equipment = { armored_support_vehicle > 80 }
+		}
+		target_template = {
+			regiments = {
+				motorized = 9
+				mot_artillery_brigade = 4
+			}
+			regimental_support = {
+				mot_fire_support = 4
+				anti_air_battery = 1
+			}
+			support = {
+				armored_engineer = 1
 				artillery = 1
 				mot_recon = 1
 				signal_company = 1
@@ -329,6 +533,10 @@ flower_roguelike_sakuya_armor_templates = {
 			factor = 7200
 			modifier = {
 				factor = 0
+				has_tech = sp_armored_engineer_tech
+			}
+			modifier = {
+				factor = 0
 				has_tech = main_battle_tank_chassis
 			}
 		}
@@ -359,11 +567,57 @@ flower_roguelike_sakuya_armor_templates = {
 			}
 		}
 		replace_at_match = 0.85
+		replace_with = flower_sakuya_armor_are_tpl
+		target_min_match = 0.75
+	}
+	flower_sakuya_armor_are_tpl = {
+		upgrade_prio = {
+			factor = 7500
+			modifier = {
+				factor = 0
+				has_tech = main_battle_tank_chassis
+			}
+		}
+		enable = {
+			has_tech = sp_armored_engineer_tech
+			has_country_flag = flower_roguelike_tank_ai
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+			NOT = { has_tech = main_battle_tank_chassis }
+		}
+		can_upgrade_in_field = {
+			has_equipment = { armored_support_vehicle > 80 }
+			has_equipment = { mechanized_equipment > 500 }
+		}
+		target_template = {
+			regiments = {
+				mechanized = 10
+				medium_armor = 8
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				armored_engineer = 1
+				recon = 1
+				signal_company = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.85
 		replace_with = flower_sakuya_modern_tpl
 		target_min_match = 0.75
 	}
 	flower_sakuya_modern_tpl = {
-		upgrade_prio = { factor = 7800 }
+		upgrade_prio = {
+			factor = 7800
+			modifier = {
+				factor = 0
+				has_tech = sp_armored_engineer_tech
+			}
+		}
 		enable = {
 			has_country_flag = flower_roguelike_tank_ai
 			has_tech = main_battle_tank_chassis
@@ -383,6 +637,39 @@ flower_roguelike_sakuya_armor_templates = {
 			}
 			support = {
 				engineer = 1
+				recon = 1
+				signal_company = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = flower_sakuya_modern_are_tpl
+		target_min_match = 0.75
+	}
+	flower_sakuya_modern_are_tpl = {
+		upgrade_prio = { factor = 8200 }
+		enable = {
+			has_tech = sp_armored_engineer_tech
+			has_country_flag = flower_roguelike_tank_ai
+			has_tech = main_battle_tank_chassis
+			has_tech = mechanised_infantry
+		}
+		can_upgrade_in_field = {
+			has_equipment = { armored_support_vehicle > 80 }
+			has_equipment = { modern_tank_chassis > 400 }
+		}
+		target_template = {
+			regiments = {
+				mechanized = 10
+				modern_armor = 8
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				armored_engineer = 1
 				recon = 1
 				signal_company = 1
 				field_hospital = 1
@@ -474,7 +761,13 @@ flower_roguelike_nightingale_templates = {
 		}
 	}
 	flower_nightingale_raid_tpl = {
-		upgrade_prio = { factor = 7000 }
+		upgrade_prio = {
+			factor = 7000
+			modifier = {
+				factor = 0
+				is_special_project_completed = sp:sp_land_military_engineering_vehicles
+			}
+		}
 		enable = {
 			has_country_flag = flower_roguelike_nightingale_ai
 		}
@@ -491,6 +784,36 @@ flower_roguelike_nightingale_templates = {
 				recon = 1
 				signal_company = 1
 				engineer = 1
+				artillery = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = flower_nightingale_raid_ae_tpl
+		target_min_match = 0.75
+	}
+	flower_nightingale_raid_ae_tpl = {
+		upgrade_prio = { factor = 7400 }
+		enable = {
+			is_special_project_completed = sp:sp_land_military_engineering_vehicles
+			has_country_flag = flower_roguelike_nightingale_ai
+		}
+		can_upgrade_in_field = {
+			has_equipment = { armored_support_vehicle > 120 }
+		}
+		target_template = {
+			regiments = {
+				infantry = 9
+				artillery_brigade = 3
+			}
+			regimental_support = {
+				fire_support = 4
+				anti_air_battery = 1
+			}
+			support = {
+				recon = 1
+				signal_company = 1
+				assault_engineer = 1
 				artillery = 1
 				logistics_company = 1
 			}
@@ -542,7 +865,13 @@ flower_roguelike_guerrilla_templates = {
 		target_min_match = 0.75
 	}
 	flower_guerrilla_heavy_tpl = {
-		upgrade_prio = { factor = 7200 }
+		upgrade_prio = {
+			factor = 7200
+			modifier = {
+				factor = 0
+				is_special_project_completed = sp:sp_land_military_engineering_vehicles
+			}
+		}
 		enable = {
 			has_country_flag = flower_evo_guerrilla_heavy_ai
 		}
@@ -563,6 +892,36 @@ flower_roguelike_guerrilla_templates = {
 				logistics_company = 1
 			}
 		}
+		replace_at_match = 0.85
+		replace_with = flower_guerrilla_heavy_ae_tpl
+		target_min_match = 0.75
+	}
+	flower_guerrilla_heavy_ae_tpl = {
+		upgrade_prio = { factor = 7500 }
+		enable = {
+			is_special_project_completed = sp:sp_land_military_engineering_vehicles
+			has_country_flag = flower_evo_guerrilla_heavy_ai
+		}
+		can_upgrade_in_field = {
+			has_equipment = { armored_support_vehicle > 120 }
+		}
+		target_template = {
+			regiments = {
+				infantry = 9
+				artillery_brigade = 4
+			}
+			regimental_support = {
+				fire_support = 4
+				anti_air_battery = 1
+			}
+			support = {
+				assault_engineer = 1
+				artillery = 1
+				anti_tank = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+		}
 	}
 }
 
@@ -577,7 +936,13 @@ flower_roguelike_undead_templates = {
 		}
 	}
 	flower_undead_guard_tpl = {
-		upgrade_prio = { factor = 7000 }
+		upgrade_prio = {
+			factor = 7000
+			modifier = {
+				factor = 0
+				is_special_project_completed = sp:sp_land_military_engineering_vehicles
+			}
+		}
 		enable = {
 			has_country_flag = flower_roguelike_undead_ai
 		}
@@ -598,6 +963,36 @@ flower_roguelike_undead_templates = {
 				logistics_company = 1
 			}
 		}
+		replace_at_match = 0.85
+		replace_with = flower_undead_guard_ae_tpl
+		target_min_match = 0.75
+	}
+	flower_undead_guard_ae_tpl = {
+		upgrade_prio = { factor = 7400 }
+		enable = {
+			is_special_project_completed = sp:sp_land_military_engineering_vehicles
+			has_country_flag = flower_roguelike_undead_ai
+		}
+		can_upgrade_in_field = {
+			has_equipment = { armored_support_vehicle > 120 }
+		}
+		target_template = {
+			regiments = {
+				infantry = 10
+				artillery_brigade = 3
+			}
+			regimental_support = {
+				fire_support = 4
+				anti_air_battery = 1
+			}
+			support = {
+				field_hospital = 1
+				assault_engineer = 1
+				artillery = 1
+				anti_tank = 1
+				logistics_company = 1
+			}
+		}
 	}
 }
 
@@ -613,7 +1008,13 @@ flower_roguelike_magic_summon_templates = {
 		}
 	}
 	flower_royal_mountaineer_tpl = {
-		upgrade_prio = { factor = 7200 }
+		upgrade_prio = {
+			factor = 7200
+			modifier = {
+				factor = 0
+				is_special_project_completed = sp:sp_land_military_engineering_vehicles
+			}
+		}
 		enable = {
 			has_country_flag = flower_roguelike_magic_ai
 			has_tech = tech_mountaineers
@@ -629,6 +1030,37 @@ flower_roguelike_magic_summon_templates = {
 			}
 			support = {
 				engineer = 1
+				recon = 1
+				artillery = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = flower_royal_mountaineer_ae_tpl
+		target_min_match = 0.75
+	}
+	flower_royal_mountaineer_ae_tpl = {
+		upgrade_prio = { factor = 7600 }
+		enable = {
+			is_special_project_completed = sp:sp_land_military_engineering_vehicles
+			has_country_flag = flower_roguelike_magic_ai
+			has_tech = tech_mountaineers
+		}
+		can_upgrade_in_field = {
+			has_equipment = { armored_support_vehicle > 120 }
+		}
+		target_template = {
+			regiments = {
+				mountaineers = 12
+				artillery_brigade = 2
+			}
+			regimental_support = {
+				fire_support = 4
+				anti_air_battery = 1
+			}
+			support = {
+				assault_engineer = 1
 				recon = 1
 				artillery = 1
 				field_hospital = 1
@@ -693,6 +1125,10 @@ flower_roguelike_steampunk_armor_templates = {
 			factor = 7400
 			modifier = {
 				factor = 0
+				has_tech = sp_armored_engineer_tech
+			}
+			modifier = {
+				factor = 0
 				has_tech = main_battle_tank_chassis
 				has_tech = sp_armored_engineer_tech
 				has_tech = flamethrower
@@ -724,6 +1160,47 @@ flower_roguelike_steampunk_armor_templates = {
 			}
 		}
 		replace_at_match = 0.85
+		replace_with = flower_blackbox_mech_are_tpl
+		target_min_match = 0.75
+	}
+	flower_blackbox_mech_are_tpl = {
+		upgrade_prio = {
+			factor = 7700
+			modifier = {
+				factor = 0
+				has_tech = main_battle_tank_chassis
+				has_tech = sp_armored_engineer_tech
+				has_tech = flamethrower
+			}
+		}
+		enable = {
+			has_tech = sp_armored_engineer_tech
+			has_country_flag = flower_roguelike_steampunk_ai
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+		}
+		can_upgrade_in_field = {
+			has_equipment = { armored_support_vehicle > 80 }
+			has_equipment = { mechanized_equipment > 500 }
+		}
+		target_template = {
+			regiments = {
+				mechanized = 10
+				medium_armor = 8
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				armored_engineer = 1
+				recon = 1
+				maintenance_company = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.85
 		replace_with = flower_blackbox_modern_tpl
 		target_min_match = 0.75
 	}
@@ -734,10 +1211,11 @@ flower_roguelike_steampunk_armor_templates = {
 			has_tech = main_battle_tank_chassis
 			has_tech = mechanised_infantry
 			has_tech = sp_armored_engineer_tech
-			has_tech = flamethrower
+			is_special_project_completed = sp:sp_land_flamethrower_tank
 		}
 		can_upgrade_in_field = {
 			has_equipment = { modern_tank_chassis > 400 }
+			has_equipment = { armored_support_vehicle > 80 }
 		}
 		target_template = {
 			regiments = {
@@ -809,7 +1287,13 @@ flower_devour_steampunk_templates = {
 		target_min_match = 0.75
 	}
 	flower_devour_steampunk_mech_tpl = {
-		upgrade_prio = { factor = 7400 }
+		upgrade_prio = {
+			factor = 7400
+			modifier = {
+				factor = 0
+				has_tech = sp_armored_engineer_tech
+			}
+		}
 		enable = {
 			has_global_flag = flower_anomaly_4_active
 			has_tech = steamtank1
@@ -830,6 +1314,40 @@ flower_devour_steampunk_templates = {
 			}
 			support = {
 				engineer = 1
+				recon = 1
+				maintenance_company = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = flower_devour_steampunk_mech_are_tpl
+		target_min_match = 0.75
+	}
+	flower_devour_steampunk_mech_are_tpl = {
+		upgrade_prio = { factor = 7800 }
+		enable = {
+			has_tech = sp_armored_engineer_tech
+			has_global_flag = flower_anomaly_4_active
+			has_tech = steamtank1
+			has_tech = mechanised_infantry
+			NOT = { original_tag = DEN }
+		}
+		can_upgrade_in_field = {
+			has_equipment = { armored_support_vehicle > 80 }
+			has_equipment = { mechanized_equipment > 400 }
+		}
+		target_template = {
+			regiments = {
+				steampunk_armor = 8
+				mechanized = 6
+			}
+			regimental_support = {
+				mot_fire_support = 4
+				anti_air_battery = 1
+			}
+			support = {
+				armored_engineer = 1
 				recon = 1
 				maintenance_company = 1
 				field_hospital = 1

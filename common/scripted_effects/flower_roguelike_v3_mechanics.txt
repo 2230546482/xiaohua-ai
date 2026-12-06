@@ -877,6 +877,13 @@ flower_ai_dvl_pick_best_state = {
 			impassable = no
 		}
 		set_temp_variable = { st_score = 1 }
+		if = {
+			limit = {
+				check_variable = { t_dvl_desp_mode = 2 }
+				flower_is_dvl_homeland_state = yes
+			}
+			add_to_temp_variable = { st_score = 5000 }
+		}
 		#1.军用工厂权重
 		set_temp_variable = { t_af = building_level@arms_factory }
 		if = {
@@ -1051,6 +1058,17 @@ flower_ai_dvl_pick_best_state = {
 #达到100%时立即提前完美打断并触发反噬
 flower_ai_recalc_dvl_disrupt = {
 	if = {
+		limit = {
+			has_country_flag = flower_dvl_warning_active
+			has_country_flag = flower_dvl_homeland_uncounterable
+		}
+		set_variable = { flower_dvl_disrupt_passive = 0 }
+		set_variable = { flower_dvl_disrupt_front = 0 }
+		set_variable = { flower_dvl_disrupt_ops = 0 }
+		set_variable = { flower_dvl_disrupt = 0 }
+		set_variable = { flower_dvl_bar_frame = 1 }
+	}
+	else_if = {
 		limit = { has_country_flag = flower_dvl_warning_active }
 		#1.战场硬实力被动贡献
 		set_variable = { flower_dvl_disrupt_passive = 0 }
@@ -1112,6 +1130,13 @@ flower_ai_recalc_dvl_disrupt = {
 		add_to_variable = { flower_dvl_disrupt = flower_dvl_disrupt_front }
 		add_to_variable = { flower_dvl_disrupt = flower_dvl_disrupt_ops }
 		clamp_variable = { var = flower_dvl_disrupt min = 0 max = 100 }
+		if = {
+			limit = {
+				has_country_flag = flower_dvl_homeland_uncounterable
+				flower_enemy_occupies_dvl_homeland = yes
+			}
+			set_variable = { flower_dvl_disrupt = 0 }
+		}
 
 		#3.同步21帧HUD进度条帧号
 		set_variable = { flower_dvl_bar_frame = flower_dvl_disrupt }
@@ -1137,6 +1162,7 @@ flower_ai_dvl_op_jamming = {
 		limit = {
 			has_country_flag = flower_dvl_warning_active
 			NOT = { has_country_flag = flower_dvl_op_jam_done }
+			NOT = { has_country_flag = flower_dvl_homeland_uncounterable }
 		}
 		if = {
 			limit = {
@@ -1170,6 +1196,7 @@ flower_ai_dvl_op_commando = {
 		limit = {
 			has_country_flag = flower_dvl_warning_active
 			NOT = { has_country_flag = flower_dvl_op_cmd_done }
+			NOT = { has_country_flag = flower_dvl_homeland_uncounterable }
 			command_power > 34.99
 			has_manpower > 2499
 			has_equipment = { infantry_equipment > 749 }
@@ -1203,6 +1230,7 @@ flower_ai_dvl_op_arcane = {
 		limit = {
 			has_country_flag = flower_dvl_warning_active
 			NOT = { has_country_flag = flower_dvl_op_arc_done }
+			NOT = { has_country_flag = flower_dvl_homeland_uncounterable }
 			has_political_power > 39.99
 			NOT = { check_variable = { ubs_save < 250 } }
 		}
@@ -1232,6 +1260,7 @@ flower_ai_dvl_op_civil = {
 		limit = {
 			has_country_flag = flower_dvl_warning_active
 			NOT = { has_country_flag = flower_dvl_op_civ_done }
+			NOT = { has_country_flag = flower_dvl_homeland_uncounterable }
 			has_political_power > 29.99
 		}
 		add_political_power = -30
@@ -1502,6 +1531,11 @@ flower_ai_dvl_sync_lingering_fx = {
 #清理超位预警状态
 flower_ai_clear_dvl_warning_state = {
 	flower_ai_dvl_clear_chant_rings = yes
+	if = {
+		limit = { has_active_mission = flower_dvl_homeland_instant_mission }
+		remove_mission = flower_dvl_homeland_instant_mission
+	}
+	clr_country_flag = flower_dvl_homeland_uncounterable
 	clr_country_flag = flower_dvl_warning_active
 	clr_country_flag = flower_dvl_magic_countered
 	clr_country_flag = flower_dvl_op_jam_done
@@ -1519,6 +1553,8 @@ flower_ai_clear_dvl_warning_state = {
 
 #100%完美打断
 flower_ai_dvl_trigger_perfect_break = {
+	if = {
+		limit = { NOT = { has_country_flag = flower_dvl_homeland_uncounterable } }
 	set_country_flag = flower_dvl_resolving_strike
 	if = {
 		limit = { has_active_mission = flower_dvl_super_magic_warning_mission }
@@ -1551,6 +1587,7 @@ flower_ai_dvl_trigger_perfect_break = {
 		flower_ai_push_bottom_right_alert = yes
 	}
 	flower_ai_clear_dvl_warning_state = yes
+	}
 }
 
 flower_ai_start_dvl_magic_warning = {
@@ -1584,7 +1621,16 @@ flower_ai_start_dvl_magic_warning = {
 			clear_variable = flower_dvl_warn_st_3
 			clear_variable = flower_dvl_enemy_cap_st
 			DVL = { capital_scope = { set_variable = { PREV.PREV.flower_dvl_enemy_cap_st = THIS.id } } }
+			clr_country_flag = flower_dvl_homeland_uncounterable
 			set_variable = { flower_dvl_desp_mode = flower_dvl_is_desperate }
+			if = {
+				limit = {
+					check_variable = { flower_dvl_is_desperate > 1 }
+					flower_enemy_occupies_dvl_homeland = yes
+				}
+				set_country_flag = { flag = flower_dvl_homeland_uncounterable days = 15 value = 1 }
+				set_variable = { flower_dvl_desp_mode = 2 }
+			}
 			#锁定落点1：战略中枢或前线最大重兵矛头
 			set_variable = { flower_dvl_slot_mode = 1 }
 			flower_ai_dvl_pick_best_state = yes
@@ -1644,6 +1690,10 @@ flower_ai_start_dvl_magic_warning = {
 			flower_ai_dvl_spawn_chant_rings = yes
 			#触发预警事件
 			if = {
+				limit = { has_country_flag = flower_dvl_homeland_uncounterable }
+				country_event = { id = FLWAI.947 }
+			}
+			else_if = {
 				limit = { check_variable = { flower_dvl_desp_mode > 0 } }
 				country_event = { id = FLWAI.44 days = 1 }
 			}
@@ -2270,125 +2320,91 @@ flower_ai_check_dvl_desperate_cast = {
 			has_war = yes
 			flower_dvl_has_super_gutou = yes
 			check_variable = { num_battalions_with_type@flower_dark_young < 30 }
-			NOT = { any_enemy_country = { has_country_flag = flower_dvl_warning_active } }
 		}
-		#绝境保底
+		#若某敌国已踏入魔导国18个固有本土州且身上正挂着慢速可反制预警，仅对该入侵者升格为3天不可反制超位
 		if = {
 			limit = {
-				surrender_progress > 0.35
-				NOT = { has_country_flag = flower_dvl_desperate_emergency_used }
+				any_enemy_country = {
+					flower_enemy_occupies_dvl_homeland = yes
+					has_country_flag = flower_dvl_warning_active
+					NOT = { has_country_flag = flower_dvl_homeland_uncounterable }
+				}
+			}
+			every_enemy_country = {
+				limit = {
+					flower_enemy_occupies_dvl_homeland = yes
+					has_country_flag = flower_dvl_warning_active
+					NOT = { has_country_flag = flower_dvl_homeland_uncounterable }
+				}
+				if = {
+					limit = { has_active_mission = flower_dvl_super_magic_warning_mission }
+					remove_mission = flower_dvl_super_magic_warning_mission
+				}
+				if = {
+					limit = { has_active_mission = flower_dvl_shub_warning_mission }
+					remove_mission = flower_dvl_shub_warning_mission
+				}
+				flower_ai_clear_dvl_warning_state = yes
+				set_temp_variable = { flower_gutou_nuke_target = THIS.id }
+				set_temp_variable = { flower_dvl_is_desperate = 2 }
+				flower_ai_start_dvl_magic_warning = yes
+			}
+		}
+		#敌军踏入魔导国固有本土时极速反击（仅锁定占领固有本土州的敌国，一旦赶出本土即不再触发此分支）
+		else_if = {
+			limit = {
+				flower_dvl_homeland_invaded = yes
+				NOT = { any_enemy_country = { has_country_flag = flower_dvl_warning_active } }
+				OR = {
+					NOT = { has_country_flag = flower_dvl_desperate_emergency_used }
+					NOT = { has_country_flag = flower_dvl_homeland_cast_cd }
+				}
 			}
 			if = {
 				limit = {
 					any_enemy_country = {
 						is_ai = no
 						NOT = { has_country_flag = flower_dvl_warning_active }
-						OR = {
-							is_neighbor_of = DVL
-							any_controlled_state = { is_core_of = DVL }
-						}
+						flower_enemy_occupies_dvl_homeland = yes
 					}
 				}
 				set_country_flag = flower_dvl_desperate_emergency_used
-				set_country_flag = { flag = flower_dvl_shub_cooldown days = 360 value = 1 }
+				set_country_flag = { flag = flower_dvl_homeland_cast_cd days = 180 value = 1 }
 				random_enemy_country = {
 					limit = {
 						is_ai = no
 						NOT = { has_country_flag = flower_dvl_warning_active }
-						OR = {
-							is_neighbor_of = DVL
-							any_controlled_state = { is_core_of = DVL }
-						}
+						flower_enemy_occupies_dvl_homeland = yes
 					}
 					set_temp_variable = { flower_gutou_nuke_target = THIS.id }
-					set_temp_variable = { flower_dvl_is_desperate = 1 }
+					set_temp_variable = { flower_dvl_is_desperate = 2 }
 					flower_ai_start_dvl_magic_warning = yes
 				}
 			}
 			else_if = {
 				limit = {
 					any_enemy_country = {
-						is_ai = no
 						NOT = { has_country_flag = flower_dvl_warning_active }
+						flower_enemy_occupies_dvl_homeland = yes
 					}
 				}
 				set_country_flag = flower_dvl_desperate_emergency_used
-				set_country_flag = { flag = flower_dvl_shub_cooldown days = 360 value = 1 }
+				set_country_flag = { flag = flower_dvl_homeland_cast_cd days = 180 value = 1 }
 				random_enemy_country = {
 					limit = {
-						is_ai = no
 						NOT = { has_country_flag = flower_dvl_warning_active }
+						flower_enemy_occupies_dvl_homeland = yes
 					}
 					set_temp_variable = { flower_gutou_nuke_target = THIS.id }
-					set_temp_variable = { flower_dvl_is_desperate = 1 }
-					flower_ai_start_dvl_magic_warning = yes
-				}
-			}
-			else_if = {
-				limit = {
-					any_enemy_country = {
-						is_major = yes
-						NOT = { has_country_flag = flower_dvl_warning_active }
-						any_controlled_state = { is_core_of = DVL }
-					}
-				}
-				set_country_flag = flower_dvl_desperate_emergency_used
-				set_country_flag = { flag = flower_dvl_shub_cooldown days = 360 value = 1 }
-				random_enemy_country = {
-					limit = {
-						is_major = yes
-						NOT = { has_country_flag = flower_dvl_warning_active }
-						any_controlled_state = { is_core_of = DVL }
-					}
-					set_temp_variable = { flower_gutou_nuke_target = THIS.id }
-					set_temp_variable = { flower_dvl_is_desperate = 1 }
-					flower_ai_start_dvl_magic_warning = yes
-				}
-			}
-			else_if = {
-				limit = {
-					any_enemy_country = {
-						is_major = yes
-						NOT = { has_country_flag = flower_dvl_warning_active }
-						is_neighbor_of = DVL
-					}
-				}
-				set_country_flag = flower_dvl_desperate_emergency_used
-				set_country_flag = { flag = flower_dvl_shub_cooldown days = 360 value = 1 }
-				random_enemy_country = {
-					limit = {
-						is_major = yes
-						NOT = { has_country_flag = flower_dvl_warning_active }
-						is_neighbor_of = DVL
-					}
-					set_temp_variable = { flower_gutou_nuke_target = THIS.id }
-					set_temp_variable = { flower_dvl_is_desperate = 1 }
-					flower_ai_start_dvl_magic_warning = yes
-				}
-			}
-			else_if = {
-				limit = {
-					any_enemy_country = {
-						is_major = yes
-						NOT = { has_country_flag = flower_dvl_warning_active }
-					}
-				}
-				set_country_flag = flower_dvl_desperate_emergency_used
-				set_country_flag = { flag = flower_dvl_shub_cooldown days = 360 value = 1 }
-				random_enemy_country = {
-					limit = {
-						is_major = yes
-						NOT = { has_country_flag = flower_dvl_warning_active }
-					}
-					set_temp_variable = { flower_gutou_nuke_target = THIS.id }
-					set_temp_variable = { flower_dvl_is_desperate = 1 }
+					set_temp_variable = { flower_dvl_is_desperate = 2 }
 					flower_ai_start_dvl_magic_warning = yes
 				}
 			}
 		}
-		#卡兹平原决战
+		#卡兹平原决战（境外常规交战，21天完全可反制模式）
 		else_if = {
 			limit = {
+				NOT = { any_enemy_country = { has_country_flag = flower_dvl_warning_active } }
 				OR = {
 					has_idea = red_super_gutou_phase2
 					has_idea = red_super_gutou_phase3
@@ -2399,10 +2415,7 @@ flower_ai_check_dvl_desperate_cast = {
 						is_ai = no
 						is_major = yes
 					}
-					OR = {
-						is_neighbor_of = DVL
-						any_controlled_state = { is_core_of = DVL }
-					}
+					is_neighbor_of = DVL
 					check_variable = { flower_dvl_front_war_weeks > 7 }
 				}
 			}
@@ -2410,10 +2423,7 @@ flower_ai_check_dvl_desperate_cast = {
 				limit = {
 					any_enemy_country = {
 						is_ai = no
-						OR = {
-							is_neighbor_of = DVL
-							any_controlled_state = { is_core_of = DVL }
-						}
+						is_neighbor_of = DVL
 						check_variable = { flower_dvl_front_war_weeks > 7 }
 					}
 				}
@@ -2421,10 +2431,7 @@ flower_ai_check_dvl_desperate_cast = {
 				random_enemy_country = {
 					limit = {
 						is_ai = no
-						OR = {
-							is_neighbor_of = DVL
-							any_controlled_state = { is_core_of = DVL }
-						}
+						is_neighbor_of = DVL
 						check_variable = { flower_dvl_front_war_weeks > 7 }
 					}
 					set_temp_variable = { flower_gutou_nuke_target = THIS.id }
@@ -2436,10 +2443,7 @@ flower_ai_check_dvl_desperate_cast = {
 				limit = {
 					any_enemy_country = {
 						tag = SOV
-						OR = {
-							is_neighbor_of = DVL
-							any_controlled_state = { is_core_of = DVL }
-						}
+						is_neighbor_of = DVL
 						check_variable = { flower_dvl_front_war_weeks > 7 }
 					}
 				}
@@ -2454,10 +2458,7 @@ flower_ai_check_dvl_desperate_cast = {
 				limit = {
 					any_enemy_country = {
 						is_major = yes
-						OR = {
-							is_neighbor_of = DVL
-							any_controlled_state = { is_core_of = DVL }
-						}
+						is_neighbor_of = DVL
 						check_variable = { flower_dvl_front_war_weeks > 7 }
 					}
 				}
@@ -2465,10 +2466,7 @@ flower_ai_check_dvl_desperate_cast = {
 				random_enemy_country = {
 					limit = {
 						is_major = yes
-						OR = {
-							is_neighbor_of = DVL
-							any_controlled_state = { is_core_of = DVL }
-						}
+						is_neighbor_of = DVL
 						check_variable = { flower_dvl_front_war_weeks > 7 }
 					}
 					set_temp_variable = { flower_gutou_nuke_target = THIS.id }

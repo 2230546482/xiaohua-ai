@@ -11,8 +11,23 @@ mobile_infantry = {
         always = yes
     }
 
-    ai_will_do = { 
-        base = 0
+    ai_will_do = {
+        base = 2
+        modifier = {
+            factor = 10
+            OR = {
+                has_country_flag = flower_roguelike_tank_ai
+                has_country_flag = flower_roguelike_corp_ai
+                has_country_flag = flower_roguelike_steampunk_ai
+                original_tag = GER
+                original_tag = DVL
+                original_tag = PAU
+            }
+        }
+        modifier = {
+            factor = 0.4
+            num_of_military_factories < 18
+        }
     }
 
     #EFFECTS
@@ -89,7 +104,16 @@ defensive_postures = {
     }
 
     ai_will_do = {
-        base = 0
+        base = 2
+        modifier = {
+            factor = 6
+            OR = {
+                has_country_flag = flower_roguelike_nightingale_ai
+                original_tag = ENG
+                original_tag = ITA
+                original_tag = PAO
+            }
+        }
     }
 
     #OTHER BASE REWARDS
@@ -149,7 +173,18 @@ large_unit_tactics = {
     }
 
     ai_will_do = {
-        base = 0
+        base = 3
+        modifier = {
+            factor = 7
+            OR = {
+                has_country_flag = flower_roguelike_wave_ai
+                has_country_flag = flower_roguelike_undead_ai
+                original_tag = SOV
+                original_tag = CHI
+                original_tag = JAP
+                is_chinese_country_for_welcome_window = yes
+            }
+        }
     }
 
     #EFFECTS
@@ -224,7 +259,23 @@ assault_infantry = {
     }
 
     ai_will_do = {
-        base = 0
+        base = 3
+        modifier = {
+            factor = 8
+            OR = {
+                has_country_flag = flower_roguelike_slayer_ai
+                has_country_flag = flower_roguelike_arty_ai
+                has_country_flag = flower_roguelike_magic_ai
+                original_tag = USA
+                original_tag = FRA
+                original_tag = ELF
+                original_tag = KNM
+            }
+        }
+        modifier = {
+            factor = 2
+            num_of_military_factories > 20
+        }
     }
 
     #EFFECTS
@@ -361,8 +412,12 @@ mounted_infantry = {
         has_dlc = "No Compromise, No Surrender"
     }
 
-    ai_will_do = { 
-        base = 0
+    ai_will_do = {
+        base = 1
+        modifier = {
+            factor = 0.2
+            num_of_military_factories > 15
+        }
     }
     category_cavalry = {
         soft_attack = 0.1
@@ -457,7 +512,13 @@ commandos = {
     }
 
 
-    ai_will_do = { base = 0 }
+    ai_will_do = {
+        base = 1
+        modifier = {
+            factor = 8
+            has_country_flag = flower_roguelike_magic_ai
+        }
+    }
     enable_tactic = tactic_infantry_charge
     
     logistics_company = {
@@ -594,11 +655,36 @@ irregulars = {
     }
 
 
-    ai_will_do = { 
-        base = 50
+    ai_will_do = {
+        base = 2
         modifier = {
             factor = 0
-            is_chinese_country_for_welcome_window = yes
+            OR = {
+                is_chinese_country_for_welcome_window = yes
+                num_of_military_factories > 14
+                has_country_flag = flower_roguelike_slayer_ai
+                has_country_flag = flower_roguelike_corp_ai
+                has_country_flag = flower_roguelike_arty_ai
+                has_country_flag = flower_roguelike_tank_ai
+                has_country_flag = flower_roguelike_wave_ai
+                has_country_flag = flower_roguelike_nightingale_ai
+                has_country_flag = flower_roguelike_undead_ai
+                has_country_flag = flower_roguelike_magic_ai
+                has_country_flag = flower_roguelike_steampunk_ai
+            }
+        }
+        modifier = {
+            factor = 0
+            NOT = {
+                OR = {
+                    has_template_containing_unit = irregular_infantry
+                    has_template_containing_unit = militia
+                }
+            }
+        }
+        modifier = {
+            factor = 4
+            num_of_military_factories < 15
         }
     }
     irregular_infantry = {
@@ -694,9 +780,14 @@ peoples_war = {
         has_dlc = "No Compromise, No Surrender"
     }
     ai_will_do = {
-
-        base = 0
-
+        base = 2
+        modifier = {
+            factor = 10
+            OR = {
+                has_country_flag = flower_roguelike_guerrilla_ai
+                original_tag = PRC
+            }
+        }
     }
 
     #EFFECTS
@@ -772,7 +863,11 @@ great_war_infantry = {
     }
 
     ai_will_do = {
-        base = 0
+        base = 1
+        modifier = {
+            factor = 3
+            original_tag = FRA
+        }
     }
      #EFFECTS
     #OTHER BASE REWARDS

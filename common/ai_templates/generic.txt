@@ -1,7 +1,7 @@
 #分级步兵编制
 infantry_default = {
     blocked_for = {
-        LHS PAO PAM ELF ELW EWW EFC ELG EDW KFL KNM FRA PAU TAM DVL
+        LHS PAO PAM ELF KFL KNM FRA PAU TAM DVL
     }
     role = infantry
     upgrade_prio = {
@@ -31,13 +31,21 @@ infantry_default = {
                 anti_air = 1
             }
         }
+        replace_at_match = 0.80
+        replace_with = infantry_template_large
+        target_min_match = 0.70
     }
     infantry_template_large = {
         upgrade_prio = {
-            factor = 30
+            factor = 35
             modifier = {
                 factor = 0
                 num_of_military_factories < 15
+            }
+            modifier = {
+                factor = 0
+                num_of_military_factories > 24
+                is_special_project_completed = sp:sp_land_military_engineering_vehicles
             }
         }
         enable = {
@@ -45,8 +53,8 @@ infantry_default = {
         }
         target_template = {
             regiments = {
-                irregular_infantry = 9
-                artillery_brigade = 1
+                infantry = 9
+                artillery_brigade = 2
             }
             regimental_support = {
                 fire_support = 2
@@ -54,6 +62,42 @@ infantry_default = {
             }
             support = {
                 engineer = 1
+                anti_tank = 1
+                recon = 1
+                logistics_company = 1
+                field_hospital = 1
+            }
+        }
+        replace_at_match = 0.85
+        replace_with = infantry_template_assault_eng
+        target_min_match = 0.75
+    }
+    infantry_template_assault_eng = {
+        upgrade_prio = {
+            factor = 55
+            modifier = {
+                factor = 0
+                num_of_military_factories < 25
+            }
+        }
+        enable = {
+            num_of_military_factories > 24
+            is_special_project_completed = sp:sp_land_military_engineering_vehicles
+        }
+        can_upgrade_in_field = {
+            has_equipment = { armored_support_vehicle > 120 }
+        }
+        target_template = {
+            regiments = {
+                infantry = 9
+                artillery_brigade = 2
+            }
+            regimental_support = {
+                fire_support = 3
+                anti_air_battery = 1
+            }
+            support = {
+                assault_engineer = 1
                 anti_tank = 1
                 recon = 1
                 logistics_company = 1
@@ -111,7 +155,7 @@ AI_armor = {
     }
     MEDIUM_ARMOR_1 = {
         upgrade_prio = {
-            factor = 400
+            factor = 350
             modifier = {
                 factor = 0
                 has_tech = mechanised_infantry
@@ -144,10 +188,13 @@ AI_armor = {
                 logistics_company = 1
             }
         }
+        replace_at_match = 0.85
+        replace_with = MEDIUM_ARMOR_2
+        target_min_match = 0.75
     }
     MEDIUM_ARMOR_2 = {
         upgrade_prio = {
-            factor = 300
+            factor = 420
             modifier = {
                 factor = 0
                 NOT = {
@@ -157,6 +204,10 @@ AI_armor = {
             modifier = {
                 factor = 0
                 date < 1938.1.1
+            }
+            modifier = {
+                factor = 0
+                has_tech = sp_armored_engineer_tech
             }
             modifier = {
                 factor = 0
@@ -186,14 +237,55 @@ AI_armor = {
                 logistics_company = 1
             }
         }
+        replace_at_match = 0.85
+        replace_with = MEDIUM_ARMOR_2_AE
+        target_min_match = 0.75
+    }
+    MEDIUM_ARMOR_2_AE = {
+        upgrade_prio = {
+            factor = 480
+            modifier = {
+                factor = 0
+                has_tech = main_battle_tank_chassis
+            }
+        }
+        enable = {
+            has_tech = mechanised_infantry
+            has_tech = sp_armored_engineer_tech
+        }
+        can_upgrade_in_field = {
+            has_equipment = { mechanized_equipment > 500 }
+            has_equipment = { armored_support_vehicle > 80 }
+        }
+        target_template = {
+            regiments = {
+                mechanized = 10
+                medium_armor = 8
+            }
+            regimental_support = {
+                mot_fire_support = 3
+                medium_sp_anti_air_support = 2
+            }
+            support = {
+                armored_engineer = 1
+                anti_air = 1
+                recon = 1
+                field_hospital = 1
+                logistics_company = 1
+            }
+        }
+        replace_at_match = 0.85
+        replace_with = MODERN_ARMOR_3
+        target_min_match = 0.75
     }
     MODERN_ARMOR_3 = {
         upgrade_prio = {
             base = 0
             modifier = {
-                add = 500
+                add = 520
                 has_tech = main_battle_tank_chassis
                 has_tech = mechanised_infantry
+                NOT = { has_tech = sp_armored_engineer_tech }
             }
         }
         enable = {
@@ -214,6 +306,46 @@ AI_armor = {
             }
             support = {
                 engineer = 1
+                anti_air = 1
+                recon = 1
+                field_hospital = 1
+                logistics_company = 1
+            }
+        }
+        replace_at_match = 0.85
+        replace_with = MODERN_ARMOR_3_AE
+        target_min_match = 0.75
+    }
+    MODERN_ARMOR_3_AE = {
+        upgrade_prio = {
+            base = 0
+            modifier = {
+                add = 600
+                has_tech = main_battle_tank_chassis
+                has_tech = mechanised_infantry
+                has_tech = sp_armored_engineer_tech
+            }
+        }
+        enable = {
+            has_tech = main_battle_tank_chassis
+            has_tech = mechanised_infantry
+            has_tech = sp_armored_engineer_tech
+        }
+        can_upgrade_in_field = {
+            has_equipment = { modern_tank_chassis > 400 }
+            has_equipment = { armored_support_vehicle > 80 }
+        }
+        target_template = {
+            regiments = {
+                mechanized = 10
+                modern_armor = 8
+            }
+            regimental_support = {
+                mot_fire_support = 3
+                medium_sp_anti_air_support = 2
+            }
+            support = {
+                armored_engineer = 1
                 anti_air = 1
                 recon = 1
                 field_hospital = 1
@@ -246,6 +378,7 @@ AI_special_armor = {
                 date > 1938.1.1
                 has_idea = mofa
                 has_tech = magic_weapons0
+                NOT = { has_tech = sp_armored_engineer_tech }
             }
         }
         enable = {
@@ -263,6 +396,46 @@ AI_special_armor = {
             }
             support = {
                 engineer = 1
+                anti_air = 1
+                recon = 1
+                field_hospital = 1
+                logistics_company = 1
+            }
+        }
+        replace_at_match = 0.85
+        replace_with = special_armor_2_ae
+        target_min_match = 0.75
+    }
+    special_armor_2_ae = {
+        upgrade_prio = {
+            base = 0
+            modifier = {
+                add = 480
+                date > 1938.1.1
+                has_idea = mofa
+                has_tech = magic_weapons0
+                has_tech = sp_armored_engineer_tech
+            }
+        }
+        enable = {
+            has_idea = mofa
+            has_tech = magic_weapons0
+            has_tech = sp_armored_engineer_tech
+        }
+        can_upgrade_in_field = {
+            has_equipment = { armored_support_vehicle > 80 }
+        }
+        target_template = {
+            regiments = {
+                magic_assault = 10
+                medium_armor = 8
+            }
+            regimental_support = {
+                fire_support = 3
+                medium_sp_anti_air_support = 2
+            }
+            support = {
+                armored_engineer = 1
                 anti_air = 1
                 recon = 1
                 field_hospital = 1
@@ -309,6 +482,10 @@ marine_default = {
     marine_template_default = {
         upgrade_prio = {
             factor = 20
+            modifier = {
+                factor = 0
+                is_special_project_completed = sp:sp_land_military_engineering_vehicles
+            }
         }
         enable = {
             has_tech = marines
@@ -322,6 +499,36 @@ marine_default = {
             }
             support = {
                 engineer = 1
+                artillery = 1
+                anti_air = 1
+                logistics_company = 1
+                recon = 1
+            }
+        }
+        replace_at_match = 0.85
+        replace_with = marine_template_assault_eng
+        target_min_match = 0.75
+    }
+    marine_template_assault_eng = {
+        upgrade_prio = {
+            factor = 35
+        }
+        enable = {
+            has_tech = marines
+            is_special_project_completed = sp:sp_land_military_engineering_vehicles
+        }
+        can_upgrade_in_field = {
+            has_equipment = { armored_support_vehicle > 80 }
+        }
+        target_template = {
+            regiments = {
+                marine = 9
+            }
+            regimental_support = {
+                fire_support = 2
+            }
+            support = {
+                assault_engineer = 1
                 artillery = 1
                 anti_air = 1
                 logistics_company = 1
@@ -345,6 +552,10 @@ mountaineer_default = {
     mountaineer_template_default = {
         upgrade_prio = {
             factor = 15
+            modifier = {
+                factor = 0
+                is_special_project_completed = sp:sp_land_military_engineering_vehicles
+            }
         }
         enable = {
             has_tech = tech_mountaineers
@@ -359,6 +570,36 @@ mountaineer_default = {
             support = {
                 recon = 1
                 engineer = 1
+                artillery = 1
+                anti_air = 1
+                logistics_company = 1
+            }
+        }
+        replace_at_match = 0.85
+        replace_with = mountaineer_template_assault_eng
+        target_min_match = 0.75
+    }
+    mountaineer_template_assault_eng = {
+        upgrade_prio = {
+            factor = 30
+        }
+        enable = {
+            has_tech = tech_mountaineers
+            is_special_project_completed = sp:sp_land_military_engineering_vehicles
+        }
+        can_upgrade_in_field = {
+            has_equipment = { armored_support_vehicle > 80 }
+        }
+        target_template = {
+            regiments = {
+                mountaineers = 9
+            }
+            regimental_support = {
+                fire_support = 2
+            }
+            support = {
+                recon = 1
+                assault_engineer = 1
                 artillery = 1
                 anti_air = 1
                 logistics_company = 1

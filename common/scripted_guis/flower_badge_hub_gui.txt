@@ -242,7 +242,9 @@ scripted_gui = {
 			#页签2全部叶子控件严格绑定tab>0显隐
 			flower_quest_hdr_bar_bg_visible = { check_variable = { flower_badge_hub_tab > 0 } }
 			flower_quest_hdr_left_visible = { check_variable = { flower_badge_hub_tab > 0 } }
-			flower_quest_hdr_right_visible = { check_variable = { flower_badge_hub_tab > 0 } }
+			flower_quest_hdr_right_visible = { check_variable = { flower_badge_hub_tab > 0 } NOT = { flower_quest_any_claimable = yes } }
+			flower_quest_claim_all_btn_visible = { check_variable = { flower_badge_hub_tab > 0 } flower_quest_any_claimable = yes }
+			flower_quest_claim_all_lbl_visible = { check_variable = { flower_badge_hub_tab > 0 } flower_quest_any_claimable = yes }
 
 			flower_q_st_card_bg_visible = { check_variable = { flower_badge_hub_tab > 0 } NOT = { flower_quest_st_ready = yes } }
 			flower_q_st_card_done_visible = { check_variable = { flower_badge_hub_tab > 0 } flower_quest_st_ready = yes }
@@ -379,6 +381,28 @@ scripted_gui = {
 				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_combo_awakening" }
 				flower_badge_hub_sync_state = yes
 			}
+			flower_quest_claim_all_btn_click = {
+				if = {
+					limit = { flower_quest_bounty_ready = yes }
+					flower_quest_claim_bounty = yes
+				}
+				if = {
+					limit = { flower_quest_wager_ready = yes }
+					flower_quest_claim_wager = yes
+				}
+				if = {
+					limit = { flower_quest_bm_ready = yes }
+					flower_quest_claim_bm = yes
+				}
+				if = {
+					limit = { flower_quest_st_ready = yes }
+					if = { limit = { NOT = { has_country_flag = flower_st_task_done } } set_country_flag = flower_st_task_done flower_tavern_roll_small_trinkets = yes }
+					set_variable = { flower_badge_hub_tab = 0 }
+					set_variable = { flower_badge_feedback_id = 6 }
+				}
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_combo_awakening" }
+				flower_badge_hub_sync_state = yes
+			}
 			flower_q_bounty_btn_action_click = { flower_quest_accept_bounty = yes }
 			flower_q_bounty_btn_claim_click = { flower_quest_claim_bounty = yes }
 			flower_q_wager_btn_action_click = { flower_quest_accept_wager = yes }
@@ -390,6 +414,7 @@ scripted_gui = {
 			flower_badge_open_history_btn_click = {
 				clr_country_flag = flower_badge_hub_open
 				clr_country_flag = flower_badge_hub_alert
+				flower_tavern_pivot_ui_sync = yes
 				set_country_flag = flower_history_gui_open
 			}
 			flower_badge_close_btn_click = {

@@ -19,13 +19,32 @@ scripted_gui = {
 				NOT = { has_global_flag = flower_anomaly_voting_settled }
 			}
 			flower_dock_draft_glow_visible = {
-				check_variable = { flower_draft_gui_mode > 0 }
+				OR = {
+					check_variable = { flower_draft_gui_mode > 0 }
+					check_variable = { flower_tavern_free_visits > 0 }
+				}
 			}
 			flower_dock_draft_alert_visible = {
-				check_variable = { flower_draft_gui_mode > 0 }
+				OR = {
+					check_variable = { flower_draft_gui_mode > 0 }
+					check_variable = { flower_tavern_free_visits > 0 }
+				}
 			}
 			flower_dock_draft_btn_click_enabled = {
-				check_variable = { flower_draft_gui_mode > 0 }
+				OR = {
+					check_variable = { flower_draft_gui_mode > 0 }
+					check_variable = { flower_tavern_free_visits > 0 }
+				}
+			}
+			flower_dock_history_glow_visible = {
+				has_idea = flower_lt_econ_pivot
+				flower_pivot_has_any_archetype = yes
+				NOT = { has_country_flag = flower_pivot_cd }
+			}
+			flower_dock_history_alert_visible = {
+				has_idea = flower_lt_econ_pivot
+				flower_pivot_has_any_archetype = yes
+				NOT = { has_country_flag = flower_pivot_cd }
 			}
 			flower_dock_stock_glow_visible = {
 				has_global_flag = flower_anomaly_3_active
@@ -105,10 +124,23 @@ scripted_gui = {
 					set_country_flag = flower_roguelike_gui_open
 					flower_tavern_try_play_can_triple_vo = yes
 				}
+				else_if = {
+					limit = { check_variable = { flower_tavern_free_visits > 0 } }
+					subtract_from_variable = { flower_tavern_free_visits = 1 }
+					clr_country_flag = flower_anomaly_panel_open
+					set_country_flag = flower_anomaly_panel_minimized
+					clr_country_flag = flower_history_gui_open
+					clr_country_flag = flower_pivot_just_done
+					clr_country_flag = flower_stock_gui_open
+					clr_country_flag = flower_badge_hub_open
+					set_country_flag = flower_draft_manual_open
+					flower_ai_open_roguelike_draft = yes
+				}
 			}
 			flower_dock_history_btn_click = {
 				if = {
 					limit = { has_country_flag = flower_history_gui_open }
+					clr_country_flag = flower_pivot_just_done
 					clr_country_flag = flower_history_gui_open
 				}
 				else = {
@@ -117,6 +149,7 @@ scripted_gui = {
 					clr_country_flag = flower_roguelike_gui_open
 					clr_country_flag = flower_stock_gui_open
 					clr_country_flag = flower_badge_hub_open
+					flower_tavern_pivot_ui_sync = yes
 					set_country_flag = flower_history_gui_open
 				}
 			}
@@ -199,6 +232,7 @@ scripted_gui = {
 				OR = {
 					NOT = { has_global_flag = flower_anomaly_voting_settled }
 					check_variable = { flower_draft_gui_mode > 0 }
+					check_variable = { flower_tavern_free_visits > 0 }
 					has_country_flag = flower_badge_hub_alert
 					check_variable = { flower_badge_shop_mode > 0 }
 					flower_quest_any_claimable = yes

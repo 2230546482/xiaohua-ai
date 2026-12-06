@@ -467,42 +467,42 @@ class EndpointTests(unittest.TestCase):
         self.assertEqual(result["title"], "修复逻辑")
         self.assertNotIn("test-key", json.dumps(captured["body"]))
 
-    def test_defaults_use_ishinnkutv_and_gemini_4_carbon(self) -> None:
+    def test_defaults_use_deepseek(self) -> None:
         with patch.dict(os.environ, {}, clear=True), patch.object(
             ai, "_windows_user_env", return_value=""
         ):
             self.assertEqual(
                 ai._chat_completions_url(),
-                "https://v6-api.ishinnkutv.top:18300/v1/chat/completions",
+                "https://api.deepseek.com/v1/chat/completions",
             )
             self.assertEqual(
                 ai._responses_url(),
-                "https://v6-api.ishinnkutv.top:18300/v1/responses",
+                "https://api.deepseek.com/v1/responses",
             )
-            self.assertEqual(ai._model_name(), "gemini-4-carbon")
+            self.assertEqual(ai._model_name(), "deepseek-chat")
 
     def test_responses_url_normalization(self) -> None:
         with patch.dict(
-            os.environ, {"LLM_BASE_URL": "https://v6-api.ishinnkutv.top:18300/v1"}
+            os.environ, {"LLM_BASE_URL": "https://example.com/v1"}
         ):
             self.assertEqual(
                 ai._responses_url(),
-                "https://v6-api.ishinnkutv.top:18300/v1/responses",
+                "https://example.com/v1/responses",
             )
         with patch.dict(
-            os.environ, {"LLM_BASE_URL": "https://v6-api.ishinnkutv.top:18300"}
+            os.environ, {"LLM_BASE_URL": "https://example.com"}
         ):
             self.assertEqual(
                 ai._responses_url(),
-                "https://v6-api.ishinnkutv.top:18300/v1/responses",
+                "https://example.com/v1/responses",
             )
         with patch.dict(
             os.environ,
-            {"LLM_BASE_URL": "https://v6-api.ishinnkutv.top:18300/v1/responses"},
+            {"LLM_BASE_URL": "https://example.com/v1/responses"},
         ):
             self.assertEqual(
                 ai._responses_url(),
-                "https://v6-api.ishinnkutv.top:18300/v1/responses",
+                "https://example.com/v1/responses",
             )
 
     def test_falls_back_to_responses_api_on_404(self) -> None:
@@ -552,8 +552,8 @@ class EndpointTests(unittest.TestCase):
             os.environ,
             {
                 "LLM_API_KEY": "test-key",
-                "LLM_BASE_URL": "https://v6-api.ishinnkutv.top:18300/v1",
-                "LLM_MODEL": "gemini-4-carbon",
+                "LLM_BASE_URL": "https://example.com/v1",
+                "LLM_MODEL": "test-model",
             },
             clear=True,
         ), patch.object(ai, "_windows_user_env", return_value=""), patch(
@@ -564,11 +564,11 @@ class EndpointTests(unittest.TestCase):
         self.assertEqual(
             urls,
             [
-                "https://v6-api.ishinnkutv.top:18300/v1/chat/completions",
-                "https://v6-api.ishinnkutv.top:18300/v1/responses",
+                "https://example.com/v1/chat/completions",
+                "https://example.com/v1/responses",
             ],
         )
-        self.assertEqual(captured_body["model"], "gemini-4-carbon")
+        self.assertEqual(captured_body["model"], "test-model")
         self.assertIn("instructions", captured_body)
         self.assertEqual(result["title"], "回退成功")
 
@@ -583,8 +583,8 @@ class EndpointTests(unittest.TestCase):
             os.environ,
             {
                 "LLM_API_KEY": "test-key",
-                "LLM_BASE_URL": "https://v6-api.ishinnkutv.top:18300/v1",
-                "LLM_MODEL": "gemini-4-carbon",
+                "LLM_BASE_URL": "https://example.com/v1",
+                "LLM_MODEL": "test-model",
                 "LLM_WIRE_API": "responses",
             },
             clear=True,
@@ -598,8 +598,158 @@ class EndpointTests(unittest.TestCase):
                 ]
             )
 
-        self.assertEqual(urls, ["https://v6-api.ishinnkutv.top:18300/v1/responses"])
+        self.assertEqual(urls, ["https://example.com/v1/responses"])
         self.assertEqual(content, '{"ok": true}')
+
+
+COMMIT_SPEC = importlib.util.spec_from_file_location(
+    "ai_commit_message", SCRIPT_DIR / "ai_commit_message.py"
+)
+assert COMMIT_SPEC and COMMIT_SPEC.loader
+commit_msg = importlib.util.module_from_spec(COMMIT_SPEC)
+sys.modules[COMMIT_SPEC.name] = commit_msg
+COMMIT_SPEC.loader.exec_module(commit_msg)
+
+
+class CommitMessageCodexBackendTests(unittest.TestCase):
+    def test_default_backend_is_api(self) -> None:
+        with patch.dict(os.environ, {}, clear=True), patch.object(
+            ai, "_windows_user_env", return_value=""
+        ):
+            self.assertEqual(commit_msg.commit_backend(), "api")
+
+    def test_build_codex_cmd_sets_safe_flags_and_optional_model(self) -> None:
+        with patch.dict(
+            os.environ,
+            {
+                "AI_COMMIT_MSG_CODEX_REASONING_EFFORT": "minimal",
+                "AI_COMMIT_MSG_CODEX_MODEL": "demo-model",
+            },
+            clear=True,
+        ), patch.object(ai, "_windows_user_env", return_value=""):
+            cmd = commit_msg.build_codex_cmd(
+                "codex", Path("/tmp/work"), Path("/tmp/out.txt")
+            )
+        self.assertEqual(cmd[:2], ["codex", "exec"])
+        self.assertIn("read-only", cmd)
+        self.assertIn("--skip-git-repo-check", cmd)
+        self.assertIn("--ephemeral", cmd)
+        self.assertIn("model_reasoning_effort=minimal", cmd)
+        self.assertIn("-m", cmd)
+        self.assertIn("demo-model", cmd)
+        self.assertEqual(cmd[-1], "-")
+
+    def test_build_codex_env_wildcard_clears_proxy_vars(self) -> None:
+        with patch.dict(
+            os.environ,
+            {
+                "HTTP_PROXY": "http://127.0.0.1:7890",
+                "HTTPS_PROXY": "http://127.0.0.1:7890",
+                "AI_COMMIT_MSG_CODEX_NO_PROXY": "*",
+            },
+            clear=True,
+        ), patch.object(ai, "_windows_user_env", return_value=""):
+            env_map = commit_msg.build_codex_env()
+        self.assertNotIn("HTTP_PROXY", env_map)
+        self.assertNotIn("HTTPS_PROXY", env_map)
+        self.assertEqual(env_map.get("NO_PROXY"), "*")
+        self.assertEqual(env_map.get("no_proxy"), "*")
+
+    def test_codex_backend_rewrites_placeholder_without_llm_api_key(self) -> None:
+        captured: dict[str, object] = {}
+
+        def fake_run(cmd, **kwargs):
+            captured["cmd"] = cmd
+            captured["input"] = kwargs.get("input", "")
+            out_idx = cmd.index("-o") + 1
+            Path(cmd[out_idx]).write_text(
+                json.dumps(
+                    {
+                        "is_meaningless": True,
+                        "reason": "原信息只有数字",
+                        "subject": "优化本地提交钩子后端支持",
+                        "body": "- 新增可选 codex 本地执行后端",
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+            class FakeCompleted:
+                returncode = 0
+                stdout = ""
+                stderr = ""
+
+            return FakeCompleted()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            msg_file = Path(tmp) / "COMMIT_EDITMSG"
+            msg_file.write_text("111\n", encoding="utf-8")
+            fake_bin = Path(tmp) / "codex.exe"
+            fake_bin.write_text("", encoding="utf-8")
+
+            with patch.dict(
+                os.environ,
+                {
+                    "AI_COMMIT_MSG_BACKEND": "codex",
+                    "AI_COMMIT_MSG_CODEX_BIN": str(fake_bin),
+                },
+                clear=True,
+            ), patch.object(ai, "_windows_user_env", return_value=""), patch.object(
+                commit_msg,
+                "collect_staged_diff",
+                return_value=([{"path": "a.py", "diff": "+print(1)"}], 0),
+            ), patch.object(
+                commit_msg, "run_git", return_value="main"
+            ), patch(
+                "subprocess.run", side_effect=fake_run
+            ):
+                code = commit_msg.main(["ai_commit_message.py", str(msg_file), "message"])
+
+            rewritten = msg_file.read_text(encoding="utf-8")
+
+        self.assertEqual(code, 0)
+        self.assertIn("优化本地提交钩子后端支持", rewritten)
+        self.assertIn("- 新增可选 codex 本地执行后端", rewritten)
+        self.assertIn("严禁调用任何工具", str(captured["input"]))
+
+    def test_codex_backend_failure_preserves_original_message(self) -> None:
+        def fake_run(cmd, **kwargs):
+            class FakeCompleted:
+                returncode = 1
+                stdout = ""
+                stderr = "upstream error"
+
+            return FakeCompleted()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            msg_file = Path(tmp) / "COMMIT_EDITMSG"
+            msg_file.write_text("111\n", encoding="utf-8")
+            fake_bin = Path(tmp) / "codex.exe"
+            fake_bin.write_text("", encoding="utf-8")
+
+            with patch.dict(
+                os.environ,
+                {
+                    "AI_COMMIT_MSG_BACKEND": "codex",
+                    "AI_COMMIT_MSG_CODEX_BIN": str(fake_bin),
+                },
+                clear=True,
+            ), patch.object(ai, "_windows_user_env", return_value=""), patch.object(
+                commit_msg,
+                "collect_staged_diff",
+                return_value=([{"path": "a.py", "diff": "+print(1)"}], 0),
+            ), patch.object(
+                commit_msg, "run_git", return_value="main"
+            ), patch(
+                "subprocess.run", side_effect=fake_run
+            ):
+                code = commit_msg.main(["ai_commit_message.py", str(msg_file), "message"])
+
+            preserved = msg_file.read_text(encoding="utf-8")
+
+        self.assertEqual(code, 0)
+        self.assertEqual(preserved, "111\n")
 
 
 if __name__ == "__main__":

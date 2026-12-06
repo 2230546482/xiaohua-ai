@@ -52,7 +52,7 @@ flower_stock_init_market = {
 
 	every_country = {
 		limit = { is_ai = no }
-		set_country_flag = flower_stk_new_tick_unread
+		if = { limit = { NOT = { has_country_flag = flower_stk_alert_muted } } set_country_flag = flower_stk_new_tick_unread }
 		flower_stock_recalc_country_pnl = yes
 	}
 }
@@ -745,7 +745,7 @@ flower_stock_monthly_tick = {
 			flower_stock_check_milestones = yes
 			if = {
 				limit = { NOT = { has_country_flag = flower_stock_gui_open } }
-				set_country_flag = flower_stk_new_tick_unread
+				if = { limit = { NOT = { has_country_flag = flower_stk_alert_muted } } set_country_flag = flower_stk_new_tick_unread }
 			}
 		}
 	}

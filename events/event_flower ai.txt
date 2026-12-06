@@ -1326,6 +1326,8 @@ country_event = {
 		name = FLWAI.22.a
 		flower_ai_add_research_slot_capped = yes
 		set_country_flag = flower_roguelike_jiahao_unlocked
+		custom_effect_tooltip = available_mio_tt
+		custom_effect_tooltip = jiahao_supreme_industrial_group
 		custom_effect_tooltip = flower_hcp_plus_250_tt
 		hidden_effect = {
 			add_to_variable = { ubs_save = 250 }
@@ -3163,6 +3165,95 @@ country_event = {
 		name = FLWAI.44.a
 		ai_chance = { factor = 100 }
 		custom_effect_tooltip = FLWAI.44.a_tt
+	}
+}
+
+#魔导国本土防卫3天不可反制超位预警
+country_event = {
+	id = FLWAI.947
+	title = FLWAI.947.t
+	desc = FLWAI.947.d
+	picture = GFX_event_flower_dvl_shub
+	is_triggered_only = yes
+	trigger = {
+		DVL = {
+			exists = yes
+			has_war_with = ROOT
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_variable = { flower_dvl_desp_mode = 2 }
+			set_country_flag = { flag = flower_dvl_homeland_uncounterable days = 15 value = 1 }
+			if = {
+				limit = { NOT = { has_country_flag = flower_dvl_warning_active } }
+				set_country_flag = { flag = flower_dvl_warning_active days = 15 value = 1 }
+			}
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = flower_dvl_warn_st_1 }
+						check_variable = { flower_dvl_warn_st_1 = 0 }
+					}
+				}
+				set_variable = { flower_dvl_slot_mode = 1 }
+				flower_ai_dvl_pick_best_state = yes
+				if = {
+					limit = { has_variable = flower_dvl_best_st_id }
+					set_variable = { flower_dvl_warn_st_1 = flower_dvl_best_st_id }
+					var:flower_dvl_warn_st_1 = { set_state_flag = flower_dvl_target_tmp }
+				}
+				set_variable = { flower_dvl_slot_mode = 2 }
+				flower_ai_dvl_pick_best_state = yes
+				if = {
+					limit = { has_variable = flower_dvl_best_st_id }
+					set_variable = { flower_dvl_warn_st_2 = flower_dvl_best_st_id }
+					var:flower_dvl_warn_st_2 = { set_state_flag = flower_dvl_target_tmp }
+				}
+				set_variable = { flower_dvl_slot_mode = 3 }
+				flower_ai_dvl_pick_best_state = yes
+				if = {
+					limit = { has_variable = flower_dvl_best_st_id }
+					set_variable = { flower_dvl_warn_st_3 = flower_dvl_best_st_id }
+					var:flower_dvl_warn_st_3 = { set_state_flag = flower_dvl_target_tmp }
+				}
+				every_controlled_state = {
+					limit = { has_state_flag = flower_dvl_target_tmp }
+					clr_state_flag = flower_dvl_target_tmp
+				}
+				clear_variable = flower_dvl_slot_mode
+				clear_variable = flower_dvl_best_st_id
+			}
+			if = { limit = { has_variable = flower_dvl_warn_st_1 NOT = { check_variable = { flower_dvl_warn_st_1 = 0 } } } var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_1 } }
+			if = { limit = { has_variable = flower_dvl_warn_st_2 NOT = { check_variable = { flower_dvl_warn_st_2 = 0 } } } var:flower_dvl_warn_st_2 = { save_event_target_as = flower_dvl_target_st_2 } }
+			else_if = {
+				limit = { has_variable = flower_dvl_warn_st_1 NOT = { check_variable = { flower_dvl_warn_st_1 = 0 } } }
+				set_variable = { flower_dvl_warn_st_2 = flower_dvl_warn_st_1 }
+				var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_2 }
+			}
+			if = { limit = { has_variable = flower_dvl_warn_st_3 NOT = { check_variable = { flower_dvl_warn_st_3 = 0 } } } var:flower_dvl_warn_st_3 = { save_event_target_as = flower_dvl_target_st_3 } }
+			else_if = {
+				limit = { has_variable = flower_dvl_warn_st_1 NOT = { check_variable = { flower_dvl_warn_st_1 = 0 } } }
+				set_variable = { flower_dvl_warn_st_3 = flower_dvl_warn_st_1 }
+				var:flower_dvl_warn_st_1 = { save_event_target_as = flower_dvl_target_st_3 }
+			}
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_branch_ainz_overlord" }
+			if = {
+				limit = {
+					has_war_with = DVL
+					NOT = { has_active_mission = flower_dvl_homeland_instant_mission }
+				}
+				activate_mission = flower_dvl_homeland_instant_mission
+			}
+			flower_ai_dvl_spawn_chant_rings = yes
+			flower_ai_recalc_dvl_disrupt = yes
+		}
+	}
+
+	option = {
+		name = FLWAI.947.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = FLWAI.947.a_tt
 	}
 }
 

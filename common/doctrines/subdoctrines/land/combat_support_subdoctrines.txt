@@ -12,9 +12,18 @@ fire_concentration = {
     }
 
     ai_will_do = {
-
-        base = 50
-         
+        base = 3
+        modifier = {
+            factor = 8
+            OR = {
+                has_country_flag = flower_roguelike_arty_ai
+                has_country_flag = flower_roguelike_slayer_ai
+                has_country_flag = flower_roguelike_wave_ai
+                has_country_flag = flower_roguelike_undead_ai
+                original_tag = SOV
+                original_tag = FRA
+            }
+        }
     }
 
      #EFFECTS
@@ -87,7 +96,9 @@ anti_tank_frontline = {
         always = yes
     }
 
-    ai_will_do = { base = 0 }
+    ai_will_do = {
+        base = 1
+    }
 
      #EFFECTS
      
@@ -163,8 +174,16 @@ flying_batteries = {
 
     
     ai_will_do = {
-        base = 0
-
+        base = 2
+        modifier = {
+            factor = 0
+            NOT = { has_tech = rocket_artillery }
+        }
+        modifier = {
+            factor = 6
+            has_country_flag = flower_roguelike_arty_ai
+            has_tech = rocket_artillery
+        }
     }
 
      #EFFECTS
@@ -276,7 +295,13 @@ air_cavalry = {
         has_dlc = "Gotterdammerung"
     }   
 
-    ai_will_do = { base = 0 }
+    ai_will_do = {
+        base = 2
+        modifier = {
+            factor = 8
+            has_country_flag = flower_roguelike_air_ai
+        }
+    }
 
      #EFFECTS
     effect = {
@@ -363,9 +388,17 @@ mobile_recon_and_assault = {
     }
     
     ai_will_do = {
-
-        base = 0
-
+        base = 2
+        modifier = {
+            factor = 8
+            OR = {
+                has_country_flag = flower_roguelike_tank_ai
+                has_country_flag = flower_roguelike_nightingale_ai
+                original_tag = GER
+                original_tag = USA
+                original_tag = PAU
+            }
+        }
     }
     
 
@@ -463,9 +496,17 @@ mobile_recon_and_assault_no_lar = {
 
     
     ai_will_do = {
-
-        base = 0
-
+        base = 2
+        modifier = {
+            factor = 8
+            OR = {
+                has_country_flag = flower_roguelike_tank_ai
+                has_country_flag = flower_roguelike_nightingale_ai
+                original_tag = GER
+                original_tag = USA
+                original_tag = PAU
+            }
+        }
     }
     
 
@@ -549,7 +590,21 @@ self_propelled_support = {
     }
 
 
-    ai_will_do = { base = 0 }
+    ai_will_do = {
+        base = 2
+        modifier = {
+            factor = 8
+            OR = {
+                has_country_flag = flower_roguelike_corp_ai
+                has_country_flag = flower_roguelike_steampunk_ai
+                has_idea = flower_evo_arty_mobile_idea
+            }
+        }
+        modifier = {
+            factor = 0.2
+            num_of_military_factories < 25
+        }
+    }
 
 
     category_self_propelled_artillery = {
@@ -662,7 +717,13 @@ siege_artillery = {
         has_dlc = "Gotterdammerung"
     }
 
-    ai_will_do = { base = 0 }
+    ai_will_do = {
+        base = 2
+        modifier = {
+            factor = 6
+            has_country_flag = flower_roguelike_arty_ai
+        }
+    }
 
     super_heavy_artillery = {
         battalion_mult = {
@@ -788,9 +849,18 @@ field_engineering = {
     xp_cost = 100
     xp_type = army
 
-    ai_will_do = { 
-        base = 0
-
+    ai_will_do = {
+        base = 2
+        modifier = {
+            factor = 6
+            is_special_project_completed = sp:sp_land_military_engineering_vehicles
+            OR = {
+                has_country_flag = flower_roguelike_slayer_ai
+                has_country_flag = flower_roguelike_magic_ai
+                original_tag = JAP
+                original_tag = ITA
+            }
+        }
     }
 
     engineer = {

@@ -49,8 +49,8 @@ MAX_FILE_PATCH_CHARS_DEFAULT = 12_000
 MAX_DIFF_CHARS_DEFAULT = 60_000
 MAX_PROMPT_CHARS_DEFAULT = 85_000
 MAX_PR_BODY_CHARS = 65_000
-DEFAULT_LLM_BASE_URL = "https://v6-api.ishinnkutv.top:18300/v1"
-DEFAULT_LLM_MODEL = "gemini-4-carbon"
+DEFAULT_LLM_BASE_URL = "https://api.deepseek.com/v1"
+DEFAULT_LLM_MODEL = "deepseek-chat"
 
 SENSITIVE_FILE_PATTERNS = [
     r"(^|/)\.env($|\.)",

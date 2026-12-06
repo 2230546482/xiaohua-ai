@@ -1,168 +1,176 @@
-infantry_LHS = {
-    available_for = {
-        LHS PAO
-    }
-    role = LHS_infantry
-    upgrade_prio = {
-        factor = 20
-    }
-    infantry_template_small_LHS = {
-        upgrade_prio = {
-            factor = 15
-            modifier = {
-                factor = 0
-				num_of_military_factories > 19
+LHS_infantry = {
+	available_for = {
+		LHS
+	}
+	role = LHS_infantry
+	upgrade_prio = {
+		factor = 20
+	}
+
+	#初期轻装游击师
+	infantry_template_small_LHS = {
+		enable = {
+			num_of_military_factories < 16
+		}
+		upgrade_prio = {
+			factor = 15
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				artillery = 1
+				recon = 1
 			}
-        }
-        enable = {
-            num_of_military_factories < 20
-        }
-        target_template = {
-            regiments = {
-                youjibudui = 9
-            }
-            regimental_support = {
-                fire_support = 3
-            }
-            support = {
-                engineer = 1
-                artillery = 1
-                anti_tank = 1
-                anti_air = 1
-                recon = 1
-            }
-        }
-    }
-    infantry_template_medium_LHS = {
-        upgrade_prio = {
-            factor = 13
-            modifier = {
-                factor = 4
-                num_of_military_factories > 19
-            }
-            modifier = {
-                factor = 0
-                num_of_military_factories > 49
-            }
-        }
-        enable = {
-            num_of_military_factories > 19
-            num_of_military_factories < 50
-        }
-        target_template = {
-            regiments = {
-                youjibudui = 9
-                artillery_brigade = 1
-            }
-            regimental_support = {
-                fire_support = 3
-            }
-            support = {
-                engineer = 1
-                anti_tank = 1
-                logistics_company = 1
-                anti_air = 1
-                recon = 1
-            }
-        }
-    }
-    infantry_template_large_LHS = {
-        upgrade_prio = {
-            factor = 11
-            modifier = {
-                factor = 8
-                num_of_military_factories > 49
-            }
-        }
-        enable = {
-            num_of_military_factories > 49
-        }
-        target_template = {
-            regiments = {
-                youjibudui = 9
-                artillery_brigade = 1
-            }
-            regimental_support = {
-                anti_air_battery = 1
-                fire_support = 3
-            }
-            support = {
-                engineer = 1
-                field_hospital = 1
-                logistics_company = 1 #后勤连
-                anti_air = 1
-                recon = 1
-            }
-        }
-    }
+			regiments = {
+				youjibudui = 9
+			}
+		}
+	}
+
+	#中期主力步炮师
+	infantry_template_medium_LHS = {
+		enable = {
+			num_of_military_factories > 15
+			num_of_military_factories < 48
+		}
+		upgrade_prio = {
+			factor = 22
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				recon = 1
+			}
+			regiments = {
+				youjibudui = 9
+				fire_support = 2
+			}
+		}
+	}
+
+	#后期重装主力师
+	infantry_template_large_LHS = {
+		enable = {
+			num_of_military_factories > 47
+		}
+		upgrade_prio = {
+			factor = 28
+		}
+		target_template = {
+			can_upgrade_in_field = {
+				has_equipment = { armored_support_vehicle > 120 }
+			}
+			support = {
+				assault_engineer = 1
+				artillery = 1
+				anti_tank = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+			regiments = {
+				youjibudui = 10
+				fire_support = 3
+				artillery_brigade = 1
+			}
+		}
+	}
+}
+
+#两栖突击师
+LHS_marines = {
+	available_for = {
+		LHS
+	}
+	role = marine
+	upgrade_prio = {
+		factor = 18
+	}
+
+	marine_template_LHS = {
+		enable = {
+			OR = {
+				has_tech = marines
+				has_tech = amphibious_mechanized_infantry
+			}
+		}
+		upgrade_prio = {
+			factor = 20
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				artillery = 1
+				logistics_company = 1
+				recon = 1
+			}
+			regiments = {
+				marine = 9
+				artillery_brigade = 2
+			}
+		}
+	}
 }
 
 LHS_armor = {
-    available_for = {
-        LHS
-    }
-    role = armor
-    upgrade_prio = {
-        factor = 20
-    }
-    medium_armor_1 = {
-        upgrade_prio = {
-            factor = 20
-        }
-        reinforce_prio = 1
-        target_template = {
-            regimental_support = {
-                fire_support = 3
-                medium_sp_anti_air_support = 2
-            }
-            regiments = {
-                youjibudui = 12
-                medium_armor =  8
-            }
-            support = {
-                armored_engineer = 1
-                light_tank_recon = 1
-                medium_flame_tank = 1
-                field_hospital = 1
-                logistics_company = 1
-            }
-        }
-    }
+	available_for = {
+		LHS
+	}
+	role = armor
+	upgrade_prio = {
+		factor = 25
+	}
+
+	medium_armor_LHS = {
+		enable = {
+			has_tech = basic_medium_tank_chassis
+			num_of_military_factories > 32
+		}
+		upgrade_prio = {
+			factor = 25
+		}
+		target_template = {
+			can_upgrade_in_field = {
+				has_equipment = { armored_support_vehicle > 100 }
+			}
+			support = {
+				armored_engineer = 1
+				medium_flame_tank = 1
+				mot_recon = 1
+				maintenance_company = 1
+				logistics_company = 1
+			}
+			regiments = {
+				medium_armor = 7
+				motorized = 7
+				medium_sp_anti_air_brigade = 1
+			}
+		}
+	}
+
+	modern_armor_LHS = {
+		enable = {
+			has_tech = main_battle_tank_chassis
+			has_tech = mechanised_infantry
+			num_of_military_factories > 55
+		}
+		upgrade_prio = {
+			factor = 35
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				mot_recon = 1
+				maintenance_company = 1
+				logistics_company = 1
+				signal_company = 1
+			}
+			regiments = {
+				modern_armor = 8
+				mechanized = 7
+				modern_sp_anti_air_brigade = 1
+			}
+		}
+	}
 }
-
-
-
-
-
-#REGIMENTS:
-#infantry
-#light_armor
-#super_heavy_armor
-#modern_armor
-#heavy_armor
-#medium_armor
-#light_armor
-#anti_tank
-#cavalry
-#motorized
-#mechanized
-#marine
-#mountaineers
-#paratrooper
-#rocket_artillery
-#light_tank_destroyer
-#anti_air
-#artillery
-#SUPPORT:
-#engineer
-#recon
-#signal_company
-#maintenance_company
-#anti_tank_brigade
-#anti_air_brigade
-#artillery_brigade
-#field_hospital
-#logistics_company
-#military_police
-#light_sp_anti_air_brigade
-#light_sp_artillery_brigade

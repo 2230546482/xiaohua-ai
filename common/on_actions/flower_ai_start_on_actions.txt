@@ -226,6 +226,22 @@ on_actions = {
                     set_country_flag = flower_cached_is_major
                 }
             }
+            #所有AI对玩家租借武器倾向设为0（-10000）
+            every_country = {
+                limit = { is_ai = no }
+                every_other_country = {
+                    limit = {
+                        is_ai = yes
+                        NOT = { has_country_flag = flower_ai_no_lend_lease_to_@PREV }
+                    }
+                    set_country_flag = flower_ai_no_lend_lease_to_@PREV
+                    add_ai_strategy = {
+                        type = send_lend_lease_desire
+                        id = PREV
+                        value = -10000
+                    }
+                }
+            }
             #玩家选PAO时拉普拉塔内战偏向LHS
             if = {
                 limit = {
@@ -364,6 +380,7 @@ on_actions = {
                 flower_ai_check_archetype_milestones = yes
                 flower_ai_tick_roguelike_v3_engines = yes
                 flower_tavern_monthly_tick = yes
+                flower_player_tick_auto_ops = yes
                 #词条60《赶紧投降早打完早下班》
                 if = {
                     limit = {
@@ -2000,7 +2017,10 @@ on_actions = {
             if = {
                 limit = {
                     FROM = { tag = DVL }
-                    ROOT = { has_country_flag = flower_dvl_warning_active }
+                    ROOT = {
+                        has_country_flag = flower_dvl_warning_active
+                        NOT = { has_country_flag = flower_dvl_homeland_uncounterable }
+                    }
                 }
                 ROOT = {
                     if = {
@@ -2040,6 +2060,24 @@ on_actions = {
                         }
                     }
                 }
+                if = {
+                    limit = {
+                        FROM = {
+                            has_country_flag = flower_dvl_homeland_uncounterable
+                            NOT = { flower_enemy_occupies_dvl_homeland = yes }
+                        }
+                    }
+                    FROM = {
+                        clr_country_flag = flower_dvl_homeland_uncounterable
+                        set_variable = { flower_dvl_desp_mode = 1 }
+                        if = {
+                            limit = { has_active_mission = flower_dvl_homeland_instant_mission }
+                            remove_mission = flower_dvl_homeland_instant_mission
+                            activate_mission = flower_dvl_shub_warning_mission
+                        }
+                        flower_ai_recalc_dvl_disrupt = yes
+                    }
+                }
                 DVL = {
                     flower_ai_dvl_check_player_war_warning = yes
                     flower_ai_check_dvl_desperate_cast = yes
@@ -2051,6 +2089,25 @@ on_actions = {
     #每周轻量化刷新处于超位魔法预警中的国
     on_weekly = {
         effect = {
+            if = {
+                limit = { is_ai = no }
+                if = {
+                    limit = { has_country_flag = flower_pivot_cd }
+                    flower_tavern_sync_pivot_cd_rem = yes
+                }
+                every_other_country = {
+                    limit = {
+                        is_ai = yes
+                        NOT = { has_country_flag = flower_ai_no_lend_lease_to_@ROOT }
+                    }
+                    set_country_flag = flower_ai_no_lend_lease_to_@ROOT
+                    add_ai_strategy = {
+                        type = send_lend_lease_desire
+                        id = ROOT
+                        value = -10000
+                    }
+                }
+            }
             if = {
                 limit = { flower_ai_air_cap_rule_enabled = yes }
                 if = {
@@ -2121,6 +2178,43 @@ on_actions = {
                         NOT = { has_completed_focus = DVL_Under_the_throne }
                     }
                     set_variable = { DVL_Battle_for_prime_ministers_var = 10 }
+                }
+                if = {
+                    limit = {
+                        is_ai = yes
+                        has_completed_focus = DVL_Under_the_throne
+                        NOT = { has_completed_focus = DVL_prime_ministers_Demiurge }
+                        NOT = { has_country_flag = DVL_prime_ministers_ATRI }
+                        OR = {
+                            has_country_flag = flower_super_gutou_enabled
+                            has_game_rule = {
+                                rule = AH_DVL_ai_behavior_SELECTION
+                                option = DEFAULT
+                            }
+                            has_game_rule = {
+                                rule = AH_DVL_ai_behavior_SELECTION
+                                option = DVL_GAME_RULE_2
+                            }
+                        }
+                    }
+                    if = {
+                        limit = { has_completed_focus = DVL_prime_ministers_Albedo }
+                        uncomplete_national_focus = {
+                            focus = DVL_prime_ministers_Albedo
+                            uncomplete_children = yes
+                        }
+                    }
+                    if = {
+                        limit = { has_completed_focus = DVL_prime_ministers_Sebas_Tian }
+                        uncomplete_national_focus = {
+                            focus = DVL_prime_ministers_Sebas_Tian
+                            uncomplete_children = yes
+                        }
+                    }
+                    complete_national_focus = DVL_prime_ministers_Demiurge
+                    DVL_remove_all_ideas = yes
+                    add_ideas = DVL_Demiurge_idea
+                    set_country_flag = DVL_Battle_for_prime_ministers_open_button_window_unvisible
                 }
                 every_country = {
                     if = {

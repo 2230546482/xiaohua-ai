@@ -1,5 +1,29 @@
 #12大肉鸽流派专属主动运营决议、黑市
 flower_roguelike_ops_cat = {
+	#自动续放开关
+	flower_op_toggle_auto_ops_dec = {
+		icon = generic_decision
+		priority = 99
+		visible = {
+			is_ai = no
+			flower_pivot_has_any_archetype = yes
+		}
+		available = { always = yes }
+		cost = 0
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = flower_player_auto_ops_on }
+				clr_country_flag = flower_player_auto_ops_on
+				custom_effect_tooltip = flower_op_auto_ops_off_tt
+			}
+			else = {
+				set_country_flag = flower_player_auto_ops_on
+				custom_effect_tooltip = flower_op_auto_ops_on_tt
+			}
+		}
+	}
+
 
 	#魔导国超位魔法一阶段
 	flower_dvl_super_magic_warning_mission = {
@@ -47,6 +71,29 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
+	#魔导国本土防卫超位极速引爆
+	flower_dvl_homeland_instant_mission = {
+		icon = flower_dec_dvl_magic
+		allowed = { always = yes }
+		activation = { always = no }
+		available = { always = no }
+		is_good = no
+		days_mission_timeout = 3
+		selectable_mission = no
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = DVL }
+				DVL = { exists = no }
+			}
+		}
+		cancel_effect = {
+			flower_ai_clear_dvl_warning_state = yes
+		}
+		timeout_effect = {
+			flower_ai_execute_dvl_magic_strike = yes
+		}
+	}
+
 	#反制手段A：高频电磁干扰与假坐标诱饵
 	flower_dvl_op_jamming_dec = {
 		icon = flower_dec_dvl_ward
@@ -54,6 +101,7 @@ flower_roguelike_ops_cat = {
 		visible = {
 			has_country_flag = flower_dvl_warning_active
 			NOT = { has_country_flag = flower_dvl_op_jam_done }
+			NOT = { has_country_flag = flower_dvl_homeland_uncounterable }
 			has_war_with = DVL
 		}
 		available = {
@@ -86,6 +134,7 @@ flower_roguelike_ops_cat = {
 		visible = {
 			has_country_flag = flower_dvl_warning_active
 			NOT = { has_country_flag = flower_dvl_op_cmd_done }
+			NOT = { has_country_flag = flower_dvl_homeland_uncounterable }
 			has_war_with = DVL
 		}
 		available = {
@@ -111,6 +160,7 @@ flower_roguelike_ops_cat = {
 		visible = {
 			has_country_flag = flower_dvl_warning_active
 			NOT = { has_country_flag = flower_dvl_op_arc_done }
+			NOT = { has_country_flag = flower_dvl_homeland_uncounterable }
 			has_war_with = DVL
 		}
 		available = {
@@ -135,6 +185,7 @@ flower_roguelike_ops_cat = {
 		visible = {
 			has_country_flag = flower_dvl_warning_active
 			NOT = { has_country_flag = flower_dvl_op_civ_done }
+			NOT = { has_country_flag = flower_dvl_homeland_uncounterable }
 			has_war_with = DVL
 		}
 		available = {
@@ -280,53 +331,6 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#总控4：1938+中期流派转型
-	flower_tavern_pivot_dec = {
-		icon = flower_dec_draft_hiss
-		priority = 92
-		visible = {
-			is_ai = no
-			OR = {
-				has_global_flag = flower_anomaly_1_active
-				has_global_flag = flower_anomaly_4_active
-			}
-			date > 1937.12.31
-			check_variable = { flower_active_arch_id > 0 }
-		}
-		available = {
-			NOT = { has_country_flag = flower_pivot_cd }
-			OR = {
-				has_idea = flower_lt_econ_pivot
-				AND = {
-					has_political_power > 149.99
-					check_variable = { ubs_save > 249.99 }
-				}
-			}
-		}
-		ai_will_do = { base = 0 }
-		complete_effect = {
-			if = {
-				limit = { NOT = { has_idea = flower_lt_econ_pivot } }
-				add_political_power = -150
-				custom_effect_tooltip = flower_hcp_minus_250_tt
-				hidden_effect = {
-					add_to_variable = { ubs_save = -250 }
-					flower_ai_sync_hcp_ui = yes
-					set_country_flag = { flag = flower_pivot_cd days = 365 value = 1 }
-				}
-			}
-			else = {
-				hidden_effect = {
-					set_country_flag = { flag = flower_pivot_cd days = 180 value = 1 }
-				}
-			}
-			custom_effect_tooltip = flower_tavern_pivot_tt
-			hidden_effect = {
-				country_event = { id = FLWTV.10 }
-			}
-		}
-	}
-
 	#总控5：接取黑市动态悬赏
 	flower_tavern_open_bounty_dec = {
 		icon = flower_dec_black_market
@@ -460,6 +464,7 @@ flower_roguelike_ops_cat = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = { set_country_flag = { flag = flower_op_cd_slayer days = 150 value = 1 } }
 			hidden_effect = { if = { limit = { is_ai = no NOT = { has_country_flag = flower_auto_meme_sfx_cd } } set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 } scoped_sound_effect = "flower_sfx_arch_1_slayer" } }
 			add_equipment_to_stockpile = {
 				type = infantry_equipment
@@ -539,12 +544,13 @@ flower_roguelike_ops_cat = {
 			modifier = {
 				add = 75
 				has_war = yes
-				any_enemy_country = { is_major = yes }
+				any_enemy_country = { OR = { is_major = yes is_ai = no } }
 				has_equipment = { artillery_equipment > 499 }
 				command_power > 34.99
 			}
 		}
 		complete_effect = {
+			hidden_effect = { set_country_flag = { flag = flower_op_cd_arty days = 150 value = 1 } }
 			hidden_effect = { if = { limit = { is_ai = no NOT = { has_country_flag = flower_auto_meme_sfx_cd } } set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 } scoped_sound_effect = "flower_sfx_branch_italian_cannon" } }
 			add_command_power = -25
 			if = {
@@ -614,11 +620,12 @@ flower_roguelike_ops_cat = {
 			modifier = {
 				add = 80
 				has_war = yes
-				any_enemy_country = { is_major = yes }
+				any_enemy_country = { OR = { is_major = yes is_ai = no } }
 				command_power > 44.99
 			}
 		}
 		complete_effect = {
+			hidden_effect = { set_country_flag = { flag = flower_op_cd_tank days = 180 value = 1 } }
 			hidden_effect = { if = { limit = { is_ai = no NOT = { has_country_flag = flower_auto_meme_sfx_cd } } set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 } scoped_sound_effect = "flower_sfx_branch_timestop_dio" } }
 			add_command_power = -35
 			add_timed_idea = {
@@ -645,14 +652,14 @@ flower_roguelike_ops_cat = {
 						limit = {
 							any_enemy_country = {
 								is_neighbor_of = ROOT
-								is_major = yes
+								OR = { is_major = yes is_ai = no }
 								NOT = { has_idea = flower_enemy_timestopped_idea }
 							}
 						}
 						random_enemy_country = {
 							limit = {
 								is_neighbor_of = ROOT
-								is_major = yes
+								OR = { is_major = yes is_ai = no }
 								NOT = { has_idea = flower_enemy_timestopped_idea }
 							}
 							add_timed_idea = { idea = flower_enemy_timestopped_idea days = 30 }
@@ -700,12 +707,13 @@ flower_roguelike_ops_cat = {
 			modifier = {
 				add = 75
 				has_war = yes
-				any_enemy_country = { is_major = yes }
+				any_enemy_country = { OR = { is_major = yes is_ai = no } }
 				has_air_experience > 44.99
 				command_power > 34.99
 			}
 		}
 		complete_effect = {
+			hidden_effect = { set_country_flag = { flag = flower_op_cd_air days = 150 value = 1 } }
 			hidden_effect = { if = { limit = { is_ai = no NOT = { has_country_flag = flower_auto_meme_sfx_cd } } set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 } scoped_sound_effect = "flower_sfx_branch_stuka_shampoo" } }
 			air_experience = -30
 			add_command_power = -25
@@ -723,9 +731,9 @@ flower_roguelike_ops_cat = {
 				custom_effect_tooltip = flower_op_air_crush_enemy_tt
 				hidden_effect = {
 					if = {
-						limit = { any_enemy_country = { is_neighbor_of = ROOT is_major = yes any_controlled_state = { air_base > 0 } } }
+						limit = { any_enemy_country = { is_neighbor_of = ROOT OR = { is_major = yes is_ai = no } any_controlled_state = { air_base > 0 } } }
 						random_enemy_country = {
-							limit = { is_neighbor_of = ROOT is_major = yes any_controlled_state = { air_base > 0 } }
+							limit = { is_neighbor_of = ROOT OR = { is_major = yes is_ai = no } any_controlled_state = { air_base > 0 } }
 							add_timed_idea = { idea = flower_enemy_airspace_crushed_idea days = 45 }
 							random_controlled_state = {
 								limit = { air_base > 0 }
@@ -819,11 +827,12 @@ flower_roguelike_ops_cat = {
 			modifier = {
 				add = 75
 				has_war = yes
-				any_enemy_country = { is_major = yes }
+				any_enemy_country = { OR = { is_major = yes is_ai = no } }
 				command_power > 34.99
 			}
 		}
 		complete_effect = {
+			hidden_effect = { set_country_flag = { flag = flower_op_cd_night days = 150 value = 1 } }
 			hidden_effect = { if = { limit = { is_ai = no NOT = { has_country_flag = flower_auto_meme_sfx_cd } } set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 } scoped_sound_effect = "flower_sfx_arch_7_nightingale" } }
 			add_command_power = -25
 			add_timed_idea = {
@@ -834,9 +843,9 @@ flower_roguelike_ops_cat = {
 				limit = { has_country_flag = flower_card_owned_45 }
 				add_command_power = 25
 				if = {
-					limit = { any_enemy_country = { is_neighbor_of = ROOT is_major = yes NOT = { has_idea = flower_card45_radio_jammed_idea } } }
+					limit = { any_enemy_country = { is_neighbor_of = ROOT OR = { is_major = yes is_ai = no } NOT = { has_idea = flower_card45_radio_jammed_idea } } }
 					random_enemy_country = {
-						limit = { is_neighbor_of = ROOT is_major = yes NOT = { has_idea = flower_card45_radio_jammed_idea } }
+						limit = { is_neighbor_of = ROOT OR = { is_major = yes is_ai = no } NOT = { has_idea = flower_card45_radio_jammed_idea } }
 						add_timed_idea = { idea = flower_card45_radio_jammed_idea days = 60 }
 						ROOT = { steal_random_tech_bonus = { folder = infantry_folder folder = industry_folder folder = electronics_folder bonus = 1.0 name = flower_night_stolen_tech_bonus target = PREV dynamic = yes uses = 1 } }
 					}
@@ -861,9 +870,9 @@ flower_roguelike_ops_cat = {
 				custom_effect_tooltip = flower_op_night_blind_steal_tt
 				hidden_effect = {
 					if = {
-						limit = { any_enemy_country = { is_neighbor_of = ROOT is_major = yes NOT = { has_idea = flower_enemy_intel_blind_idea } } }
+						limit = { any_enemy_country = { is_neighbor_of = ROOT OR = { is_major = yes is_ai = no } NOT = { has_idea = flower_enemy_intel_blind_idea } } }
 						random_enemy_country = {
-							limit = { is_neighbor_of = ROOT is_major = yes NOT = { has_idea = flower_enemy_intel_blind_idea } }
+							limit = { is_neighbor_of = ROOT OR = { is_major = yes is_ai = no } NOT = { has_idea = flower_enemy_intel_blind_idea } }
 							add_timed_idea = { idea = flower_enemy_intel_blind_idea days = 60 }
 							ROOT = { steal_random_tech_bonus = { folder = infantry_folder folder = artillery_folder folder = industry_folder folder = electronics_folder bonus = 1.25 name = flower_night_stolen_tech_bonus target = PREV dynamic = yes uses = 1 } }
 						}
@@ -908,6 +917,7 @@ flower_roguelike_ops_cat = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = { set_country_flag = { flag = flower_op_cd_guer days = 150 value = 1 } }
 			hidden_effect = { if = { limit = { is_ai = no NOT = { has_country_flag = flower_auto_meme_sfx_cd } } set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 } scoped_sound_effect = "flower_sfx_arch_8_guerrilla" } }
 			add_equipment_to_stockpile = {
 				type = infantry_equipment
@@ -917,14 +927,14 @@ flower_roguelike_ops_cat = {
 				limit = {
 					any_enemy_country = {
 						is_neighbor_of = ROOT
-						is_major = yes
+						OR = { is_major = yes is_ai = no }
 						NOT = { has_idea = flower_op_guerrilla_sabotaged_idea }
 					}
 				}
 				random_enemy_country = {
 					limit = {
 						is_neighbor_of = ROOT
-						is_major = yes
+						OR = { is_major = yes is_ai = no }
 						NOT = { has_idea = flower_op_guerrilla_sabotaged_idea }
 					}
 					add_timed_idea = { idea = flower_op_guerrilla_sabotaged_idea days = 90 }
@@ -1020,6 +1030,7 @@ flower_roguelike_ops_cat = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = { set_country_flag = { flag = flower_op_cd_magic days = 180 value = 1 } }
 			hidden_effect = { if = { limit = { is_ai = no NOT = { has_country_flag = flower_auto_meme_sfx_cd } } set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 } scoped_sound_effect = "flower_sfx_arch_10_magic" } }
 			if = {
 				limit = {
@@ -1070,6 +1081,7 @@ flower_roguelike_ops_cat = {
 			}
 		}
 		complete_effect = {
+			hidden_effect = { set_country_flag = { flag = flower_op_cd_punk days = 180 value = 1 } }
 			hidden_effect = { if = { limit = { is_ai = no NOT = { has_country_flag = flower_auto_meme_sfx_cd } } set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 } scoped_sound_effect = "flower_sfx_arch_11_steampunk" } }
 			if = {
 				limit = { has_country_flag = flower_card_owned_50 }

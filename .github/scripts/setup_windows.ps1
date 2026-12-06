@@ -25,12 +25,11 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $repoRoot
 
 $presets = [ordered]@{
-    "1" = @{ Key = "ishinnkutv"; Name = "团队默认接口（ishinnkutv）"; BaseUrl = "https://v6-api.ishinnkutv.top:18300/v1"; Model = "gemini-4-carbon" }
-    "2" = @{ Key = "deepseek"; Name = "DeepSeek 官方"; BaseUrl = "https://api.deepseek.com/v1"; Model = "deepseek-chat" }
-    "3" = @{ Key = "qwen"; Name = "通义千问兼容模式"; BaseUrl = "https://dashscope.aliyuncs.com/compatible-mode/v1"; Model = "qwen-plus" }
-    "4" = @{ Key = "openai"; Name = "OpenAI 官方"; BaseUrl = "https://api.openai.com/v1"; Model = "gpt-4o-mini" }
-    "5" = @{ Key = "glm"; Name = "智谱 GLM 兼容接口"; BaseUrl = "https://open.bigmodel.cn/api/paas/v4"; Model = "glm-4-flash" }
-    "6" = @{ Key = "custom"; Name = "自定义 OpenAI 兼容接口"; BaseUrl = ""; Model = "" }
+    "1" = @{ Key = "deepseek"; Name = "DeepSeek 官方"; BaseUrl = "https://api.deepseek.com/v1"; Model = "deepseek-chat" }
+    "2" = @{ Key = "qwen"; Name = "通义千问兼容模式"; BaseUrl = "https://dashscope.aliyuncs.com/compatible-mode/v1"; Model = "qwen-plus" }
+    "3" = @{ Key = "openai"; Name = "OpenAI 官方"; BaseUrl = "https://api.openai.com/v1"; Model = "gpt-4o-mini" }
+    "4" = @{ Key = "glm"; Name = "智谱 GLM 兼容接口"; BaseUrl = "https://open.bigmodel.cn/api/paas/v4"; Model = "glm-4-flash" }
+    "5" = @{ Key = "custom"; Name = "自定义 OpenAI 兼容接口"; BaseUrl = ""; Model = "" }
 }
 
 Write-Host ""
@@ -52,13 +51,9 @@ Write-Host "[1/4] 已启用 .githooks/prepare-commit-msg" -ForegroundColor Green
 
 $selected = $null
 if ($Provider) {
-    $providerKey = $Provider.ToLower()
-    if ($providerKey -in @("default", "team")) {
-        $providerKey = "ishinnkutv"
-    }
-    $selected = $presets.Values | Where-Object { $_.Key -eq $providerKey } | Select-Object -First 1
+    $selected = $presets.Values | Where-Object { $_.Key -eq $Provider.ToLower() } | Select-Object -First 1
     if (-not $selected) {
-        throw "未知厂商：$Provider。可选 ishinnkutv / deepseek / qwen / openai / glm / custom"
+        throw "未知厂商：$Provider。可选 deepseek / qwen / openai / glm / custom"
     }
 }
 elseif ($BaseUrl -and $Model) {
@@ -70,7 +65,7 @@ else {
     foreach ($entry in $presets.GetEnumerator()) {
         Write-Host "  $($entry.Key). $($entry.Value.Name)"
     }
-    $choice = Read-Host "输入编号 [1-6]，直接回车使用 1"
+    $choice = Read-Host "输入编号 [1-5]，直接回车使用 1"
     if (-not $choice) { $choice = "1" }
     if (-not $presets.Contains($choice)) {
         throw "无效的厂商编号：$choice"
@@ -149,7 +144,7 @@ if (-not $SkipApiTest) {
         }
         catch {
             Write-Warning "[4/4] API 连接测试失败：$($_.Exception.Message)"
-            Write-Warning "环境变量已经写入；可以稍后检查网络（含 IPv6）、代理、Key 或模型权限"
+            Write-Warning "环境变量已经写入；可以稍后检查网络、代理、Key 或模型权限"
         }
     }
 }
