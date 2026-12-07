@@ -61,7 +61,7 @@ ROV_unit_production  = {
 
 
 
-FRA_COL_ai_research_38 = { #38年科技
+FRA_COL_ai_research_38 = {#38年科技
 	allowed = {
 		or = {
 			original_tag = LIB
@@ -70,29 +70,50 @@ FRA_COL_ai_research_38 = { #38年科技
 		}
 	}
 	enable = {
-			NOT = { AND = { has_tech = basic_medium_tank_chassis has_tech = infantry_weapons2 has_tech = r56_convoy_highways has_tech = computing_machine } }
 		date > 1938.1.1
+		NOT = {
+			AND = {
+				has_tech = basic_medium_tank_chassis
+				has_tech = infantry_weapons2
+				has_tech = computing_machine
+			}
+		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { #基础型中型坦克底盘
+	ai_strategy = {
 		type = research_tech
 		id = basic_medium_tank_chassis
-		value = 800
+		value = 80
 	}
-	ai_strategy = { #38年弹药
+	ai_strategy = {
 		type = research_tech
 		id = infantry_weapons2
-		value = 400
+		value = 75
 	}
-	ai_strategy = { #高速公路
-		type = research_tech
-		id = r56_convoy_highways
-		value = 400
-	}
-	ai_strategy = { #基础计算机
+	ai_strategy = {
 		type = research_tech
 		id = computing_machine
-		value = 400
+		value = 65
+	}
+}
+
+FRA_COL_ai_research_41_highway = {#41年公路
+	allowed = {
+		or = {
+			original_tag = LIB
+			original_tag = COG
+			original_tag = ROV
+		}
+	}
+	enable = {
+		date > 1940.9.1
+		NOT = { has_tech = r56_convoy_highways }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = r56_convoy_highways
+		value = 60
 	}
 }
 

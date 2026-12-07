@@ -291,7 +291,7 @@ flower_badge_monthly_fun_tick = {
 			}
 		}
 	}
-	#炮兵观测气球：战时每90天校射锁定1个敌国挂60天炮火压制并轰损其设施
+	#轻骑冲锋号：战时每90天斥候奔袭敌军侧翼挂60天溃乱，并补给燃油与卡车
 	if = {
 		limit = {
 			has_idea = flower_st_arch_3
@@ -300,12 +300,14 @@ flower_badge_monthly_fun_tick = {
 			any_enemy_country = { NOT = { has_idea = flower_badge_shell_shock_enemy_idea } }
 		}
 		set_country_flag = { flag = flower_bdg_st3_cd days = 90 value = 1 }
+		add_fuel = 5000
+		if = {
+			limit = { has_tech = motorised_infantry }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 100 }
+		}
 		random_enemy_country = {
 			limit = { NOT = { has_idea = flower_badge_shell_shock_enemy_idea } }
 			add_timed_idea = { idea = flower_badge_shell_shock_enemy_idea days = 60 }
-			random_controlled_state = {
-				damage_building = { type = infrastructure damage = 1 }
-			}
 		}
 	}
 	#野战机务地勤组：战时每120天保底触发90天机务整备与空军经验
@@ -336,7 +338,7 @@ flower_badge_monthly_fun_tick = {
 			add_manpower = 25000
 		}
 	}
-	#微光夜视瞄具：战时每180天令1个交战敌国夜幕致盲60天
+	#锦帆鸦羽令：战时每180天令1个交战敌国夜幕致盲60天
 	if = {
 		limit = {
 			has_idea = flower_st_arch_7
@@ -514,7 +516,7 @@ flower_badge_monthly_fun_tick = {
 			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 		}
 	}
-	#饱和弹幕计算仪：战时每90天对主要交战敌国挂60天炮火压制并重创设施，赠20指挥点数
+	#半履带突击旅徽：战时每90天冲锋穿插主要敌国挂60天侧翼溃乱，赠20指挥点数并补充机步/卡车
 	if = {
 		limit = {
 			has_idea = flower_lt_arch_3
@@ -525,24 +527,24 @@ flower_badge_monthly_fun_tick = {
 		set_country_flag = { flag = flower_bdg_lt3_cd days = 90 value = 1 }
 		add_command_power = 20
 		if = {
+			limit = { has_tech = mechanised_infantry }
+			add_equipment_to_stockpile = { type = mechanized_equipment amount = 80 }
+		}
+		else_if = {
+			limit = { has_tech = motorised_infantry }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 150 }
+		}
+		if = {
 			limit = { any_enemy_country = { is_major = yes NOT = { has_idea = flower_badge_shell_shock_enemy_idea } } }
 			random_enemy_country = {
 				limit = { is_major = yes NOT = { has_idea = flower_badge_shell_shock_enemy_idea } }
 				add_timed_idea = { idea = flower_badge_shell_shock_enemy_idea days = 60 }
-				random_controlled_state = {
-					limit = { infrastructure > 0 }
-					damage_building = { type = infrastructure damage = 2 }
-				}
 			}
 		}
 		else = {
 			random_enemy_country = {
 				limit = { NOT = { has_idea = flower_badge_shell_shock_enemy_idea } }
 				add_timed_idea = { idea = flower_badge_shell_shock_enemy_idea days = 60 }
-				random_controlled_state = {
-					limit = { infrastructure > 0 }
-					damage_building = { type = infrastructure damage = 2 }
-				}
 			}
 		}
 	}
@@ -557,7 +559,7 @@ flower_badge_monthly_fun_tick = {
 		add_manpower = 60000
 		add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 }
 	}
-	#子夜幽灵旅徽：战时每150天同时致盲至多2个交战敌国60天
+	#百骑劫营符：战时每150天同时致盲至多2个交战敌国60天
 	if = {
 		limit = {
 			has_idea = flower_lt_arch_7
@@ -873,7 +875,7 @@ flower_badge_on_state_captured = {
 
 #开战先手触发（由 on_declare_war 与 on_war_relation_added 在国家作用域调用）
 flower_badge_on_war_start = {
-	#微光夜视瞄具 / 子夜幽灵旅徽：开战先手致盲敌国侦查60天（90天冷却）
+	#锦帆鸦羽令 / 百骑劫营符：开战先手致盲敌国侦查60天（90天冷却）
 	if = {
 		limit = {
 			OR = {

@@ -32,7 +32,7 @@ flower_roguelike_ops_cat = {
 		activation = { always = no }
 		available = { always = no }
 		is_good = no
-		days_mission_timeout = 30
+		days_mission_timeout = 18
 		selectable_mission = no
 		cancel_trigger = {
 			OR = {
@@ -55,7 +55,7 @@ flower_roguelike_ops_cat = {
 		activation = { always = no }
 		available = { always = no }
 		is_good = no
-		days_mission_timeout = 21
+		days_mission_timeout = 14
 		selectable_mission = no
 		cancel_trigger = {
 			OR = {
@@ -94,7 +94,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#反制手段A：高频电磁干扰与假坐标诱饵
+	#假信标电磁干扰
 	flower_dvl_op_jamming_dec = {
 		icon = flower_dec_dvl_ward
 		priority = 99
@@ -107,19 +107,19 @@ flower_roguelike_ops_cat = {
 		available = {
 			OR = {
 				AND = {
-					command_power > 29.99
-					has_air_experience > 24.99
+					command_power > 39.99
+					has_air_experience > 34.99
 				}
 				AND = {
-					command_power > 39.99
-					NOT = { check_variable = { ubs_save < 200 } }
+					command_power > 49.99
+					NOT = { check_variable = { ubs_save < 350 } }
 				}
 			}
 		}
 		ai_will_do = {
-			base = 45
-			modifier = { factor = 1.6 has_air_experience > 40 }
-			modifier = { factor = 0 check_variable = { flower_dvl_disrupt > 79 } }
+			base = 20
+			modifier = { factor = 1.5 has_air_experience > 50 }
+			modifier = { factor = 0 check_variable = { flower_dvl_disrupt > 69 } }
 		}
 		complete_effect = {
 			custom_effect_tooltip = flower_dvl_op_jamming_dec_tt
@@ -127,7 +127,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#反制手段B：特种斩首袭扰法阵节点
+	#突袭魔力增幅塔
 	flower_dvl_op_commando_dec = {
 		icon = flower_dec_op_specops
 		priority = 98
@@ -138,14 +138,14 @@ flower_roguelike_ops_cat = {
 			has_war_with = DVL
 		}
 		available = {
-			command_power > 34.99
-			has_manpower > 2499
-			has_equipment = { infantry_equipment > 749 }
+			command_power > 44.99
+			has_manpower > 3999
+			has_equipment = { infantry_equipment > 1199 }
 		}
 		ai_will_do = {
-			base = 35
-			modifier = { factor = 1.5 has_manpower > 200000 }
-			modifier = { factor = 0 check_variable = { flower_dvl_disrupt > 79 } }
+			base = 18
+			modifier = { factor = 1.4 has_manpower > 300000 }
+			modifier = { factor = 0 check_variable = { flower_dvl_disrupt > 69 } }
 		}
 		complete_effect = {
 			custom_effect_tooltip = flower_dvl_op_commando_dec_tt
@@ -153,7 +153,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#反制手段C：逆向魔导解析与反制结界
+	#逆向破魔结界
 	flower_dvl_op_arcane_dec = {
 		icon = flower_dec_dvl_ward
 		priority = 97
@@ -164,13 +164,13 @@ flower_roguelike_ops_cat = {
 			has_war_with = DVL
 		}
 		available = {
-			has_political_power > 39.99
-			NOT = { check_variable = { ubs_save < 250 } }
+			has_political_power > 59.99
+			NOT = { check_variable = { ubs_save < 400 } }
 		}
 		ai_will_do = {
-			base = 40
-			modifier = { factor = 1.6 OR = { has_tech = magic_weapons1 has_intelligence_agency = yes } }
-			modifier = { factor = 0 check_variable = { flower_dvl_disrupt > 79 } }
+			base = 18
+			modifier = { factor = 1.5 OR = { has_tech = magic_weapons1 has_intelligence_agency = yes } }
+			modifier = { factor = 0 check_variable = { flower_dvl_disrupt > 69 } }
 		}
 		complete_effect = {
 			custom_effect_tooltip = flower_dvl_op_arcane_dec_tt
@@ -178,7 +178,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#反制手段D：全国民防疏散与掩体抢修
+	#紧急民防疏散
 	flower_dvl_op_civil_dec = {
 		icon = flower_dec_dvl_ward
 		priority = 96
@@ -189,11 +189,11 @@ flower_roguelike_ops_cat = {
 			has_war_with = DVL
 		}
 		available = {
-			has_political_power > 29.99
+			has_political_power > 49.99
 		}
 		ai_will_do = {
-			base = 50
-			modifier = { factor = 0 check_variable = { flower_dvl_disrupt > 89 } }
+			base = 25
+			modifier = { factor = 0 check_variable = { flower_dvl_disrupt > 79 } }
 		}
 		complete_effect = {
 			custom_effect_tooltip = flower_dvl_op_civil_dec_tt
@@ -521,7 +521,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#流派3：炮兵饱和弹幕总攻
+	#流派3：骑兵连，进攻！全军冲锋令
 	flower_op_arty_barrage = {
 		icon = flower_dec_op_arty
 		visible = {
@@ -530,10 +530,14 @@ flower_roguelike_ops_cat = {
 		available = {
 			has_war = yes
 			OR = {
-				has_equipment = { artillery_equipment > 249 }
+				has_equipment = { motorized_equipment > 149 }
+				has_equipment = { infantry_equipment > 799 }
 				AND = {
 					has_country_flag = flower_card_owned_39
-					has_equipment = { artillery_equipment > 99 }
+					OR = {
+						has_equipment = { motorized_equipment > 74 }
+						has_equipment = { infantry_equipment > 399 }
+					}
 				}
 			}
 			command_power > 24.99
@@ -545,31 +549,36 @@ flower_roguelike_ops_cat = {
 				add = 75
 				has_war = yes
 				any_enemy_country = { OR = { is_major = yes is_ai = no } }
-				has_equipment = { artillery_equipment > 499 }
+				OR = {
+					has_equipment = { motorized_equipment > 299 }
+					has_equipment = { infantry_equipment > 1999 }
+				}
 				command_power > 34.99
 			}
 		}
 		complete_effect = {
 			hidden_effect = { set_country_flag = { flag = flower_op_cd_arty days = 150 value = 1 } }
-			hidden_effect = { if = { limit = { is_ai = no NOT = { has_country_flag = flower_auto_meme_sfx_cd } } set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 } scoped_sound_effect = "flower_sfx_branch_italian_cannon" } }
+			hidden_effect = { if = { limit = { is_ai = no NOT = { has_country_flag = flower_auto_meme_sfx_cd } } set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 } scoped_sound_effect = "flower_sfx_meme_cavalry_charge" } }
 			add_command_power = -25
 			if = {
 				limit = { has_country_flag = flower_card_owned_39 }
-				add_equipment_to_stockpile = { type = artillery_equipment amount = -100 }
-				hidden_effect = {
-					every_enemy_country = {
-						limit = { any_controlled_state = { any_neighbor_state = { is_controlled_by = ROOT } } }
-						random_controlled_state = {
-							limit = { any_neighbor_state = { is_controlled_by = ROOT } }
-							damage_building = { type = rail_way damage = 2 }
-							if = { limit = { infrastructure > 0 } damage_building = { type = infrastructure damage = 2 } }
-							if = { limit = { anti_air_building > 0 } damage_building = { type = anti_air_building damage = 2 } }
-						}
-					}
+				if = {
+					limit = { has_equipment = { motorized_equipment > 74 } }
+					add_equipment_to_stockpile = { type = motorized_equipment amount = -75 }
 				}
+				else = {
+					add_equipment_to_stockpile = { type = infantry_equipment amount = -400 }
+				}
+				add_fuel = 15000
 			}
 			else = {
-				add_equipment_to_stockpile = { type = artillery_equipment amount = -250 }
+				if = {
+					limit = { has_equipment = { motorized_equipment > 149 } }
+					add_equipment_to_stockpile = { type = motorized_equipment amount = -150 }
+				}
+				else = {
+					add_equipment_to_stockpile = { type = infantry_equipment amount = -800 }
+				}
 			}
 			add_timed_idea = {
 				idea = flower_op_arty_barrage_idea
@@ -581,21 +590,14 @@ flower_roguelike_ops_cat = {
 				hidden_effect = {
 					every_enemy_country = {
 						limit = { any_controlled_state = { any_neighbor_state = { is_controlled_by = ROOT } } }
-						random_controlled_state = {
-							limit = {
-								any_neighbor_state = { is_controlled_by = ROOT }
-							}
-							damage_building = { type = rail_way damage = 2 }
-							if = { limit = { infrastructure > 0 } damage_building = { type = infrastructure damage = 2 } }
-							if = { limit = { anti_air_building > 0 } damage_building = { type = anti_air_building damage = 1 } }
+						if = {
+							limit = { NOT = { has_idea = flower_badge_shell_shock_enemy_idea } }
+							add_timed_idea = { idea = flower_badge_shell_shock_enemy_idea days = 45 }
 						}
 						random_controlled_state = {
-							limit = {
-								any_neighbor_state = { is_controlled_by = ROOT }
-							}
+							limit = { any_neighbor_state = { is_controlled_by = ROOT } }
 							damage_building = { type = rail_way damage = 2 }
-							if = { limit = { infrastructure > 0 } damage_building = { type = infrastructure damage = 2 } }
-							if = { limit = { anti_air_building > 0 } damage_building = { type = anti_air_building damage = 2 } }
+							if = { limit = { infrastructure > 0 } damage_building = { type = infrastructure damage = 1 } }
 						}
 					}
 				}
@@ -634,13 +636,7 @@ flower_roguelike_ops_cat = {
 			}
 			if = {
 				limit = { has_country_flag = flower_card_owned_40 }
-				if = {
-					limit = { has_idea = flower_evo_tank_timestop_idea }
-					set_variable = { flower_blitz_stacks = 4 }
-				}
-				else = {
-					set_variable = { flower_blitz_stacks = 3 }
-				}
+				set_variable = { flower_blitz_stacks = 3 }
 				set_country_flag = { flag = flower_blitz_momentum_alive days = 60 value = 1 }
 				flower_ai_recalc_blitz_momentum = yes
 			}
@@ -810,7 +806,7 @@ flower_roguelike_ops_cat = {
 		}
 	}
 
-	#流派7：子夜奇袭令
+	#流派7：劫营夜袭
 	flower_op_nightingale_raid = {
 		icon = flower_dec_op_night
 		visible = {

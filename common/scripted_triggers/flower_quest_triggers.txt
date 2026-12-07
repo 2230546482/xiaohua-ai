@@ -63,7 +63,11 @@ flower_quest_bounty_air_met = {
 		AND = { check_variable = { flower_bounty_goal_air = 1500 } has_deployed_air_force_size = { size > 1499 } }
 		AND = { check_variable = { flower_bounty_goal_air = 2200 } has_deployed_air_force_size = { size > 2199 } }
 		AND = { check_variable = { flower_bounty_goal_air = 3000 } has_deployed_air_force_size = { size > 2999 } }
-		AND = { check_variable = { flower_bounty_goal_air > 3000 } has_deployed_air_force_size = { size > 3999 } }
+		AND = { check_variable = { flower_bounty_goal_air = 4000 } has_deployed_air_force_size = { size > 3999 } }
+		AND = { check_variable = { flower_bounty_goal_air = 5500 } has_deployed_air_force_size = { size > 5499 } }
+		AND = { check_variable = { flower_bounty_goal_air = 7500 } has_deployed_air_force_size = { size > 7499 } }
+		AND = { check_variable = { flower_bounty_goal_air = 10000 } has_deployed_air_force_size = { size > 9999 } }
+		AND = { check_variable = { flower_bounty_goal_air > 10000 } has_deployed_air_force_size = { size > 14999 } }
 	}
 }
 
@@ -71,8 +75,8 @@ flower_quest_bounty_ready = {
 	has_country_flag = flower_bounty_active
 	OR = {
 		flower_quest_bounty_cap_met = yes
-		flower_quest_bounty_air_met = yes
 		flower_quest_bounty_order_met = yes
+		flower_quest_bounty_air_met = yes
 	}
 }
 
@@ -102,8 +106,9 @@ flower_quest_bm_civ_met = {
 }
 
 flower_quest_bm_hcp_met = {
-	check_variable = { flower_bm_goal_hcp > 0 }
-	NOT = { check_variable = { ubs_save < flower_bm_goal_hcp } }
+	has_country_flag = flower_bm_active
+	check_variable = { flower_bm_hcp_delta > 0 }
+	NOT = { check_variable = { flower_total_wealth < flower_bm_goal_hcp } }
 }
 
 flower_quest_bm_ready = {
@@ -116,11 +121,12 @@ flower_quest_bm_ready = {
 
 flower_quest_any_claimable = {
 	OR = {
-		AND = {
-			has_country_flag = flower_st_task_assigned
-			NOT = { has_country_flag = flower_st_claimed }
-			flower_quest_st_ready = yes
-		}
+		has_global_flag = flower_anomaly_1_active
+		has_global_flag = flower_anomaly_3_active
+		has_global_flag = flower_anomaly_4_active
+	}
+	OR = {
+		flower_quest_st_ready = yes
 		flower_quest_bounty_ready = yes
 		flower_quest_wager_ready = yes
 		flower_quest_bm_ready = yes

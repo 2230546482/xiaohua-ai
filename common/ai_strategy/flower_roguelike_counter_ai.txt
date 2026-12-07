@@ -1,8 +1,6 @@
 #交战AI对位反制与分支配兵策略
 
-#====================================================================
 #一、交战AI侦测敌方玩家主流派对位反制（产线 + 穿甲/防空科技 + 战线姿态协同）
-#====================================================================
 
 #对位反制：敌方人类玩家走装甲闪电战/五年计划重装 -> 强化反坦克炮产线、高速穿甲科技与稳健防御纵深
 flower_counter_player_armor_strat = {
@@ -98,7 +96,7 @@ flower_counter_player_infantry_swarm_strat = {
 	ai_strategy = { type = equipment_production_factor id = armor value = 115 }
 }
 
-#对位反制：敌方人类玩家走重炮洗地 -> 强化装甲突破与空军夺取制空反压炮兵
+#对位反制：敌方人类玩家走骑兵机械化 -> 强化反坦克穿甲、近距对地与重炮火力压制高速集群
 flower_counter_player_arty_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -113,9 +111,11 @@ flower_counter_player_arty_strat = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = equipment_production_factor id = armor value = 145 }
-	ai_strategy = { type = equipment_production_factor id = cas value = 50 }
-	ai_strategy = { type = equipment_production_factor id = fighter value = 50 }
+	ai_strategy = { type = equipment_production_factor id = anti_tank value = 150 }
+	ai_strategy = { type = equipment_production_factor id = artillery value = 140 }
+	ai_strategy = { type = equipment_production_factor id = cas value = 60 }
+	ai_strategy = { type = research_tech id = antitank1 value = 70 }
+	ai_strategy = { type = research_tech id = antitank2 value = 70 }
 }
 
 #对位反制：敌方人类玩家走王牌精兵/疯狂科研黑盒 -> 强化重炮软攻、高速穿甲科技与制空拦截
@@ -145,9 +145,7 @@ flower_counter_player_elite_tech_strat = {
 	ai_strategy = { type = research_tech id = antitank3 value = 70 }
 }
 
-#====================================================================
 #二、分支机制AI配兵与控师联动
-#====================================================================
 
 #流派10分支10A（少师精锐）：师数逼近60师满档阈值时强力控军，保住高额少师精锐加成
 flower_branch_10a_elite_cap_strat = {
@@ -178,7 +176,7 @@ flower_branch_10b_grand_specops_strat = {
 	ai_strategy = { type = role_ratio id = flower_summon_special value = 25 }
 }
 
-#流派3分支3B（高速机动火炮）：补强摩托化装备产线支撑机动火炮师
+#流派3分支3B（钢铁半履带洪流）：补强半履带机步、摩托化与炼油产线支撑机械化主力
 flower_branch_3b_mobile_arty_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -188,8 +186,9 @@ flower_branch_3b_mobile_arty_strat = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = equipment_production_factor id = motorized value = 150 }
-	ai_strategy = { type = equipment_production_factor id = artillery value = 180 }
+	ai_strategy = { type = equipment_production_factor id = mechanized value = 240 }
+	ai_strategy = { type = equipment_production_factor id = motorized value = 160 }
+	ai_strategy = { type = building_target id = synthetic_refinery value = 12 }
 }
 
 #流派4分支4A（极速时停闪击）：强化炼油厂与摩托化补给支撑高机动穿插
@@ -218,4 +217,380 @@ flower_branch_4b_heavy_armor_strat = {
 
 	ai_strategy = { type = equipment_production_factor id = armor value = 220 }
 	ai_strategy = { type = equipment_production_factor id = artillery value = 120 }
+}
+
+#全局战场动态反制
+
+flower_dynamic_war_counter_armor = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		OR = {
+			has_country_flag = no_god
+			NOT = { has_tech = magic_weapons1 }
+		}
+		any_enemy_country = {
+			OR = {
+				ROOT = {
+					estimated_intel_max_armor = {
+						tag = PREV
+						value > 25
+					}
+				}
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_heavy_tank_chassis
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = equipment_production_factor id = anti_tank value = 120 }
+	ai_strategy = { type = research_tech id = interwar_antitank value = 110 }
+}
+
+flower_dynamic_war_counter_armor_at1 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		date > 1938.9.1
+		has_tech = interwar_antitank
+		NOT = { has_tech = antitank1 }
+		OR = {
+			has_country_flag = no_god
+			NOT = { has_tech = magic_weapons1 }
+		}
+		any_enemy_country = {
+			OR = {
+				ROOT = {
+					estimated_intel_max_armor = {
+						tag = PREV
+						value > 25
+					}
+				}
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_heavy_tank_chassis
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = antitank1 value = 110 }
+}
+
+flower_dynamic_war_counter_armor_at2 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		date > 1939.9.1
+		has_tech = antitank1
+		NOT = { has_tech = antitank2 }
+		OR = {
+			has_country_flag = no_god
+			NOT = { has_tech = magic_weapons1 }
+		}
+		any_enemy_country = {
+			OR = {
+				ROOT = {
+					estimated_intel_max_armor = {
+						tag = PREV
+						value > 25
+					}
+				}
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_heavy_tank_chassis
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = antitank2 value = 110 }
+}
+
+flower_dynamic_war_counter_armor_at3 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		date > 1940.9.1
+		has_tech = antitank2
+		NOT = { has_tech = antitank3 }
+		OR = {
+			has_country_flag = no_god
+			NOT = { has_tech = magic_weapons1 }
+		}
+		any_enemy_country = {
+			OR = {
+				ROOT = {
+					estimated_intel_max_armor = {
+						tag = PREV
+						value > 25
+					}
+				}
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_heavy_tank_chassis
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = antitank3 value = 110 }
+}
+
+flower_dynamic_war_counter_armor_magic1 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		date > 1937.9.1
+		NOT = { has_country_flag = no_god }
+		has_tech = magic_weapons1
+		NOT = { has_tech = magic_artillery1 }
+		any_enemy_country = {
+			OR = {
+				ROOT = {
+					estimated_intel_max_armor = {
+						tag = PREV
+						value > 25
+					}
+				}
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_heavy_tank_chassis
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery1 value = 140 }
+}
+
+flower_dynamic_war_counter_armor_magic2 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		date > 1939.9.1
+		NOT = { has_country_flag = no_god }
+		has_tech = magic_weapons1
+		has_tech = magic_artillery1
+		NOT = { has_tech = magic_artillery2 }
+		any_enemy_country = {
+			OR = {
+				ROOT = {
+					estimated_intel_max_armor = {
+						tag = PREV
+						value > 25
+					}
+				}
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_heavy_tank_chassis
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery2 value = 140 }
+}
+
+flower_dynamic_war_counter_armor_magic3 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		date > 1941.9.1
+		NOT = { has_country_flag = no_god }
+		has_tech = magic_weapons1
+		has_tech = magic_artillery2
+		NOT = { has_tech = magic_artillery3 }
+		any_enemy_country = {
+			OR = {
+				ROOT = {
+					estimated_intel_max_armor = {
+						tag = PREV
+						value > 25
+					}
+				}
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_heavy_tank_chassis
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery3 value = 140 }
+}
+
+flower_dynamic_war_counter_air = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		any_enemy_country = {
+			has_deployed_air_force_size = { size > 800 }
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = equipment_production_factor id = anti_air value = 130 }
+	ai_strategy = { type = research_tech id = interwar_antiair value = 120 }
+}
+
+flower_dynamic_war_counter_air_aa1 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		date > 1938.9.1
+		has_tech = interwar_antiair
+		NOT = { has_tech = antiair1 }
+		any_enemy_country = {
+			has_deployed_air_force_size = { size > 800 }
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = antiair1 value = 120 }
+}
+
+flower_dynamic_war_counter_air_aa2 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		date > 1940.9.1
+		has_tech = antiair1
+		NOT = { has_tech = antiair2 }
+		any_enemy_country = {
+			has_deployed_air_force_size = { size > 800 }
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = antiair2 value = 120 }
+}
+
+flower_dynamic_war_counter_air_fighter = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		NOT = { has_idea = flower_ai_air_ban_throttle_idea }
+		NOT = { has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } }
+		num_of_military_factories > 24
+		any_enemy_country = {
+			has_deployed_air_force_size = { size > 800 }
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = unit_ratio id = fighter value = 50 }
+	ai_strategy = { type = equipment_production_factor id = fighter value = 80 }
+}
+
+flower_dynamic_war_counter_swarm = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		any_enemy_country = {
+			num_divisions > 80
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = equipment_production_factor id = artillery value = 80 }
+}
+
+flower_dynamic_war_counter_swarm_art0 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		NOT = { has_tech = magic_artillery1 }
+		NOT = { has_tech = interwar_artillery }
+		any_enemy_country = {
+			num_divisions > 80
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = interwar_artillery value = 100 }
+}
+
+flower_dynamic_war_counter_swarm_art1 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		date > 1938.6.1
+		NOT = { has_idea = mofa }
+		NOT = { has_tech = magic_artillery1 }
+		has_tech = interwar_artillery
+		NOT = { has_tech = artillery1 }
+		any_enemy_country = {
+			num_divisions > 80
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = artillery1 value = 100 }
+}
+
+flower_dynamic_war_counter_swarm_art2 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		date > 1939.6.1
+		NOT = { has_idea = mofa }
+		NOT = { has_tech = magic_artillery1 }
+		has_tech = artillery1
+		NOT = { has_tech = artillery2 }
+		any_enemy_country = {
+			num_divisions > 80
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = artillery2 value = 100 }
+}
+
+flower_dynamic_war_counter_swarm_magic1 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		date > 1937.9.1
+		NOT = { has_country_flag = no_god }
+		has_tech = magic_weapons1
+		NOT = { has_tech = magic_artillery1 }
+		any_enemy_country = {
+			num_divisions > 80
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery1 value = 100 }
+}
+
+flower_dynamic_war_counter_swarm_magic2 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		date > 1939.9.1
+		NOT = { has_country_flag = no_god }
+		has_tech = magic_weapons1
+		has_tech = magic_artillery1
+		NOT = { has_tech = magic_artillery2 }
+		any_enemy_country = {
+			num_divisions > 80
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery2 value = 100 }
+}
+
+flower_dynamic_war_counter_swarm_magic3 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		date > 1941.9.1
+		NOT = { has_country_flag = no_god }
+		has_tech = magic_weapons1
+		has_tech = magic_artillery2
+		NOT = { has_tech = magic_artillery3 }
+		any_enemy_country = {
+			num_divisions > 80
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery3 value = 100 }
 }

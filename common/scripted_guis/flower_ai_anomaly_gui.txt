@@ -456,7 +456,7 @@ scripted_gui = {
 					if = {
 						limit = { has_country_flag = flower_voted_card_1 }
 						clr_country_flag = flower_voted_card_1
-						subtract_from_variable = { global.flower_anomaly_vote_1 = 1 }
+						if = { limit = { check_variable = { global.flower_anomaly_vote_1 > 0 } } subtract_from_variable = { global.flower_anomaly_vote_1 = 1 } }
 					}
 					else_if = {
 						limit = {
@@ -464,9 +464,15 @@ scripted_gui = {
 								NOT = { has_global_flag = flower_anomaly_multi_mode }
 								has_global_flag = flower_anomaly_chaos_mode
 								check_variable = { flower_own_voted_count < 3 }
+								has_country_flag = flower_voted_card_6
 							}
 						}
 						if = { limit = { NOT = { has_global_flag = flower_anomaly_multi_mode } } flower_ai_clear_own_anomaly_votes = yes }
+						else_if = {
+							limit = { has_country_flag = flower_voted_card_6 }
+							clr_country_flag = flower_voted_card_6
+							if = { limit = { check_variable = { global.flower_anomaly_vote_6 > 0 } } subtract_from_variable = { global.flower_anomaly_vote_6 = 1 } }
+						}
 						set_country_flag = flower_voted_card_1
 						add_to_variable = { global.flower_anomaly_vote_1 = 1 }
 					}
@@ -581,7 +587,7 @@ scripted_gui = {
 					if = {
 						limit = { has_country_flag = flower_voted_card_6 }
 						clr_country_flag = flower_voted_card_6
-						subtract_from_variable = { global.flower_anomaly_vote_6 = 1 }
+						if = { limit = { check_variable = { global.flower_anomaly_vote_6 > 0 } } subtract_from_variable = { global.flower_anomaly_vote_6 = 1 } }
 					}
 					else_if = {
 						limit = {
@@ -589,9 +595,15 @@ scripted_gui = {
 								NOT = { has_global_flag = flower_anomaly_multi_mode }
 								has_global_flag = flower_anomaly_chaos_mode
 								check_variable = { flower_own_voted_count < 3 }
+								has_country_flag = flower_voted_card_1
 							}
 						}
 						if = { limit = { NOT = { has_global_flag = flower_anomaly_multi_mode } } flower_ai_clear_own_anomaly_votes = yes }
+						else_if = {
+							limit = { has_country_flag = flower_voted_card_1 }
+							clr_country_flag = flower_voted_card_1
+							if = { limit = { check_variable = { global.flower_anomaly_vote_1 > 0 } } subtract_from_variable = { global.flower_anomaly_vote_1 = 1 } }
+						}
 						set_country_flag = flower_voted_card_6
 						add_to_variable = { global.flower_anomaly_vote_6 = 1 }
 					}

@@ -1,0 +1,173 @@
+#圣杯骑士
+knight_ENG = {
+	available_for = {
+		ENG
+	}
+	role = ENG_knight
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 120
+			has_tech = construct_knight_1
+			has_tech = motorised_infantry
+		}
+	}
+	ENG_knight_early = {
+		upgrade_prio = {
+			factor = 150
+			modifier = {
+				factor = 0
+				has_tech = mechanised_infantry
+				OR = {
+					has_idea = mofa
+					num_of_military_factories > 34
+					flower_ai_is_high_diff_tier = yes
+				}
+			}
+		}
+		enable = {
+			has_tech = construct_knight_1
+			has_tech = motorised_infantry
+			NOT = {
+				AND = {
+					has_tech = mechanised_infantry
+					OR = {
+						has_idea = mofa
+						num_of_military_factories > 34
+						flower_ai_is_high_diff_tier = yes
+					}
+				}
+			}
+		}
+		target_template = {
+			regiments = {
+				grail_knight_units = 9
+				motorized = 9
+			}
+			regimental_support = {
+				mot_fire_support = 2
+				medium_sp_anti_air_support = 1
+			}
+			support = {
+				engineer = 1
+				mot_recon = 1
+				anti_air = 1
+				maintenance_company = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = ENG_knight_elite
+		target_min_match = 0.75
+	}
+	ENG_knight_elite = {
+		upgrade_prio = {
+			factor = 240
+		}
+		enable = {
+			has_tech = construct_knight_1
+			has_tech = mechanised_infantry
+			OR = {
+				has_idea = mofa
+				num_of_military_factories > 34
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { mechanized_equipment > 360 }
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				grail_knight_units = 9
+				mechanized = 9
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				engineer = 1
+				mot_recon = 1
+				signal_company = 1
+				maintenance_company = 1
+				logistics_company = 1
+			}
+		}
+	}
+}
+
+#王家陆战
+marines_ENG = {
+	available_for = {
+		ENG
+	}
+	role = ENG_marine
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 30
+			has_tech = marines
+			num_of_military_factories > 25
+		}
+	}
+	ENG_marine_default = {
+		upgrade_prio = {
+			factor = 25
+			modifier = {
+				factor = 0
+				has_tech = amphibious_mechanized_infantry
+			}
+		}
+		enable = {
+			has_tech = marines
+			NOT = { has_tech = amphibious_mechanized_infantry }
+		}
+		target_template = {
+			regiments = {
+				marine = 10
+				artillery_brigade = 2
+			}
+			regimental_support = {
+				fire_support = 1
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+				recon = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = ENG_marine_amphib
+		target_min_match = 0.75
+	}
+	ENG_marine_amphib = {
+		upgrade_prio = {
+			factor = 40
+		}
+		enable = {
+			has_tech = marines
+			has_tech = amphibious_mechanized_infantry
+		}
+		target_template = {
+			regiments = {
+				marine = 10
+				amphibious_mechanized = 8
+			}
+			regimental_support = {
+				mot_fire_support = 2
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+				recon = 1
+			}
+		}
+	}
+}

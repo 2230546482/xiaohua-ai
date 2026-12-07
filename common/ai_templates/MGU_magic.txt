@@ -1,0 +1,232 @@
+#魔导突击
+MGU_assault_APANA = {
+	available_for = {
+		MGU MST MGS MRB MGC
+	}
+	role = magic_assault
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 25
+			NOT = { has_government = communism }
+			OR = {
+				has_tech = magic_weapons0
+				has_tech = magic_weapons1
+			}
+		}
+	}
+	magic_assault_early = {
+		upgrade_prio = {
+			factor = 20
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+			modifier = {
+				factor = 0
+				has_tech = magic_artillery1
+				num_of_military_factories > 19
+			}
+		}
+		enable = {
+			NOT = { has_government = communism }
+			OR = {
+				has_tech = magic_weapons0
+				has_tech = magic_weapons1
+			}
+			NOT = {
+				AND = {
+					has_tech = magic_artillery1
+					num_of_military_factories > 19
+				}
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 18
+			}
+			support = {
+				engineer = 1
+				recon = 1
+				artillery = 1
+			}
+		}
+		replace_at_match = 0.80
+		replace_with = magic_assault_default
+		target_min_match = 0.70
+	}
+	magic_assault_default = {
+		upgrade_prio = {
+			factor = 35
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+			modifier = {
+				factor = 0
+				has_tech = MGU_Magic_commissar
+			}
+		}
+		enable = {
+			NOT = { has_government = communism }
+			OR = {
+				has_tech = magic_weapons0
+				has_tech = magic_weapons1
+			}
+			has_tech = magic_artillery1
+			num_of_military_factories > 19
+			NOT = { has_tech = MGU_Magic_commissar }
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 15
+				magic_artillery = 2
+			}
+			regimental_support = {
+				fire_support = 2
+				anti_air_battery = 1
+			}
+			support = {
+				engineer = 1
+				anti_air = 1
+				logistics_company = 1
+				recon = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = magic_assault_commissar
+		target_min_match = 0.75
+	}
+	magic_assault_commissar = {
+		upgrade_prio = {
+			factor = 50
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+		}
+		enable = {
+			NOT = { has_government = communism }
+			OR = {
+				has_tech = magic_weapons0
+				has_tech = magic_weapons1
+			}
+			has_tech = magic_artillery1
+			has_tech = MGU_Magic_commissar
+			num_of_military_factories > 19
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 15
+				magic_artillery = 2
+			}
+			regimental_support = {
+				fire_support = 2
+				anti_air_battery = 1
+			}
+			support = {
+				MGU_Magic_commissar_units = 1
+				engineer = 1
+				anti_air = 1
+				logistics_company = 1
+				recon = 1
+			}
+		}
+	}
+}
+
+#魔导炮兵
+MGU_magic_artillery_generic = {
+	available_for = {
+		MGU MST MGS MRB MGC
+	}
+	role = magic_artillery
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 30
+			NOT = { has_government = communism }
+			has_tech = magic_artillery1
+			OR = {
+				has_tech = magic_weapons0
+				has_tech = magic_weapons1
+			}
+		}
+	}
+	magic_artillery_default = {
+		upgrade_prio = {
+			factor = 40
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+			modifier = {
+				factor = 0
+				has_tech = MGU_Magic_commissar
+			}
+		}
+		enable = {
+			NOT = { has_government = communism }
+			has_tech = magic_artillery1
+			OR = {
+				has_tech = magic_weapons0
+				has_tech = magic_weapons1
+			}
+			NOT = { has_tech = MGU_Magic_commissar }
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 12
+				magic_artillery = 4
+			}
+			regimental_support = {
+				fire_support = 2
+				anti_air_battery = 1
+			}
+			support = {
+				engineer = 1
+				anti_air = 1
+				logistics_company = 1
+				recon = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = magic_artillery_commissar
+		target_min_match = 0.75
+	}
+	magic_artillery_commissar = {
+		upgrade_prio = {
+			factor = 55
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+		}
+		enable = {
+			NOT = { has_government = communism }
+			has_tech = magic_artillery1
+			has_tech = MGU_Magic_commissar
+			OR = {
+				has_tech = magic_weapons0
+				has_tech = magic_weapons1
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 12
+				magic_artillery = 4
+			}
+			regimental_support = {
+				fire_support = 2
+				anti_air_battery = 1
+			}
+			support = {
+				MGU_Magic_commissar_units = 1
+				engineer = 1
+				anti_air = 1
+				logistics_company = 1
+				recon = 1
+			}
+		}
+	}
+}

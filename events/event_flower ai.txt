@@ -39,7 +39,7 @@ country_event = {
 					TAG = UKR
 					TAG = DEN
 					TAG = SWE
-					TAG = PA1
+					TAG = ROP
 					TAG = PAQ
 					TAG = AFG
 					TAG = TAM
@@ -100,7 +100,7 @@ country_event = {
 					TAG = UKR
 					TAG = DEN
 					TAG = SWE
-					TAG = PA1
+					TAG = ROP
 					TAG = PAQ
 					TAG = AFG
 					TAG = TAM
@@ -327,7 +327,7 @@ country_event = {
 		flower_ai_check_dual_mastery_synergy = yes
 	}
 
-	#选项C：【流派三：重炮洗地俱乐部】
+	#选项C：【流派三：骑兵连，进攻！】
 	option = {
 		name = FLWAI.10.c
 		ai_chance = {
@@ -341,24 +341,17 @@ country_event = {
 				add_idea = flower_arty_stage_3_idea
 			}
 			set_technology = {
-				artillery3 = 1
-				rocket_artillery2 = 1
-				motorized_rocket_unit = 1
+				motorised_infantry = 1
+				mechanised_infantry = 1
 				popup = yes
 			}
 			add_equipment_to_stockpile = {
-				type = artillery_equipment
-				amount = 3000
+				type = motorized_equipment
+				amount = 1500
 			}
 			add_equipment_to_stockpile = {
-				type = motorized_rocket_equipment
+				type = mechanized_equipment
 				amount = 1000
-			}
-			create_railway_gun = {
-				equipment = railway_gun_equipment_1
-			}
-			create_railway_gun = {
-				equipment = railway_gun_equipment_1
 			}
 			flower_ai_check_chemical_combos = yes
 			flower_ai_check_dual_mastery_synergy = yes
@@ -370,19 +363,16 @@ country_event = {
 				add_idea = flower_arty_stage_2_idea
 			}
 			set_technology = {
-				gw_artillery = 1
-				interwar_artillery = 1
-				artillery1 = 1
-				artillery2 = 1
-				rocket_artillery = 1
+				motorised_infantry = 1
+				mechanised_infantry = 1
 				popup = yes
 			}
 			add_equipment_to_stockpile = {
-				type = artillery_equipment
-				amount = 2000
+				type = motorized_equipment
+				amount = 1500
 			}
 			add_equipment_to_stockpile = {
-				type = rocket_artillery_equipment
+				type = mechanized_equipment
 				amount = 500
 			}
 			flower_ai_check_chemical_combos = yes
@@ -395,28 +385,24 @@ country_event = {
 		else_if = {
 			limit = { has_idea = flower_arty_stage_3_idea }
 			add_equipment_to_stockpile = {
-				type = artillery_equipment
-				amount = 5000
+				type = mechanized_equipment
+				amount = 1500
 			}
 			army_experience = 100
 		}
 		else = {
 			add_ideas = flower_arty_stage_1_idea
 			set_technology = {
-				gw_artillery = 1
-				interwar_artillery = 1
-				railway_gun = 1
+				motorised_infantry = 1
 				popup = yes
 			}
 			add_equipment_to_stockpile = {
-				type = artillery_equipment
-				amount = 1500
+				type = motorized_equipment
+				amount = 1000
 			}
-			create_railway_gun = {
-				equipment = railway_gun_equipment_1
-			}
-			create_railway_gun = {
-				equipment = railway_gun_equipment_1
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 2000
 			}
 			flower_ai_check_chemical_combos = yes
 		}
@@ -733,7 +719,7 @@ country_event = {
 	picture = GFX_event_PAO_yeying
 	is_triggered_only = yes
 
-	#选项A：【流派七：午夜奇袭特遣队】
+	#选项A：【流派七：百骑劫魏营】
 	option = {
 		name = FLWAI.12.a
 		ai_chance = {
@@ -1485,6 +1471,14 @@ country_event = {
 		hidden_effect = {
 			set_country_flag = flower_blood_wager_settled
 			set_country_flag = { flag = flower_wager_cd days = 180 value = 1 }
+			set_variable = { flower_wager_start_states = 0 }
+			set_variable = { flower_wager_goal_states = 0 }
+			set_variable = { flower_wager_ind_caps = 0 }
+			set_variable = { flower_wager_goal_ind_caps = 0 }
+			every_state = {
+				limit = { has_state_flag = flower_wager_cap_@PREV }
+				clr_state_flag = flower_wager_cap_@PREV
+			}
 			flower_badge_hub_sync_state = yes
 		}
 	}
@@ -1894,7 +1888,7 @@ country_event = {
 	}
 }
 
-#畸变2专属
+#畸变2专属：许家印空城计·两万亿世纪平账
 country_event = {
 	id = FLWAI.28
 	title = FLWAI.28.t
@@ -1903,11 +1897,11 @@ country_event = {
 	is_triggered_only = yes
 	immediate = {
 		hidden_effect = {
-			if = { limit = { is_ai = no NOT = { has_country_flag = flower_auto_meme_sfx_cd } } set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 } scoped_sound_effect = "flower_sfx_meme_5whips" }
+			if = { limit = { is_ai = no NOT = { has_country_flag = flower_auto_meme_sfx_cd } } set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 } scoped_sound_effect = "flower_sfx_anomaly_2_pengyou" }
 		}
 	}
 
-	#选项A：获得或升级极速之王精神
+	#选项A：把烂账焊死在敌国头上（获两万亿甩锅宗师、削300债、入账250储备）
 	option = {
 		name = FLWAI.28.a
 		ai_chance = { factor = 45 }
@@ -1915,62 +1909,74 @@ country_event = {
 			limit = { NOT = { has_idea = flower_blitz_speed_king_idea } }
 			add_ideas = flower_blitz_speed_king_idea
 		}
-		custom_effect_tooltip = flower_hcp_plus_250_tt
+		custom_effect_tooltip = flower_anom2_event_a_tt
 		hidden_effect = {
+			subtract_from_variable = { ubs_load = 300 }
+			if = {
+				limit = { check_variable = { ubs_load < 0 } }
+				set_variable = { ubs_load = 0 }
+			}
 			add_to_variable = { ubs_save = 250 }
 			flower_ai_sync_hcp_ui = yes
 		}
-		add_manpower = 50000
-		army_experience = 100
+		army_experience = 60
 	}
 
-	#选项B：获得1500摩托化装备
+	#选项B：宣布破产重组，负债一键归零
 	option = {
 		name = FLWAI.28.b
-		ai_chance = { factor = 35 }
-		if = {
-			limit = { NOT = { has_idea = flower_blitz_speed_king_idea } }
-			add_ideas = flower_blitz_speed_king_idea
+		ai_chance = {
+			factor = 25
+			modifier = {
+				add = 45
+				check_variable = { ubs_load > 400 }
+			}
+		}
+		custom_effect_tooltip = flower_anom2_event_b_tt
+		hidden_effect = {
+			set_variable = { ubs_load = 0 }
+			flower_ai_sync_hcp_ui = yes
+		}
+		add_timed_idea = {
+			idea = flower_anom2_bankrupt_shield_idea
+			days = 180
+		}
+		add_manpower = 40000
+	}
+
+	#选项C：再发一波高息理财，全军狂飙冲锋
+	option = {
+		name = FLWAI.28.c
+		ai_chance = { factor = 30 }
+		custom_effect_tooltip = flower_anom2_event_c_tt
+		hidden_effect = {
+			add_to_variable = { ubs_load = 120 }
+			flower_ai_sync_hcp_ui = yes
+		}
+		add_timed_idea = {
+			idea = flower_anom2_wealth_rush_idea
+			days = 90
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 1000
 		}
 		add_equipment_to_stockpile = {
 			type = motorized_equipment
-			amount = 1500
-		}
-		add_equipment_to_stockpile = {
-			type = support_equipment
 			amount = 500
 		}
-		add_fuel = 100000
-		custom_effect_tooltip = flower_hcp_plus_150_tt
-		hidden_effect = {
-			add_to_variable = { ubs_save = 150 }
-			flower_ai_sync_hcp_ui = yes
-		}
-	}
-
-	#选项C：扩建2级空军基地与1座军用工
-	option = {
-		name = FLWAI.28.c
-		ai_chance = { factor = 20 }
 		if = {
-			limit = { NOT = { has_idea = flower_blitz_speed_king_idea } }
-			add_ideas = flower_blitz_speed_king_idea
-		}
-		random_owned_controlled_state = {
-			add_extra_state_shared_building_slots = 1
-			add_building_construction = {
-				type = arms_factory
-				level = 1
-				instant_build = yes
-			}
-			add_building_construction = {
-				type = air_base
-				level = 2
-				instant_build = yes
+			limit = { any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT } }
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
 			}
 		}
-		army_experience = 100
-		air_experience = 100
 	}
 }
 
@@ -2184,6 +2190,7 @@ country_event = {
 			add_to_variable = { ubs_save = 250 }
 			flower_ai_sync_hcp_ui = yes
 			set_variable = { flower_corp_plan_type = 0 }
+			set_variable = { flower_corp_plan_target = 0 }
 		}
 	}
 	#未达标惩戒结算
@@ -2206,6 +2213,7 @@ country_event = {
 		add_political_power = -50
 		hidden_effect = {
 			set_variable = { flower_corp_plan_type = 0 }
+			set_variable = { flower_corp_plan_target = 0 }
 		}
 	}
 }
@@ -2984,7 +2992,7 @@ country_event = {
 	}
 }
 
-#魔导国超位魔法21天开战咏唱预警
+#魔导国超位开战预警
 country_event = {
 	id = FLWAI.43
 	title = FLWAI.43.t
@@ -3002,7 +3010,7 @@ country_event = {
 			set_variable = { flower_dvl_desp_mode = 0 }
 			if = {
 				limit = { NOT = { has_country_flag = flower_dvl_warning_active } }
-				set_country_flag = { flag = flower_dvl_warning_active days = 40 value = 1 }
+				set_country_flag = { flag = flower_dvl_warning_active days = 25 value = 1 }
 			}
 			if = {
 				limit = { NOT = { has_variable = flower_dvl_enemy_cap_st } DVL = { exists = yes } }
@@ -3076,7 +3084,7 @@ country_event = {
 	}
 }
 
-#魔导国濒死绝唱21天预警
+#魔导国终焉超位预警
 country_event = {
 	id = FLWAI.44
 	title = FLWAI.44.t
@@ -3094,7 +3102,7 @@ country_event = {
 			set_variable = { flower_dvl_desp_mode = 1 }
 			if = {
 				limit = { NOT = { has_country_flag = flower_dvl_warning_active } }
-				set_country_flag = { flag = flower_dvl_warning_active days = 35 value = 1 }
+				set_country_flag = { flag = flower_dvl_warning_active days = 20 value = 1 }
 			}
 			if = {
 				limit = { NOT = { has_variable = flower_dvl_enemy_cap_st } DVL = { exists = yes } }
@@ -3276,6 +3284,17 @@ country_event = {
 
 	immediate = {
 		flower_ai_dvl_sync_lingering_fx = yes
+	}
+}
+
+#马奇诺超位隔日引爆
+country_event = {
+	id = FLWAI.948
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		flower_ai_dvl_execute_maginot_strike = yes
 	}
 }
 

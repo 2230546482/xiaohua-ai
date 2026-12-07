@@ -1,630 +1,989 @@
-#分级步兵编制
+#分级步兵
 infantry_default = {
-    blocked_for = {
-        LHS PAO PAM ELF KFL KNM FRA PAU TAM DVL
-    }
-    role = infantry
-    upgrade_prio = {
-        factor = 15
-    }
-    infantry_template_small = {
-        upgrade_prio = {
-            factor = 20
-            modifier = {
-                factor = 0
-                num_of_military_factories > 14
-            }
-        }
-        enable = {
-            num_of_military_factories < 15
-        }
-        target_template = {
-            regiments = {
-                irregular_infantry = 9
-            }
-            regimental_support = {
-                fire_support = 1
-            }
-            support = {
-                engineer = 1
-                artillery = 1
-                anti_air = 1
-            }
-        }
-        replace_at_match = 0.80
-        replace_with = infantry_template_large
-        target_min_match = 0.70
-    }
-    infantry_template_large = {
-        upgrade_prio = {
-            factor = 35
-            modifier = {
-                factor = 0
-                num_of_military_factories < 15
-            }
-            modifier = {
-                factor = 0
-                num_of_military_factories > 24
-                is_special_project_completed = sp:sp_land_military_engineering_vehicles
-            }
-        }
-        enable = {
-            num_of_military_factories > 14
-        }
-        target_template = {
-            regiments = {
-                infantry = 9
-                artillery_brigade = 2
-            }
-            regimental_support = {
-                fire_support = 2
-                anti_air_battery = 1
-            }
-            support = {
-                engineer = 1
-                anti_tank = 1
-                recon = 1
-                logistics_company = 1
-                field_hospital = 1
-            }
-        }
-        replace_at_match = 0.85
-        replace_with = infantry_template_assault_eng
-        target_min_match = 0.75
-    }
-    infantry_template_assault_eng = {
-        upgrade_prio = {
-            factor = 55
-            modifier = {
-                factor = 0
-                num_of_military_factories < 25
-            }
-        }
-        enable = {
-            num_of_military_factories > 24
-            is_special_project_completed = sp:sp_land_military_engineering_vehicles
-        }
-        can_upgrade_in_field = {
-            has_equipment = { armored_support_vehicle > 120 }
-        }
-        target_template = {
-            regiments = {
-                infantry = 9
-                artillery_brigade = 2
-            }
-            regimental_support = {
-                fire_support = 3
-                anti_air_battery = 1
-            }
-            support = {
-                assault_engineer = 1
-                anti_tank = 1
-                recon = 1
-                logistics_company = 1
-                field_hospital = 1
-            }
-        }
-    }
+	blocked_for = {
+		LHS PAO PAM ELF KFL KNM FRA PAU TAM DVL
+	}
+	role = infantry
+	upgrade_prio = {
+		factor = 15
+	}
+	infantry_template_small = {
+		upgrade_prio = {
+			factor = 20
+			modifier = {
+				factor = 0
+				OR = {
+					num_of_military_factories > 14
+					flower_ai_is_high_diff_tier = yes
+				}
+			}
+		}
+		enable = {
+			num_of_military_factories < 15
+			NOT = { flower_ai_is_high_diff_tier = yes }
+		}
+		target_template = {
+			regiments = {
+				infantry = 9
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+			}
+		}
+		replace_at_match = 0.80
+		replace_with = infantry_template_mid
+		target_min_match = 0.70
+	}
+	infantry_template_mid = {
+		upgrade_prio = {
+			factor = 30
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+				NOT = { flower_ai_is_high_diff_tier = yes }
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					num_of_military_factories > 34
+					AND = {
+						flower_ai_is_mid_plus_diff_tier = yes
+						num_of_military_factories > 24
+					}
+					AND = {
+						flower_ai_is_high_diff_tier = yes
+						num_of_military_factories > 14
+					}
+				}
+			}
+		}
+		enable = {
+			OR = {
+				num_of_military_factories > 14
+				flower_ai_is_high_diff_tier = yes
+			}
+			NOT = {
+				OR = {
+					num_of_military_factories > 34
+					AND = {
+						flower_ai_is_mid_plus_diff_tier = yes
+						num_of_military_factories > 24
+					}
+					AND = {
+						flower_ai_is_high_diff_tier = yes
+						num_of_military_factories > 14
+					}
+				}
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9
+			}
+			regimental_support = {
+				fire_support = 1
+				anti_air_battery = 1
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				recon = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = infantry_template_large
+		target_min_match = 0.75
+	}
+	infantry_template_large = {
+		upgrade_prio = {
+			factor = 42
+			modifier = {
+				factor = 0
+				NOT = {
+					OR = {
+						num_of_military_factories > 34
+						AND = {
+							flower_ai_is_mid_plus_diff_tier = yes
+							num_of_military_factories > 24
+						}
+						AND = {
+							flower_ai_is_high_diff_tier = yes
+							num_of_military_factories > 14
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 0
+				is_special_project_completed = sp:sp_land_military_engineering_vehicles
+				OR = {
+					num_of_military_factories > 39
+					flower_ai_is_high_diff_tier = yes
+				}
+			}
+		}
+		enable = {
+			OR = {
+				num_of_military_factories > 34
+				AND = {
+					flower_ai_is_mid_plus_diff_tier = yes
+					num_of_military_factories > 24
+				}
+				AND = {
+					flower_ai_is_high_diff_tier = yes
+					num_of_military_factories > 14
+				}
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9
+			}
+			regimental_support = {
+				fire_support = 2
+				anti_air_battery = 1
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				anti_tank = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = infantry_template_assault_eng
+		target_min_match = 0.75
+	}
+	infantry_template_assault_eng = {
+		upgrade_prio = {
+			factor = 55
+			modifier = {
+				factor = 0
+				num_of_military_factories < 40
+				NOT = { flower_ai_is_high_diff_tier = yes }
+			}
+		}
+		enable = {
+			is_special_project_completed = sp:sp_land_military_engineering_vehicles
+			OR = {
+				num_of_military_factories > 39
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { armored_support_vehicle > 120 }
+				AND = {
+					flower_ai_is_high_diff_tier = yes
+					has_equipment = { armored_support_vehicle > 40 }
+				}
+			}
+		}
+		target_template = {
+			regiments = {
+				infantry = 9
+			}
+			regimental_support = {
+				fire_support = 3
+				anti_air_battery = 1
+			}
+			support = {
+				assault_engineer = 1
+				artillery = 1
+				anti_air = 1
+				anti_tank = 1
+				logistics_company = 1
+			}
+		}
+	}
 }
 
-#机动装甲编制
+#灵装精锐
+AI_magic_elite = {
+	blocked_for = {
+		LHS PAO PAM ELF KFL KNM FRA PAU TAM DVL MGU MST MGS MRB MGC PAN CUB PAJ
+	}
+	role = magic_elite
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 60
+			NOT = { has_country_flag = no_god }
+			has_tech = magic_weapons1
+			OR = {
+				num_of_military_factories > 14
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		modifier = {
+			add = 40
+			NOT = { has_country_flag = no_god }
+			has_tech = magic_weapons1
+			OR = {
+				has_idea = mofa
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+	}
+	magic_elite_small = {
+		upgrade_prio = {
+			factor = 50
+			modifier = {
+				factor = 0
+				has_country_flag = no_god
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					num_of_military_factories > 19
+					flower_ai_is_mid_plus_diff_tier = yes
+					has_tech = magic_artillery1
+				}
+			}
+		}
+		enable = {
+			NOT = { has_country_flag = no_god }
+			has_tech = magic_weapons1
+			NOT = { has_tech = magic_artillery1 }
+			num_of_military_factories < 20
+			NOT = { flower_ai_is_mid_plus_diff_tier = yes }
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 12
+			}
+			support = {
+				engineer = 1
+				anti_air = 1
+				recon = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = magic_elite_early
+		target_min_match = 0.75
+	}
+	magic_elite_early = {
+		upgrade_prio = {
+			factor = 70
+			modifier = {
+				factor = 0
+				has_country_flag = no_god
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = magic_weapons1 }
+			}
+			modifier = {
+				factor = 0
+				has_tech = magic_artillery1
+			}
+		}
+		enable = {
+			NOT = { has_country_flag = no_god }
+			has_tech = magic_weapons1
+			NOT = { has_tech = magic_artillery1 }
+			OR = {
+				num_of_military_factories > 19
+				flower_ai_is_mid_plus_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 18
+			}
+			regimental_support = {
+				fire_support = 1
+				anti_air_battery = 1
+			}
+			support = {
+				engineer = 1
+				anti_air = 1
+				recon = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = magic_elite_main
+		target_min_match = 0.75
+	}
+	magic_elite_main = {
+		upgrade_prio = {
+			factor = 110
+			modifier = {
+				factor = 0
+				has_country_flag = no_god
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = magic_weapons1 }
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_tech = magic_artillery1 }
+			}
+			modifier = {
+				factor = 0
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		enable = {
+			NOT = { has_country_flag = no_god }
+			has_tech = magic_weapons1
+			has_tech = magic_artillery1
+			NOT = { flower_ai_is_high_diff_tier = yes }
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 15
+				magic_artillery = 2
+			}
+			regimental_support = {
+				fire_support = 2
+				anti_air_battery = 1
+			}
+			support = {
+				engineer = 1
+				anti_air = 1
+				recon = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = magic_elite_apoc
+		target_min_match = 0.75
+	}
+	magic_elite_apoc = {
+		upgrade_prio = {
+			factor = 140
+			modifier = {
+				factor = 0
+				has_country_flag = no_god
+			}
+			modifier = {
+				factor = 0
+				NOT = { flower_ai_is_high_diff_tier = yes }
+			}
+		}
+		enable = {
+			flower_ai_is_high_diff_tier = yes
+			NOT = { has_country_flag = no_god }
+			has_tech = magic_weapons1
+			has_tech = magic_artillery1
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 15
+				magic_artillery = 2
+			}
+			regimental_support = {
+				fire_support = 3
+				anti_air_battery = 1
+			}
+			support = {
+				engineer = 1
+				anti_air = 1
+				recon = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+	}
+}
+
+#机动装甲
 AI_armor = {
-    blocked_for = {
-        LHS PAM KFL KNM FRA PAU TAM XYK DVL
-    }
-    role = armor
-    upgrade_prio = {
-        base = 0
-        modifier = {
-            add = 20
-            date > 1938.1.1
-        }
-    }
-    MEDIUM_ARMOR_0 = {
-        upgrade_prio = {
-            factor = 200
-            modifier = {
-                factor = 0
-                has_tech = motorised_infantry
-            }
-            modifier = {
-                factor = 0
-                date < 1938.1.1
-            }
-        }
-        enable = {
-            NOT = { has_tech = motorised_infantry }
-            NOT = { has_tech = mechanised_infantry }
-        }
-        target_template = {
-            regiments = {
-                cavalry = 10
-                medium_armor = 6
-            }
-            regimental_support = {
-                fire_support = 2
-            }
-            support = {
-                engineer = 1
-                anti_air = 1
-                recon = 1
-                field_hospital = 1
-                logistics_company = 1
-            }
-        }
-    }
-    MEDIUM_ARMOR_1 = {
-        upgrade_prio = {
-            factor = 350
-            modifier = {
-                factor = 0
-                has_tech = mechanised_infantry
-            }
-            modifier = {
-                factor = 0
-                date < 1938.1.1
-            }
-        }
-        enable = {
-            has_tech = motorised_infantry
-            NOT = {
-                has_tech = mechanised_infantry
-            }
-        }
-        target_template = {
-            regiments = {
-                motorized = 10
-                medium_armor = 8
-            }
-            regimental_support = {
-                mot_fire_support = 2
-                medium_sp_anti_air_support = 1
-            }
-            support = {
-                engineer = 1
-                anti_air = 1
-                recon = 1
-                field_hospital = 1
-                logistics_company = 1
-            }
-        }
-        replace_at_match = 0.85
-        replace_with = MEDIUM_ARMOR_2
-        target_min_match = 0.75
-    }
-    MEDIUM_ARMOR_2 = {
-        upgrade_prio = {
-            factor = 420
-            modifier = {
-                factor = 0
-                NOT = {
-                    has_tech = mechanised_infantry
-                }
-            }
-            modifier = {
-                factor = 0
-                date < 1938.1.1
-            }
-            modifier = {
-                factor = 0
-                has_tech = sp_armored_engineer_tech
-            }
-            modifier = {
-                factor = 0
-                has_tech = main_battle_tank_chassis
-            }
-        }
-        enable = {
-            has_tech = mechanised_infantry
-        }
-        can_upgrade_in_field = {
-            has_equipment = { mechanized_equipment > 500 }
-        }
-        target_template = {
-            regiments = {
-                mechanized = 10
-                medium_armor = 8
-            }
-            regimental_support = {
-                mot_fire_support = 3
-                medium_sp_anti_air_support = 2
-            }
-            support = {
-                engineer = 1
-                anti_air = 1
-                recon = 1
-                field_hospital = 1
-                logistics_company = 1
-            }
-        }
-        replace_at_match = 0.85
-        replace_with = MEDIUM_ARMOR_2_AE
-        target_min_match = 0.75
-    }
-    MEDIUM_ARMOR_2_AE = {
-        upgrade_prio = {
-            factor = 480
-            modifier = {
-                factor = 0
-                has_tech = main_battle_tank_chassis
-            }
-        }
-        enable = {
-            has_tech = mechanised_infantry
-            has_tech = sp_armored_engineer_tech
-        }
-        can_upgrade_in_field = {
-            has_equipment = { mechanized_equipment > 500 }
-            has_equipment = { armored_support_vehicle > 80 }
-        }
-        target_template = {
-            regiments = {
-                mechanized = 10
-                medium_armor = 8
-            }
-            regimental_support = {
-                mot_fire_support = 3
-                medium_sp_anti_air_support = 2
-            }
-            support = {
-                armored_engineer = 1
-                anti_air = 1
-                recon = 1
-                field_hospital = 1
-                logistics_company = 1
-            }
-        }
-        replace_at_match = 0.85
-        replace_with = MODERN_ARMOR_3
-        target_min_match = 0.75
-    }
-    MODERN_ARMOR_3 = {
-        upgrade_prio = {
-            base = 0
-            modifier = {
-                add = 520
-                has_tech = main_battle_tank_chassis
-                has_tech = mechanised_infantry
-                NOT = { has_tech = sp_armored_engineer_tech }
-            }
-        }
-        enable = {
-            has_tech = main_battle_tank_chassis
-            has_tech = mechanised_infantry
-        }
-        can_upgrade_in_field = {
-            has_equipment = { modern_tank_chassis > 400 }
-        }
-        target_template = {
-            regiments = {
-                mechanized = 10
-                modern_armor = 8
-            }
-            regimental_support = {
-                mot_fire_support = 3
-                medium_sp_anti_air_support = 2
-            }
-            support = {
-                engineer = 1
-                anti_air = 1
-                recon = 1
-                field_hospital = 1
-                logistics_company = 1
-            }
-        }
-        replace_at_match = 0.85
-        replace_with = MODERN_ARMOR_3_AE
-        target_min_match = 0.75
-    }
-    MODERN_ARMOR_3_AE = {
-        upgrade_prio = {
-            base = 0
-            modifier = {
-                add = 600
-                has_tech = main_battle_tank_chassis
-                has_tech = mechanised_infantry
-                has_tech = sp_armored_engineer_tech
-            }
-        }
-        enable = {
-            has_tech = main_battle_tank_chassis
-            has_tech = mechanised_infantry
-            has_tech = sp_armored_engineer_tech
-        }
-        can_upgrade_in_field = {
-            has_equipment = { modern_tank_chassis > 400 }
-            has_equipment = { armored_support_vehicle > 80 }
-        }
-        target_template = {
-            regiments = {
-                mechanized = 10
-                modern_armor = 8
-            }
-            regimental_support = {
-                mot_fire_support = 3
-                medium_sp_anti_air_support = 2
-            }
-            support = {
-                armored_engineer = 1
-                anti_air = 1
-                recon = 1
-                field_hospital = 1
-                logistics_company = 1
-            }
-        }
-    }
+	blocked_for = {
+		LHS PAM KFL KNM FRA PAU TAM XYK DVL
+	}
+	role = armor
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 30
+			has_tech = basic_medium_tank_chassis
+			OR = {
+				date > 1938.1.1
+				flower_ai_is_mid_plus_diff_tier = yes
+			}
+		}
+	}
+	MEDIUM_ARMOR_1 = {
+		upgrade_prio = {
+			factor = 360
+			modifier = {
+				factor = 0
+				has_tech = mechanised_infantry
+			}
+			modifier = {
+				factor = 0
+				date < 1938.1.1
+				NOT = { flower_ai_is_mid_plus_diff_tier = yes }
+			}
+		}
+		enable = {
+			has_tech = basic_medium_tank_chassis
+			has_tech = motorised_infantry
+			NOT = { has_tech = mechanised_infantry }
+		}
+		target_template = {
+			regiments = {
+				motorized = 10
+				medium_armor = 8
+			}
+			regimental_support = {
+				mot_fire_support = 2
+				medium_sp_anti_air_support = 1
+			}
+			support = {
+				engineer = 1
+				mot_recon = 1
+				anti_air = 1
+				logistics_company = 1
+				maintenance_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = MEDIUM_ARMOR_2
+		target_min_match = 0.75
+	}
+	MEDIUM_ARMOR_2 = {
+		upgrade_prio = {
+			factor = 440
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+			modifier = {
+				factor = 0
+				has_tech = sp_armored_engineer_tech
+			}
+			modifier = {
+				factor = 0
+				has_tech = main_battle_tank_chassis
+			}
+		}
+		enable = {
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+			NOT = { has_tech = main_battle_tank_chassis }
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { mechanized_equipment > 360 }
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				mechanized = 10
+				medium_armor = 8
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				engineer = 1
+				mot_recon = 1
+				logistics_company = 1
+				signal_company = 1
+				maintenance_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = MEDIUM_ARMOR_2_AE
+		target_min_match = 0.75
+	}
+	MEDIUM_ARMOR_2_AE = {
+		upgrade_prio = {
+			factor = 500
+			modifier = {
+				factor = 0
+				has_tech = main_battle_tank_chassis
+			}
+		}
+		enable = {
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+			has_tech = sp_armored_engineer_tech
+			NOT = { has_tech = main_battle_tank_chassis }
+		}
+		can_upgrade_in_field = {
+			OR = {
+				AND = {
+					has_equipment = { mechanized_equipment > 360 }
+					has_equipment = { armored_support_vehicle > 80 }
+				}
+				AND = {
+					flower_ai_is_high_diff_tier = yes
+					has_equipment = { armored_support_vehicle > 40 }
+				}
+			}
+		}
+		target_template = {
+			regiments = {
+				mechanized = 10
+				medium_armor = 8
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				armored_engineer = 1
+				mot_recon = 1
+				logistics_company = 1
+				signal_company = 1
+				maintenance_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = MODERN_ARMOR_3
+		target_min_match = 0.75
+	}
+	MODERN_ARMOR_3 = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 540
+				has_tech = main_battle_tank_chassis
+				has_tech = mechanised_infantry
+				NOT = { has_tech = sp_armored_engineer_tech }
+			}
+		}
+		enable = {
+			has_tech = main_battle_tank_chassis
+			has_tech = mechanised_infantry
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { modern_tank_chassis > 350 }
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				mechanized = 10
+				modern_armor = 8
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				engineer = 1
+				mot_recon = 1
+				logistics_company = 1
+				signal_company = 1
+				maintenance_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = MODERN_ARMOR_3_AE
+		target_min_match = 0.75
+	}
+	MODERN_ARMOR_3_AE = {
+		upgrade_prio = {
+			base = 0
+			modifier = {
+				add = 620
+				has_tech = main_battle_tank_chassis
+				has_tech = mechanised_infantry
+				has_tech = sp_armored_engineer_tech
+			}
+		}
+		enable = {
+			has_tech = main_battle_tank_chassis
+			has_tech = mechanised_infantry
+			has_tech = sp_armored_engineer_tech
+		}
+		can_upgrade_in_field = {
+			OR = {
+				AND = {
+					has_equipment = { modern_tank_chassis > 350 }
+					has_equipment = { armored_support_vehicle > 80 }
+				}
+				AND = {
+					flower_ai_is_high_diff_tier = yes
+					has_equipment = { armored_support_vehicle > 40 }
+				}
+			}
+		}
+		target_template = {
+			regiments = {
+				mechanized = 10
+				modern_armor = 8
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				armored_engineer = 1
+				mot_recon = 1
+				logistics_company = 1
+				signal_company = 1
+				maintenance_company = 1
+			}
+		}
+	}
 }
 
-#魔法装甲编制
+#魔导装甲
 AI_special_armor = {
-    blocked_for = {
-        LHS FRA DVL
-    }
-    role = special_armor
-    upgrade_prio = {
-        base = 0
-        modifier = {
-            add = 60
-            date > 1938.1.1
-            has_idea = mofa
-            has_tech = magic_weapons0
-        }
-    }
-    special_armor_2 = {
-        upgrade_prio = {
-            base = 0
-            modifier = {
-                add = 400
-                date > 1938.1.1
-                has_idea = mofa
-                has_tech = magic_weapons0
-                NOT = { has_tech = sp_armored_engineer_tech }
-            }
-        }
-        enable = {
-            has_idea = mofa
-            has_tech = magic_weapons0
-        }
-        target_template = {
-            regiments = {
-                magic_assault = 10
-                medium_armor = 8
-            }
-            regimental_support = {
-                fire_support = 3
-                medium_sp_anti_air_support = 2
-            }
-            support = {
-                engineer = 1
-                anti_air = 1
-                recon = 1
-                field_hospital = 1
-                logistics_company = 1
-            }
-        }
-        replace_at_match = 0.85
-        replace_with = special_armor_2_ae
-        target_min_match = 0.75
-    }
-    special_armor_2_ae = {
-        upgrade_prio = {
-            base = 0
-            modifier = {
-                add = 480
-                date > 1938.1.1
-                has_idea = mofa
-                has_tech = magic_weapons0
-                has_tech = sp_armored_engineer_tech
-            }
-        }
-        enable = {
-            has_idea = mofa
-            has_tech = magic_weapons0
-            has_tech = sp_armored_engineer_tech
-        }
-        can_upgrade_in_field = {
-            has_equipment = { armored_support_vehicle > 80 }
-        }
-        target_template = {
-            regiments = {
-                magic_assault = 10
-                medium_armor = 8
-            }
-            regimental_support = {
-                fire_support = 3
-                medium_sp_anti_air_support = 2
-            }
-            support = {
-                armored_engineer = 1
-                anti_air = 1
-                recon = 1
-                field_hospital = 1
-                logistics_company = 1
-            }
-        }
-    }
+	blocked_for = {
+		LHS FRA DVL
+	}
+	role = special_armor
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 70
+			NOT = { has_country_flag = no_god }
+			has_tech = basic_medium_tank_chassis
+			has_tech = magic_weapons1
+		}
+	}
+	special_armor_main = {
+		upgrade_prio = {
+			factor = 420
+			modifier = {
+				factor = 0
+				has_country_flag = no_god
+			}
+			modifier = {
+				factor = 0
+				has_tech = sp_armored_engineer_tech
+			}
+			modifier = {
+				factor = 0
+				has_tech = main_battle_tank_chassis
+			}
+		}
+		enable = {
+			NOT = { has_country_flag = no_god }
+			has_tech = basic_medium_tank_chassis
+			has_tech = magic_weapons1
+			NOT = { has_tech = main_battle_tank_chassis }
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 10
+				medium_armor = 8
+			}
+			regimental_support = {
+				fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				engineer = 1
+				recon = 1
+				logistics_company = 1
+				signal_company = 1
+				maintenance_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = special_armor_ae
+		target_min_match = 0.75
+	}
+	special_armor_ae = {
+		upgrade_prio = {
+			factor = 480
+			modifier = {
+				factor = 0
+				has_country_flag = no_god
+			}
+			modifier = {
+				factor = 0
+				has_tech = main_battle_tank_chassis
+			}
+		}
+		enable = {
+			NOT = { has_country_flag = no_god }
+			has_tech = basic_medium_tank_chassis
+			has_tech = magic_weapons1
+			has_tech = sp_armored_engineer_tech
+			NOT = { has_tech = main_battle_tank_chassis }
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { armored_support_vehicle > 80 }
+				AND = {
+					flower_ai_is_high_diff_tier = yes
+					has_equipment = { armored_support_vehicle > 40 }
+				}
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 10
+				medium_armor = 8
+			}
+			regimental_support = {
+				fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				armored_engineer = 1
+				recon = 1
+				logistics_company = 1
+				signal_company = 1
+				maintenance_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = special_armor_modern
+		target_min_match = 0.75
+	}
+	special_armor_modern = {
+		upgrade_prio = {
+			factor = 560
+			modifier = {
+				factor = 0
+				has_country_flag = no_god
+			}
+		}
+		enable = {
+			NOT = { has_country_flag = no_god }
+			has_tech = main_battle_tank_chassis
+			has_tech = magic_weapons1
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { modern_tank_chassis > 350 }
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 10
+				modern_armor = 8
+			}
+			regimental_support = {
+				fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				engineer = 1
+				recon = 1
+				logistics_company = 1
+				signal_company = 1
+				maintenance_company = 1
+			}
+		}
+	}
 }
 
-#护港与海岸驻防编制
+#海岸驻防
 garrison_default = {
-    role = garrison
-    upgrade_prio = {
-        factor = 10
-    }
-    garrison_template_default = {
-        upgrade_prio = {
-            factor = 10
-        }
-        target_template = {
-            regiments = {
-                irregular_infantry = 6
-            }
-            support = {
-                engineer = 1
-                anti_air = 1
-            }
-        }
-    }
+	role = garrison
+	upgrade_prio = {
+		factor = 10
+	}
+	garrison_template_default = {
+		upgrade_prio = {
+			factor = 10
+		}
+		target_template = {
+			regiments = {
+				infantry = 6
+			}
+			support = {
+				engineer = 1
+			}
+		}
+	}
 }
 
-#海军陆战队编制
-marine_default = {
-    role = marine
-    upgrade_prio = {
-        base = 0
-        modifier = {
-            add = 15
-            has_tech = marines
-            num_of_military_factories > 20
-            num_of_naval_factories > 8
-        }
-    }
-    marine_template_default = {
-        upgrade_prio = {
-            factor = 20
-            modifier = {
-                factor = 0
-                is_special_project_completed = sp:sp_land_military_engineering_vehicles
-            }
-        }
-        enable = {
-            has_tech = marines
-        }
-        target_template = {
-            regiments = {
-                marine = 9
-            }
-            regimental_support = {
-                fire_support = 2
-            }
-            support = {
-                engineer = 1
-                artillery = 1
-                anti_air = 1
-                logistics_company = 1
-                recon = 1
-            }
-        }
-        replace_at_match = 0.85
-        replace_with = marine_template_assault_eng
-        target_min_match = 0.75
-    }
-    marine_template_assault_eng = {
-        upgrade_prio = {
-            factor = 35
-        }
-        enable = {
-            has_tech = marines
-            is_special_project_completed = sp:sp_land_military_engineering_vehicles
-        }
-        can_upgrade_in_field = {
-            has_equipment = { armored_support_vehicle > 80 }
-        }
-        target_template = {
-            regiments = {
-                marine = 9
-            }
-            regimental_support = {
-                fire_support = 2
-            }
-            support = {
-                assault_engineer = 1
-                artillery = 1
-                anti_air = 1
-                logistics_company = 1
-                recon = 1
-            }
-        }
-    }
-}
-
-#山地步兵编制
-mountaineer_default = {
-    role = mountaineer
-    upgrade_prio = {
-        base = 0
-        modifier = {
-            add = 12
-            has_tech = tech_mountaineers
-            num_of_military_factories > 25
-        }
-    }
-    mountaineer_template_default = {
-        upgrade_prio = {
-            factor = 15
-            modifier = {
-                factor = 0
-                is_special_project_completed = sp:sp_land_military_engineering_vehicles
-            }
-        }
-        enable = {
-            has_tech = tech_mountaineers
-        }
-        target_template = {
-            regiments = {
-                mountaineers = 9
-            }
-            regimental_support = {
-                fire_support = 2
-            }
-            support = {
-                recon = 1
-                engineer = 1
-                artillery = 1
-                anti_air = 1
-                logistics_company = 1
-            }
-        }
-        replace_at_match = 0.85
-        replace_with = mountaineer_template_assault_eng
-        target_min_match = 0.75
-    }
-    mountaineer_template_assault_eng = {
-        upgrade_prio = {
-            factor = 30
-        }
-        enable = {
-            has_tech = tech_mountaineers
-            is_special_project_completed = sp:sp_land_military_engineering_vehicles
-        }
-        can_upgrade_in_field = {
-            has_equipment = { armored_support_vehicle > 80 }
-        }
-        target_template = {
-            regiments = {
-                mountaineers = 9
-            }
-            regimental_support = {
-                fire_support = 2
-            }
-            support = {
-                recon = 1
-                assault_engineer = 1
-                artillery = 1
-                anti_air = 1
-                logistics_company = 1
-            }
-        }
-    }
-}
-
-#通用民兵编制
+#应急民兵
 militia_default = {
-    role = militia
-    upgrade_prio = {
-        factor = 5
-    }
-    militia_template_default = {
-        upgrade_prio = {
-            factor = 5
-        }
-        target_template = {
-            regiments = {
-                militia = 6
-            }
-            support = {
-                engineer = 1
-            }
-        }
-    }
+	role = militia
+	upgrade_prio = {
+		factor = 5
+	}
+	militia_template_default = {
+		upgrade_prio = {
+			factor = 5
+		}
+		target_template = {
+			regiments = {
+				militia = 6
+			}
+		}
+	}
+}
+
+#两栖陆战
+marine_default = {
+	role = marine
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 15
+			has_tech = marines
+			num_of_naval_factories > 20
+			num_of_military_factories > 35
+			OR = {
+				has_country_flag = no_god
+				original_tag = JAP
+				original_tag = USA
+				original_tag = ENG
+			}
+		}
+	}
+	marine_template_default = {
+		upgrade_prio = {
+			factor = 20
+			modifier = {
+				factor = 0
+				has_tech = amphibious_mechanized_infantry
+				OR = {
+					num_of_military_factories > 44
+					flower_ai_is_high_diff_tier = yes
+				}
+			}
+		}
+		enable = {
+			has_tech = marines
+			num_of_naval_factories > 20
+			num_of_military_factories > 35
+			OR = {
+				has_country_flag = no_god
+				original_tag = JAP
+				original_tag = USA
+				original_tag = ENG
+			}
+		}
+		target_template = {
+			regiments = {
+				marine = 10
+				artillery_brigade = 2
+			}
+			regimental_support = {
+				fire_support = 1
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+				recon = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = marine_template_amphib
+		target_min_match = 0.75
+	}
+	marine_template_amphib = {
+		upgrade_prio = {
+			factor = 36
+		}
+		enable = {
+			has_tech = marines
+			has_tech = amphibious_mechanized_infantry
+			num_of_naval_factories > 20
+			OR = {
+				num_of_military_factories > 44
+				flower_ai_is_high_diff_tier = yes
+			}
+			OR = {
+				has_country_flag = no_god
+				original_tag = JAP
+				original_tag = USA
+				original_tag = ENG
+			}
+		}
+		target_template = {
+			regiments = {
+				marine = 10
+				amphibious_mechanized = 8
+			}
+			regimental_support = {
+				mot_fire_support = 2
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+				recon = 1
+			}
+		}
+	}
+}
+
+#山地步兵
+mountaineer_default = {
+	role = mountaineer
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 15
+			has_country_flag = no_god
+			has_tech = tech_mountaineers
+			num_of_military_factories > 25
+		}
+	}
+	mountaineer_template_default = {
+		upgrade_prio = {
+			factor = 20
+			modifier = {
+				factor = 0
+				NOT = { has_country_flag = no_god }
+			}
+		}
+		enable = {
+			has_country_flag = no_god
+			has_tech = tech_mountaineers
+		}
+		target_template = {
+			regiments = {
+				mountaineers = 11
+				artillery_brigade = 1
+			}
+			regimental_support = {
+				fire_support = 1
+			}
+			support = {
+				recon = 1
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	}
+}
+
+#空降突击
+paratrooper_default = {
+	role = paratrooper
+	upgrade_prio = {
+		factor = 0
+	}
+	paratrooper_template_default = {
+		upgrade_prio = {
+			factor = 0
+		}
+		enable = {
+			always = no
+		}
+		target_template = {
+			regiments = {
+				paratrooper = 6
+			}
+			support = {
+				recon = 1
+				engineer = 1
+				artillery = 1
+			}
+		}
+	}
 }

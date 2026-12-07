@@ -112,31 +112,42 @@
 		ai_strategy = {
 			type = role_ratio
 			id = armor
-			value = 800
+			value = 120
 		}
-		
 		ai_strategy = {
 			type = template_prio
 			id = armor
-			value = 800
+			value = 120
 		}
-		
+		ai_strategy = {
+			type = role_ratio
+			id = special_armor
+			value = 80
+		}
+		ai_strategy = {
+			type = template_prio
+			id = special_armor
+			value = 120
+		}
+		ai_strategy = {
+			type = role_ratio
+			id = infantry
+			value = 260
+		}
 		ai_strategy = {
 			type = template_prio
 			id = infantry
-			value = 400
+			value = 200
 		}
-		
-		ai_strategy = {
-			type = role_ratio
-			id = infantry
-			value = 400
-		}
-		
 		ai_strategy = {
 			type = role_ratio
 			id = magic_artillery
-			value = 200
+			value = 80
+		}
+		ai_strategy = {
+			type = template_prio
+			id = magic_artillery
+			value = 100
 		}
 		
 		ai_strategy = {
@@ -761,11 +772,11 @@ DVL_donthelpother = {
 		original_tag = DVL
 	}
 	enable = {
-		any_country = {
-		    is_major = yes 
-			has_war_with = DVL
-		}
+		has_war = yes
 		country_exists = SOV
+		any_enemy_country = {
+			is_major = yes
+		}
 	}
 	abort_when_not_enabled = yes
 	
@@ -807,14 +818,14 @@ DVL_donthelp_NPT_a = {
 		original_tag = DVL
 	}
 	enable = {
-		any_country = {
-		    is_major = yes 
-			has_war_with = DVL
-		}
+		has_war = yes
 		country_exists = SOV
 		NPT = {
 			is_subject = no
 			is_in_faction_with = DVL
+		}
+		any_enemy_country = {
+			is_major = yes
 		}
 	}
 	abort_when_not_enabled = yes
@@ -831,15 +842,15 @@ DVL_donthelp_ALS_a = {
 		original_tag = DVL
 	}
 	enable = {
-		any_country = {
-		    is_major = yes 
-			has_war_with = DVL
-		}
+		has_war = yes
 		country_exists = SOV
 		ALS = {
 			is_subject = no
 			is_in_faction_with = DVL
 			surrender_progress < 0.4
+		}
+		any_enemy_country = {
+			is_major = yes
 		}
 	}
 	abort_when_not_enabled = yes
@@ -1002,24 +1013,37 @@ DVL_blitz_france = {
 	}
 }
 
-#强制提前研究
+#魔导国科研引导
+	DVL_ai_research_maint1 = {
+		allowed = {
+			original_tag = DVL
+		}
+		enable = {
+			date > 1936.6.1
+			has_tech = tech_support
+			NOT = { has_tech = tech_maintenance_company }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = tech_maintenance_company
+			value = 80
+		}
+	}
 	DVL_ai_research_antitank = {
 		allowed = {
 			original_tag = DVL
 		}
 		enable = {
-			always = yes
+			date > 1938.6.1
+			has_tech = interwar_antitank
+			NOT = { has_tech = antitank1 }
 		}
 		abort_when_not_enabled = yes
-		ai_strategy = { #反坦克炮升级
-			type = research_tech	
+		ai_strategy = {
+			type = research_tech
 			id = antitank1
-			value = 800
-		}
-		ai_strategy = { #维修连
-			type = research_tech	
-			id = tech_maintenance_company
-			value = 400
+			value = 85
 		}
 	}
 	DVL_ai_research_tank = {
@@ -1027,23 +1051,24 @@ DVL_blitz_france = {
 			original_tag = DVL
 		}
 		enable = {
-			date > 1937.6.1
+			date > 1938.9.1
+			NOT = {
+				AND = {
+					has_tech = tech_maintenance_company2
+					has_tech = aa_hmg
+				}
+			}
 		}
 		abort_when_not_enabled = yes
-		ai_strategy = { #40年反坦克炮
-			type = research_tech	
-			id = antitank2
-			value = 800
-		}
-		ai_strategy = { #基础型中型坦克底盘
-			type = research_tech	
-			id = basic_medium_tank_chassis
-			value = 800
-		}
-		ai_strategy = { #维修连2
-			type = research_tech	
+		ai_strategy = {
+			type = research_tech
 			id = tech_maintenance_company2
-			value = 400
+			value = 80
+		}
+		ai_strategy = {
+			type = research_tech
+			id = aa_hmg
+			value = 85
 		}
 	}
 	DVL_ai_research_tank39 = {
@@ -1051,18 +1076,31 @@ DVL_blitz_france = {
 			original_tag = DVL
 		}
 		enable = {
-			date > 1939.1.1
+			date > 1939.6.1
+			has_tech = antitank1
+			NOT = { has_tech = antitank2 }
 		}
 		abort_when_not_enabled = yes
-		ai_strategy = { #改进反坦克炮升级1
-			type = research_tech	
-			id = antitank3
-			value = 800
+		ai_strategy = {
+			type = research_tech
+			id = antitank2
+			value = 80
 		}
-		ai_strategy = { #重机枪
-			type = research_tech	
-			id = aa_hmg
-			value = 800
+	}
+	DVL_ai_research_at41 = {
+		allowed = {
+			original_tag = DVL
+		}
+		enable = {
+			date > 1940.6.1
+			has_tech = antitank2
+			NOT = { has_tech = antitank3 }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = antitank3
+			value = 75
 		}
 	}
 	DVL_ai_research_tank40 = {
@@ -1070,25 +1108,91 @@ DVL_blitz_france = {
 			original_tag = DVL
 		}
 		enable = {
-			date > 1940.1.1
+			date > 1939.9.1
+			NOT = { has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } }
+			NOT = { has_game_rule = { rule = DVL_air_reduction option = yes } }
+			NOT = {
+				AND = {
+					has_tech = improved_small_airframe
+					has_tech = engines_3
+				}
+			}
 		}
 		abort_when_not_enabled = yes
-		ai_strategy = { #改进型中型坦克底盘
-			type = research_tech	
-			id = improved_medium_tank_chassis
-			value = 400
-		}
-		ai_strategy = { #改进型小型机身
-			type = research_tech	
+		ai_strategy = {
+			type = research_tech
 			id = improved_small_airframe
-			value = 500
+			value = 95
 		}
-		ai_strategy = { #引擎 III
-			type = research_tech	
+		ai_strategy = {
+			type = research_tech
 			id = engines_3
-			value = 500
+			value = 95
 		}
-	}		
+	}
+	DVL_ai_research_magic_arty_1 = {
+		allowed = {
+			original_tag = DVL
+		}
+		enable = {
+			date > 1937.9.1
+			NOT = { has_tech = magic_artillery1 }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = magic_artillery1
+			value = 110
+		}
+	}
+	DVL_ai_research_magic_arty_2 = {
+		allowed = {
+			original_tag = DVL
+		}
+		enable = {
+			date > 1939.9.1
+			has_tech = magic_artillery1
+			NOT = { has_tech = magic_artillery2 }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = magic_artillery2
+			value = 110
+		}
+	}
+	DVL_ai_research_magic_arty_3 = {
+		allowed = {
+			original_tag = DVL
+		}
+		enable = {
+			date > 1941.9.1
+			has_tech = magic_artillery2
+			NOT = { has_tech = magic_artillery3 }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = magic_artillery3
+			value = 110
+		}
+	}
+	DVL_ai_research_magic_arty_4 = {
+		allowed = {
+			original_tag = DVL
+		}
+		enable = {
+			date > 1942.9.1
+			has_tech = magic_artillery3
+			NOT = { has_tech = magic_artillery4 }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = magic_artillery4
+			value = 110
+		}
+	}
 
 
 
@@ -1280,8 +1384,8 @@ DVL_wartime_air_superiority = {#全力争夺制空权
 DVL_crisis_iron_wall = {#身后就是柏林
     allowed = { original_tag = DVL }
     enable = {
-        surrender_progress > 0.20
         has_war = yes
+        surrender_progress > 0.20
     }
     abort = {
         OR = {
@@ -1771,35 +1875,35 @@ DVL_check_omega_lul = {
     }
 }
 
-#抢研基础中坦底盘
+#基础中坦底盘
 DVL_research_medium_tanks = {
 	allowed = {
 		original_tag = DVL
 	}
 	enable = {
-		date > 1936.9.1
+		date > 1937.9.1
 		NOT = { has_tech = basic_medium_tank_chassis }
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
 		type = research_tech
 		id = basic_medium_tank_chassis
-		value = 260
+		value = 105
 	}
 	ai_strategy = {
 		type = research_weight_factor
 		id = basic_medium_tank_chassis
-		value = 200
+		value = 85
 	}
 }
 
-#抢研改进中坦底盘
+#改进中坦底盘
 DVL_research_improved_medium_tanks = {
 	allowed = {
 		original_tag = DVL
 	}
 	enable = {
-		date > 1939.1.1
+		date > 1939.9.1
 		has_tech = basic_medium_tank_chassis
 		NOT = { has_tech = improved_medium_tank_chassis }
 	}
@@ -1807,12 +1911,12 @@ DVL_research_improved_medium_tanks = {
 	ai_strategy = {
 		type = research_tech
 		id = improved_medium_tank_chassis
-		value = 260
+		value = 105
 	}
 	ai_strategy = {
 		type = research_weight_factor
 		id = improved_medium_tank_chassis
-		value = 200
+		value = 85
 	}
 }
 
@@ -1823,10 +1927,10 @@ DVL_armor_role_boost = {
 	}
 	enable = {
 		date > 1937.6.1
-		num_of_military_factories > 25
 		NOT = { has_country_flag = flower_roguelike_wave_ai }
 		NOT = { has_country_flag = flower_roguelike_guerrilla_ai }
 		NOT = { has_country_flag = flower_roguelike_arty_ai }
+		num_of_military_factories > 25
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
@@ -1867,10 +1971,10 @@ DVL_tank_production_late = {
 		original_tag = DVL
 	}
 	enable = {
-		has_tech = basic_medium_tank_chassis
-		num_of_military_factories > 80
 		NOT = { has_country_flag = flower_roguelike_wave_ai }
 		NOT = { has_country_flag = flower_roguelike_guerrilla_ai }
+		has_tech = basic_medium_tank_chassis
+		num_of_military_factories > 80
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {

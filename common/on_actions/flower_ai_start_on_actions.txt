@@ -74,7 +74,7 @@ on_actions = {
                             OR = {
                                 tag = PAO tag = PAM tag = PAU tag = LHS tag = KMK tag = KNM
                                 tag = FRA tag = USA tag = FRG tag = NFA tag = NGD tag = SOV
-                                tag = UKR tag = DEN tag = SWE tag = PA1 tag = PAQ tag = AFG
+                                tag = UKR tag = DEN tag = SWE tag = ROP tag = PAQ tag = AFG
                                 tag = TAM tag = PER is_chinese_country = yes
                             }
                         }
@@ -107,7 +107,7 @@ on_actions = {
                             OR = {
                                 tag = PAO tag = PAM tag = PAU tag = LHS tag = KMK tag = KNM
                                 tag = FRA tag = USA tag = FRG tag = NFA tag = NGD tag = SOV
-                                tag = UKR tag = DEN tag = SWE tag = PA1 tag = PAQ tag = AFG
+                                tag = UKR tag = DEN tag = SWE tag = ROP tag = PAQ tag = AFG
                                 tag = TAM tag = PER is_chinese_country = yes
                             }
                         }
@@ -221,6 +221,8 @@ on_actions = {
             every_country = {
                 set_variable = { flower_cached_factories = num_of_factories }
                 flower_ai_recalc_black_market_cost = yes
+                set_variable = { flower_hq_tier = 1 }
+                flower_hq_recalc_costs = yes
                 if = {
                     limit = { is_major = yes }
                     set_country_flag = flower_cached_is_major
@@ -229,12 +231,14 @@ on_actions = {
             #所有AI对玩家租借武器倾向设为0（-10000）
             every_country = {
                 limit = { is_ai = no }
+                set_global_flag = flower_has_human_player
                 every_other_country = {
                     limit = {
                         is_ai = yes
                         NOT = { has_country_flag = flower_ai_no_lend_lease_to_@PREV }
                     }
                     set_country_flag = flower_ai_no_lend_lease_to_@PREV
+                    set_country_flag = flower_ai_ll_init_done
                     add_ai_strategy = {
                         type = send_lend_lease_desire
                         id = PREV
@@ -274,7 +278,32 @@ on_actions = {
             }
             if = {
                 limit = { is_ai = no }
+                if = {
+                    limit = { NOT = { has_global_flag = flower_has_human_player } }
+                    set_global_flag = flower_has_human_player
+                }
                 flower_badge_hub_sync_state = yes
+            }
+            else_if = {
+                limit = {
+                    has_global_flag = flower_has_human_player
+                    NOT = { has_country_flag = flower_ai_ll_init_done }
+                }
+                set_country_flag = flower_ai_ll_init_done
+                every_other_country = {
+                    limit = {
+                        is_ai = no
+                        PREV = { NOT = { has_country_flag = flower_ai_no_lend_lease_to_@PREV } }
+                    }
+                    PREV = {
+                        set_country_flag = flower_ai_no_lend_lease_to_@PREV
+                        add_ai_strategy = {
+                            type = send_lend_lease_desire
+                            id = PREV
+                            value = -10000
+                        }
+                    }
+                }
             }
             #投票阶段月度重算
             if = {
@@ -545,9 +574,12 @@ on_actions = {
             if = {
                 limit = {
                     has_global_flag = flower_anomaly_3_active
+                    NOT = { has_global_flag = flower_tycoon_1940_global_done }
+                    date > 1937.1.1
                     OR = {
                         is_ai = no
                         AND = {
+                            NOT = { has_global_flag = flower_has_human_player }
                             is_major = yes
                             NOT = { any_country = { is_ai = no } }
                         }
@@ -895,6 +927,27 @@ on_actions = {
                 flower_ai_sync_chaos_ai_compensation = yes
                 flower_ai_sync_proxy_combat_tag_awakening = yes
             }
+            if = {
+                limit = {
+                    is_ai = yes
+                    has_global_flag = flower_has_human_player
+                }
+                set_country_flag = flower_ai_ll_init_done
+                every_other_country = {
+                    limit = {
+                        is_ai = no
+                        PREV = { NOT = { has_country_flag = flower_ai_no_lend_lease_to_@PREV } }
+                    }
+                    PREV = {
+                        set_country_flag = flower_ai_no_lend_lease_to_@PREV
+                        add_ai_strategy = {
+                            type = send_lend_lease_desire
+                            id = PREV
+                            value = -10000
+                        }
+                    }
+                }
+            }
         }
     }
     #释放傀儡国补挂精神并刷新体量缓存
@@ -970,6 +1023,27 @@ on_actions = {
                 flower_ai_sync_chaos_ai_compensation = yes
                 flower_ai_sync_proxy_combat_tag_awakening = yes
             }
+            if = {
+                limit = {
+                    is_ai = yes
+                    has_global_flag = flower_has_human_player
+                }
+                set_country_flag = flower_ai_ll_init_done
+                every_other_country = {
+                    limit = {
+                        is_ai = no
+                        PREV = { NOT = { has_country_flag = flower_ai_no_lend_lease_to_@PREV } }
+                    }
+                    PREV = {
+                        set_country_flag = flower_ai_no_lend_lease_to_@PREV
+                        add_ai_strategy = {
+                            type = send_lend_lease_desire
+                            id = PREV
+                            value = -10000
+                        }
+                    }
+                }
+            }
         }
     }
     #内战爆发补挂精神并刷新体量缓存
@@ -1043,6 +1117,27 @@ on_actions = {
                 flower_ai_sync_country_anomalies_v2 = yes
                 flower_ai_sync_chaos_ai_compensation = yes
             }
+            if = {
+                limit = {
+                    is_ai = yes
+                    has_global_flag = flower_has_human_player
+                }
+                set_country_flag = flower_ai_ll_init_done
+                every_other_country = {
+                    limit = {
+                        is_ai = no
+                        PREV = { NOT = { has_country_flag = flower_ai_no_lend_lease_to_@PREV } }
+                    }
+                    PREV = {
+                        set_country_flag = flower_ai_no_lend_lease_to_@PREV
+                        add_ai_strategy = {
+                            type = send_lend_lease_desire
+                            id = PREV
+                            value = -10000
+                        }
+                    }
+                }
+            }
         }
     }
     #解放复国后清除已停止抵抗标记
@@ -1065,7 +1160,7 @@ on_actions = {
             #畸变10《从从容容
             ROOT = { flower_ai_anom10_on_enter_war = yes }
             FROM = { flower_ai_anom10_on_enter_war = yes }
-            #马奇诺防线魔导国超位魔法触发条件
+            #马奇诺超位隔日引爆
             if = {
                 limit = {
                     NOT = { has_global_flag = DVL_use_nuke }
@@ -1092,94 +1187,7 @@ on_actions = {
                         }
                     }
                 }
-                set_global_flag = DVL_use_nuke
-                FRA = { set_country_flag = { flag = flower_gutou_super_magic_nuked days = 240 value = 1 } }
-                every_country = {
-                    limit = {
-                        is_ai = no
-                    }
-                    goto_state = 28
-                    set_temp_variable = { temp_alert_id = 901 }
-                    set_temp_variable = { temp_tag = DVL }
-                    if = {
-                        limit = { ROOT = { tag = DVL } }
-                        set_temp_variable = { temp_tag2 = FROM }
-                    }
-                    else = {
-                        set_temp_variable = { temp_tag2 = ROOT }
-                    }
-                    flower_ai_push_bottom_right_alert = yes
-                }
-                every_country = {
-                    limit = { is_ai = no }
-                    hidden_effect = { scoped_sound_effect = "flower_sfx_dvl_fallen_down" }
-                }
-                FRA = { add_war_support = -0.15 }
-                28 = {
-                    if = { limit = { infrastructure > 0 } damage_building = { type = infrastructure damage = 4 } }
-                    if = { limit = { arms_factory > 0 } damage_building = { type = arms_factory damage = 3 } }
-                    if = { limit = { industrial_complex > 0 } damage_building = { type = industrial_complex damage = 3 } }
-                    set_state_flag = { flag = flower_dvl_scar_active days = 180 value = 1 }
-                    if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_dvl_fallen_down_scar_mod } } } add_dynamic_modifier = { modifier = flower_dvl_fallen_down_scar_mod } }
-                    if = { limit = { has_global_flag = flower_dvl_scar_fx_4_on } destroy_entity = 90444 }
-                    set_global_flag = flower_dvl_scar_fx_4_on
-                    set_variable = { global.flower_dvl_scar_st_4 = 28 }
-                    set_temp_variable = { t_dvl_fx_state = THIS }
-                    create_entity = { entity = flower_dvl_scar_lingering_entity id = 90444 state = var:t_dvl_fx_state z = 1 scale = 0.72 min_zoom = 1600.0 }
-                    controller = { country_event = { id = FLWAI.946 days = 181 } }
-                }
-                DVL = {
-                    if = {
-                        limit = { has_global_flag = flower_dvl_maginot_fx_on }
-                        destroy_entity = 90431
-                        destroy_entity = 90432
-                        destroy_entity = 90433
-                        destroy_entity = 90434
-                        destroy_entity = 90435
-                        destroy_entity = 90436
-                        destroy_entity = 90437
-                        destroy_entity = 90438
-                        destroy_entity = 90439
-                    }
-                    set_global_flag = flower_dvl_maginot_fx_on
-                    set_global_flag = { flag = flower_dvl_strike_fx_ttl days = 25 value = 1 }
-                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90431 province = 9559 z = 1 scale = 0.50 min_zoom = 1800.0 }
-                    damage_units = { province = 9559 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
-                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90432 province = 11502 z = 1 scale = 0.50 min_zoom = 1800.0 }
-                    damage_units = { province = 11502 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
-                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90433 province = 3629 z = 1 scale = 0.50 min_zoom = 1800.0 }
-                    damage_units = { province = 3629 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
-                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90434 province = 1346 z = 1 scale = 0.50 min_zoom = 1800.0 }
-                    damage_units = { province = 1346 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
-                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90435 province = 549 z = 1 scale = 0.50 min_zoom = 1800.0 }
-                    damage_units = { province = 549 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
-                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90436 province = 9503 z = 1 scale = 0.50 min_zoom = 1800.0 }
-                    damage_units = { province = 9503 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
-                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90437 province = 6529 z = 1 scale = 0.50 min_zoom = 1800.0 }
-                    damage_units = { province = 6529 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
-                    create_entity = { entity = flower_dvl_fallen_down_entity id = 90438 province = 678 z = 1 scale = 0.50 min_zoom = 1800.0 }
-                    damage_units = { province = 678 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
-                    if = {
-                        limit = { ATA = { exists = yes } }
-                        create_entity = { entity = flower_dvl_fallen_down_entity id = 90439 province = 15850 z = 1 scale = 0.50 min_zoom = 1800.0 }
-                        damage_units = { province = 15850 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
-                    }
-                    else = {
-                        create_entity = { entity = flower_dvl_fallen_down_entity id = 90439 province = 10779 z = 1 scale = 0.50 min_zoom = 1800.0 }
-                        damage_units = { province = 10779 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.75 str_damage = 0.65 ratio = yes army = yes }
-                    }
-                    28 = {
-                        damage_building = { type = bunker province = 9559 damage = 10 }
-                        damage_building = { type = bunker province = 11502 damage = 10 }
-                        damage_building = { type = bunker province = 3629 damage = 10 }
-                        damage_building = { type = bunker province = 1346 damage = 10 }
-                        damage_building = { type = bunker province = 549 damage = 10 }
-                        damage_building = { type = bunker province = 9503 damage = 10 }
-                        damage_building = { type = bunker province = 6529 damage = 10 }
-                        damage_building = { type = bunker province = 678 damage = 10 }
-                    }
-                    country_event = { id = FLWAI.945 days = 25 }
-                }
+                flower_ai_dvl_schedule_maginot_strike = yes
             }
             #超级骨头
             if = {
@@ -1942,6 +1950,35 @@ on_actions = {
                 flower_ai_on_declare_war_v3 = yes
                 flower_badge_on_war_start = yes
             }
+            #马奇诺超位隔日引爆
+            if = {
+                limit = {
+                    NOT = { has_global_flag = DVL_use_nuke }
+                    28 = { is_controlled_by = FRA }
+                    FRA = { is_ai = yes }
+                    OR = {
+                        AND = {
+                            ROOT = {
+                                tag = DVL
+                                flower_dvl_has_super_gutou = yes
+                            }
+                            FROM = {
+                                tag = FRA
+                            }
+                        }
+                        AND = {
+                            FROM = {
+                                tag = DVL
+                                flower_dvl_has_super_gutou = yes
+                            }
+                            ROOT = {
+                                tag = FRA
+                            }
+                        }
+                    }
+                }
+                flower_ai_dvl_schedule_maginot_strike = yes
+            }
             if = {
                 limit = {
                     ROOT = {
@@ -1992,8 +2029,17 @@ on_actions = {
     #占领敌方地区、差异化考核战功与畸变7
     on_state_control_changed = {
         effect = {
-            flower_quest_on_state_captured = yes
-            flower_badge_on_state_captured = yes
+            if = {
+                limit = {
+                    OR = {
+                        has_global_flag = flower_anomaly_1_active
+                        has_global_flag = flower_anomaly_3_active
+                        has_global_flag = flower_anomaly_4_active
+                    }
+                }
+                flower_quest_on_state_captured = yes
+                flower_badge_on_state_captured = yes
+            }
             if = {
                 limit = {
                     OR = {
@@ -2006,6 +2052,7 @@ on_actions = {
             if = {
                 limit = {
                     OR = {
+                        has_global_flag = flower_anomaly_2_active
                         has_global_flag = flower_anomaly_7_active
                         has_global_flag = flower_anomaly_9_active
                         has_global_flag = flower_anomaly_12_active
@@ -2049,6 +2096,12 @@ on_actions = {
             }
             if = {
                 limit = {
+                    DVL = {
+                        OR = {
+                            flower_dvl_has_super_gutou = yes
+                            has_country_flag = flower_super_gutou_enabled
+                        }
+                    }
                     OR = {
                         FROM = { tag = DVL }
                         ROOT = {
@@ -2081,7 +2134,10 @@ on_actions = {
                 DVL = {
                     flower_ai_dvl_check_player_war_warning = yes
                     flower_ai_check_dvl_desperate_cast = yes
-                    flower_ai_trigger_dvl_europe_phase3 = yes
+                    if = {
+                        limit = { NOT = { has_global_flag = flower_dvl_europe_conquered_fired } }
+                        flower_ai_trigger_dvl_europe_phase3 = yes
+                    }
                 }
             }
         }
@@ -2095,18 +2151,7 @@ on_actions = {
                     limit = { has_country_flag = flower_pivot_cd }
                     flower_tavern_sync_pivot_cd_rem = yes
                 }
-                every_other_country = {
-                    limit = {
-                        is_ai = yes
-                        NOT = { has_country_flag = flower_ai_no_lend_lease_to_@ROOT }
-                    }
-                    set_country_flag = flower_ai_no_lend_lease_to_@ROOT
-                    add_ai_strategy = {
-                        type = send_lend_lease_desire
-                        id = ROOT
-                        value = -10000
-                    }
-                }
+                flower_quest_recalc_total_wealth = yes
             }
             if = {
                 limit = { flower_ai_air_cap_rule_enabled = yes }
@@ -2155,9 +2200,19 @@ on_actions = {
                 flower_ai_recalc_dvl_disrupt = yes
             }
             if = {
-                limit = { NOT = { has_global_flag = flower_dvl_linger_sweep_cd } }
+                limit = {
+                    has_global_flag = flower_dvl_any_fx_active
+                    NOT = { has_global_flag = flower_dvl_linger_sweep_cd }
+                }
                 set_global_flag = { flag = flower_dvl_linger_sweep_cd days = 6 value = 1 }
                 flower_ai_dvl_sync_lingering_fx = yes
+            }
+            if = {
+                limit = {
+                    has_variable = flower_dvl_front_war_weeks
+                    NOT = { has_war_with = DVL }
+                }
+                clear_variable = flower_dvl_front_war_weeks
             }
             if = {
                 limit = {
@@ -2216,10 +2271,10 @@ on_actions = {
                     add_ideas = DVL_Demiurge_idea
                     set_country_flag = DVL_Battle_for_prime_ministers_open_button_window_unvisible
                 }
-                every_country = {
-                    if = {
+                if = {
+                    limit = { has_war = yes }
+                    every_enemy_country = {
                         limit = {
-                            has_war_with = DVL
                             OR = {
                                 is_neighbor_of = DVL
                                 any_controlled_state = { is_core_of = DVL }
@@ -2227,17 +2282,32 @@ on_actions = {
                         }
                         add_to_variable = { flower_dvl_front_war_weeks = 1 }
                     }
-                    else_if = {
-                        limit = {
-                            has_variable = flower_dvl_front_war_weeks
-                            NOT = { has_war_with = DVL }
-                        }
-                        clear_variable = flower_dvl_front_war_weeks
-                    }
                 }
                 flower_ai_dvl_check_player_war_warning = yes
                 flower_ai_check_dvl_desperate_cast = yes
-                flower_ai_trigger_dvl_europe_phase3 = yes
+                if = {
+                    limit = { NOT = { has_global_flag = flower_dvl_europe_conquered_fired } }
+                    flower_ai_trigger_dvl_europe_phase3 = yes
+                }
+            }
+        }
+    }
+    #黑市契约净值日度同步
+    on_daily = {
+        effect = {
+            if = {
+                limit = {
+                    is_ai = no
+                    has_country_flag = flower_bm_active
+                }
+                flower_quest_recalc_total_wealth = yes
+                if = {
+                    limit = {
+                        flower_quest_bm_ready = yes
+                        NOT = { has_country_flag = flower_badge_hub_alert }
+                    }
+                    set_country_flag = flower_badge_hub_alert
+                }
             }
         }
     }

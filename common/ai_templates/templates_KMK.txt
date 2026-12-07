@@ -1,0 +1,127 @@
+#红魔馆装甲
+armor_KMK = {
+	available_for = {
+		KMK
+	}
+	role = KMK_armor
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 120
+			has_tech = the_world_0
+			has_tech = basic_medium_tank_chassis
+		}
+	}
+	KMK_world_mot = {
+		upgrade_prio = {
+			factor = 150
+			modifier = {
+				factor = 0
+				has_tech = mechanised_infantry
+			}
+		}
+		enable = {
+			has_tech = the_world_0
+			has_tech = basic_medium_tank_chassis
+			has_tech = motorised_infantry
+			NOT = { has_tech = mechanised_infantry }
+		}
+		reinforce_prio = 1.5
+		target_template = {
+			regiments = {
+				the_worldtank = 8
+				motorized = 10
+			}
+			regimental_support = {
+				mot_fire_support = 1
+			}
+			support = {
+				support_sakuya = 1
+				engineer = 1
+				mot_recon = 1
+				logistics_company = 1
+				maintenance_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = KMK_world_mech
+		target_min_match = 0.75
+	}
+	KMK_world_mech = {
+		upgrade_prio = {
+			factor = 220
+			modifier = {
+				factor = 0
+				has_tech = main_battle_tank_chassis
+				has_tech = tech_modern_theworld_tank
+			}
+		}
+		enable = {
+			has_tech = the_world_0
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+			NOT = {
+				AND = {
+					has_tech = main_battle_tank_chassis
+					has_tech = tech_modern_theworld_tank
+				}
+			}
+		}
+		can_upgrade_in_field = {
+			has_equipment = { mechanized_equipment > 350 }
+		}
+		reinforce_prio = 2.0
+		target_template = {
+			regiments = {
+				the_worldtank = 8
+				mechanized = 10
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				support_sakuya = 1
+				engineer = 1
+				mot_recon = 1
+				logistics_company = 1
+				maintenance_company = 1
+			}
+		}
+		replace_at_match = 0.85
+		replace_with = KMK_world_modern
+		target_min_match = 0.75
+	}
+	KMK_world_modern = {
+		upgrade_prio = {
+			factor = 300
+		}
+		enable = {
+			has_tech = the_world_0
+			has_tech = main_battle_tank_chassis
+			has_tech = tech_modern_theworld_tank
+			has_tech = mechanised_infantry
+		}
+		can_upgrade_in_field = {
+			has_equipment = { modern_tank_chassis > 350 }
+		}
+		reinforce_prio = 2.0
+		target_template = {
+			regiments = {
+				the_world_modern_tank = 8
+				mechanized = 10
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				support_sakuya = 1
+				engineer = 1
+				mot_recon = 1
+				logistics_company = 1
+				maintenance_company = 1
+			}
+		}
+	}
+}

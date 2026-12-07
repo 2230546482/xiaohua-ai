@@ -1071,3 +1071,180 @@
 			value = 200
 		}
 	}
+
+#圣杯建军科研
+ENG_core_army_build = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		OR = {
+			has_war = yes
+			num_divisions < 220
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = force_build_armies
+		value = 100
+	}
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 200
+	}
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 120
+	}
+}
+
+ENG_knight_role_strat = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		has_tech = construct_knight_1
+		num_of_military_factories > 30
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = ENG_knight
+		value = 25
+	}
+	ai_strategy = {
+		type = build_army
+		id = ENG_knight
+		value = 100
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = 120
+	}
+}
+
+ENG_marine_role_strat = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		has_tech = marines
+		num_of_military_factories > 25
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = ENG_marine
+		value = 12
+	}
+}
+
+ENG_special_research_strat = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		date > 1937.1.1
+		NOT = { has_tech = construct_knight_1 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = construct_knight_1
+		value = 90
+	}
+}
+
+ENG_special_research_strat_2 = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		date > 1939.1.1
+		has_tech = construct_knight_1
+		NOT = { has_tech = construct_knight_2 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = construct_knight_2
+		value = 90
+	}
+}
+
+ENG_special_research_strat_3 = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		date > 1941.1.1
+		has_tech = construct_knight_2
+		NOT = { has_tech = construct_knight_3 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = construct_knight_3
+		value = 90
+	}
+}
+
+ENG_special_research_strat_air_early = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		date > 1936.6.1
+		NOT = { has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } }
+		NOT = { has_game_rule = { rule = ENG_air_reduction option = yes } }
+		NOT = {
+			AND = {
+				has_tech = basic_small_airframe
+				has_tech = air_torpedoe_1
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = basic_small_airframe
+		value = 55
+	}
+	ai_strategy = {
+		type = research_tech
+		id = air_torpedoe_1
+		value = 55
+	}
+}
+
+ENG_special_research_strat_air_mid = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		date > 1939.6.1
+		has_tech = basic_small_airframe
+		NOT = { has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } }
+		NOT = { has_game_rule = { rule = ENG_air_reduction option = yes } }
+		NOT = {
+			AND = {
+				has_tech = improved_small_airframe
+				has_tech = air_torpedoe_2
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = improved_small_airframe
+		value = 55
+	}
+	ai_strategy = {
+		type = research_tech
+		id = air_torpedoe_2
+		value = 55
+	}
+}

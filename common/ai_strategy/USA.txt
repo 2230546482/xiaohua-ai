@@ -571,17 +571,153 @@ USA_war_with_SOV = {
 }
 
 USA_y_game = {
-	allowed = { 
-		tag = USA
+	allowed = {
+		original_tag = USA
 	}
 	enable = {
-		tag = USA
-		date < 1942.6.1
+		has_war = no
+		date < 1940.1.1
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = equipment_stockpile_surplus_ratio
 		value = -50
+	}
+}
+
+#合众国建军科研
+USA_core_army_build = {
+	allowed = {
+		original_tag = USA
+	}
+	enable = {
+		OR = {
+			date > 1938.6.1
+			has_war = yes
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = force_build_armies
+		value = 100
+	}
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 220
+	}
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 160
+	}
+}
+
+USA_special_research_strat = {
+	allowed = {
+		original_tag = USA
+	}
+	enable = {
+		date > 1938.6.1
+		NOT = {
+			AND = {
+				has_tech = marines
+				has_tech = marines2
+				has_tech = amphibious_tank_chassis
+				has_tech = mechanised_infantry
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = marines
+		value = 65
+	}
+	ai_strategy = {
+		type = research_tech
+		id = marines2
+		value = 65
+	}
+	ai_strategy = {
+		type = research_tech
+		id = amphibious_tank_chassis
+		value = 65
+	}
+	ai_strategy = {
+		type = research_tech
+		id = mechanised_infantry
+		value = 65
+	}
+}
+
+USA_special_research_strat_mid = {
+	allowed = {
+		original_tag = USA
+	}
+	enable = {
+		date > 1940.6.1
+		NOT = {
+			AND = {
+				has_tech = mtg_landing_craft
+				has_tech = amphibious_mechanized_infantry
+				has_tech = improved_heavy_tank_chassis
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = mtg_landing_craft
+		value = 65
+	}
+	ai_strategy = {
+		type = research_tech
+		id = amphibious_mechanized_infantry
+		value = 65
+	}
+	ai_strategy = {
+		type = research_tech
+		id = improved_heavy_tank_chassis
+		value = 65
+	}
+}
+
+USA_special_research_strat_late = {
+	allowed = {
+		original_tag = USA
+	}
+	enable = {
+		date > 1942.1.1
+		NOT = {
+			AND = {
+				has_tech = marines3
+				has_tech = mechanised_infantry2
+				has_tech = amphibious_mechanized_infantry_2
+				has_tech = advanced_heavy_tank_chassis
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = marines3
+		value = 65
+	}
+	ai_strategy = {
+		type = research_tech
+		id = mechanised_infantry2
+		value = 65
+	}
+	ai_strategy = {
+		type = research_tech
+		id = amphibious_mechanized_infantry_2
+		value = 65
+	}
+	ai_strategy = {
+		type = research_tech
+		id = advanced_heavy_tank_chassis
+		value = 65
 	}
 }

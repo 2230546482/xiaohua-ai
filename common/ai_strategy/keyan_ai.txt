@@ -1,1265 +1,719 @@
-#==============================================================================
-#一、步兵武器与支援武器
-#==============================================================================
+#基础步兵与支援
 
-#36年步兵装备
 ai_res_infantry_weapons1 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.1.1
-        NOT = { has_tech = infantry_weapons1 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = infantry_weapons1 value = 100 }
-    ai_strategy = { type = research_tech id = infantry_weapons1 value = 100 }
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		NOT = { has_tech = infantry_weapons1 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = infantry_weapons1 value = 45 }
 }
 
-#38年步兵装备改良
 ai_res_infantry_weapons2 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1937.6.1
-        has_tech = infantry_weapons1
-        NOT = { has_tech = infantry_weapons2 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = infantry_weapons2 value = 100 }
-    ai_strategy = { type = research_tech id = infantry_weapons2 value = 100 }
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1937.6.1
+		has_tech = infantry_weapons1
+		NOT = { has_tech = infantry_weapons2 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = infantry_weapons2 value = 45 }
 }
 
-#39/40年改良步兵装备
 ai_res_improved_infantry_weapons = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1938.9.1
-        has_tech = infantry_weapons2
-        NOT = { has_tech = improved_infantry_weapons }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = improved_infantry_weapons value = 100 }
-    ai_strategy = { type = research_tech id = improved_infantry_weapons value = 100 }
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1938.6.1
+		has_tech = infantry_weapons2
+		NOT = { has_tech = improved_infantry_weapons }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = improved_infantry_weapons value = 45 }
 }
 
-#1级支援武器
+ai_res_advanced_infantry_weapons = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1941.6.1
+		has_tech = improved_infantry_weapons
+		NOT = { has_tech = advanced_infantry_weapons }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = advanced_infantry_weapons value = 40 }
+}
+
 ai_res_support_weapons = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.1.1
-        NOT = { has_tech = support_weapons }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = support_weapons value = 100 }
-    ai_strategy = { type = research_tech id = support_weapons value = 100 }
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		NOT = { has_tech = support_weapons }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = support_weapons value = 40 }
 }
 
-#2级支援武器
 ai_res_support_weapons2 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1937.9.1
-        has_tech = support_weapons
-        NOT = { has_tech = support_weapons2 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = support_weapons2 value = 100 }
-    ai_strategy = { type = research_tech id = support_weapons2 value = 100 }
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1938.6.1
+		has_tech = support_weapons
+		NOT = { has_tech = support_weapons2 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = support_weapons2 value = 35 }
 }
 
-#3级支援武器
 ai_res_support_weapons3 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1939.6.1
-        has_tech = support_weapons2
-        NOT = { has_tech = support_weapons3 }
-    }
-    abort_when_not_enabled = yes
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1939.6.1
+		has_tech = support_weapons2
+		NOT = { has_tech = support_weapons3 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = support_weapons3 value = 35 }
+}
 
-    ai_strategy = { type = research_weight_factor id = support_weapons3 value = 100 }
-    ai_strategy = { type = research_tech id = support_weapons3 value = 100 }
+ai_res_tech_support = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		NOT = { has_tech = tech_support }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = tech_support value = 45 }
+}
+
+ai_res_support_companies_base = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		has_tech = tech_support
+		NOT = {
+			AND = {
+				has_tech = tech_engineers
+				has_tech = tech_recon
+				has_tech = tech_logistics_company
+				has_tech = tech_field_hospital
+				has_tech = tech_maintenance_company
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = tech_engineers value = 40 }
+	ai_strategy = { type = research_tech id = tech_recon value = 35 }
+	ai_strategy = { type = research_tech id = tech_logistics_company value = 35 }
+	ai_strategy = { type = research_tech id = tech_field_hospital value = 35 }
+	ai_strategy = { type = research_tech id = tech_maintenance_company value = 35 }
+}
+
+ai_res_radio = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		NOT = { has_tech = radio }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = radio value = 40 }
+}
+
+ai_res_interwar_artillery = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = {
+			NOT = { has_idea = mofa }
+			NOT = { has_tech = magic_artillery1 }
+		}
+		NOT = { has_tech = interwar_artillery }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = interwar_artillery value = 40 }
+}
+
+ai_res_artillery1 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1938.6.1
+		NOT = { has_idea = mofa }
+		NOT = { has_tech = magic_artillery1 }
+		has_tech = interwar_artillery
+		NOT = { has_tech = artillery1 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = artillery1 value = 40 }
+}
+
+ai_res_artillery2 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1939.6.1
+		NOT = { has_idea = mofa }
+		NOT = { has_tech = magic_artillery1 }
+		has_tech = artillery1
+		NOT = { has_tech = artillery2 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = artillery2 value = 35 }
+}
+
+ai_res_interwar_antiair = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		NOT = { has_tech = interwar_antiair }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = interwar_antiair value = 40 }
+}
+
+ai_res_antiair1 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1938.6.1
+		has_tech = interwar_antiair
+		NOT = { has_tech = antiair1 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = antiair1 value = 35 }
+}
+
+ai_res_antiair2 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1940.6.1
+		has_tech = antiair1
+		NOT = { has_tech = antiair2 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = antiair2 value = 35 }
+}
+
+#基础工业与电子
+
+ai_res_industry_1936 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		NOT = {
+			AND = {
+				has_tech = basic_machine_tools
+				has_tech = construction1
+				has_tech = electronic_mechanical_engineering
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = basic_machine_tools value = 45 }
+	ai_strategy = { type = research_tech id = construction1 value = 45 }
+	ai_strategy = { type = research_tech id = electronic_mechanical_engineering value = 45 }
+}
+
+ai_res_industry_1937 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1936.9.1
+		NOT = {
+			AND = {
+				has_tech = improved_machine_tools
+				has_tech = construction2
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = improved_machine_tools value = 45 }
+	ai_strategy = { type = research_tech id = construction2 value = 40 }
+}
+
+ai_res_computing_1938 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1937.6.1
+		has_tech = electronic_mechanical_engineering
+		NOT = { has_tech = mechanical_computing }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = mechanical_computing value = 40 }
+}
+
+ai_res_industry_1939 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1938.6.1
+		NOT = {
+			AND = {
+				has_tech = advanced_machine_tools
+				has_tech = construction3
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = advanced_machine_tools value = 40 }
+	ai_strategy = { type = research_tech id = construction3 value = 40 }
+}
+
+ai_res_computing_1940 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1939.6.1
+		has_tech = mechanical_computing
+		NOT = { has_tech = computing_machine }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = computing_machine value = 40 }
+}
+
+#坦克与摩托化
+
+ai_res_motorised_infantry = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		num_of_military_factories > 14
+		NOT = { has_tech = motorised_infantry }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = motorised_infantry value = 35 }
+}
+
+ai_res_basic_medium_tank = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1937.9.1
+		num_of_military_factories > 24
+		NOT = { has_tech = basic_medium_tank_chassis }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = basic_medium_tank_chassis value = 45 }
+}
+
+ai_res_improved_medium_tank = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1939.9.1
+		num_of_military_factories > 29
+		has_tech = basic_medium_tank_chassis
+		NOT = { has_tech = improved_medium_tank_chassis }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = improved_medium_tank_chassis value = 45 }
+}
+
+#灵装与魔导火炮
+
+ai_res_magic_weapons0 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		NOT = { has_country_flag = no_god }
+		OR = {
+			has_idea = mofa
+			num_of_military_factories > 20
+		}
+		NOT = { has_tech = magic_weapons0 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_weapons0 value = 55 }
+}
+
+ai_res_magic_weapons1 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		NOT = { has_country_flag = no_god }
+		OR = {
+			has_idea = mofa
+			num_of_military_factories > 20
+		}
+		has_tech = magic_weapons0
+		NOT = { has_tech = magic_weapons1 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_weapons1 value = 65 }
+}
+
+ai_res_magic_weapons2 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1937.9.1
+		NOT = { has_country_flag = no_god }
+		OR = {
+			has_idea = mofa
+			num_of_military_factories > 20
+		}
+		has_tech = magic_weapons1
+		NOT = { has_tech = magic_weapons2 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_weapons2 value = 60 }
+}
+
+ai_res_magic_weapons3 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1939.9.1
+		NOT = { has_country_flag = no_god }
+		OR = {
+			has_idea = mofa
+			num_of_military_factories > 20
+		}
+		has_tech = magic_weapons2
+		NOT = { has_tech = magic_weapons3 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_weapons3 value = 60 }
+}
+
+ai_res_magic_weapons4 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1941.9.1
+		NOT = { has_country_flag = no_god }
+		OR = {
+			has_idea = mofa
+			num_of_military_factories > 20
+		}
+		has_tech = magic_weapons3
+		NOT = { has_tech = magic_weapons4 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_weapons4 value = 55 }
+}
+
+ai_res_magic_weapons5 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1942.9.1
+		NOT = { has_country_flag = no_god }
+		OR = {
+			has_idea = mofa
+			num_of_military_factories > 20
+		}
+		has_tech = magic_weapons4
+		NOT = { has_tech = magic_weapons5 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_weapons5 value = 55 }
+}
+
+ai_res_magic_artillery1 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1937.9.1
+		NOT = { has_country_flag = no_god }
+		has_tech = magic_weapons1
+		OR = {
+			has_idea = mofa
+			num_of_military_factories > 20
+		}
+		NOT = { has_tech = magic_artillery1 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery1 value = 75 }
+}
+
+ai_res_magic_artillery2 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1939.9.1
+		NOT = { has_country_flag = no_god }
+		has_tech = magic_weapons1
+		OR = {
+			has_idea = mofa
+			num_of_military_factories > 20
+		}
+		has_tech = magic_artillery1
+		NOT = { has_tech = magic_artillery2 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery2 value = 75 }
+}
+
+ai_res_magic_artillery3 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1941.9.1
+		NOT = { has_country_flag = no_god }
+		has_tech = magic_weapons1
+		OR = {
+			has_idea = mofa
+			num_of_military_factories > 20
+		}
+		has_tech = magic_artillery2
+		NOT = { has_tech = magic_artillery3 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery3 value = 70 }
+}
+
+ai_res_magic_artillery4 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1942.9.1
+		NOT = { has_country_flag = no_god }
+		has_tech = magic_weapons1
+		OR = {
+			has_idea = mofa
+			num_of_military_factories > 20
+		}
+		has_tech = magic_artillery3
+		NOT = { has_tech = magic_artillery4 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery4 value = 65 }
+}
+
+ai_res_suppress_inferior_specops = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		NOT = { has_country_flag = no_god }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_weight_factor id = paratroopers value = -80 }
+	ai_strategy = { type = research_weight_factor id = tech_mountaineers value = -80 }
+}
+
+#空军与禁空屏蔽
+
+ai_res_air_1936 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1936.6.1
+		num_of_military_factories > 24
+		NOT = { has_idea = flower_ai_air_ban_throttle_idea }
+		NOT = { has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } }
+		NOT = {
+			AND = {
+				has_tech = basic_small_airframe
+				has_tech = engines_2
+				has_tech = aa_hmg
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = basic_small_airframe value = 45 }
+	ai_strategy = { type = research_tech id = engines_2 value = 40 }
+	ai_strategy = { type = research_tech id = aa_hmg value = 40 }
+}
+
+ai_res_air_1940 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1939.6.1
+		num_of_military_factories > 24
+		NOT = { has_idea = flower_ai_air_ban_throttle_idea }
+		NOT = { has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } }
+		NOT = {
+			AND = {
+				has_tech = improved_small_airframe
+				has_tech = engines_3
+				has_tech = aa_cannon_1
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = improved_small_airframe value = 45 }
+	ai_strategy = { type = research_tech id = engines_3 value = 40 }
+	ai_strategy = { type = research_tech id = aa_cannon_1 value = 40 }
+}
+
+ai_res_air_1944 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1943.6.1
+		num_of_military_factories > 24
+		NOT = { has_idea = flower_ai_air_ban_throttle_idea }
+		NOT = { has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } }
+		NOT = {
+			AND = {
+				has_tech = advanced_small_airframe
+				has_tech = engines_4
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = advanced_small_airframe value = 40 }
+	ai_strategy = { type = research_tech id = engines_4 value = 35 }
+}
+
+ai_res_air_ban_block = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = {
+			has_idea = flower_ai_air_ban_throttle_idea
+			has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR }
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_weight_factor id = iw_small_airframe value = -200 }
+	ai_strategy = { type = research_weight_factor id = basic_small_airframe value = -200 }
+	ai_strategy = { type = research_weight_factor id = improved_small_airframe value = -200 }
+	ai_strategy = { type = research_weight_factor id = advanced_small_airframe value = -200 }
+	ai_strategy = { type = research_weight_factor id = engines_1 value = -200 }
+	ai_strategy = { type = research_weight_factor id = engines_2 value = -200 }
+	ai_strategy = { type = research_weight_factor id = engines_3 value = -200 }
+	ai_strategy = { type = research_weight_factor id = engines_4 value = -200 }
+	ai_strategy = { type = research_weight_factor id = aa_hmg value = -200 }
+	ai_strategy = { type = research_weight_factor id = aa_cannon_1 value = -200 }
+	ai_strategy = { type = research_weight_factor id = air_bombs value = -200 }
+}
+
+#能源与海军
+
+ai_res_coal_deficit_mining = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1941.9.1
+		check_variable = { resource@coal < 0 }
+		NOT = { has_tech = deep_coal_field_mining }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = deep_coal_field_mining value = 45 }
+}
+
+ai_res_naval_dp_light_battery = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1938.9.1
+		num_of_naval_factories > 12
+		NOT = { has_tech = basic_dp_light_battery }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = basic_dp_light_battery value = 35 }
+}
+
+ai_res_blacklist_mines = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_weight_factor id = submarine_mine_laying value = -200 }
+	ai_strategy = { type = research_weight_factor id = improved_naval_mines value = -200 }
+	ai_strategy = { type = research_weight_factor id = basic_naval_mines value = -200 }
 }
 
 
-
-#基础支援装备科技
-ai_res_support_weapons_base = {
+#高难灵装提前抢研
+ai_res_high_diff_magic_rush_37 = {
     allowed = { NOT = { tag = ZDW tag = WL1 } }
     enable = {
-        date > 1936.1.1
-        NOT = { has_tech = tech_support }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = tech_support value = 100 }
-    ai_strategy = { type = research_tech id = tech_support value = 100 }
-}
-
-#工兵连 I
-ai_res_tech_engineers = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.1.1
-        has_tech = tech_support
-        NOT = { has_tech = tech_engineers }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = tech_engineers value = 100 }
-    ai_strategy = { type = research_tech id = tech_engineers value = 100 }
-}
-
-#野战医院 I
-ai_res_tech_field_hospital = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.1.1
-        has_tech = tech_support
-        has_tech = tech_trucks
-        NOT = { has_tech = tech_field_hospital }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = tech_field_hospital value = 100 }
-    ai_strategy = { type = research_tech id = tech_field_hospital value = 100 }
-}
-
-#火焰喷射器
-ai_res_tech_flamethrower = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
+        flower_ai_is_high_diff_tier = yes
+        NOT = { has_country_flag = no_god }
         date > 1937.1.1
-        NOT = { has_tech = flamethrower }
+        NOT = { AND = { has_tech = magic_weapons2 has_tech = magic_artillery1 } }
     }
     abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = flamethrower value = 100 }
-    ai_strategy = { type = research_tech id = flamethrower value = 100 }
+    ai_strategy = { type = research_tech id = magic_weapons2 value = 85 }
+    ai_strategy = { type = research_tech id = magic_artillery1 value = 85 }
 }
 
-#后勤连 I
-ai_res_tech_logistics_company = {
+ai_res_high_diff_magic_rush_39 = {
     allowed = { NOT = { tag = ZDW tag = WL1 } }
     enable = {
-        date > 1936.1.1
-        has_tech = tech_support
-        has_tech = tech_trucks
-        NOT = { has_tech = tech_logistics_company }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = tech_logistics_company value = 100 }
-    ai_strategy = { type = research_tech id = tech_logistics_company value = 100 }
-}
-
-#维修连 I
-ai_res_tech_maintenance_company = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.1.1
-        has_tech = tech_support
-        NOT = { has_tech = tech_maintenance_company }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = tech_maintenance_company value = 50 }
-    ai_strategy = { type = research_tech id = tech_maintenance_company value = 50 }
-}
-
-#维修连 II
-ai_res_tech_maintenance_company2 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1938.1.1
-        has_tech = tech_maintenance_company
-        NOT = { has_tech = tech_maintenance_company2 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = tech_maintenance_company2 value = 100 }
-    ai_strategy = { type = research_tech id = tech_maintenance_company2 value = 100 }
-}
-
-#侦察连 I
-ai_res_tech_recon = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.1.1
-        has_tech = tech_support
-        NOT = { has_tech = tech_recon }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = tech_recon value = 100 }
-    ai_strategy = { type = research_tech id = tech_recon value = 100 }
-}
-
-#通信连 I
-ai_res_support_signal_1 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.1.1
-        has_tech = tech_support
-        has_tech = radio
-        NOT = { has_tech = tech_signal_company }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = tech_signal_company value = 20 }
-    ai_strategy = { type = research_tech id = tech_signal_company value = 20 }
-}
-
-#通信连 II
-ai_res_support_signal_2 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1938.1.1
-        has_tech = tech_signal_company
-        NOT = { has_tech = tech_signal_company2 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = tech_signal_company2 value = 20 }
-    ai_strategy = { type = research_tech id = tech_signal_company2 value = 20 }
-}
-
-#装甲工兵连
-ai_res_support_armored_engineer_sp = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1937.1.1
-        is_special_project_completed = sp:sp_land_military_engineering_vehicles
-        NOT = { has_tech = sp_armored_engineer_tech }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = sp_armored_engineer_tech value = 45 }
-    ai_strategy = { type = research_tech id = sp_armored_engineer_tech value = 45 }
-}
-
-#装甲维修连
-ai_res_support_armored_maint_sp = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1938.1.1
-        is_special_project_completed = sp:sp_land_military_engineering_vehicles
-        NOT = { has_tech = sp_armored_maintenance_tech }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = sp_armored_maintenance_tech value = 25 }
-    ai_strategy = { type = research_tech id = sp_armored_maintenance_tech value = 25 }
-}
-
-#装甲通信连
-ai_res_support_signal_sp = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1937.1.1
-        is_special_project_completed = sp:sp_land_military_engineering_vehicles
-        NOT = { has_tech = sp_armored_signal_tech }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = sp_armored_signal_tech value = 20 }
-    ai_strategy = { type = research_tech id = sp_armored_signal_tech value = 20 }
-}
-
-#无线电 I
-ai_res_radio_1 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.1.1
-        NOT = { has_tech = radio }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = radio value = 50 }
-    ai_strategy = { type = research_tech id = radio value = 50 }
-}
-
-#改良无线电 II
-ai_res_radio_2 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1937.6.1
-        has_tech = radio
-        NOT = { has_tech = improved_radio }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = improved_radio value = 30 }
-    ai_strategy = { type = research_tech id = improved_radio value = 30 }
-}
-
-#先进无线电 III
-ai_res_radio_3 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
+        flower_ai_is_high_diff_tier = yes
+        NOT = { has_country_flag = no_god }
         date > 1939.1.1
-        has_tech = improved_radio
-        NOT = { has_tech = advanced_radio }
+        NOT = { AND = { has_tech = magic_weapons3 has_tech = magic_artillery2 } }
     }
     abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = advanced_radio value = 30 }
-    ai_strategy = { type = research_tech id = advanced_radio value = 30 }
+    ai_strategy = { type = research_tech id = magic_weapons3 value = 85 }
+    ai_strategy = { type = research_tech id = magic_artillery2 value = 85 }
 }
 
-
-#==============================================================================
-#三、工业与电子学
-#==============================================================================
-
-#1936基础工业与电子工程
-ai_res_industry_0 = {
+ai_res_high_diff_magic_rush_41 = {
     allowed = { NOT = { tag = ZDW tag = WL1 } }
     enable = {
-        NOT = {
-            AND = {
-                has_tech = basic_machine_tools
-                has_tech = construction1
-                has_tech = electronic_mechanical_engineering
-                OR = {
-                    has_tech = concentrated_industry
-                    has_tech = dispersed_industry
-                }
-            }
-        }
+        flower_ai_is_high_diff_tier = yes
+        NOT = { has_country_flag = no_god }
+        date > 1941.1.1
+        NOT = { AND = { has_tech = magic_weapons4 has_tech = magic_artillery3 } }
     }
     abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = basic_machine_tools value = 100 }
-    ai_strategy = { type = research_weight_factor id = basic_machine_tools value = 100 }
-    ai_strategy = { type = research_tech id = concentrated_industry value = 100 }
-    ai_strategy = { type = research_weight_factor id = concentrated_industry value = 100 }
-    ai_strategy = { type = research_tech id = construction1 value = 100 }
-    ai_strategy = { type = research_weight_factor id = construction1 value = 100 }
-    ai_strategy = { type = research_tech id = electronic_mechanical_engineering value = 100 }
+    ai_strategy = { type = research_tech id = magic_weapons4 value = 85 }
+    ai_strategy = { type = research_tech id = magic_artillery3 value = 85 }
 }
 
-#1937二级工业与建造
-ai_res_industry_1 = {
+ai_res_high_diff_magic_rush_42 = {
     allowed = { NOT = { tag = ZDW tag = WL1 } }
     enable = {
-        date > 1936.12.1
-        NOT = {
-            AND = {
-                has_tech = improved_machine_tools
-                has_tech = construction2
-                OR = {
-                    has_tech = concentrated_industry2
-                    has_tech = dispersed_industry2
-                }
-            }
-        }
+        flower_ai_is_high_diff_tier = yes
+        NOT = { has_country_flag = no_god }
+        date > 1942.1.1
+        NOT = { AND = { has_tech = magic_weapons5 has_tech = magic_artillery4 } }
     }
     abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = improved_machine_tools value = 100 }
-    ai_strategy = { type = research_weight_factor id = improved_machine_tools value = 100 }
-    ai_strategy = { type = research_tech id = concentrated_industry2 value = 100 }
-    ai_strategy = { type = research_weight_factor id = concentrated_industry2 value = 100 }
-    ai_strategy = { type = research_tech id = construction2 value = 100 }
-    ai_strategy = { type = research_weight_factor id = construction2 value = 100 }
+    ai_strategy = { type = research_tech id = magic_weapons5 value = 85 }
+    ai_strategy = { type = research_tech id = magic_artillery4 value = 85 }
 }
 
-#1939三级工业与建造
-ai_res_industry_2 = {
+#高难装甲机步抢研
+ai_res_high_diff_armor_mech_rush_37 = {
     allowed = { NOT = { tag = ZDW tag = WL1 } }
     enable = {
-        date > 1938.12.1
-        NOT = {
-            AND = {
-                has_tech = advanced_machine_tools
-                has_tech = construction3
-                OR = {
-                    has_tech = concentrated_industry3
-                    has_tech = dispersed_industry3
-                }
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = advanced_machine_tools value = 100 }
-    ai_strategy = { type = research_weight_factor id = advanced_machine_tools value = 100 }
-    ai_strategy = { type = research_tech id = concentrated_industry3 value = 100 }
-    ai_strategy = { type = research_weight_factor id = concentrated_industry3 value = 100 }
-    ai_strategy = { type = research_tech id = dispersed_industry3 value = 100 }
-    ai_strategy = { type = research_weight_factor id = dispersed_industry3 value = 100 }
-    ai_strategy = { type = research_tech id = construction3 value = 100 }
-    ai_strategy = { type = research_weight_factor id = construction3 value = 100 }
-}
-
-#1941四级工业、流水线与改良计算机
-ai_res_industry_3 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1940.12.1
-        NOT = {
-            AND = {
-                has_tech = assembly_line_production
-                has_tech = construction4
-                has_tech = improved_computing_machine
-                OR = {
-                    has_tech = concentrated_industry4
-                    has_tech = dispersed_industry4
-                }
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = assembly_line_production value = 100 }
-    ai_strategy = { type = research_weight_factor id = assembly_line_production value = 100 }
-    ai_strategy = { type = research_tech id = concentrated_industry4 value = 100 }
-    ai_strategy = { type = research_weight_factor id = concentrated_industry4 value = 100 }
-    ai_strategy = { type = research_tech id = dispersed_industry4 value = 100 }
-    ai_strategy = { type = research_weight_factor id = dispersed_industry4 value = 100 }
-    ai_strategy = { type = research_tech id = construction4 value = 100 }
-    ai_strategy = { type = research_weight_factor id = construction4 value = 100 }
-    ai_strategy = { type = research_tech id = improved_computing_machine value = 100 }
-    ai_strategy = { type = research_weight_factor id = improved_computing_machine value = 100 }
-}
-
-
-#==============================================================================
-#四、 坦克底盘、摩托化与灵装科技
-#==============================================================================
-
-#战间期坦克底盘
-ai_res_tank_gw_chassis = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.1.1
-        has_tech = infantry_weapons1
-        NOT = { has_tech = gwtank_chassis }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = gwtank_chassis value = 20 }
-    ai_strategy = { type = research_tech id = gwtank_chassis value = 20 }
-}
-
-#基础轻坦底盘
-ai_res_tank_light_1 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.1.1
-        has_tech = infantry_weapons1
-        NOT = { has_tech = basic_light_tank_chassis }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = basic_light_tank_chassis value = 20 }
-    ai_strategy = { type = research_tech id = basic_light_tank_chassis value = 20 }
-}
-
-#改良轻坦底盘
-ai_res_tank_light_2 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
+        flower_ai_is_high_diff_tier = yes
+        num_of_military_factories > 14
         date > 1937.1.1
-        has_tech = basic_light_tank_chassis
-        NOT = { has_tech = improved_light_tank_chassis }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = improved_light_tank_chassis value = 20 }
-    ai_strategy = { type = research_tech id = improved_light_tank_chassis value = 20 }
-}
-
-#基础中坦底盘
-ai_res_tank_medium_1 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1937.1.1
-        has_tech = infantry_weapons1
         NOT = { has_tech = basic_medium_tank_chassis }
     }
     abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = basic_medium_tank_chassis value = 120 }
-    ai_strategy = { type = research_tech id = basic_medium_tank_chassis value = 120 }
+    ai_strategy = { type = research_tech id = basic_medium_tank_chassis value = 85 }
 }
 
-#改良中坦底盘
-ai_res_tank_medium_2 = {
+ai_res_high_diff_armor_mech_rush_39 = {
     allowed = { NOT = { tag = ZDW tag = WL1 } }
     enable = {
+        flower_ai_is_high_diff_tier = yes
+        num_of_military_factories > 14
         date > 1939.1.1
-        has_tech = basic_medium_tank_chassis
-        NOT = { has_tech = improved_medium_tank_chassis }
+        NOT = { AND = { has_tech = improved_medium_tank_chassis has_tech = mechanised_infantry } }
     }
     abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = improved_medium_tank_chassis value = 130 }
-    ai_strategy = { type = research_tech id = improved_medium_tank_chassis value = 130 }
+    ai_strategy = { type = research_tech id = improved_medium_tank_chassis value = 85 }
+    ai_strategy = { type = research_tech id = mechanised_infantry value = 85 }
 }
 
-#卡车
-ai_res_motorized_trucks = {
+ai_res_high_diff_armor_mech_rush_41 = {
     allowed = { NOT = { tag = ZDW tag = WL1 } }
     enable = {
-        date > 1936.1.1
-        NOT = { has_tech = tech_trucks }
+        flower_ai_is_high_diff_tier = yes
+        num_of_military_factories > 14
+        date > 1941.1.1
+        NOT = { has_tech = mechanised_infantry2 }
     }
     abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = tech_trucks value = 100 }
-    ai_strategy = { type = research_tech id = tech_trucks value = 100 }
+    ai_strategy = { type = research_tech id = mechanised_infantry2 value = 85 }
 }
 
-#摩托化步兵
-ai_res_motorized_infantry = {
+ai_res_high_diff_armor_mech_rush_43 = {
     allowed = { NOT = { tag = ZDW tag = WL1 } }
     enable = {
-        date > 1936.7.1
-        has_tech = tech_trucks
-        NOT = { has_tech = motorised_infantry }
+        flower_ai_is_high_diff_tier = yes
+        num_of_military_factories > 14
+        date > 1943.9.1
+        NOT = { has_tech = main_battle_tank_chassis }
     }
     abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = motorised_infantry value = 40 }
-    ai_strategy = { type = research_tech id = motorised_infantry value = 40 }
+    ai_strategy = { type = research_tech id = main_battle_tank_chassis value = 85 }
 }
 
-#灵装分阶科研
-ai_res_mofa_1 = {
+#天灾空军提前抢研
+ai_res_apocalypse_air_rush_38 = {
     allowed = { NOT = { tag = ZDW tag = WL1 } }
     enable = {
-        has_idea = mofa
-        NOT = {
-            AND = {
-                has_tech = magic_weapons0
-                has_tech = magic_weapons1
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = magic_weapons0 value = 200 }
-    ai_strategy = { type = research_weight_factor id = magic_weapons0 value = 150 }
-    ai_strategy = { type = research_tech id = magic_weapons1 value = 200 }
-    ai_strategy = { type = research_weight_factor id = magic_weapons1 value = 150 }
-}
-
-ai_res_mofa_2 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        has_idea = mofa
-        date > 1937.6.1
-        has_tech = magic_weapons1
-        NOT = { has_tech = magic_weapons2 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = magic_weapons2 value = 200 }
-    ai_strategy = { type = research_weight_factor id = magic_weapons2 value = 150 }
-}
-
-ai_res_mofa_3 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        has_idea = mofa
-        date > 1939.6.1
-        has_tech = magic_weapons2
-        NOT = { has_tech = magic_weapons3 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = magic_weapons3 value = 200 }
-    ai_strategy = { type = research_weight_factor id = magic_weapons3 value = 150 }
-}
-
-ai_res_mofa_4 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        has_idea = mofa
-        date > 1941.6.1
-        has_tech = magic_weapons3
-        NOT = { has_tech = magic_weapons4 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = magic_weapons4 value = 200 }
-    ai_strategy = { type = research_weight_factor id = magic_weapons4 value = 150 }
-}
-
-ai_res_mofa_5 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        has_idea = mofa
-        date > 1942.9.1
-        has_tech = magic_weapons4
-        NOT = { has_tech = magic_weapons5 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = magic_weapons5 value = 180 }
-    ai_strategy = { type = research_weight_factor id = magic_weapons5 value = 120 }
-}
-
-ai_res_mofa_late = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        has_idea = mofa
-        date > 1944.6.1
-        has_tech = magic_weapons5
-        NOT = { has_tech = magic_weapons8 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = magic_weapons6 value = 150 }
-    ai_strategy = { type = research_tech id = magic_weapons7 value = 120 }
-    ai_strategy = { type = research_tech id = magic_weapons8 value = 100 }
-}
-
-
-#==============================================================================
-#五、 火炮、反坦克炮与防空炮
-#==============================================================================
-
-#一战基础火炮
-ai_res_artillery_gw = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.1.1
-        NOT = { has_tech = gw_artillery }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = gw_artillery value = 120 }
-    ai_strategy = { type = research_tech id = gw_artillery value = 120 }
-}
-
-#战间期火炮升级
-ai_res_artillery_interwar = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.6.1
-        has_tech = gw_artillery
-        NOT = { has_tech = interwar_artillery }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = interwar_artillery value = 120 }
-    ai_strategy = { type = research_tech id = interwar_artillery value = 120 }
-}
-
-#改良火炮升级
-ai_res_artillery_upgrades = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1938.1.1
-        has_tech = interwar_artillery
-        NOT = { has_tech = artillery4 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = artillery1 value = 120 }
-    ai_strategy = { type = research_tech id = artillery2 value = 120 }
-    ai_strategy = { type = research_tech id = artillery3 value = 120 }
-    ai_strategy = { type = research_tech id = artillery4 value = 120 }
-}
-
-#战间期反坦克炮
-ai_res_antitank_0 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.1.1
-        NOT = { has_tech = interwar_antitank }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = interwar_antitank value = 100 }
-    ai_strategy = { type = research_tech id = interwar_antitank value = 100 }
-}
-
-#反坦克炮 1
-ai_res_antitank_1 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1937.6.1
-        has_tech = interwar_antitank
-        NOT = { has_tech = antitank1 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = antitank1 value = 100 }
-    ai_strategy = { type = research_tech id = antitank1 value = 100 }
-}
-
-#反坦克炮 2
-ai_res_antitank_2 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1938.6.1
-        has_tech = antitank1
-        NOT = { has_tech = antitank2 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = antitank2 value = 100 }
-    ai_strategy = { type = research_tech id = antitank2 value = 100 }
-}
-
-#反坦克炮 3
-ai_res_antitank_3 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1939.6.1
-        has_tech = antitank2
-        NOT = { has_tech = antitank3 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = antitank3 value = 100 }
-    ai_strategy = { type = research_tech id = antitank3 value = 100 }
-}
-
-#反坦克炮 4
-ai_res_antitank_4 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1940.6.1
-        has_tech = antitank3
-        NOT = { has_tech = antitank4 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = antitank4 value = 100 }
-    ai_strategy = { type = research_tech id = antitank4 value = 100 }
-}
-
-#反坦克炮 5
-ai_res_antitank_5 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1941.6.1
-        has_tech = antitank4
-        NOT = { has_tech = antitank5 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = antitank5 value = 100 }
-    ai_strategy = { type = research_tech id = antitank5 value = 100 }
-}
-
-#防空炮前中期升级
-ai_res_static_aa_1 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1940.1.1
-        has_war = yes
-        NOT = {
-            AND = {
-                has_tech = antiair1
-                has_tech = antiair2
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = antiair1 value = 20 }
-    ai_strategy = { type = research_weight_factor id = antiair1 value = 20 }
-    ai_strategy = { type = research_tech id = antiair2 value = 20 }
-    ai_strategy = { type = research_weight_factor id = antiair2 value = 20 }
-}
-
-#防空炮后期升级
-ai_res_static_aa_2 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1942.1.1
-        has_war = yes
-        NOT = {
-            AND = {
-                has_tech = antiair3
-                has_tech = antiair4
-                has_tech = antiair5
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = antiair3 value = 20 }
-    ai_strategy = { type = research_weight_factor id = antiair3 value = 20 }
-    ai_strategy = { type = research_tech id = antiair4 value = 20 }
-    ai_strategy = { type = research_weight_factor id = antiair4 value = 20 }
-    ai_strategy = { type = research_tech id = antiair5 value = 20 }
-    ai_strategy = { type = research_weight_factor id = antiair5 value = 20 }
-}
-
-
-#==============================================================================
-#六、飞机机身、航空引擎与武器模块
-#==============================================================================
-
-#1936基础轻型机身
-ai_res_airframe_small_1 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.1.1
-        num_of_military_factories > 15
-        NOT = { has_tech = basic_small_airframe }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = basic_small_airframe value = 120 }
-    ai_strategy = { type = research_tech id = basic_small_airframe value = 120 }
-}
-
-#1940改良轻型机身
-ai_res_airframe_small_2 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1938.6.1
-        num_of_military_factories > 20
-        has_tech = basic_small_airframe
-        NOT = { has_tech = improved_small_airframe }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = improved_small_airframe value = 120 }
-    ai_strategy = { type = research_tech id = improved_small_airframe value = 120 }
-}
-
-#1944先进轻型机身
-ai_res_airframe_small_3 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1942.9.1
-        num_of_military_factories > 25
-        has_tech = improved_small_airframe
-        NOT = { has_tech = advanced_small_airframe }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = advanced_small_airframe value = 120 }
-    ai_strategy = { type = research_tech id = advanced_small_airframe value = 120 }
-}
-
-#航程改进与飞机制造模块
-ai_res_air_modules_range = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1936.5.1
-        num_of_military_factories > 25
-        has_tech = basic_small_airframe
-        NOT = {
-            AND = {
-                has_tech = range_improvements
-                has_tech = aircraft_construction
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = range_improvements value = 120 }
-    ai_strategy = { type = research_tech id = range_improvements value = 120 }
-    ai_strategy = { type = research_weight_factor id = aircraft_construction value = 120 }
-    ai_strategy = { type = research_tech id = aircraft_construction value = 120 }
-}
-
-#航空重机枪、机炮与生存性研究
-ai_res_air_modules_weapons = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        has_tech = basic_small_airframe
-        OR = {
-            AND = {
-                date > 1938.1.1
-                num_of_military_factories > 30
-            }
-            AND = {
-                date > 1938.5.1
-                amount_research_slots > 4
-            }
-        }
-        NOT = {
-            AND = {
-                has_tech = aa_hmg
-                has_tech = aa_cannon_1
-                has_tech = survivability_studies
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = aa_hmg value = 60 }
-    ai_strategy = { type = research_tech id = aa_hmg value = 60 }
-    ai_strategy = { type = research_weight_factor id = aa_cannon_1 value = 40 }
-    ai_strategy = { type = research_tech id = aa_cannon_1 value = 40 }
-    ai_strategy = { type = research_weight_factor id = survivability_studies value = 120 }
-    ai_strategy = { type = research_tech id = survivability_studies value = 120 }
-}
-
-#三级航空引擎
-ai_res_air_engine_3 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1938.7.1
-        num_of_military_factories > 20
-        has_tech = basic_small_airframe
-        has_tech = engines_2
-        NOT = { has_tech = engines_3 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = engines_3 value = 120 }
-    ai_strategy = { type = research_tech id = engines_3 value = 120 }
-}
-
-#四级航空引擎
-ai_res_air_engine_4 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1942.9.1
-        has_tech = engines_3
-        NOT = { has_tech = engines_4 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = engines_4 value = 60 }
-    ai_strategy = { type = research_tech id = engines_4 value = 60 }
-}
-
-#一级航空机炮
-ai_res_air_cannon_1 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1937.1.1
-        has_tech = basic_small_airframe
-        NOT = { has_tech = aa_cannon_1 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = aa_cannon_1 value = 20 }
-    ai_strategy = { type = research_tech id = aa_cannon_1 value = 20 }
-}
-
-#三级航空机炮
-ai_res_air_cannon_3 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1942.1.1
-        has_tech = basic_small_airframe
-        NOT = { has_tech = aa_cannon_3 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = aa_cannon_3 value = 20 }
-    ai_strategy = { type = research_tech id = aa_cannon_3 value = 20 }
-}
-
-#重型炸弹模块
-ai_res_air_heavy_bombs = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
+        flower_ai_is_apocalypse_tier = yes
+        num_of_military_factories > 14
+        NOT = { has_idea = flower_ai_air_ban_throttle_idea }
+        NOT = { has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } }
         date > 1938.9.1
-        has_tech = basic_small_airframe
-        NOT = { has_tech = heavy_bombs }
+        NOT = { AND = { has_tech = improved_small_airframe has_tech = engines_3 } }
     }
     abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = heavy_bombs value = 20 }
-    ai_strategy = { type = research_tech id = heavy_bombs value = 20 }
+    ai_strategy = { type = research_tech id = improved_small_airframe value = 75 }
+    ai_strategy = { type = research_tech id = engines_3 value = 75 }
 }
 
-
-#==============================================================================
-#七、四槽/五槽国补齐与禁用科技
-#==============================================================================
-
-#四槽及以上科研AI专项策略
-ai_res_slot_4_tier_1 = {
+ai_res_apocalypse_air_rush_42 = {
     allowed = { NOT = { tag = ZDW tag = WL1 } }
     enable = {
-        amount_research_slots > 3
-        date > 1936.1.10
-        NOT = {
-            AND = {
-                has_tech = support_weapons
-                has_tech = armored_train
-                has_tech = tech_logistics_company
-                has_tech = interwar_antiair
-                has_tech = mechanical_computing
-                has_tech = radio
-                has_tech = tech_field_hospital
-            }
-        }
+        flower_ai_is_apocalypse_tier = yes
+        num_of_military_factories > 14
+        NOT = { has_idea = flower_ai_air_ban_throttle_idea }
+        NOT = { has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } }
+        date > 1942.6.1
+        NOT = { AND = { has_tech = advanced_small_airframe has_tech = engines_4 } }
     }
     abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = support_weapons value = 20 }
-    ai_strategy = { type = research_tech id = armored_train value = 20 }
-    ai_strategy = { type = research_tech id = tech_logistics_company value = 20 }
-    ai_strategy = { type = research_tech id = interwar_antiair value = 20 }
-    ai_strategy = { type = research_tech id = mechanical_computing value = 20 }
-    ai_strategy = { type = research_tech id = radio value = 20 }
-    ai_strategy = { type = research_tech id = tech_field_hospital value = 20 }
-    ai_strategy = { type = research_weight_factor id = tech_field_hospital value = 20 }
-}
-
-#四槽及以上科研AI专项策略
-ai_res_slot_4_tier_2 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        amount_research_slots > 3
-        date > 1937.12.1
-        NOT = {
-            AND = {
-                has_tech = support_weapons2
-                has_tech = infantry_weapons2
-                has_tech = radio_detection
-                has_tech = computing_machine
-                has_tech = railway_gun
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = support_weapons2 value = 20 }
-    ai_strategy = { type = research_tech id = infantry_weapons2 value = 20 }
-    ai_strategy = { type = research_tech id = radio_detection value = 20 }
-    ai_strategy = { type = research_tech id = computing_machine value = 20 }
-    ai_strategy = { type = research_tech id = railway_gun value = 20 }
-}
-
-#四槽及以上科研AI专项策略
-ai_res_slot_4_tier_3 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        amount_research_slots > 3
-        date > 1938.12.3
-        NOT = {
-            AND = {
-                has_tech = aa_hmg
-                has_tech = improved_infantry_weapons
-                has_tech = tech_engineers2
-                has_tech = tech_field_hospital2
-                has_tech = tech_logistics_company2
-                has_tech = antiair1
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = aa_hmg value = 600 }
-    ai_strategy = { type = research_tech id = improved_infantry_weapons value = 20 }
-    ai_strategy = { type = research_tech id = tech_engineers2 value = 20 }
-    ai_strategy = { type = research_tech id = tech_field_hospital2 value = 20 }
-    ai_strategy = { type = research_tech id = tech_logistics_company2 value = 20 }
-    ai_strategy = { type = research_tech id = antiair1 value = 20 }
-}
-
-#五槽及以上科研AI专项策略
-ai_res_slot_5_tier_1 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        amount_research_slots > 4
-        date > 1938.6.1
-        NOT = {
-            AND = {
-                has_tech = support_weapons3
-                has_tech = improved_computing_machine
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = support_weapons3 value = 20 }
-    ai_strategy = { type = research_weight_factor id = support_weapons3 value = 20 }
-    ai_strategy = { type = research_tech id = improved_computing_machine value = 20 }
-    ai_strategy = { type = research_weight_factor id = improved_computing_machine value = 20 }
-}
-
-#五槽及以上科研AI专项策略
-ai_res_slot_5_tier_2 = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        amount_research_slots > 4
-        date > 1941.12.1
-        NOT = {
-            AND = {
-                has_tech = tech_engineers3
-                has_tech = tech_field_hospital3
-                has_tech = tech_logistics_company3
-                has_tech = support_weapons4
-                has_tech = advanced_infantry_weapons
-                has_tech = advanced_computing_machine
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_tech id = tech_engineers3 value = 20 }
-    ai_strategy = { type = research_weight_factor id = tech_engineers3 value = 20 }
-    ai_strategy = { type = research_tech id = tech_field_hospital3 value = 20 }
-    ai_strategy = { type = research_weight_factor id = tech_field_hospital3 value = 20 }
-    ai_strategy = { type = research_tech id = tech_logistics_company3 value = 20 }
-    ai_strategy = { type = research_weight_factor id = tech_logistics_company3 value = 20 }
-    ai_strategy = { type = research_tech id = support_weapons4 value = 99 }
-    ai_strategy = { type = research_weight_factor id = support_weapons4 value = 99 }
-    ai_strategy = { type = research_tech id = advanced_infantry_weapons value = 99 }
-    ai_strategy = { type = research_weight_factor id = advanced_infantry_weapons value = 99 }
-    ai_strategy = { type = research_tech id = advanced_computing_machine value = 20 }
-    ai_strategy = { type = research_weight_factor id = advanced_computing_machine value = 20 }
-}
-
-#禁用低性价比水雷科技
-ai_res_blacklist_mines = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = { always = yes }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = submarine_mine_laying value = -20 }
-    ai_strategy = { type = research_weight_factor id = improved_naval_mines value = -20 }
-    ai_strategy = { type = research_weight_factor id = basic_naval_mines value = -20 }
-}
-
-#==============================================================================
-#能源与海军特种科技
-#==============================================================================
-
-#大国煤炭与能源科技
-ai_res_ah_energy_early = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1937.6.1
-        num_of_factories > 40
-        NOT = {
-            AND = {
-                has_tech = basic_coal_gasification
-                has_tech = fischer_tropsch_initial_research
-                has_tech = bergius_process_initial_research
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = basic_coal_gasification value = 40 }
-    ai_strategy = { type = research_tech id = basic_coal_gasification value = 40 }
-    ai_strategy = { type = research_weight_factor id = fischer_tropsch_initial_research value = 35 }
-    ai_strategy = { type = research_tech id = fischer_tropsch_initial_research value = 35 }
-    ai_strategy = { type = research_weight_factor id = bergius_process_initial_research value = 30 }
-    ai_strategy = { type = research_tech id = bergius_process_initial_research value = 30 }
-}
-
-ai_res_ah_energy_mid = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1940.6.1
-        num_of_factories > 60
-        has_tech = bergius_process_initial_research
-        NOT = {
-            AND = {
-                has_tech = high_pressure_hydrogenation_improvement
-                has_tech = deep_coal_field_mining
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = high_pressure_hydrogenation_improvement value = 35 }
-    ai_strategy = { type = research_tech id = high_pressure_hydrogenation_improvement value = 35 }
-    ai_strategy = { type = research_weight_factor id = deep_coal_field_mining value = 35 }
-    ai_strategy = { type = research_tech id = deep_coal_field_mining value = 35 }
-}
-
-#海军强国船体与两用炮/损管科技
-ai_res_naval_major_early = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        num_of_naval_factories > 10
-        date > 1936.6.1
-        NOT = {
-            AND = {
-                has_tech = basic_ship_hull_light
-                has_tech = basic_ship_hull_cruiser
-                has_tech = basic_ship_hull_submarine
-                has_tech = basic_dp_light_battery
-                has_tech = damage_control_1
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = basic_ship_hull_light value = 60 }
-    ai_strategy = { type = research_tech id = basic_ship_hull_light value = 60 }
-    ai_strategy = { type = research_weight_factor id = basic_ship_hull_cruiser value = 55 }
-    ai_strategy = { type = research_tech id = basic_ship_hull_cruiser value = 55 }
-    ai_strategy = { type = research_weight_factor id = basic_ship_hull_submarine value = 50 }
-    ai_strategy = { type = research_tech id = basic_ship_hull_submarine value = 50 }
-    ai_strategy = { type = research_weight_factor id = basic_dp_light_battery value = 50 }
-    ai_strategy = { type = research_tech id = basic_dp_light_battery value = 50 }
-    ai_strategy = { type = research_weight_factor id = damage_control_1 value = 45 }
-    ai_strategy = { type = research_tech id = damage_control_1 value = 45 }
-}
-
-ai_res_naval_major_mid = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        num_of_naval_factories > 15
-        date > 1939.6.1
-        NOT = {
-            AND = {
-                has_tech = improved_ship_hull_light
-                has_tech = improved_ship_hull_cruiser
-                has_tech = improved_ship_hull_submarine
-                has_tech = improved_dp_light_battery
-                has_tech = fire_control_methods_1
-                has_tech = damage_control_2
-            }
-        }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = improved_ship_hull_light value = 65 }
-    ai_strategy = { type = research_tech id = improved_ship_hull_light value = 65 }
-    ai_strategy = { type = research_weight_factor id = improved_ship_hull_cruiser value = 60 }
-    ai_strategy = { type = research_tech id = improved_ship_hull_cruiser value = 60 }
-    ai_strategy = { type = research_weight_factor id = improved_ship_hull_submarine value = 55 }
-    ai_strategy = { type = research_tech id = improved_ship_hull_submarine value = 55 }
-    ai_strategy = { type = research_weight_factor id = improved_dp_light_battery value = 55 }
-    ai_strategy = { type = research_tech id = improved_dp_light_battery value = 55 }
-    ai_strategy = { type = research_weight_factor id = fire_control_methods_1 value = 45 }
-    ai_strategy = { type = research_tech id = fire_control_methods_1 value = 45 }
-    ai_strategy = { type = research_weight_factor id = damage_control_2 value = 45 }
-    ai_strategy = { type = research_tech id = damage_control_2 value = 45 }
-}
-
-#海权国家研发海军陆战队科技
-ai_res_marines_naval = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1937.6.1
-        num_of_naval_factories > 10
-        num_of_military_factories > 20
-        NOT = { has_tech = marines }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = marines value = 60 }
-    ai_strategy = { type = research_tech id = marines value = 60 }
-}
-
-#大国研发山地步兵科技
-ai_res_mountaineers_major = {
-    allowed = { NOT = { tag = ZDW tag = WL1 } }
-    enable = {
-        date > 1937.6.1
-        num_of_military_factories > 25
-        NOT = { has_tech = tech_mountaineers }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = { type = research_weight_factor id = tech_mountaineers value = 45 }
-    ai_strategy = { type = research_tech id = tech_mountaineers value = 45 }
+    ai_strategy = { type = research_tech id = advanced_small_airframe value = 75 }
+    ai_strategy = { type = research_tech id = engines_4 value = 75 }
 }

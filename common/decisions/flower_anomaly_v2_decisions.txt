@@ -1,4 +1,178 @@
 flower_anomaly_v2_ops_cat = {
+	#畸变2主动决议1：【预售期房：空手套白狼】
+	flower_anom2_presale_dec = {
+		icon = flower_dec_pidai
+		visible = {
+			has_global_flag = flower_anomaly_2_active
+		}
+		available = {
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+			any_controlled_state = {
+				NOT = { has_state_flag = flower_anom2_lanwei_trap }
+			}
+			NOT = { check_variable = { ubs_load > 1600 } }
+		}
+		cost = 25
+		days_re_enable = 90
+		complete_effect = {
+			custom_effect_tooltip = flower_anom2_presale_dec_tt
+			flower_ai_anom2_exec_presale = yes
+		}
+		ai_will_do = {
+			base = 12
+			modifier = {
+				add = 20
+				has_war = yes
+				check_variable = { ubs_load < 400 }
+			}
+			modifier = {
+				factor = 0
+				check_variable = { ubs_load > 500 }
+			}
+			modifier = {
+				factor = 0.2
+				has_political_power < 60
+			}
+		}
+	}
+
+	#畸变2主动决议2：【大开城门：抚琴迎客】
+	flower_anom2_open_gate_dec = {
+		icon = flower_dec_kongcheng
+		visible = {
+			has_global_flag = flower_anomaly_2_active
+		}
+		available = {
+			has_war = yes
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+			NOT = { has_idea = flower_anom2_open_gate_idea }
+			any_controlled_state = {
+				is_capital = no
+				NOT = { has_state_flag = flower_anom2_lanwei_high }
+			}
+		}
+		cost = 30
+		days_re_enable = 120
+		complete_effect = {
+			custom_effect_tooltip = flower_anom2_open_gate_dec_tt
+			flower_ai_anom2_exec_open_gate = yes
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 35
+				has_war = yes
+				surrender_progress > 0.05
+			}
+			modifier = {
+				add = 18
+				has_war = yes
+				any_enemy_country = {
+					OR = {
+						is_major = yes
+						is_ai = no
+					}
+				}
+				has_political_power > 80
+			}
+		}
+	}
+
+	#畸变2主动决议3：【技术性离婚：资产出海】
+	flower_anom2_divorce_dec = {
+		icon = flower_dec_weiquan
+		visible = {
+			has_global_flag = flower_anomaly_2_active
+		}
+		available = {
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+			check_variable = { ubs_load > 399.99 }
+			NOT = { has_idea = flower_anom2_divorce_idea }
+		}
+		cost = 35
+		days_re_enable = 180
+		complete_effect = {
+			custom_effect_tooltip = flower_anom2_divorce_dec_tt
+			flower_ai_anom2_exec_divorce = yes
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 60
+				check_variable = { ubs_load > 550 }
+			}
+		}
+	}
+
+	#畸变2主动决议4：【歌舞团画饼：稳住军心】
+	flower_anom2_troupe_dec = {
+		icon = flower_dec_pidai
+		visible = {
+			has_global_flag = flower_anomaly_2_active
+		}
+		available = {
+			has_war = yes
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+			NOT = { check_variable = { ubs_save < 80 } }
+		}
+		cost = 20
+		days_remove = 45
+		days_re_enable = 120
+		modifier = {
+			war_support_factor = 0.10
+			army_org_regain = 0.20
+			planning_speed = 0.25
+			army_morale_factor = 0.15
+		}
+		complete_effect = {
+			custom_effect_tooltip = flower_anom2_troupe_dec_tt
+			hidden_effect = {
+				clr_country_flag = flower_anom2_troupe_expanded
+				set_country_flag = flower_anom2_troupe_active
+				subtract_from_variable = { ubs_save = 80 }
+				flower_ai_sync_hcp_ui = yes
+				if = {
+					limit = { is_ai = no }
+					scoped_sound_effect = "flower_sfx_anomaly_2_speech"
+				}
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				clr_country_flag = flower_anom2_troupe_active
+			}
+			if = {
+				limit = { has_country_flag = flower_anom2_troupe_expanded }
+				hidden_effect = {
+					clr_country_flag = flower_anom2_troupe_expanded
+					add_to_variable = { ubs_save = 60 }
+					flower_ai_sync_hcp_ui = yes
+				}
+				custom_effect_tooltip = flower_anom2_troupe_ok_tt
+			}
+			else = {
+				hidden_effect = {
+					add_to_variable = { ubs_load = 80 }
+					flower_ai_sync_hcp_ui = yes
+				}
+				custom_effect_tooltip = flower_anom2_troupe_fail_tt
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 20
+				has_war = yes
+				check_variable = { ubs_save > 200 }
+				has_political_power > 80
+			}
+		}
+	}
+
 	#畸变7主动决议：【三军听令，自刎归天！】
 	flower_anom7_ziwen_charge_dec = {
 		icon = flower_dec_ziwen

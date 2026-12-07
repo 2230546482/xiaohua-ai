@@ -30,13 +30,14 @@ flower_devour_anomaly_dynamic_mod = {
 	weekly_manpower = flower_devour_mp_var
 }
 
-#流派3：炮兵火力密度动态修正
+#流派3：铁骑机械化冲锋势能
 flower_arty_density_dynamic_mod = {
 	icon = GFX_idea_flower_ico_arty_s1
 	enable = { always = yes }
-	army_artillery_attack_factor = flower_arty_den_atk_var
+	cavalry_attack_factor = flower_arty_den_cav_var
+	motorized_attack_factor = flower_arty_den_mot_var
+	mechanized_attack_factor = flower_arty_den_mech_var
 	breakthrough_factor = flower_arty_den_brk_var
-	coordination_bonus = flower_arty_den_crd_var
 	army_speed_factor = flower_arty_den_spd_var
 	army_org_factor = flower_arty_den_org_var
 }
@@ -77,7 +78,7 @@ flower_veteran_furnace_dynamic_mod = {
 	dig_in_speed_factor = flower_vet_dig_var
 }
 
-#流派7：午夜奇袭锋芒动态修正（随流派阶位与实战状态叠1~3层，补齐12流派唯一缺失成长线）
+#流派7：百骑劫魏营动态修正（随流派阶位与实战状态叠1~3层，补齐12流派唯一缺失成长线）
 flower_night_phantom_dynamic_mod = {
 	icon = GFX_idea_flower_ico_ng_s2
 	enable = { always = yes }
@@ -187,26 +188,63 @@ flower_badge_card_synergy_dm = {
 	industrial_capacity_factory = flower_synergy_ic_var
 }
 
-#超位魔法《坠落天空》命中后180天州级玻璃化焦土修正
+#天空坠落焦土修正
 flower_dvl_fallen_down_scar_mod = {
 	icon = GFX_modifiers_flower_dvl_fallen_scar
 	enable = { always = yes }
 	remove_trigger = {
 		NOT = { has_state_flag = flower_dvl_scar_active }
 	}
-	local_supplies = -0.25
-	state_production_speed_buildings_factor = -0.25
-	local_org_regain = -0.15
+	local_supplies = -0.50
+	state_production_speed_buildings_factor = -0.50
+	local_org_regain = -0.35
+	attrition = 0.20
+	army_speed_factor_for_controller = -0.20
 }
 
-#超位魔法《献给黑山羊幼崽的贡品》命中后180天州级暗影亵渎修正
+#黑山羊暗影亵渎修正
 flower_dvl_shub_blight_mod = {
 	icon = GFX_modifiers_flower_dvl_shub_blight
 	enable = { always = yes }
 	remove_trigger = {
 		NOT = { has_state_flag = flower_dvl_blight_active }
 	}
-	attrition = 0.15
-	army_speed_factor_for_controller = -0.15
-	local_org_regain = -0.20
+	attrition = 0.35
+	army_speed_factor_for_controller = -0.30
+	local_org_regain = -0.40
+	local_supplies = -0.45
+}
+
+#畸变2【许家印空城计】：待引爆的烂尾楼盘期房标记（州级动态修正）
+flower_anom2_lanwei_presale_mod = {
+	icon = GFX_modifiers_flower_anom2_lanwei
+	enable = { always = yes }
+	remove_trigger = {
+		NOT = { has_state_flag = flower_anom2_lanwei_trap }
+	}
+	state_production_speed_buildings_factor = 0.15
+	local_building_slots_factor = 0.10
+}
+
+#畸变2【许家印空城计】：敌军接盘后引爆的业主集体维权修正（州级动态修正，持续60天）
+flower_anom2_weiquan_riot_mod = {
+	icon = GFX_modifiers_flower_anom2_weiquan
+	enable = { always = yes }
+	remove_trigger = {
+		NOT = { has_state_flag = flower_anom2_weiquan_active }
+	}
+	attrition = 0.22
+	local_supplies = -0.35
+	local_org_regain = -0.30
+	army_speed_factor_for_controller = -0.20
+	resistance_growth = 0.35
+}
+
+#联合参谋总长动态修正
+flower_hq_supreme_staff_dm = {
+	icon = GFX_idea_flower_idea_synergy
+	enable = { has_country_flag = flower_card_owned_81 }
+	coordination_bonus = flower_hq81_crd_var
+	industrial_capacity_factory = flower_hq81_ic_var
+	army_org_regain = flower_hq81_org_var
 }

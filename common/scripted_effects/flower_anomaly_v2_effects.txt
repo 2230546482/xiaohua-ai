@@ -927,6 +927,201 @@ flower_ai_anom7_major_death_guanyu_song = {
 
 #地区控制权变更钩子
 flower_ai_on_state_changed_anomalies_v2 = {
+	#畸变2【许家印空城计】：歌舞团画饼期间攻占敌地视为借新还旧成功
+	if = {
+		limit = {
+			has_global_flag = flower_anomaly_2_active
+			ROOT = {
+				has_war_with = FROM
+				has_country_flag = flower_anom2_troupe_active
+				NOT = { has_country_flag = flower_anom2_troupe_expanded }
+			}
+		}
+		ROOT = {
+			set_country_flag = flower_anom2_troupe_expanded
+		}
+	}
+
+	#畸变2【许家印空城计】：敌军占领贴有烂尾期房标的州时引爆接盘暴雷
+	if = {
+		limit = {
+			has_global_flag = flower_anomaly_2_active
+			ROOT = {
+				has_war_with = FROM
+				NOT = { tag = ZDW }
+				NOT = { tag = WL1 }
+			}
+			FROM = {
+				NOT = { tag = ZDW }
+				NOT = { tag = WL1 }
+			}
+			FROM.FROM = {
+				has_state_flag = flower_anom2_lanwei_trap
+				has_state_flag = flower_anom2_lanwei_by_@FROM
+			}
+		}
+		if = {
+			limit = { FROM.FROM = { has_state_flag = flower_anom2_lanwei_high } }
+			FROM.FROM = {
+				clr_state_flag = flower_anom2_lanwei_trap
+				clr_state_flag = flower_anom2_lanwei_high
+				clr_state_flag = flower_anom2_lanwei_by_@FROM
+				if = {
+					limit = { has_dynamic_modifier = { modifier = flower_anom2_lanwei_presale_mod } }
+					remove_dynamic_modifier = { modifier = flower_anom2_lanwei_presale_mod }
+				}
+				set_state_flag = { flag = flower_anom2_weiquan_active days = 60 value = 1 }
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = flower_anom2_weiquan_riot_mod } } }
+					add_dynamic_modifier = { modifier = flower_anom2_weiquan_riot_mod }
+				}
+				if = {
+					limit = { infrastructure > 0 }
+					damage_building = { type = infrastructure damage = 3 }
+				}
+				if = {
+					limit = { industrial_complex > 0 }
+					damage_building = { type = industrial_complex damage = 2 }
+				}
+				if = {
+					limit = { arms_factory > 0 }
+					damage_building = { type = arms_factory damage = 1 }
+				}
+				if = {
+					limit = { has_resistance = yes }
+					add_resistance = 20
+				}
+			}
+			ROOT = {
+				add_timed_idea = {
+					idea = flower_anom2_baojiaolou_idea
+					days = 60
+				}
+				hidden_effect = {
+					add_to_variable = { ubs_load = 200 }
+					flower_ai_sync_hcp_ui = yes
+				}
+			}
+			FROM = {
+				add_timed_idea = {
+					idea = flower_anom2_tuoke_idea
+					days = 30
+				}
+				hidden_effect = {
+					subtract_from_variable = { ubs_load = 200 }
+					if = {
+						limit = { check_variable = { ubs_load < 0 } }
+						set_variable = { ubs_load = 0 }
+					}
+					add_to_variable = { ubs_save = 140 }
+					flower_ai_sync_hcp_ui = yes
+				}
+			}
+		}
+		else = {
+			FROM.FROM = {
+				clr_state_flag = flower_anom2_lanwei_trap
+				clr_state_flag = flower_anom2_lanwei_high
+				clr_state_flag = flower_anom2_lanwei_by_@FROM
+				if = {
+					limit = { has_dynamic_modifier = { modifier = flower_anom2_lanwei_presale_mod } }
+					remove_dynamic_modifier = { modifier = flower_anom2_lanwei_presale_mod }
+				}
+				set_state_flag = { flag = flower_anom2_weiquan_active days = 60 value = 1 }
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = flower_anom2_weiquan_riot_mod } } }
+					add_dynamic_modifier = { modifier = flower_anom2_weiquan_riot_mod }
+				}
+				if = {
+					limit = { infrastructure > 0 }
+					damage_building = { type = infrastructure damage = 2 }
+				}
+				if = {
+					limit = { industrial_complex > 0 }
+					damage_building = { type = industrial_complex damage = 1 }
+				}
+				if = {
+					limit = { arms_factory > 0 }
+					damage_building = { type = arms_factory damage = 1 }
+				}
+				if = {
+					limit = { has_resistance = yes }
+					add_resistance = 10
+				}
+			}
+			ROOT = {
+				add_timed_idea = {
+					idea = flower_anom2_baojiaolou_idea
+					days = 60
+				}
+				hidden_effect = {
+					add_to_variable = { ubs_load = 140 }
+					flower_ai_sync_hcp_ui = yes
+				}
+			}
+			FROM = {
+				add_timed_idea = {
+					idea = flower_anom2_tuoke_idea
+					days = 30
+				}
+				hidden_effect = {
+					subtract_from_variable = { ubs_load = 140 }
+					if = {
+						limit = { check_variable = { ubs_load < 0 } }
+						set_variable = { ubs_load = 0 }
+					}
+					add_to_variable = { ubs_save = 100 }
+					flower_ai_sync_hcp_ui = yes
+				}
+			}
+		}
+		FROM = {
+			add_to_variable = { flower_anom2_dump_count = 1 }
+			if = {
+				limit = {
+					check_variable = { flower_anom2_dump_count > 2 }
+					NOT = { has_country_flag = flower_blitz_bounty_cd }
+				}
+				set_variable = { flower_anom2_dump_count = 0 }
+				set_country_flag = { flag = flower_blitz_bounty_cd days = 180 value = 1 }
+				country_event = { id = FLWAI.28 days = 1 }
+			}
+		}
+		if = {
+			limit = { FROM = { is_ai = no } }
+			FROM = {
+				if = {
+					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
+					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 30 value = 1 }
+					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_2_kongcheng" }
+				}
+				set_temp_variable = { temp_alert_id = 935 }
+				set_temp_variable = { temp_tag = FROM.id }
+				set_temp_variable = { temp_tag2 = ROOT.id }
+				flower_ai_push_bottom_right_alert = yes
+			}
+		}
+		if = {
+			limit = {
+				ROOT = {
+					is_ai = no
+					NOT = { tag = FROM }
+				}
+			}
+			ROOT = {
+				if = {
+					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
+					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 30 value = 1 }
+					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_2_pengyou" }
+				}
+				set_temp_variable = { temp_alert_id = 936 }
+				set_temp_variable = { temp_tag = ROOT.id }
+				set_temp_variable = { temp_tag2 = FROM.id }
+				flower_ai_push_bottom_right_alert = yes
+			}
+		}
+	}
+
 	#畸变7：失守核心省即时刷新
 	if = {
 		limit = {
@@ -1196,5 +1391,210 @@ flower_ai_anom12_salvage_supply_barrel = {
 	hidden_effect = {
 		add_to_variable = { ubs_save = 150 }
 		flower_ai_sync_hcp_ui = yes
+	}
+}
+
+#畸变2【许家印空城计】：给目标州贴普通期房烂尾标
+flower_ai_anom2_mark_state_presale = {
+	set_state_flag = flower_anom2_lanwei_trap
+	set_state_flag = flower_anom2_lanwei_by_@ROOT
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = flower_anom2_lanwei_presale_mod } } }
+		add_dynamic_modifier = { modifier = flower_anom2_lanwei_presale_mod }
+	}
+}
+
+#畸变2【许家印空城计】：给目标州贴高危空城烂尾标
+flower_ai_anom2_mark_state_high = {
+	set_state_flag = flower_anom2_lanwei_trap
+	set_state_flag = flower_anom2_lanwei_high
+	set_state_flag = flower_anom2_lanwei_by_@ROOT
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = flower_anom2_lanwei_presale_mod } } }
+		add_dynamic_modifier = { modifier = flower_anom2_lanwei_presale_mod }
+	}
+}
+
+#畸变2【许家印空城计】：选1个优先前线的己方控制州贴普通烂尾标
+flower_ai_anom2_pick_one_presale_state = {
+	if = {
+		limit = {
+			any_controlled_state = {
+				is_capital = no
+				NOT = { has_state_flag = flower_anom2_lanwei_trap }
+				any_neighbor_state = { controller = { has_war_with = ROOT } }
+			}
+		}
+		random_controlled_state = {
+			limit = {
+				is_capital = no
+				NOT = { has_state_flag = flower_anom2_lanwei_trap }
+				any_neighbor_state = { controller = { has_war_with = ROOT } }
+			}
+			flower_ai_anom2_mark_state_presale = yes
+		}
+	}
+	else_if = {
+		limit = {
+			any_controlled_state = {
+				is_capital = no
+				NOT = { has_state_flag = flower_anom2_lanwei_trap }
+				any_neighbor_state = { NOT = { is_controlled_by = ROOT } }
+			}
+		}
+		random_controlled_state = {
+			limit = {
+				is_capital = no
+				NOT = { has_state_flag = flower_anom2_lanwei_trap }
+				any_neighbor_state = { NOT = { is_controlled_by = ROOT } }
+			}
+			flower_ai_anom2_mark_state_presale = yes
+		}
+	}
+	else_if = {
+		limit = {
+			any_controlled_state = {
+				is_capital = no
+				NOT = { has_state_flag = flower_anom2_lanwei_trap }
+			}
+		}
+		random_controlled_state = {
+			limit = {
+				is_capital = no
+				NOT = { has_state_flag = flower_anom2_lanwei_trap }
+			}
+			flower_ai_anom2_mark_state_presale = yes
+		}
+	}
+	else_if = {
+		limit = {
+			any_controlled_state = {
+				NOT = { has_state_flag = flower_anom2_lanwei_trap }
+			}
+		}
+		random_controlled_state = {
+			limit = {
+				NOT = { has_state_flag = flower_anom2_lanwei_trap }
+			}
+			flower_ai_anom2_mark_state_presale = yes
+		}
+	}
+}
+
+#畸变2【许家印空城计】：选1个优先接敌前线的非首都控制州贴高危烂尾标
+flower_ai_anom2_pick_one_high_state = {
+	if = {
+		limit = {
+			any_controlled_state = {
+				is_capital = no
+				NOT = { has_state_flag = flower_anom2_lanwei_high }
+				any_neighbor_state = { controller = { has_war_with = ROOT } }
+			}
+		}
+		random_controlled_state = {
+			limit = {
+				is_capital = no
+				NOT = { has_state_flag = flower_anom2_lanwei_high }
+				any_neighbor_state = { controller = { has_war_with = ROOT } }
+			}
+			flower_ai_anom2_mark_state_high = yes
+		}
+	}
+	else_if = {
+		limit = {
+			any_controlled_state = {
+				is_capital = no
+				NOT = { has_state_flag = flower_anom2_lanwei_high }
+				any_neighbor_state = { NOT = { is_controlled_by = ROOT } }
+			}
+		}
+		random_controlled_state = {
+			limit = {
+				is_capital = no
+				NOT = { has_state_flag = flower_anom2_lanwei_high }
+				any_neighbor_state = { NOT = { is_controlled_by = ROOT } }
+			}
+			flower_ai_anom2_mark_state_high = yes
+		}
+	}
+	else_if = {
+		limit = {
+			any_controlled_state = {
+				is_capital = no
+				NOT = { has_state_flag = flower_anom2_lanwei_high }
+			}
+		}
+		random_controlled_state = {
+			limit = {
+				is_capital = no
+				NOT = { has_state_flag = flower_anom2_lanwei_high }
+			}
+			flower_ai_anom2_mark_state_high = yes
+		}
+	}
+}
+
+#畸变2决议1执行：【预售期房：空手套白狼】
+flower_ai_anom2_exec_presale = {
+	flower_ai_anom2_pick_one_presale_state = yes
+	flower_ai_anom2_pick_one_presale_state = yes
+	if = {
+		limit = { any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT } }
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+	hidden_effect = {
+		add_to_variable = { ubs_save = 250 }
+		add_to_variable = { ubs_load = 200 }
+		flower_ai_sync_hcp_ui = yes
+		if = {
+			limit = { is_ai = no }
+			scoped_sound_effect = "flower_sfx_anomaly_2_speech"
+		}
+	}
+}
+
+#畸变2决议2执行：【大开城门：抚琴迎客】
+flower_ai_anom2_exec_open_gate = {
+	add_timed_idea = {
+		idea = flower_anom2_open_gate_idea
+		days = 20
+	}
+	flower_ai_anom2_pick_one_high_state = yes
+	flower_ai_anom2_pick_one_high_state = yes
+	flower_ai_anom2_pick_one_high_state = yes
+	if = {
+		limit = { is_ai = no }
+		hidden_effect = {
+			scoped_sound_effect = "flower_sfx_anomaly_2_kongcheng"
+			set_temp_variable = { temp_alert_id = 937 }
+			set_temp_variable = { temp_tag = THIS.id }
+			set_temp_variable = { temp_tag2 = THIS.id }
+			flower_ai_push_bottom_right_alert = yes
+		}
+	}
+}
+
+#畸变2决议3执行：【技术性离婚：资产出海】
+flower_ai_anom2_exec_divorce = {
+	add_timed_idea = {
+		idea = flower_anom2_divorce_idea
+		days = 90
+	}
+	hidden_effect = {
+		multiply_variable = { ubs_load = 0.5 }
+		round_variable = ubs_load
+		if = {
+			limit = { check_variable = { ubs_load < 0 } }
+			set_variable = { ubs_load = 0 }
+		}
+		flower_ai_sync_hcp_ui = yes
+		if = {
+			limit = { is_ai = no }
+			scoped_sound_effect = "flower_sfx_anomaly_2_pengyou"
+		}
 	}
 }

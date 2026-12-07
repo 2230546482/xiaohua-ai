@@ -386,8 +386,9 @@ flower_ai_open_branch_evolution_event = {
 #从60张词条牌库抽取一张不重复卡牌
 flower_ai_pick_one_draft_card = {
 	set_variable = { flower_draft_temp = 0 }
+	if = { limit = { check_variable = { flower_hq_tier < 1 } } set_variable = { flower_hq_tier = 1 } }
 	random_list = {
-		#1.大意了，没有闪[午夜夜战-遗物]
+		#1.大意了，没有闪[百骑劫魏营-遗物]
 		10 = {
 			modifier = {
 				factor = 2.8
@@ -421,6 +422,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 1 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 1 }
 		}
 		#2.顺丰包邮到前线[中立-遗物]
@@ -453,6 +458,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 2 }
 				}
 			}
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } check_variable = { flower_card_copies_2 < 1 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } check_variable = { flower_card_copies_2 < 1 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_2 < 1 } }
 			set_variable = { flower_draft_temp = 2 }
 		}
 		#3.牛马产线连轴转[大基建-遗物]
@@ -489,6 +497,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 3 }
 				}
 			}
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } check_variable = { flower_card_copies_3 < 1 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } check_variable = { flower_card_copies_3 < 1 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_3 < 1 } }
 			set_variable = { flower_draft_temp = 3 }
 		}
 		#4.对面开全图挂了？[疯狂科研-遗物]
@@ -525,6 +536,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 4 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 4 }
 		}
 		#5.你这军火保熟吗[战地扒装备-遗物]
@@ -573,6 +588,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 5 }
 				}
 			}
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } check_variable = { flower_card_copies_5 < 1 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } check_variable = { flower_card_copies_5 < 1 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_5 < 1 } }
 			set_variable = { flower_draft_temp = 5 }
 		}
 		#6.空降对面首都不就行了[王牌特种-遗物]
@@ -615,6 +633,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 6 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 6 }
 		}
 		#7.微操大师参谋部[王牌特种-机制]
@@ -651,6 +673,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 7 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 7 }
 		}
 		#8.马奇诺施工队[敌后游击-遗物]
@@ -687,9 +712,12 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 8 }
 				}
 			}
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } check_variable = { flower_card_copies_8 < 1 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } check_variable = { flower_card_copies_8 < 1 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_8 < 1 } }
 			set_variable = { flower_draft_temp = 8 }
 		}
-		#9.从从容容总参谋部[重炮洗地-遗物]
+		#9.从从容容总参谋部[骑兵机步-遗物]
 		10 = {
 			modifier = {
 				factor = 2.8
@@ -728,6 +756,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 9 }
 				}
 			}
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } check_variable = { flower_card_copies_9 < 1 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } check_variable = { flower_card_copies_9 < 1 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_9 < 1 } }
 			set_variable = { flower_draft_temp = 9 }
 		}
 		#10.全图绿空，谁问你了[斯图卡空军-遗物]
@@ -770,6 +801,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 10 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 10 }
 		}
 		#11.战地华佗：还能抢救[战地敢死队-遗物]
@@ -812,6 +847,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 11 }
 				}
 			}
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } check_variable = { flower_card_copies_11 < 1 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } check_variable = { flower_card_copies_11 < 1 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_11 < 1 } }
 			set_variable = { flower_draft_temp = 11 }
 		}
 		#12.后院一铲挖出大油田[时停装甲-遗物]
@@ -848,6 +886,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 12 }
 				}
 			}
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } check_variable = { flower_card_copies_12 < 1 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } check_variable = { flower_card_copies_12 < 1 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_12 < 1 } }
 			set_variable = { flower_draft_temp = 12 }
 		}
 		#13.破釜沉舟[战地敢死队-契约]
@@ -893,6 +934,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 13 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 13 }
 		}
 		#14.全员进厂打螺丝[大基建-契约]
@@ -935,6 +979,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 14 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 14 }
 		}
 		#15.睡什么睡，起来嗨[时停装甲-契约]
@@ -971,6 +1019,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 15 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 15 }
 		}
 		#16.防御降了？如何呢，又能怎[扒装备-契约]
@@ -1016,6 +1067,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 16 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 16 }
 		}
 		#17.凭本事借的钱[黑市轮盘-契约]
@@ -1067,6 +1122,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 17 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 17 }
 		}
 		#18.这科研正常吗？[疯狂科研-契约]
@@ -1103,6 +1162,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 18 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 18 }
 		}
 		#19.回答我为什么不冲[督战队人海-契约]
@@ -1139,9 +1201,12 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 19 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 19 }
 		}
-		#20.炮管打到红温[重炮洗地-契约]
+		#20.马力踩进红线[骑兵机步-契约]
 		10 = {
 			modifier = {
 				factor = 2.8
@@ -1181,6 +1246,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 20 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 20 }
 		}
 		#21.流派分支启动[中立-进化]
@@ -1213,6 +1281,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 21 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 21 }
 		}
 		#22.小孩子才做选择[中立-流派进阶]
@@ -1251,6 +1323,8 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 22 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.60 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 22 }
 		}
 		#23.赛博盲盒拆一发[黑市轮盘-专属]
@@ -1283,6 +1357,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 23 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 23 }
 		}
 		#24.义父的租借法案[中立-空投]
@@ -1306,9 +1384,12 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 24 }
 				}
 			}
+			modifier = { factor = 0.70 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 24 }
 		}
-		#25.午夜消音突袭包[午夜夜战-专属]
+		#25.午夜消音突袭包[百骑劫魏营-专属]
 		10 = {
 			modifier = {
 				factor = 3.2
@@ -1361,6 +1442,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 25 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 25 }
 		}
 		#26.敌后破坏手册[敌后游击-专属]
@@ -1407,6 +1492,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 26 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 26 }
 		}
 		#27.复活吧，我的爱人[战地敢死队-专属]
@@ -1459,13 +1548,21 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 27 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 27 }
 		}
-		#28.早苗开过光的炮弹[重炮洗地-专属]
+		#28.孙连长的开光马刀[骑兵机步-专属]
 		10 = {
 			modifier = {
 				factor = 3.2
 				has_country_flag = flower_roguelike_arty_ai
+			}
+			modifier = {
+				factor = 2.8
+				flower_ai_profile_cavalry_core = yes
 			}
 			modifier = {
 				factor = 0.25
@@ -1511,6 +1608,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 28 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 28 }
 		}
 		#29.银怀表：极速穿插手册[时停装甲-专属]
@@ -1557,6 +1658,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 29 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 29 }
 		}
 		#30.全天候航空引导雷达[斯图卡空军-专属]
@@ -1603,6 +1707,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 30 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 30 }
 		}
 		#31.草台班子连夜盖厂[大基建-专属]
@@ -1631,6 +1739,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 31 }
 				}
 			}
+			modifier = { factor = 0.70 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 31 }
 		}
 		#32.战场零元购指南[战地扒装备-专属]
@@ -1659,6 +1770,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 32 }
 				}
 			}
+			modifier = { factor = 0.70 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 32 }
 		}
 		#33.荒野求生：贝爷带队[敌后游击-机制]
@@ -1705,6 +1819,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 33 }
 				}
 			}
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } check_variable = { flower_card_copies_33 < 1 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } check_variable = { flower_card_copies_33 < 1 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_33 < 1 } }
 			set_variable = { flower_draft_temp = 33 }
 		}
 		#34.全军狂奔加速鞋[王牌特种-专属]
@@ -1754,6 +1871,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 34 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 34 }
 		}
 		#35.魔鬼教官特训营[督战队人海-专属]
@@ -1786,6 +1907,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 35 }
 				}
 			}
+			modifier = { factor = 0.70 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 35 }
 		}
 		#36.这合理吗？满地图纸[疯狂科研-专属]
@@ -1818,6 +1942,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 36 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 36 }
 		}
 		#37.战利品的事能算偷吗[战地扒装备-联动]
@@ -1858,6 +1986,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 37 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 37 }
 		}
 		#38.别打仗了先让我把厂盖完[大基建-联动]
@@ -1898,9 +2030,12 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 38 }
 				}
 			}
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } check_variable = { flower_card_copies_38 < 1 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } check_variable = { flower_card_copies_38 < 1 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_38 < 1 } }
 			set_variable = { flower_draft_temp = 38 }
 		}
-		#39.火力不足恐惧症[重炮洗地-联动]
+		#39.全员上车！一个别落下[骑兵机步-联动]
 		10 = {
 			modifier = {
 				factor = 3.2
@@ -1938,6 +2073,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 39 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 39 }
 		}
 		#40.排水渠过河大法[时停装甲-契约]
@@ -1978,6 +2117,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 40 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 40 }
 		}
 		#41.皇牌空战主角光环[斯图卡空军-联动]
@@ -2018,6 +2160,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 41 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 41 }
 		}
 		#42.天降正义专业户[斯图卡空军-契约]
@@ -2058,6 +2203,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 42 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 42 }
 		}
 		#43.这次终于人手一把枪[督战队人海-联动]
@@ -2098,6 +2246,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 43 }
 				}
 			}
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } check_variable = { flower_card_copies_43 < 1 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } check_variable = { flower_card_copies_43 < 1 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_43 < 1 } }
 			set_variable = { flower_draft_temp = 43 }
 		}
 		#44.看你子弹多还是我人多[督战队人海-契约]
@@ -2138,9 +2289,12 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 44 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 44 }
 		}
-		#45.暗号：宫廷玉液酒[午夜夜战-联动]
+		#45.暗号：宫廷玉液酒[百骑劫魏营-联动]
 		10 = {
 			modifier = {
 				factor = 3.2
@@ -2178,9 +2332,13 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 45 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 45 }
 		}
-		#46.月亮不睡我不睡[午夜夜战-契约]
+		#46.月亮不睡我不睡[百骑劫魏营-契约]
 		10 = {
 			modifier = {
 				factor = 2.8
@@ -2218,6 +2376,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 46 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 46 }
 		}
 		#47.这片树林怎么在说话[敌后游击-契约]
@@ -2258,6 +2419,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 47 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 47 }
 		}
 		#48.电击器一下就满血[战地敢死队-联动]
@@ -2298,6 +2462,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 48 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 48 }
 		}
 		#49.钢四传统艺能：伞兵偷家[王牌特种-契约]
@@ -2338,6 +2505,8 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 49 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.60 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 49 }
 		}
 		#50.牛顿的棺材板按不住了[疯狂科研-联动]
@@ -2378,6 +2547,8 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 50 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.60 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 50 }
 		}
 		#51.战争之王的供货单[黑市轮盘-联动]
@@ -2418,6 +2589,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 51 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 51 }
 		}
 		#52.非酋保底救助金[黑市轮盘-联动]
@@ -2458,6 +2632,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 52 }
 				}
 			}
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } check_variable = { flower_card_copies_52 < 1 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } check_variable = { flower_card_copies_52 < 1 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_52 < 1 } }
 			set_variable = { flower_draft_temp = 52 }
 		}
 		#53.家里有矿就是硬气[中立-备战]
@@ -2498,6 +2675,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 53 }
 				}
 			}
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } check_variable = { flower_card_copies_53 < 1 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } check_variable = { flower_card_copies_53 < 1 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_53 < 1 } }
 			set_variable = { flower_draft_temp = 53 }
 		}
 		#54.这真是农用拖拉机厂[中立-备战契约]
@@ -2538,6 +2718,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 54 }
 				}
 			}
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } check_variable = { flower_card_copies_54 < 1 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } check_variable = { flower_card_copies_54 < 1 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_54 < 1 } }
 			set_variable = { flower_draft_temp = 54 }
 		}
 		#55.九步一炮还是纯步填线[中立-备战]
@@ -2578,6 +2761,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 55 }
 				}
 			}
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } check_variable = { flower_card_copies_55 < 1 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } check_variable = { flower_card_copies_55 < 1 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_55 < 1 } }
 			set_variable = { flower_draft_temp = 55 }
 		}
 		#56.画条大箭头直接平推[中立-战时限时]
@@ -2610,6 +2796,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 56 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 56 }
 		}
 		#57.施泰纳真的带着救兵来了[中立-战时限时]
@@ -2642,6 +2831,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 57 }
 				}
 			}
+			modifier = { factor = 0.70 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.40 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 57 }
 		}
 		#58.海军是怎么玩的来着[中立-跨海]
@@ -2678,6 +2870,10 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 58 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.85 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.55 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 58 }
 		}
 		#59.海狮计划：登陆艇全速冲[中立-跨海契约]
@@ -2714,6 +2910,9 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 59 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.35 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.95 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 59 }
 		}
 		#60.赶紧投降早打完早下班[中立-中后期]
@@ -2755,7 +2954,219 @@ flower_ai_pick_one_draft_card = {
 					check_variable = { temp_prev_slot_3 = 60 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.60 check_variable = { flower_hq_tier = 4 } }
 			set_variable = { flower_draft_temp = 60 }
+		}
+		#61
+		11 = {
+			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.45 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_61_cd check_variable = { flower_draft_slot_1 = 61 } check_variable = { flower_draft_slot_2 = 61 } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			modifier = { factor = 1.4 check_variable = { flower_hq_tier < 4 } }
+			set_variable = { flower_draft_temp = 61 }
+		}
+		#62
+		11 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.70 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_62 < 1 } }
+			modifier = { factor = 0 OR = { check_variable = { flower_draft_slot_1 = 62 } check_variable = { flower_draft_slot_2 = 62 } check_variable = { flower_card_copies_62 > 2 } } }
+			modifier = { factor = 2.2 check_variable = { flower_card_copies_62 = 1 } }
+			modifier = { factor = 3.2 check_variable = { flower_card_copies_62 = 2 } }
+			set_variable = { flower_draft_temp = 62 }
+		}
+		#63
+		10 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.45 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_63_cd check_variable = { flower_draft_slot_1 = 63 } check_variable = { flower_draft_slot_2 = 63 } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			set_variable = { flower_draft_temp = 63 }
+		}
+		#64
+		10 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.70 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_64 < 1 } }
+			modifier = { factor = 0 OR = { check_variable = { flower_draft_slot_1 = 64 } check_variable = { flower_draft_slot_2 = 64 } check_variable = { flower_card_copies_64 > 2 } } }
+			modifier = { factor = 2.2 check_variable = { flower_card_copies_64 = 1 } }
+			modifier = { factor = 3.2 check_variable = { flower_card_copies_64 = 2 } }
+			set_variable = { flower_draft_temp = 64 }
+		}
+		#65
+		11 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.40 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 1.15 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_65_cd check_variable = { flower_draft_slot_1 = 65 } check_variable = { flower_draft_slot_2 = 65 } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			modifier = { factor = 1.3 has_war = yes }
+			set_variable = { flower_draft_temp = 65 }
+		}
+		#66
+		10 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.40 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 1.15 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_66_cd check_variable = { flower_draft_slot_1 = 66 } check_variable = { flower_draft_slot_2 = 66 } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			set_variable = { flower_draft_temp = 66 }
+		}
+		#67
+		11 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.40 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 1.15 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_67_cd check_variable = { flower_draft_slot_1 = 67 } check_variable = { flower_draft_slot_2 = 67 } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			modifier = { factor = 1.4 has_war = yes }
+			set_variable = { flower_draft_temp = 67 }
+		}
+		#68
+		10 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.40 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 1.15 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_68_cd check_variable = { flower_draft_slot_1 = 68 } check_variable = { flower_draft_slot_2 = 68 } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			set_variable = { flower_draft_temp = 68 }
+		}
+		#69
+		9 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.40 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 1.15 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_69_cd check_variable = { flower_draft_slot_1 = 69 } check_variable = { flower_draft_slot_2 = 69 } NOT = { any_owned_state = { is_coastal = yes } } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			set_variable = { flower_draft_temp = 69 }
+		}
+		#70
+		10 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 1.40 check_variable = { flower_hq_tier = 3 } }
+			modifier = { factor = 1.15 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_70_cd check_variable = { flower_draft_slot_1 = 70 } check_variable = { flower_draft_slot_2 = 70 } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			modifier = { factor = 1.3 has_war = yes }
+			set_variable = { flower_draft_temp = 70 }
+		}
+		#71
+		12 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.85 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_71_cd check_variable = { flower_draft_slot_1 = 71 } check_variable = { flower_draft_slot_2 = 71 } NOT = { flower_hq_any_enemy_vulnerable = yes } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			modifier = { factor = 1.8 has_country_flag = flower_dvl_warning_active }
+			set_variable = { flower_draft_temp = 71 }
+		}
+		#72
+		12 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.85 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_72_cd check_variable = { flower_draft_slot_1 = 72 } check_variable = { flower_draft_slot_2 = 72 } NOT = { flower_hq_any_enemy_vulnerable = yes } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			set_variable = { flower_draft_temp = 72 }
+		}
+		#73
+		12 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.85 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_73_cd check_variable = { flower_draft_slot_1 = 73 } check_variable = { flower_draft_slot_2 = 73 } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			set_variable = { flower_draft_temp = 73 }
+		}
+		#74
+		12 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.85 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_74_cd check_variable = { flower_draft_slot_1 = 74 } check_variable = { flower_draft_slot_2 = 74 } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			set_variable = { flower_draft_temp = 74 }
+		}
+		#75
+		10 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.85 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_75_cd check_variable = { flower_draft_slot_1 = 75 } check_variable = { flower_draft_slot_2 = 75 } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			set_variable = { flower_draft_temp = 75 }
+		}
+		#76
+		11 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.85 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_76_cd check_variable = { flower_draft_slot_1 = 76 } check_variable = { flower_draft_slot_2 = 76 } NOT = { flower_hq_any_enemy_vulnerable = yes } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			set_variable = { flower_draft_temp = 76 }
+		}
+		#77
+		12 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.85 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_77_cd check_variable = { flower_draft_slot_1 = 77 } check_variable = { flower_draft_slot_2 = 77 } check_variable = { flower_owned_cards_array^num < 1 } } }
+			modifier = { factor = 1.45 flower_card_slots_full = yes }
+			modifier = { factor = 1.5 flower_hq_has_any_pair = yes }
+			set_variable = { flower_draft_temp = 77 }
+		}
+		#78
+		9 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_card_slot_expanded NOT = { flower_hq_capstone_available = yes } check_variable = { flower_draft_slot_1 = 78 } check_variable = { flower_draft_slot_2 = 78 } } }
+			modifier = { factor = 1.6 flower_card_slots_full = yes }
+			set_variable = { flower_draft_temp = 78 }
+		}
+		#79
+		9 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_dual_branch_done NOT = { flower_hq_capstone_available = yes } check_variable = { flower_draft_slot_1 = 79 } check_variable = { flower_draft_slot_2 = 79 } date < 1938.6.1 } }
+			modifier = { factor = 1.6 flower_card_slots_full = yes }
+			set_variable = { flower_draft_temp = 79 }
+		}
+		#80
+		9 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 0 OR = { has_country_flag = flower_hq_extra_st_badge_done NOT = { flower_hq_capstone_available = yes } check_variable = { flower_draft_slot_1 = 80 } check_variable = { flower_draft_slot_2 = 80 } NOT = { has_country_flag = flower_st_claimed } } }
+			modifier = { factor = 1.6 flower_card_slots_full = yes }
+			set_variable = { flower_draft_temp = 80 }
+		}
+		#81
+		13 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.80 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { check_variable = { flower_draft_slot_1 = 81 } check_variable = { flower_draft_slot_2 = 81 } check_variable = { flower_card_copies_81 > 2 } } }
+			modifier = { factor = 2.2 check_variable = { flower_card_copies_81 = 1 } }
+			modifier = { factor = 3.2 check_variable = { flower_card_copies_81 = 2 } }
+			set_variable = { flower_draft_temp = 81 }
+		}
+		#82
+		13 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.80 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { check_variable = { flower_draft_slot_1 = 82 } check_variable = { flower_draft_slot_2 = 82 } check_variable = { flower_card_copies_82 > 2 } } }
+			modifier = { factor = 2.2 check_variable = { flower_card_copies_82 = 1 } }
+			modifier = { factor = 3.2 check_variable = { flower_card_copies_82 = 2 } }
+			set_variable = { flower_draft_temp = 82 }
+		}
+		#83
+		12 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.80 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { check_variable = { flower_draft_slot_1 = 83 } check_variable = { flower_draft_slot_2 = 83 } check_variable = { flower_card_copies_83 > 2 } } }
+			modifier = { factor = 2.2 check_variable = { flower_card_copies_83 = 1 } }
+			modifier = { factor = 3.2 check_variable = { flower_card_copies_83 = 2 } }
+			set_variable = { flower_draft_temp = 83 }
+		}
+		#84
+		12 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 4 } }
+			modifier = { factor = 1.80 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 OR = { check_variable = { flower_draft_slot_1 = 84 } check_variable = { flower_draft_slot_2 = 84 } check_variable = { flower_card_copies_84 > 2 } } }
+			modifier = { factor = 2.2 check_variable = { flower_card_copies_84 = 1 } }
+			modifier = { factor = 3.2 check_variable = { flower_card_copies_84 = 2 } }
+			set_variable = { flower_draft_temp = 84 }
 		}
 	}
 	if = {
@@ -2789,6 +3200,9 @@ flower_ai_pick_one_draft_card = {
 
 #洗牌并抽出3张互不相同的词条
 flower_ai_roll_roguelike_draft = {
+	set_variable = { flower_hq_promo_banner_tier = 0 }
+	clr_country_flag = flower_hq_promo_banner_rebate
+	flower_hq_recalc_costs = yes
 	set_temp_variable = { temp_prev_slot_1 = flower_draft_slot_1 }
 	set_temp_variable = { temp_prev_slot_2 = flower_draft_slot_2 }
 	set_temp_variable = { temp_prev_slot_3 = flower_draft_slot_3 }
@@ -2820,6 +3234,15 @@ flower_ai_roll_roguelike_draft = {
 		}
 		set_variable = { flower_draft_slot_3 = 22 }
 		clr_country_flag = flower_guarantee_next_card22
+	}
+	else_if = {
+		limit = {
+			flower_card_slots_full = yes
+			check_variable = { flower_hq_tier > 2 }
+		}
+		flower_hq_pick_guaranteed_tactic = yes
+		if = { limit = { check_variable = { flower_draft_temp = 0 } } flower_ai_pick_one_draft_card = yes }
+		set_variable = { flower_draft_slot_3 = flower_draft_temp }
 	}
 	else = {
 		flower_ai_pick_one_draft_card = yes
@@ -2948,6 +3371,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 1 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 1 }
 		}
 		10 = {
@@ -2968,6 +3393,7 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 2 }
 				}
 			}
+			modifier = { factor = 0.05 check_variable = { flower_hq_tier > 0 } }
 			set_variable = { flower_draft_temp = 2 }
 		}
 		10 = {
@@ -2989,6 +3415,7 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 3 }
 				}
 			}
+			modifier = { factor = 0.05 check_variable = { flower_hq_tier > 0 } }
 			set_variable = { flower_draft_temp = 3 }
 		}
 		10 = {
@@ -3010,6 +3437,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 4 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 4 }
 		}
 		10 = {
@@ -3031,6 +3460,7 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 5 }
 				}
 			}
+			modifier = { factor = 0.05 check_variable = { flower_hq_tier > 0 } }
 			set_variable = { flower_draft_temp = 5 }
 		}
 		10 = {
@@ -3052,6 +3482,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 6 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 6 }
 		}
 		10 = {
@@ -3073,6 +3505,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 7 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 7 }
 		}
 		10 = {
@@ -3094,6 +3529,7 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 8 }
 				}
 			}
+			modifier = { factor = 0.05 check_variable = { flower_hq_tier > 0 } }
 			set_variable = { flower_draft_temp = 8 }
 		}
 		10 = {
@@ -3115,6 +3551,7 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 9 }
 				}
 			}
+			modifier = { factor = 0.05 check_variable = { flower_hq_tier > 0 } }
 			set_variable = { flower_draft_temp = 9 }
 		}
 		10 = {
@@ -3136,6 +3573,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 10 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 10 }
 		}
 		10 = {
@@ -3157,6 +3596,7 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 11 }
 				}
 			}
+			modifier = { factor = 0.05 check_variable = { flower_hq_tier > 0 } }
 			set_variable = { flower_draft_temp = 11 }
 		}
 		10 = {
@@ -3178,6 +3618,7 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 12 }
 				}
 			}
+			modifier = { factor = 0.05 check_variable = { flower_hq_tier > 0 } }
 			set_variable = { flower_draft_temp = 12 }
 		}
 		10 = {
@@ -3199,6 +3640,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 13 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 13 }
 		}
 		10 = {
@@ -3220,6 +3664,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 14 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 14 }
 		}
 		10 = {
@@ -3241,6 +3687,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 15 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 15 }
 		}
 		10 = {
@@ -3262,6 +3711,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 16 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 16 }
 		}
 		10 = {
@@ -3283,6 +3734,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 17 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 17 }
 		}
 		10 = {
@@ -3304,6 +3757,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 18 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 18 }
 		}
 		10 = {
@@ -3325,6 +3781,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 19 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 19 }
 		}
 		10 = {
@@ -3346,6 +3805,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 20 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 20 }
 		}
 		10 = {
@@ -3367,6 +3829,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 25 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 25 }
 		}
 		10 = {
@@ -3388,6 +3852,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 26 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 26 }
 		}
 		10 = {
@@ -3409,6 +3875,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 27 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 27 }
 		}
 		10 = {
@@ -3430,6 +3898,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 28 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 28 }
 		}
 		10 = {
@@ -3451,6 +3921,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 29 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 29 }
 		}
 		10 = {
@@ -3472,6 +3945,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 30 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 30 }
 		}
 		10 = {
@@ -3493,6 +3968,7 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 33 }
 				}
 			}
+			modifier = { factor = 0.05 check_variable = { flower_hq_tier > 0 } }
 			set_variable = { flower_draft_temp = 33 }
 		}
 		10 = {
@@ -3514,6 +3990,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 34 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 34 }
 		}
 		10 = {
@@ -3535,6 +4013,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 37 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 37 }
 		}
 		10 = {
@@ -3556,6 +4036,7 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 38 }
 				}
 			}
+			modifier = { factor = 0.05 check_variable = { flower_hq_tier > 0 } }
 			set_variable = { flower_draft_temp = 38 }
 		}
 		10 = {
@@ -3577,6 +4058,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 39 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 39 }
 		}
 		10 = {
@@ -3598,6 +4081,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 40 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 40 }
 		}
 		10 = {
@@ -3619,6 +4105,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 41 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 41 }
 		}
 		10 = {
@@ -3640,6 +4129,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 42 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 42 }
 		}
 		10 = {
@@ -3661,6 +4153,7 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 43 }
 				}
 			}
+			modifier = { factor = 0.05 check_variable = { flower_hq_tier > 0 } }
 			set_variable = { flower_draft_temp = 43 }
 		}
 		10 = {
@@ -3682,6 +4175,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 44 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 44 }
 		}
 		10 = {
@@ -3703,6 +4199,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 45 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 45 }
 		}
 		10 = {
@@ -3724,6 +4222,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 46 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 46 }
 		}
 		10 = {
@@ -3745,6 +4246,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 47 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 47 }
 		}
 		10 = {
@@ -3766,6 +4270,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 48 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 48 }
 		}
 		10 = {
@@ -3787,6 +4294,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 49 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 12.0 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 49 }
 		}
 		10 = {
@@ -3808,6 +4317,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 50 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 12.0 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 50 }
 		}
 		10 = {
@@ -3829,6 +4340,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 51 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 51 }
 		}
 		10 = {
@@ -3850,6 +4364,7 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 52 }
 				}
 			}
+			modifier = { factor = 0.05 check_variable = { flower_hq_tier > 0 } }
 			set_variable = { flower_draft_temp = 52 }
 		}
 		10 = {
@@ -3870,6 +4385,7 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 53 }
 				}
 			}
+			modifier = { factor = 0.05 check_variable = { flower_hq_tier > 0 } }
 			set_variable = { flower_draft_temp = 53 }
 		}
 		10 = {
@@ -3890,6 +4406,7 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 54 }
 				}
 			}
+			modifier = { factor = 0.05 check_variable = { flower_hq_tier > 0 } }
 			set_variable = { flower_draft_temp = 54 }
 		}
 		10 = {
@@ -3910,6 +4427,7 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 55 }
 				}
 			}
+			modifier = { factor = 0.05 check_variable = { flower_hq_tier > 0 } }
 			set_variable = { flower_draft_temp = 55 }
 		}
 		10 = {
@@ -3930,6 +4448,8 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 58 }
 				}
 			}
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
 			set_variable = { flower_draft_temp = 58 }
 		}
 		10 = {
@@ -3950,6 +4470,9 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 59 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier = 2 } }
+			modifier = { factor = 0.10 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 59 }
 		}
 		10 = {
@@ -3970,7 +4493,45 @@ flower_ai_pick_one_triple_reward_card = {
 					check_variable = { temp_prev_slot_3 = 60 }
 				}
 			}
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 12.0 check_variable = { flower_hq_tier > 2 } }
 			set_variable = { flower_draft_temp = 60 }
+		}
+		12 = {
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
+			modifier = { factor = 0 OR = { check_variable = { flower_draft_slot_1 = 62 } check_variable = { flower_draft_slot_2 = 62 } check_variable = { flower_card_copies_62 > 0 } } }
+			set_variable = { flower_draft_temp = 62 }
+		}
+		12 = {
+			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
+			modifier = { factor = 0 OR = { check_variable = { flower_draft_slot_1 = 64 } check_variable = { flower_draft_slot_2 = 64 } check_variable = { flower_card_copies_64 > 0 } } }
+			set_variable = { flower_draft_temp = 64 }
+		}
+		12 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 14.0 check_variable = { flower_hq_tier > 2 } }
+			modifier = { factor = 0 OR = { check_variable = { flower_draft_slot_1 = 81 } check_variable = { flower_draft_slot_2 = 81 } check_variable = { flower_card_copies_81 > 0 } } }
+			set_variable = { flower_draft_temp = 81 }
+		}
+		12 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 14.0 check_variable = { flower_hq_tier > 2 } }
+			modifier = { factor = 0 OR = { check_variable = { flower_draft_slot_1 = 82 } check_variable = { flower_draft_slot_2 = 82 } check_variable = { flower_card_copies_82 > 0 } } }
+			set_variable = { flower_draft_temp = 82 }
+		}
+		12 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 14.0 check_variable = { flower_hq_tier > 2 } }
+			modifier = { factor = 0 OR = { check_variable = { flower_draft_slot_1 = 83 } check_variable = { flower_draft_slot_2 = 83 } check_variable = { flower_card_copies_83 > 0 } } }
+			set_variable = { flower_draft_temp = 83 }
+		}
+		12 = {
+			modifier = { factor = 0 check_variable = { flower_hq_tier < 3 } }
+			modifier = { factor = 14.0 check_variable = { flower_hq_tier > 2 } }
+			modifier = { factor = 0 OR = { check_variable = { flower_draft_slot_1 = 84 } check_variable = { flower_draft_slot_2 = 84 } check_variable = { flower_card_copies_84 > 0 } } }
+			set_variable = { flower_draft_temp = 84 }
 		}
 	}
 	if = {
@@ -4025,6 +4586,12 @@ flower_ai_pick_one_triple_reward_card = {
 		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 58 } } NOT = { check_variable = { flower_draft_slot_2 = 58 } } check_variable = { flower_card_copies_58 < 1 } } set_variable = { flower_draft_temp = 58 } }
 		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 59 } } NOT = { check_variable = { flower_draft_slot_2 = 59 } } check_variable = { flower_card_copies_59 < 1 } } set_variable = { flower_draft_temp = 59 } }
 		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 60 } } NOT = { check_variable = { flower_draft_slot_2 = 60 } } check_variable = { flower_card_copies_60 < 1 } } set_variable = { flower_draft_temp = 60 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 81 } } NOT = { check_variable = { flower_draft_slot_2 = 81 } } check_variable = { flower_card_copies_81 < 1 } } set_variable = { flower_draft_temp = 81 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 82 } } NOT = { check_variable = { flower_draft_slot_2 = 82 } } check_variable = { flower_card_copies_82 < 1 } } set_variable = { flower_draft_temp = 82 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 83 } } NOT = { check_variable = { flower_draft_slot_2 = 83 } } check_variable = { flower_card_copies_83 < 1 } } set_variable = { flower_draft_temp = 83 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 84 } } NOT = { check_variable = { flower_draft_slot_2 = 84 } } check_variable = { flower_card_copies_84 < 1 } } set_variable = { flower_draft_temp = 84 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 62 } } NOT = { check_variable = { flower_draft_slot_2 = 62 } } check_variable = { flower_card_copies_62 < 1 } } set_variable = { flower_draft_temp = 62 } }
+		else_if = { limit = { NOT = { check_variable = { flower_draft_slot_1 = 64 } } NOT = { check_variable = { flower_draft_slot_2 = 64 } } check_variable = { flower_card_copies_64 < 1 } } set_variable = { flower_draft_temp = 64 } }
 		else = { set_variable = { flower_draft_temp = 2 } }
 	}
 }
@@ -4094,6 +4661,7 @@ flower_ai_apply_draft_slot_1 = {
 	}
 	else = {
 		flower_tavern_acquire_card_with_cap = yes
+		flower_hq_add_discount_step = yes
 	}
 }
 
@@ -4107,6 +4675,7 @@ flower_ai_apply_draft_slot_2 = {
 	}
 	else = {
 		flower_tavern_acquire_card_with_cap = yes
+		flower_hq_add_discount_step = yes
 	}
 }
 
@@ -4120,6 +4689,7 @@ flower_ai_apply_draft_slot_3 = {
 	}
 	else = {
 		flower_tavern_acquire_card_with_cap = yes
+		flower_hq_add_discount_step = yes
 	}
 }
 
@@ -4264,7 +4834,7 @@ flower_ai_check_chemical_combos = {
 		add_to_variable = { flower_roguelike_combos_count = 1 }
 		set_variable = { flower_new_combo_popup = 6 }
 	}
-	#共鸣7：0宽火炮 + 咲夜时停装甲 = 【时停饱和齐射】
+	#共鸣7：骑兵机步 + 时停装甲 = 【装甲铁骑洪流】
 	if = {
 		limit = {
 			NOT = { has_country_flag = flower_combo_7_done }
@@ -4349,10 +4919,41 @@ flower_ai_check_chemical_combos = {
 	}
 	if = {
 		limit = {
+			NOT = { has_country_flag = flower_combo_11_done }
+			flower_combo_11_ready = yes
+		}
+		set_country_flag = flower_combo_11_done
+		add_ideas = flower_combo_hq_mobilize_idea
+		add_to_variable = { flower_roguelike_combos_count = 1 }
+		set_variable = { flower_new_combo_popup = 11 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = flower_combo_12_done }
+			flower_combo_12_ready = yes
+		}
+		set_country_flag = flower_combo_12_done
+		add_ideas = flower_combo_gold_mint_idea
+		add_to_variable = { flower_roguelike_combos_count = 1 }
+		set_variable = { flower_new_combo_popup = 12 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = flower_combo_13_done }
+			flower_combo_13_ready = yes
+		}
+		set_country_flag = flower_combo_13_done
+		add_ideas = flower_combo_global_expedition_idea
+		add_to_variable = { flower_roguelike_combos_count = 1 }
+		set_variable = { flower_new_combo_popup = 13 }
+	}
+	if = {
+		limit = {
 			is_ai = no
 			check_variable = { flower_new_combo_popup > 0 }
 		}
 		hidden_effect = { scoped_sound_effect = "flower_sfx_combo_awakening" }
 		country_event = { id = FLWRG.50 days = 1 }
 	}
+	flower_hq_recalc_81_dm = yes
 }

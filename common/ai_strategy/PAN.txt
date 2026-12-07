@@ -157,7 +157,7 @@ PAN_SA_war_STOP_strategy = {#圣杯介入后停宣南美
     }
     ai_strategy = {
         type = declare_war
-        id = PA1
+        id = ROP
         value = -1000
     }
     ai_strategy = {
@@ -644,3 +644,146 @@ PAN_send_volunteer_army_to_PRC= {
 			value = 300
 		}
 	}
+
+#潘多拉编制科研
+PAN_magic_artifact_role_strat = {
+	allowed = {
+		OR = {
+			original_tag = PAN
+			original_tag = CUB
+			original_tag = PAJ
+		}
+	}
+	enable = {
+		has_tech = Artifact_0
+		has_tech = Ho_0
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = Artifact_USER_AA
+		value = 35
+	}
+	ai_strategy = {
+		type = build_army
+		id = Artifact_USER_AA
+		value = 120
+	}
+}
+
+PAN_magic_assault_role_strat = {
+	allowed = {
+		OR = {
+			original_tag = PAN
+			original_tag = CUB
+			original_tag = PAJ
+		}
+	}
+	enable = {
+		has_tech = magic_weapons0
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = magic_assault
+		value = 35
+	}
+}
+
+PAN_artifact_research_strat = {
+	allowed = {
+		OR = {
+			original_tag = PAN
+			original_tag = CUB
+			original_tag = PAJ
+		}
+	}
+	enable = {
+		date > 1936.1.1
+		NOT = {
+			AND = {
+				has_tech = Artifact_0
+				has_tech = Ho_0
+				has_tech = Artifact_Helper_0
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = Artifact_0
+		value = 90
+	}
+	ai_strategy = {
+		type = research_tech
+		id = Ho_0
+		value = 90
+	}
+	ai_strategy = {
+		type = research_tech
+		id = Artifact_Helper_0
+		value = 90
+	}
+}
+
+PAN_artifact_research_strat_38 = {
+	allowed = {
+		OR = {
+			original_tag = PAN
+			original_tag = CUB
+			original_tag = PAJ
+		}
+	}
+	enable = {
+		date > 1938.1.1
+		NOT = { has_tech = magic_artillery1 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = magic_artillery1
+		value = 90
+	}
+}
+
+PAN_artifact_research_strat_40 = {
+	allowed = {
+		OR = {
+			original_tag = PAN
+			original_tag = CUB
+			original_tag = PAJ
+		}
+	}
+	enable = {
+		date > 1940.1.1
+		has_tech = magic_artillery1
+		NOT = { has_tech = magic_artillery2 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = magic_artillery2
+		value = 90
+	}
+}
+
+PAN_artifact_research_strat_42 = {
+	allowed = {
+		OR = {
+			original_tag = PAN
+			original_tag = CUB
+			original_tag = PAJ
+		}
+	}
+	enable = {
+		date > 1942.1.1
+		has_tech = magic_artillery2
+		NOT = { has_tech = magic_artillery3 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = magic_artillery3
+		value = 90
+	}
+}

@@ -127,6 +127,7 @@ flower_ai_pick_archetype_1 = {
 	}
 	set_country_flag = flower_roguelike_slayer_ai
 	set_variable = { flower_active_arch_id = 1 }
+	if = { limit = { check_variable = { flower_starter_arch_id < 1 } } set_variable = { flower_starter_arch_id = 1 } }
 	if = {
 		limit = { NOT = { has_idea = flower_slayer_base_idea } }
 		add_ideas = flower_slayer_base_idea
@@ -173,6 +174,7 @@ flower_ai_pick_archetype_1 = {
 	else = {
 		flower_ai_close_draft_gui_done = yes
 	}
+	flower_tavern_sync_unclaimed_badge_slot1 = yes
 }
 
 #2.基建种田流
@@ -183,6 +185,7 @@ flower_ai_pick_archetype_2 = {
 	}
 	set_country_flag = flower_roguelike_corp_ai
 	set_variable = { flower_active_arch_id = 2 }
+	if = { limit = { check_variable = { flower_starter_arch_id < 1 } } set_variable = { flower_starter_arch_id = 2 } }
 	if = {
 		limit = {
 			is_ai = no
@@ -249,9 +252,10 @@ flower_ai_pick_archetype_2 = {
 	else = {
 		flower_ai_close_draft_gui_done = yes
 	}
+	flower_tavern_sync_unclaimed_badge_slot1 = yes
 }
 
-#3.重炮洗地俱乐部
+#3.骑兵连，进攻！
 flower_ai_pick_archetype_3 = {
 	if = {
 		limit = { NOT = { has_country_flag = flower_roguelike_arty_ai } }
@@ -259,13 +263,14 @@ flower_ai_pick_archetype_3 = {
 	}
 	set_country_flag = flower_roguelike_arty_ai
 	set_variable = { flower_active_arch_id = 3 }
+	if = { limit = { check_variable = { flower_starter_arch_id < 1 } } set_variable = { flower_starter_arch_id = 3 } }
 	flower_ai_recalc_arty_density = yes
 	if = {
 		limit = {
 			is_ai = no
 			NOT = { has_country_flag = flower_pivot_batch_upgrading }
 		}
-		hidden_effect = { scoped_sound_effect = "flower_sfx_arch_3_arty" }
+		hidden_effect = { scoped_sound_effect = "flower_sfx_meme_cavalry_charge" }
 	}
 	if = {
 		limit = { has_idea = flower_arty_stage_2_idea }
@@ -280,9 +285,10 @@ flower_ai_pick_archetype_3 = {
 				name = flower_blackbox_s2_bonus
 				bonus = 1.0
 				uses = 2
-				category = artillery
-				category = rocketry
+				category = cat_mechanized_equipment
+				category = motorized_equipment
 			}
+			army_experience = 25
 		}
 		if = {
 			limit = {
@@ -295,28 +301,54 @@ flower_ai_pick_archetype_3 = {
 				set_country_flag = flower_arch_3_s3_rew_2_claimed
 				army_experience = 25
 			}
-			division_template = {
-				name = "饱和重炮突击师"
-				is_locked = no
-				regiments = {
-					infantry = { x = 0 y = 0 }
-					infantry = { x = 0 y = 1 }
-					infantry = { x = 0 y = 2 }
-					infantry = { x = 1 y = 0 }
-					infantry = { x = 1 y = 1 }
-					infantry = { x = 1 y = 2 }
-					infantry = { x = 2 y = 0 }
-					infantry = { x = 2 y = 1 }
-					infantry = { x = 2 y = 2 }
-					artillery_brigade = { x = 3 y = 0 }
-					artillery_brigade = { x = 3 y = 1 }
-					artillery_brigade = { x = 3 y = 2 }
-					artillery_brigade = { x = 3 y = 3 }
-					rocket_artillery_brigade = { x = 4 y = 0 }
+			if = {
+				limit = { has_tech = mechanised_infantry }
+				division_template = {
+					name = "钢铁半履带机步师"
+					is_locked = no
+					regiments = {
+						mechanized = { x = 0 y = 0 }
+						mechanized = { x = 0 y = 1 }
+						mechanized = { x = 0 y = 2 }
+						mechanized = { x = 1 y = 0 }
+						mechanized = { x = 1 y = 1 }
+						mechanized = { x = 1 y = 2 }
+						mechanized = { x = 2 y = 0 }
+						mechanized = { x = 2 y = 1 }
+						mechanized = { x = 2 y = 2 }
+						mot_artillery_brigade = { x = 3 y = 0 }
+						mot_artillery_brigade = { x = 3 y = 1 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						mot_recon = { x = 0 y = 1 }
+						artillery = { x = 0 y = 2 }
+					}
 				}
-				support = {
-					artillery = { x = 0 y = 0 }
-					rocket_artillery = { x = 0 y = 1 }
+			}
+			else_if = {
+				limit = { has_tech = motorised_infantry }
+				division_template = {
+					name = "摩托化快反突击师"
+					is_locked = no
+					regiments = {
+						motorized = { x = 0 y = 0 }
+						motorized = { x = 0 y = 1 }
+						motorized = { x = 0 y = 2 }
+						motorized = { x = 1 y = 0 }
+						motorized = { x = 1 y = 1 }
+						motorized = { x = 1 y = 2 }
+						motorized = { x = 2 y = 0 }
+						motorized = { x = 2 y = 1 }
+						motorized = { x = 2 y = 2 }
+						mot_artillery_brigade = { x = 3 y = 0 }
+						mot_artillery_brigade = { x = 3 y = 1 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						mot_recon = { x = 0 y = 1 }
+						artillery = { x = 0 y = 2 }
+					}
 				}
 			}
 		}
@@ -336,7 +368,7 @@ flower_ai_pick_archetype_3 = {
 				name = flower_blackbox_s2_bonus
 				bonus = 1.0
 				uses = 1
-				category = artillery
+				category = cat_mechanized_equipment
 			}
 		}
 		if = {
@@ -383,8 +415,9 @@ flower_ai_pick_archetype_3 = {
 				name = flower_blackbox_s1_bonus
 				bonus = 1.0
 				uses = 2
-				category = artillery
+				category = motorized_equipment
 			}
+			army_experience = 25
 		}
 		if = {
 			limit = {
@@ -393,25 +426,22 @@ flower_ai_pick_archetype_3 = {
 			}
 			set_country_flag = flower_ai_tpl_arty_early
 			division_template = {
-				name = "重炮步兵突击师"
+				name = "铁骑突击快反师"
 				is_locked = no
 				regiments = {
-					infantry = { x = 0 y = 0 }
-					infantry = { x = 0 y = 1 }
-					infantry = { x = 0 y = 2 }
-					infantry = { x = 1 y = 0 }
-					infantry = { x = 1 y = 1 }
-					infantry = { x = 1 y = 2 }
-					infantry = { x = 2 y = 0 }
-					infantry = { x = 2 y = 1 }
-					infantry = { x = 2 y = 2 }
-					artillery_brigade = { x = 3 y = 0 }
-					artillery_brigade = { x = 3 y = 1 }
-					artillery_brigade = { x = 3 y = 2 }
-					artillery_brigade = { x = 3 y = 3 }
+					cavalry = { x = 0 y = 0 }
+					cavalry = { x = 0 y = 1 }
+					cavalry = { x = 0 y = 2 }
+					cavalry = { x = 1 y = 0 }
+					cavalry = { x = 1 y = 1 }
+					cavalry = { x = 1 y = 2 }
+					cavalry = { x = 2 y = 0 }
+					cavalry = { x = 2 y = 1 }
+					cavalry = { x = 2 y = 2 }
 				}
 				support = {
-					artillery = { x = 0 y = 0 }
+					recon = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
 				}
 			}
 		}
@@ -420,6 +450,7 @@ flower_ai_pick_archetype_3 = {
 	flower_ai_recalc_arty_density = yes
 	flower_tavern_check_golden_synthesis = yes
 	flower_ai_check_chemical_combos = yes
+	flower_tavern_sync_unclaimed_badge_slot1 = yes
 }
 
 #4.时停装甲闪电战
@@ -430,6 +461,7 @@ flower_ai_pick_archetype_4 = {
 	}
 	set_country_flag = flower_roguelike_tank_ai
 	set_variable = { flower_active_arch_id = 4 }
+	if = { limit = { check_variable = { flower_starter_arch_id < 1 } } set_variable = { flower_starter_arch_id = 4 } }
 	flower_ai_recalc_blitz_momentum = yes
 	if = {
 		limit = {
@@ -563,6 +595,7 @@ flower_ai_pick_archetype_4 = {
 	}
 	flower_tavern_check_golden_synthesis = yes
 	flower_ai_check_chemical_combos = yes
+	flower_tavern_sync_unclaimed_badge_slot1 = yes
 }
 
 #5.斯图卡洗头房
@@ -573,6 +606,7 @@ flower_ai_pick_archetype_5 = {
 	}
 	set_country_flag = flower_roguelike_air_ai
 	set_variable = { flower_active_arch_id = 5 }
+	if = { limit = { check_variable = { flower_starter_arch_id < 1 } } set_variable = { flower_starter_arch_id = 5 } }
 	flower_ai_recalc_ace_prestige = yes
 	if = {
 		limit = {
@@ -710,6 +744,7 @@ flower_ai_pick_archetype_5 = {
 	}
 	flower_tavern_check_golden_synthesis = yes
 	flower_ai_check_chemical_combos = yes
+	flower_tavern_sync_unclaimed_badge_slot1 = yes
 }
 
 #6.督战队人海
@@ -720,6 +755,7 @@ flower_ai_pick_archetype_6 = {
 	}
 	set_country_flag = flower_roguelike_wave_ai
 	set_variable = { flower_active_arch_id = 6 }
+	if = { limit = { check_variable = { flower_starter_arch_id < 1 } } set_variable = { flower_starter_arch_id = 6 } }
 	flower_ai_recalc_veteran_furnace = yes
 	if = {
 		limit = {
@@ -815,9 +851,10 @@ flower_ai_pick_archetype_6 = {
 	}
 	flower_tavern_check_golden_synthesis = yes
 	flower_ai_check_chemical_combos = yes
+	flower_tavern_sync_unclaimed_badge_slot1 = yes
 }
 
-#7.午夜夜战部队
+#7.百骑劫魏营
 flower_ai_pick_archetype_7 = {
 	if = {
 		limit = { NOT = { has_country_flag = flower_roguelike_nightingale_ai } }
@@ -825,6 +862,7 @@ flower_ai_pick_archetype_7 = {
 	}
 	set_country_flag = flower_roguelike_nightingale_ai
 	set_variable = { flower_active_arch_id = 7 }
+	if = { limit = { check_variable = { flower_starter_arch_id < 1 } } set_variable = { flower_starter_arch_id = 7 } }
 	if = {
 		limit = {
 			is_ai = no
@@ -920,6 +958,7 @@ flower_ai_pick_archetype_7 = {
 	flower_ai_recalc_night_phantom = yes
 	flower_tavern_check_golden_synthesis = yes
 	flower_ai_check_chemical_combos = yes
+	flower_tavern_sync_unclaimed_badge_slot1 = yes
 }
 
 #8.敌后游击战
@@ -930,6 +969,7 @@ flower_ai_pick_archetype_8 = {
 	}
 	set_country_flag = flower_roguelike_guerrilla_ai
 	set_variable = { flower_active_arch_id = 8 }
+	if = { limit = { check_variable = { flower_starter_arch_id < 1 } } set_variable = { flower_starter_arch_id = 8 } }
 	flower_ai_recalc_guerrilla_underdog = yes
 	if = {
 		limit = {
@@ -1022,6 +1062,7 @@ flower_ai_pick_archetype_8 = {
 	flower_ai_recalc_guerrilla_underdog = yes
 	flower_tavern_check_golden_synthesis = yes
 	flower_ai_check_chemical_combos = yes
+	flower_tavern_sync_unclaimed_badge_slot1 = yes
 }
 
 #9.战地敢死队
@@ -1032,6 +1073,7 @@ flower_ai_pick_archetype_9 = {
 	}
 	set_country_flag = flower_roguelike_undead_ai
 	set_variable = { flower_active_arch_id = 9 }
+	if = { limit = { check_variable = { flower_starter_arch_id < 1 } } set_variable = { flower_starter_arch_id = 9 } }
 	if = {
 		limit = {
 			is_ai = no
@@ -1126,6 +1168,7 @@ flower_ai_pick_archetype_9 = {
 	}
 	flower_tavern_check_golden_synthesis = yes
 	flower_ai_check_chemical_combos = yes
+	flower_tavern_sync_unclaimed_badge_slot1 = yes
 }
 
 #10.王牌特种兵团
@@ -1136,6 +1179,7 @@ flower_ai_pick_archetype_10 = {
 	}
 	set_country_flag = flower_roguelike_magic_ai
 	set_variable = { flower_active_arch_id = 10 }
+	if = { limit = { check_variable = { flower_starter_arch_id < 1 } } set_variable = { flower_starter_arch_id = 10 } }
 	flower_ai_recalc_elite_small_army = yes
 	if = {
 		limit = {
@@ -1291,6 +1335,7 @@ flower_ai_pick_archetype_10 = {
 	flower_ai_recalc_elite_small_army = yes
 	flower_tavern_check_golden_synthesis = yes
 	flower_ai_check_chemical_combos = yes
+	flower_tavern_sync_unclaimed_badge_slot1 = yes
 }
 
 #11.疯狂科研实验室
@@ -1301,6 +1346,7 @@ flower_ai_pick_archetype_11 = {
 	}
 	set_country_flag = flower_roguelike_steampunk_ai
 	set_variable = { flower_active_arch_id = 11 }
+	if = { limit = { check_variable = { flower_starter_arch_id < 1 } } set_variable = { flower_starter_arch_id = 11 } }
 	flower_ai_recalc_science_compute = yes
 	if = {
 		limit = {
@@ -1417,6 +1463,7 @@ flower_ai_pick_archetype_11 = {
 	flower_ai_recalc_science_compute = yes
 	flower_tavern_check_golden_synthesis = yes
 	flower_ai_check_chemical_combos = yes
+	flower_tavern_sync_unclaimed_badge_slot1 = yes
 }
 
 #12.黑市俄罗斯轮盘
@@ -1427,6 +1474,7 @@ flower_ai_pick_archetype_12 = {
 	}
 	set_country_flag = flower_roguelike_gambler_active
 	set_variable = { flower_active_arch_id = 12 }
+	if = { limit = { check_variable = { flower_starter_arch_id < 1 } } set_variable = { flower_starter_arch_id = 12 } }
 	if = {
 		limit = { NOT = { has_idea = flower_gambler_base_idea } }
 		add_ideas = flower_gambler_base_idea
@@ -1461,6 +1509,7 @@ flower_ai_pick_archetype_12 = {
 	flower_ai_close_draft_gui_done = yes
 	clr_country_flag = flower_gambler_bribed_this_roll
 	flower_ai_roll_gambler_fate = yes
+	flower_tavern_sync_unclaimed_badge_slot1 = yes
 }
 
 #执行分支界面第1张卡选择
@@ -1499,7 +1548,7 @@ flower_ai_apply_branch_choice_1 = {
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 6 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_branch_italian_cannon" } }
+		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_meme_cavalry_charge" } }
 		add_ideas = flower_evo_arty_carpet_idea
 		flower_ai_recalc_arty_density = yes
 		army_experience = 25
@@ -1593,7 +1642,7 @@ flower_ai_apply_branch_choice_2 = {
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 6 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_meme_deja_vu" } }
+		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_meme_bugle" } }
 		add_ideas = flower_evo_arty_mobile_idea
 		flower_ai_recalc_arty_density = yes
 		army_experience = 25
