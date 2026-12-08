@@ -105,24 +105,26 @@ PixelShader =
 		float4 main( VS_OUTPUT v ) : PDX_COLOR
 		{
 			float2 uv = v.vTexCoord;
-			// Crisp physical inset compression + down-right sink inside locked quad
-			float2 pressUv = ( uv - float2( 0.5f, 0.5f ) ) * 1.045f + float2( 0.5f, 0.5f ) - float2( 0.006f, 0.030f );
+			// Crisp heavy brass-seal press compression + center impact flash inside locked quad
+			float2 pressUv = ( uv - float2( 0.5f, 0.5f ) ) * 1.058f + float2( 0.5f, 0.5f ) - float2( 0.008f, 0.036f );
 			float inside = step( 0.0f, pressUv.x ) * step( pressUv.x, 1.0f ) * step( 0.0f, pressUv.y ) * step( pressUv.y, 1.0f );
 			float4 OutColor = tex2D( MapTexture, saturate( pressUv ) );
 			float a = OutColor.a;
 
-			// Strong top/left inner shadow + crisp bottom/right bounce rim
-			float topInset = 1.0f - smoothstep( 0.0f, 0.34f, uv.y );
-			float leftInset = 1.0f - smoothstep( 0.0f, 0.07f, uv.x );
-			float botBounce = smoothstep( 0.74f, 0.98f, uv.y ) * 0.10f;
-			float rightBounce = smoothstep( 0.93f, 0.99f, uv.x ) * 0.06f;
-			float rimShade = 1.0f - saturate( topInset * 0.27f + leftInset * 0.14f );
+			float topInset = 1.0f - smoothstep( 0.0f, 0.36f, uv.y );
+			float leftInset = 1.0f - smoothstep( 0.0f, 0.08f, uv.x );
+			float botBounce = smoothstep( 0.72f, 0.98f, uv.y ) * 0.13f;
+			float rightBounce = smoothstep( 0.92f, 0.99f, uv.x ) * 0.08f;
+			float rimShade = 1.0f - saturate( topInset * 0.30f + leftInset * 0.16f );
 
-			float3 pressed = OutColor.rgb * float3( 0.83f, 0.79f, 0.77f ) * rimShade
-				+ float3( 1.0f, 0.91f, 0.72f ) * ( botBounce + rightBounce ) * a;
-			// Thin recessed dark outer bevel where plate compressed inward
-			OutColor.rgb = lerp( float3( 0.10f, 0.07f, 0.04f ), pressed, inside );
-			OutColor.a = lerp( a * 0.72f, a, inside );
+			// Warm champagne impact burst radiating from center on press
+			float2 dc = ( uv - float2( 0.5f, 0.5f ) ) * float2( 1.6f, 2.4f );
+			float burst = exp( -( dc.x * dc.x + dc.y * dc.y ) * 2.2f ) * 0.15f;
+
+			float3 pressed = OutColor.rgb * float3( 0.81f, 0.77f, 0.74f ) * rimShade
+				+ float3( 1.0f, 0.93f, 0.74f ) * ( botBounce + rightBounce + burst ) * a;
+			OutColor.rgb = lerp( float3( 0.08f, 0.05f, 0.03f ), pressed, inside );
+			OutColor.a = lerp( a * 0.76f, a, inside );
 			OutColor *= Color;
 			return OutColor;
 		}

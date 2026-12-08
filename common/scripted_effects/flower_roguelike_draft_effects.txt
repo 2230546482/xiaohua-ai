@@ -2962,7 +2962,7 @@ flower_ai_pick_one_draft_card = {
 		11 = {
 			modifier = { factor = 0.75 check_variable = { flower_hq_tier = 2 } }
 			modifier = { factor = 0.45 check_variable = { flower_hq_tier = 3 } }
-			modifier = { factor = 0.15 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 NOT = { check_variable = { flower_hq_tier < 4 } } }
 			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_61_cd check_variable = { flower_draft_slot_1 = 61 } check_variable = { flower_draft_slot_2 = 61 } } }
 			modifier = { factor = 1.45 flower_card_slots_full = yes }
 			modifier = { factor = 1.4 check_variable = { flower_hq_tier < 4 } }
@@ -2971,8 +2971,8 @@ flower_ai_pick_one_draft_card = {
 		#62
 		11 = {
 			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
+			modifier = { factor = 0 NOT = { check_variable = { flower_hq_tier < 4 } } }
 			modifier = { factor = 1.25 check_variable = { flower_hq_tier = 2 } }
-			modifier = { factor = 0.70 check_variable = { flower_hq_tier = 4 } check_variable = { flower_card_copies_62 < 1 } }
 			modifier = { factor = 0 OR = { check_variable = { flower_draft_slot_1 = 62 } check_variable = { flower_draft_slot_2 = 62 } check_variable = { flower_card_copies_62 > 2 } } }
 			modifier = { factor = 2.2 check_variable = { flower_card_copies_62 = 1 } }
 			modifier = { factor = 3.2 check_variable = { flower_card_copies_62 = 2 } }
@@ -2981,7 +2981,7 @@ flower_ai_pick_one_draft_card = {
 		#63
 		10 = {
 			modifier = { factor = 0 check_variable = { flower_hq_tier < 2 } }
-			modifier = { factor = 0.45 check_variable = { flower_hq_tier = 4 } }
+			modifier = { factor = 0 NOT = { check_variable = { flower_hq_tier < 4 } } }
 			modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_63_cd check_variable = { flower_draft_slot_1 = 63 } check_variable = { flower_draft_slot_2 = 63 } } }
 			modifier = { factor = 1.45 flower_card_slots_full = yes }
 			set_variable = { flower_draft_temp = 63 }
@@ -3200,8 +3200,12 @@ flower_ai_pick_one_draft_card = {
 
 #洗牌并抽出3张互不相同的词条
 flower_ai_roll_roguelike_draft = {
-	set_variable = { flower_hq_promo_banner_tier = 0 }
-	clr_country_flag = flower_hq_promo_banner_rebate
+	if = {
+		limit = { NOT = { check_variable = { temp_keep_promo_banner = 1 } } }
+		set_variable = { flower_hq_promo_banner_tier = 0 }
+		set_variable = { flower_hq_promo_boon_id = 0 }
+		clr_country_flag = flower_hq_promo_banner_rebate
+	}
 	flower_hq_recalc_costs = yes
 	set_temp_variable = { temp_prev_slot_1 = flower_draft_slot_1 }
 	set_temp_variable = { temp_prev_slot_2 = flower_draft_slot_2 }
@@ -3209,7 +3213,15 @@ flower_ai_roll_roguelike_draft = {
 	set_variable = { flower_draft_slot_1 = 0 }
 	set_variable = { flower_draft_slot_2 = 0 }
 	set_variable = { flower_draft_slot_3 = 0 }
-	flower_ai_pick_one_draft_card = yes
+	if = {
+		limit = { has_country_flag = flower_hq_promo_debut_roll }
+		clr_country_flag = flower_hq_promo_debut_roll
+		flower_hq_pick_tier_debut_card = yes
+		if = { limit = { check_variable = { flower_draft_temp = 0 } } flower_ai_pick_one_draft_card = yes }
+	}
+	else = {
+		flower_ai_pick_one_draft_card = yes
+	}
 	set_variable = { flower_draft_slot_1 = flower_draft_temp }
 	flower_ai_pick_one_draft_card = yes
 	set_variable = { flower_draft_slot_2 = flower_draft_temp }
@@ -4500,6 +4512,7 @@ flower_ai_pick_one_triple_reward_card = {
 		12 = {
 			modifier = { factor = 8.0 check_variable = { flower_hq_tier < 2 } }
 			modifier = { factor = 0.08 check_variable = { flower_hq_tier > 1 } }
+			modifier = { factor = 0 NOT = { check_variable = { flower_hq_tier < 4 } } }
 			modifier = { factor = 0 OR = { check_variable = { flower_draft_slot_1 = 62 } check_variable = { flower_draft_slot_2 = 62 } check_variable = { flower_card_copies_62 > 0 } } }
 			set_variable = { flower_draft_temp = 62 }
 		}

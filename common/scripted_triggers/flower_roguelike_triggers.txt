@@ -1121,7 +1121,8 @@ flower_ai_profile_cavalry_core = {
 		has_template_containing_unit = magic_silverspear_pegasus
 		has_template_containing_unit = tachka
 		AND = {
-			has_army_size = { size > 11 type = cavalry }
+			has_template_containing_unit = cavalry
+			has_army_size = { size > 11 type = mobile }
 			has_army_size = { size < 6 type = armor }
 		}
 	}
@@ -1295,8 +1296,18 @@ flower_card_slots_full = {
 }
 
 #司令部资源升阶条件
+#司令部升阶年份门槛
+flower_hq_tier_date_unlocked = {
+	OR = {
+		AND = { check_variable = { flower_hq_tier = 1 } NOT = { date < 1936.7.1 } }
+		AND = { check_variable = { flower_hq_tier = 2 } NOT = { date < 1938.1.1 } }
+		AND = { check_variable = { flower_hq_tier = 3 } NOT = { date < 1939.7.1 } }
+	}
+}
+
 flower_hq_can_upgrade_res = {
 	check_variable = { flower_hq_tier < 4 }
+	flower_hq_tier_date_unlocked = yes
 	NOT = { has_country_flag = flower_hq_upgrade_cd }
 	NOT = { check_variable = { ubs_save < flower_hq_res_cost } }
 	NOT = { has_political_power < flower_hq_pp_cost }
@@ -1305,6 +1316,7 @@ flower_hq_can_upgrade_res = {
 #司令部抽牌券升阶条件
 flower_hq_can_upgrade_tkt = {
 	check_variable = { flower_hq_tier < 4 }
+	flower_hq_tier_date_unlocked = yes
 	NOT = { has_country_flag = flower_hq_upgrade_cd }
 	check_variable = { flower_hq_tkt_cost > 0 }
 	NOT = { check_variable = { flower_tavern_free_visits < flower_hq_tkt_cost } }
