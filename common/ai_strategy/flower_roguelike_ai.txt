@@ -2061,3 +2061,100 @@ flower_roguelike_high_diff_armor_boost = {
 	ai_strategy = { type = equipment_production_factor id = armor value = 140 }
 	ai_strategy = { type = equipment_production_factor id = mechanized value = 120 }
 }
+
+#后期火力与装甲科研补齐(1941+)
+flower_roguelike_res_late_firepower_1941 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		date > 1940.6.1
+		is_major = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = artillery3 value = 165 }
+	ai_strategy = { type = research_tech id = artillery4 value = 160 }
+	ai_strategy = { type = research_tech id = rocket_artillery value = 135 }
+	ai_strategy = { type = research_tech id = rocket_artillery2 value = 135 }
+	ai_strategy = { type = research_tech id = improved_infantry_weapons_2 value = 155 }
+	ai_strategy = { type = research_tech id = advanced_infantry_weapons value = 150 }
+	ai_strategy = { type = research_tech id = advanced_medium_tank_chassis value = 175 }
+	ai_strategy = { type = research_tech id = armor_tech_3 value = 140 }
+	ai_strategy = { type = research_tech id = engine_tech_3 value = 140 }
+}
+
+#后期重榴与现代坦科研补齐(1943+)
+flower_roguelike_res_late_firepower_1943 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		date > 1942.6.1
+		is_major = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = artillery5 value = 175 }
+	ai_strategy = { type = research_tech id = artillery_a value = 175 }
+	ai_strategy = { type = research_tech id = artillery_b value = 185 }
+	ai_strategy = { type = research_tech id = artillery_c value = 180 }
+	ai_strategy = { type = research_tech id = rocket_artillery3 value = 145 }
+	ai_strategy = { type = research_tech id = rocket_artillery4 value = 145 }
+	ai_strategy = { type = research_tech id = advanced_infantry_weapons2 value = 155 }
+	ai_strategy = { type = research_tech id = main_battle_tank_chassis value = 185 }
+	ai_strategy = { type = research_tech id = armor_tech_4 value = 150 }
+}
+
+#魔导大国后期魔导步炮科研补齐(1940+)
+flower_roguelike_res_late_magic_1940 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		NOT = { has_country_flag = no_god }
+		date > 1939.6.1
+		is_major = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_weapons3 value = 165 }
+	ai_strategy = { type = research_tech id = magic_weapons4 value = 160 }
+	ai_strategy = { type = research_tech id = magic_weapons5 value = 155 }
+	ai_strategy = { type = research_tech id = magic_weapons6 value = 150 }
+	ai_strategy = { type = research_tech id = magic_artillery2 value = 175 }
+	ai_strategy = { type = research_tech id = magic_artillery3 value = 165 }
+	ai_strategy = { type = research_tech id = magic_artillery4 value = 175 }
+	ai_strategy = { type = research_tech id = magic_artillery5 value = 160 }
+	ai_strategy = { type = research_tech id = magic_artillery6 value = 170 }
+}
+
+#魔导大国魔法坦克研发与精锐列装
+flower_roguelike_magic_tank_research = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		NOT = { has_country_flag = no_god }
+		is_major = yes
+		date > 1938.6.1
+		OR = {
+			has_country_flag = flower_roguelike_magic_ai
+			has_country_flag = flower_roguelike_tank_ai
+			has_country_flag = flower_roguelike_corp_ai
+			flower_ai_is_high_diff_tier = yes
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_tank_chassis value = 170 }
+	ai_strategy = { type = research_tech id = magic_tank_2 value = 175 }
+	ai_strategy = { type = research_tech id = magic_tank_3 value = 165 }
+}
+
+flower_roguelike_magic_tank_deploy = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		NOT = { has_country_flag = no_god }
+		has_tech = magic_tank_chassis
+		check_variable = { flower_ai_mtank_ver > 0 }
+		is_major = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio id = flower_magic_tank_armor value = 12 }
+	ai_strategy = { type = build_army id = flower_magic_tank_armor value = 90 }
+	ai_strategy = { type = equipment_production_factor id = armor value = 120 }
+}

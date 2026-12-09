@@ -832,8 +832,8 @@ flower_ai_recalc_slayer_book = {
 	}
 	set_temp_variable = { slayer_eff = flower_slayer_stacks }
 	if = {
-		limit = { check_variable = { slayer_eff > 5 } }
-		set_temp_variable = { slayer_eff = 5 }
+		limit = { check_variable = { slayer_eff > 8 } }
+		set_temp_variable = { slayer_eff = 8 }
 	}
 	set_variable = { flower_slayer_atk_var = slayer_eff }
 	multiply_variable = { flower_slayer_atk_var = 0.02 }
@@ -857,7 +857,7 @@ flower_ai_recalc_slayer_book = {
 	}
 	if = {
 		limit = {
-			check_variable = { flower_slayer_stacks > 4 }
+			check_variable = { flower_slayer_stacks > 7 }
 			NOT = { has_country_flag = flower_slayer_milestone_10_done }
 		}
 		set_country_flag = flower_slayer_milestone_10_done
@@ -1091,7 +1091,7 @@ flower_ai_trigger_roguelike_wave = {
 		every_country = {
 			limit = {
 				is_ai = yes
-				flower_is_major_or_proxy_combat = yes
+				OR = { flower_is_major_or_proxy_combat = yes num_of_factories > 19 }
 				NOT = { tag = ZDW }
 				NOT = { tag = WL1 }
 			}
@@ -1452,8 +1452,17 @@ flower_ai_lock_in_anomalies_and_start = {
 	}
 	if = {
 		limit = { has_global_flag = flower_anomaly_1_active }
-		set_global_flag = { flag = flower_roguelike_wave_cd days = 180 value = 1 }
+		set_global_flag = { flag = flower_roguelike_wave_cd days = 120 value = 1 }
 		flower_ai_trigger_roguelike_wave = yes
+		every_country = {
+			limit = {
+				OR = { is_ai = no flower_is_major_or_proxy_combat = yes num_of_factories > 19 }
+				NOT = { tag = ZDW }
+				NOT = { tag = WL1 }
+			}
+			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_tavern_recount_slot_types = yes
+		}
 	}
 	else_if = {
 		limit = { has_global_flag = flower_anomaly_4_active }

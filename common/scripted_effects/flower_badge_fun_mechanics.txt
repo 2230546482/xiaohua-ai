@@ -467,7 +467,7 @@ flower_badge_monthly_fun_tick = {
 		}
 		set_country_flag = { flag = flower_bdg_st22_cd days = 90 value = 1 }
 		random_list = {
-			65 = { add_timed_idea = { idea = flower_badge_cursed_berserk_pulse_idea days = 60 } }
+			65 = { if = { limit = { has_idea = flower_badge_crown_total_war_idea } add_to_variable = { ubs_save = 150 } army_experience = 25 flower_ai_sync_hcp_ui = yes } else = { add_timed_idea = { idea = flower_badge_cursed_berserk_pulse_idea days = 60 } } }
 			35 = { add_political_power = -25 }
 		}
 	}
@@ -726,7 +726,7 @@ flower_badge_monthly_fun_tick = {
 		}
 		set_country_flag = { flag = flower_bdg_lt22_cd days = 90 value = 1 }
 		random_list = {
-			60 = { add_timed_idea = { idea = flower_badge_cursed_berserk_pulse_idea days = 60 } }
+			60 = { if = { limit = { has_idea = flower_badge_crown_total_war_idea } add_to_variable = { ubs_save = 150 } army_experience = 25 flower_ai_sync_hcp_ui = yes } else = { add_timed_idea = { idea = flower_badge_cursed_berserk_pulse_idea days = 60 } } }
 			40 = {
 				add_breakthrough_points = { specialization = specialization_land value = 1 }
 				add_political_power = -15
@@ -1005,6 +1005,29 @@ flower_badge_on_enemy_capitulated = {
 				set_country_flag = { flag = flower_bdg_museum_cap_cd days = 90 value = 1 }
 				add_to_variable = { flower_tavern_free_visits = 1 }
 			}
+		}
+	}
+}
+
+#1938中期徽章共鸣中继
+flower_badge_midgame_resonance_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = flower_badge_1938_resonance_done }
+			has_country_flag = flower_st_claimed
+		}
+		set_country_flag = flower_badge_1938_resonance_done
+		add_to_variable = { ubs_save = 200 }
+		army_experience = 25
+		if = {
+			limit = { check_variable = { flower_free_reroll_charges < 3 } }
+			add_to_variable = { flower_free_reroll_charges = 1 }
+		}
+		flower_hq_add_discount_step = yes
+		flower_ai_sync_hcp_ui = yes
+		if = {
+			limit = { is_ai = no }
+			scoped_sound_effect = "alert_pick_new_idea_sound"
 		}
 	}
 }

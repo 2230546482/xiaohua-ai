@@ -2055,6 +2055,12 @@ flower_tavern_try_play_can_triple_vo = {
 
 flower_tavern_on_card_triple_gold = {
 	add_to_variable = { flower_gold_cards_count = 1 }
+	add_to_variable = { flower_gold_cards_earned_total = 1 }
+	if = {
+		limit = { check_variable = { flower_hq_tier > 3 } }
+		add_to_variable = { ubs_save = 250 }
+		if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+	}
 	add_to_variable = { ubs_save = 150 }
 	army_experience = 25
 	if = {
@@ -2191,17 +2197,20 @@ flower_tavern_sell_card_by_id = {
 		set_temp_variable = { t_sell_hcp = 150 }
 		if = {
 			limit = { check_variable = { t_sell_tier > 2 } }
-			if = { limit = { has_idea = flower_st_econ_ledger } set_temp_variable = { t_sell_hcp = 550 } army_experience = 75 }
-			else = { set_temp_variable = { t_sell_hcp = 400 } army_experience = 50 }
+			if = { limit = { has_idea = flower_st_econ_ledger } set_temp_variable = { t_sell_hcp = 600 } army_experience = 75 }
+			else = { set_temp_variable = { t_sell_hcp = 500 } army_experience = 50 }
+			add_to_variable = { flower_tavern_free_visits = 1 }
 		}
 		else_if = {
 			limit = { check_variable = { t_sell_tier = 2 } }
-			if = { limit = { has_idea = flower_st_econ_ledger } set_temp_variable = { t_sell_hcp = 350 } army_experience = 55 }
-			else = { set_temp_variable = { t_sell_hcp = 250 } army_experience = 35 }
+			if = { limit = { has_idea = flower_st_econ_ledger } set_temp_variable = { t_sell_hcp = 380 } army_experience = 55 }
+			else = { set_temp_variable = { t_sell_hcp = 300 } army_experience = 35 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
 		}
 		else = {
 			if = { limit = { has_idea = flower_st_econ_ledger } set_temp_variable = { t_sell_hcp = 200 } army_experience = 40 }
 			else = { set_temp_variable = { t_sell_hcp = 150 } army_experience = 25 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
 		}
 		if = {
 			limit = { has_country_flag = flower_card_owned_64 }
@@ -2213,52 +2222,123 @@ flower_tavern_sell_card_by_id = {
 			}
 		}
 		add_to_variable = { ubs_save = t_sell_hcp }
+		flower_tavern_recount_slot_types = yes
 		flower_hq_recalc_81_dm = yes
 		flower_ai_sync_hcp_ui = yes
 		flower_tavern_recalc_trinket_dynamics = yes
 	}
 }
 
-#AI满5槽自动腾出1个低优先槽位
-flower_tavern_ai_make_room_for_card = {
+#统计战策主槽与后勤副槽占用数
+flower_tavern_recount_slot_types = {
+	set_variable = { flower_combat_cards_count = 0 }
+	set_variable = { flower_econ_cards_count = 0 }
 	if = {
-		limit = { flower_card_slots_full = yes }
-		set_temp_variable = { temp_sell_card_id = 0 }
+		limit = { has_country_flag = flower_card_slot_expanded }
+		set_variable = { flower_combat_slot_cap = 5 }
+	}
+	else = {
+		set_variable = { flower_combat_slot_cap = 4 }
+	}
+	set_variable = { flower_econ_slot_cap = 2 }
+	for_each_loop = {
+		array = flower_owned_cards_array
+		value = v_card
 		if = {
-			limit = { has_war = yes }
-			if = { limit = { check_variable = { flower_card_copies_38 = 1 } } set_temp_variable = { temp_sell_card_id = 38 } }
-			else_if = { limit = { check_variable = { flower_card_copies_53 = 1 } } set_temp_variable = { temp_sell_card_id = 53 } }
-			else_if = { limit = { check_variable = { flower_card_copies_17 = 1 } } set_temp_variable = { temp_sell_card_id = 17 } }
-			else_if = { limit = { check_variable = { flower_card_copies_14 = 1 } } set_temp_variable = { temp_sell_card_id = 14 } }
-			else_if = { limit = { check_variable = { flower_card_copies_3 = 1 } } set_temp_variable = { temp_sell_card_id = 3 } }
+			limit = { flower_v_card_is_econ_card = yes }
+			add_to_variable = { flower_econ_cards_count = 1 }
 		}
+		else = {
+			add_to_variable = { flower_combat_cards_count = 1 }
+		}
+	}
+}
+
+#按目标卡槽位类型填充FLWTV.20替换候选
+flower_tavern_fill_replace_slots_by_type = {
+	set_variable = { flower_replace_slot_1 = 0 }
+	set_variable = { flower_replace_slot_2 = 0 }
+	set_variable = { flower_replace_slot_3 = 0 }
+	set_variable = { flower_replace_slot_4 = 0 }
+	set_variable = { flower_replace_slot_5 = 0 }
+	set_variable = { flower_replace_slot_6 = 0 }
+	set_temp_variable = { t_rep_idx = 0 }
+	for_each_loop = {
+		array = flower_owned_cards_array
+		value = v_card
 		if = {
-			limit = { check_variable = { temp_sell_card_id = 0 } }
-			for_each_loop = {
-				array = flower_owned_cards_array
-				value = v_card
-				if = {
-					limit = { check_variable = { temp_sell_card_id = 0 } flower_v_card_is_single = yes }
-					set_temp_variable = { temp_sell_card_id = v_card }
+			limit = {
+				OR = {
+					AND = { check_variable = { temp_need_econ_slot = 1 } flower_v_card_is_econ_card = yes }
+					AND = { check_variable = { temp_need_econ_slot = 0 } NOT = { flower_v_card_is_econ_card = yes } }
 				}
 			}
+			add_to_temp_variable = { t_rep_idx = 1 }
+			if = { limit = { check_variable = { t_rep_idx = 1 } } set_variable = { flower_replace_slot_1 = v_card } }
+			else_if = { limit = { check_variable = { t_rep_idx = 2 } } set_variable = { flower_replace_slot_2 = v_card } }
+			else_if = { limit = { check_variable = { t_rep_idx = 3 } } set_variable = { flower_replace_slot_3 = v_card } }
+			else_if = { limit = { check_variable = { t_rep_idx = 4 } } set_variable = { flower_replace_slot_4 = v_card } }
+			else_if = { limit = { check_variable = { t_rep_idx = 5 } } set_variable = { flower_replace_slot_5 = v_card } }
+			else_if = { limit = { check_variable = { t_rep_idx = 6 } } set_variable = { flower_replace_slot_6 = v_card } }
 		}
+	}
+}
+
+#AI同类满槽智能腾位(严禁自毁金卡与高价值对子)
+flower_tavern_ai_make_room_for_card = {
+	flower_tavern_recount_slot_types = yes
+	set_temp_variable = { temp_ai_refuse_replace = 0 }
+	set_temp_variable = { temp_sell_card_id = 0 }
+	#优先只替换同类槽位中的1级单卡
+	for_each_loop = {
+		array = flower_owned_cards_array
+		value = v_card
 		if = {
-			limit = { check_variable = { temp_sell_card_id = 0 } }
-			for_each_loop = {
-				array = flower_owned_cards_array
-				value = v_card
-				if = {
-					limit = { check_variable = { temp_sell_card_id = 0 } flower_can_upgrade_v_card = yes }
-					set_temp_variable = { temp_sell_card_id = v_card }
+			limit = {
+				check_variable = { temp_sell_card_id = 0 }
+				OR = {
+					AND = { check_variable = { temp_need_econ_slot = 1 } flower_v_card_is_econ_card = yes }
+					AND = { check_variable = { temp_need_econ_slot = 0 } NOT = { flower_v_card_is_econ_card = yes } }
 				}
+				NOT = { flower_v_card_is_pair = yes }
+				NOT = { flower_v_card_is_gold = yes }
+			}
+			set_temp_variable = { temp_sell_card_id = v_card }
+		}
+	}
+	#仅当新卡为终局王牌(#81~#84)且无1级单卡时,才允许替1张非终局2级对子(绝不卖金卡)
+	if = {
+		limit = {
+			check_variable = { temp_sell_card_id = 0 }
+			check_variable = { temp_grant_card_id > 80 }
+		}
+		for_each_loop = {
+			array = flower_owned_cards_array
+			value = v_card
+			if = {
+				limit = {
+					check_variable = { temp_sell_card_id = 0 }
+					OR = {
+						AND = { check_variable = { temp_need_econ_slot = 1 } flower_v_card_is_econ_card = yes }
+						AND = { check_variable = { temp_need_econ_slot = 0 } NOT = { flower_v_card_is_econ_card = yes } }
+					}
+					flower_v_card_is_pair = yes
+					check_variable = { v_card < 81 }
+				}
+				set_temp_variable = { temp_sell_card_id = v_card }
 			}
 		}
-		if = {
-			limit = { check_variable = { temp_sell_card_id = 0 } }
-			set_temp_variable = { temp_sell_card_id = flower_owned_cards_array^0 }
-		}
+	}
+	if = {
+		limit = { check_variable = { temp_sell_card_id > 0 } }
 		flower_tavern_sell_card_by_id = yes
+	}
+	else = {
+		#同类槽位全是金卡或高阶对子,放弃换卡直接兑现储备与经验
+		set_temp_variable = { temp_ai_refuse_replace = 1 }
+		add_to_variable = { ubs_save = 250 }
+		army_experience = 35
+		flower_ai_sync_hcp_ui = yes
 	}
 }
 
@@ -2416,6 +2496,7 @@ flower_tavern_grant_card_by_id = {
 			set_variable = { flower_card_copies_5 = 3 }
 			remove_ideas = flower_relic_black_market_dealer_idea_2
 			add_ideas = flower_relic_black_market_dealer_idea_gold
+			add_to_variable = { flower_tavern_free_visits = 1 }
 			flower_tavern_on_card_triple_gold = yes
 		}
 		else = {
@@ -2741,7 +2822,7 @@ flower_tavern_grant_card_by_id = {
 			limit = { check_variable = { flower_card_copies_17 < 1 } }
 			set_variable = { flower_card_copies_17 = 1 }
 			add_ideas = flower_curse_wallstreet_loan_idea
-			if = { limit = { NOT = { has_country_flag = flower_card_once_17 } } set_country_flag = flower_card_once_17 add_to_variable = { ubs_save = 500 } flower_ai_sync_hcp_ui = yes }
+			if = { limit = { NOT = { has_country_flag = flower_card_once_17 } } set_country_flag = flower_card_17_pending_payout set_country_flag = { flag = flower_card_17_vesting_cd days = 180 value = 1 } }
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_17 = 1 } }
@@ -3756,10 +3837,14 @@ flower_tavern_pop_next_pending_card = {
 	}
 }
 
-#战术卡获取与5槽上限结算流程
+#战术卡获取与4战2经双轨上限结算
 flower_tavern_acquire_card_with_cap = {
+	flower_tavern_recount_slot_types = yes
 	set_temp_variable = { temp_card_id = temp_grant_card_id }
+	set_temp_variable = { temp_cid = temp_grant_card_id }
 	flower_tavern_check_is_slot_card = yes
+	set_temp_variable = { temp_need_econ_slot = 0 }
+	if = { limit = { flower_temp_cid_is_econ_card = yes } set_temp_variable = { temp_need_econ_slot = 1 } }
 	if = {
 		limit = {
 			check_variable = { temp_is_slot_card = 1 }
@@ -3768,13 +3853,15 @@ flower_tavern_acquire_card_with_cap = {
 				value = temp_grant_card_id
 			}
 		}
-		#同名常驻卡直接原地升阶为对子或三连金色卡
 		flower_tavern_grant_card_by_id = yes
 	}
 	else_if = {
 		limit = {
 			check_variable = { temp_is_slot_card = 1 }
-			flower_card_slots_full = yes
+			OR = {
+				AND = { check_variable = { temp_need_econ_slot = 1 } flower_econ_slots_full = yes }
+				AND = { check_variable = { temp_need_econ_slot = 0 } flower_combat_slots_full = yes }
+			}
 		}
 		if = {
 			limit = { is_ai = no }
@@ -3786,30 +3873,32 @@ flower_tavern_acquire_card_with_cap = {
 			else = {
 				set_variable = { flower_pending_new_card_id = temp_grant_card_id }
 				set_variable = { flower_pending_new_card_is_pair = 0 }
-				set_variable = { flower_replace_slot_1 = flower_owned_cards_array^0 }
-				set_variable = { flower_replace_slot_2 = flower_owned_cards_array^1 }
-				set_variable = { flower_replace_slot_3 = flower_owned_cards_array^2 }
-				set_variable = { flower_replace_slot_4 = flower_owned_cards_array^3 }
-				set_variable = { flower_replace_slot_5 = flower_owned_cards_array^4 }
-				if = { limit = { check_variable = { flower_owned_cards_array^num > 5 } } set_variable = { flower_replace_slot_6 = flower_owned_cards_array^5 } }
-				else = { set_variable = { flower_replace_slot_6 = 0 } }
+				flower_tavern_fill_replace_slots_by_type = yes
 				country_event = { id = FLWTV.20 }
 			}
 		}
 		else = {
 			flower_tavern_ai_make_room_for_card = yes
-			flower_tavern_grant_card_by_id = yes
+			if = {
+				limit = { check_variable = { temp_ai_refuse_replace = 0 } }
+				flower_tavern_grant_card_by_id = yes
+			}
 		}
 	}
 	else = {
 		flower_tavern_grant_card_by_id = yes
 	}
+	flower_tavern_recount_slot_types = yes
 }
 
-#三连奖励发现获取与5槽上限结算流程
+#三连奖励发现获取与4战2经双轨上限结算
 flower_tavern_acquire_pair_card_with_cap = {
+	flower_tavern_recount_slot_types = yes
 	set_temp_variable = { temp_card_id = temp_grant_card_id }
+	set_temp_variable = { temp_cid = temp_grant_card_id }
 	flower_tavern_check_is_slot_card = yes
+	set_temp_variable = { temp_need_econ_slot = 0 }
+	if = { limit = { flower_temp_cid_is_econ_card = yes } set_temp_variable = { temp_need_econ_slot = 1 } }
 	if = {
 		limit = {
 			check_variable = { temp_is_slot_card = 1 }
@@ -3823,7 +3912,10 @@ flower_tavern_acquire_pair_card_with_cap = {
 	else_if = {
 		limit = {
 			check_variable = { temp_is_slot_card = 1 }
-			flower_card_slots_full = yes
+			OR = {
+				AND = { check_variable = { temp_need_econ_slot = 1 } flower_econ_slots_full = yes }
+				AND = { check_variable = { temp_need_econ_slot = 0 } flower_combat_slots_full = yes }
+			}
 		}
 		if = {
 			limit = { is_ai = no }
@@ -3835,24 +3927,22 @@ flower_tavern_acquire_pair_card_with_cap = {
 			else = {
 				set_variable = { flower_pending_new_card_id = temp_grant_card_id }
 				set_variable = { flower_pending_new_card_is_pair = 1 }
-				set_variable = { flower_replace_slot_1 = flower_owned_cards_array^0 }
-				set_variable = { flower_replace_slot_2 = flower_owned_cards_array^1 }
-				set_variable = { flower_replace_slot_3 = flower_owned_cards_array^2 }
-				set_variable = { flower_replace_slot_4 = flower_owned_cards_array^3 }
-				set_variable = { flower_replace_slot_5 = flower_owned_cards_array^4 }
-				if = { limit = { check_variable = { flower_owned_cards_array^num > 5 } } set_variable = { flower_replace_slot_6 = flower_owned_cards_array^5 } }
-				else = { set_variable = { flower_replace_slot_6 = 0 } }
+				flower_tavern_fill_replace_slots_by_type = yes
 				country_event = { id = FLWTV.20 }
 			}
 		}
 		else = {
 			flower_tavern_ai_make_room_for_card = yes
-			flower_tavern_grant_card_as_pair = yes
+			if = {
+				limit = { check_variable = { temp_ai_refuse_replace = 0 } }
+				flower_tavern_grant_card_as_pair = yes
+			}
 		}
 	}
 	else = {
 		flower_tavern_grant_card_as_pair = yes
 	}
+	flower_tavern_recount_slot_types = yes
 }
 #击败主要敌国截获战术卡与战利品陈列馆
 flower_tavern_trigger_steal_from_defeated = {
@@ -4529,13 +4619,45 @@ flower_tavern_monthly_tick = {
 			OR = {
 				is_ai = no
 				flower_is_major_or_proxy_combat = yes
+				num_of_factories > 19
 			}
 			NOT = { tag = ZDW }
 			NOT = { tag = WL1 }
 		}
+		flower_tavern_recount_slot_types = yes
 		flower_tavern_recalc_trinket_dynamics = yes
 		flower_tavern_check_golden_synthesis = yes
 		flower_badge_monthly_fun_tick = yes
+		#卡17与卡18持有180天或升2级兑现大奖防秒卖套利
+		if = {
+			limit = {
+				has_country_flag = flower_card_17_pending_payout
+				has_country_flag = flower_card_owned_17
+				OR = {
+					NOT = { has_country_flag = flower_card_17_vesting_cd }
+					check_variable = { flower_card_copies_17 > 1 }
+				}
+			}
+			clr_country_flag = flower_card_17_pending_payout
+			set_country_flag = flower_card_once_17
+			add_to_variable = { ubs_save = 500 }
+			flower_ai_sync_hcp_ui = yes
+		}
+		if = {
+			limit = {
+				has_country_flag = flower_card_18_pending_payout
+				has_country_flag = flower_card_owned_18
+				OR = {
+					NOT = { has_country_flag = flower_card_18_vesting_cd }
+					check_variable = { flower_card_copies_18 > 1 }
+				}
+			}
+			clr_country_flag = flower_card_18_pending_payout
+			set_country_flag = flower_card_once_18
+			if = { limit = { amount_research_slots < 6 } add_research_slot = 1 }
+			add_breakthrough_progress = { specialization = specialization_land value = 1.0 }
+			add_breakthrough_progress = { specialization = specialization_air value = 1.0 }
+		}
 		if = { limit = { has_country_flag = flower_card_owned_1 check_variable = { flower_card_copies_1 < 1 } } set_variable = { flower_card_copies_1 = 1 } }
 		if = { limit = { has_country_flag = flower_card_owned_2 check_variable = { flower_card_copies_2 < 1 } } set_variable = { flower_card_copies_2 = 1 } }
 		if = { limit = { has_country_flag = flower_card_owned_3 check_variable = { flower_card_copies_3 < 1 } } set_variable = { flower_card_copies_3 = 1 } }
@@ -4726,6 +4848,8 @@ flower_tavern_monthly_tick = {
 		if = {
 			limit = { is_ai = yes }
 			flower_hq_ai_evaluate_upgrade = yes
+			flower_ai_maintain_magic_tank_variants = yes
+			flower_ai_tick_archetype_ops = yes
 		}
 
 		#7.AI消耗免费抽牌券抽取战术卡，富余政治点/存款时定期付费抽卡追赶进度
@@ -4743,14 +4867,14 @@ flower_tavern_monthly_tick = {
 		else_if = {
 			limit = {
 				is_ai = yes
-				date > 1937.6.1
+				date > 1936.9.1
 				NOT = { has_country_flag = flower_hq_ai_hold_ticket }
 				NOT = { has_country_flag = flower_ai_visit_cd }
 				NOT = { has_country_flag = flower_tavern_paid_refresh_cd }
 				OR = {
-					has_political_power > 199.99
+					has_political_power > 129.99
 					AND = {
-						check_variable = { ubs_save > 549.99 }
+						check_variable = { ubs_save > 349.99 }
 						check_variable = { Debt_ratio < 0.65 }
 					}
 				}
@@ -4758,7 +4882,7 @@ flower_tavern_monthly_tick = {
 			if = {
 				limit = { has_idea = flower_st_econ_ledger }
 				if = {
-					limit = { has_political_power > 199.99 }
+					limit = { has_political_power > 129.99 }
 					add_political_power = -75
 				}
 				else = {
@@ -4769,7 +4893,7 @@ flower_tavern_monthly_tick = {
 			}
 			else = {
 				if = {
-					limit = { has_political_power > 199.99 }
+					limit = { has_political_power > 129.99 }
 					add_political_power = -100
 				}
 				else = {

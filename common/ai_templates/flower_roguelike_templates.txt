@@ -428,6 +428,38 @@ flower_roguelike_zero_arty_templates = {
 			}
 		}
 	}
+	flower_zero_late_quad_arty_tpl = {
+		upgrade_prio = {
+			factor = 7800
+			modifier = {
+				factor = 0
+				NOT = { has_tech = mechanised_infantry }
+			}
+		}
+		enable = {
+			has_country_flag = flower_roguelike_arty_ai
+			has_tech = mechanised_infantry
+			has_tech = artillery2
+			date > 1940.12.1
+		}
+		target_template = {
+			regiments = {
+				mechanized = 12
+				mot_artillery_brigade = 4
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				engineer = 1
+				mot_recon = 1
+				maintenance_company = 1
+				signal_company = 1
+				logistics_company = 1
+			}
+		}
+	}
 }
 
 #时停闪电战
@@ -654,6 +686,86 @@ flower_roguelike_sakuya_armor_templates = {
 				logistics_company = 1
 				signal_company = 1
 				maintenance_company = 1
+			}
+		}
+	}
+	flower_sakuya_late_heavy_punch_tpl = {
+		upgrade_prio = {
+			factor = 8200
+			modifier = {
+				factor = 0
+				NOT = { has_tech = advanced_medium_tank_chassis }
+			}
+			modifier = {
+				factor = 0
+				has_tech = main_battle_tank_chassis
+			}
+		}
+		enable = {
+			has_country_flag = flower_roguelike_tank_ai
+			has_tech = mechanised_infantry
+			has_tech = advanced_medium_tank_chassis
+			NOT = { has_tech = main_battle_tank_chassis }
+			date > 1941.6.1
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { medium_tank_chassis > 400 }
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				mechanized = 8
+				medium_armor = 10
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				engineer = 1
+				mot_recon = 1
+				maintenance_company = 1
+				signal_company = 1
+				logistics_company = 1
+			}
+		}
+	}
+	flower_sakuya_late_modern_punch_tpl = {
+		upgrade_prio = {
+			factor = 8800
+			modifier = {
+				factor = 0
+				NOT = { has_tech = main_battle_tank_chassis }
+			}
+		}
+		enable = {
+			has_country_flag = flower_roguelike_tank_ai
+			has_tech = mechanised_infantry
+			has_tech = main_battle_tank_chassis
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { modern_tank_chassis > 300 }
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				mechanized = 8
+				modern_armor = 10
+			}
+			regimental_support = {
+				mot_fire_support = 3
+				medium_sp_anti_air_support = 2
+			}
+			support = {
+				engineer = 1
+				mot_recon = 1
+				maintenance_company = 1
+				signal_company = 1
+				logistics_company = 1
 			}
 		}
 	}
@@ -1243,6 +1355,39 @@ flower_roguelike_magic_summon_templates = {
 			}
 		}
 	}
+	flower_royal_magic_late_quad_tpl = {
+		upgrade_prio = {
+			factor = 8000
+			modifier = {
+				factor = 0
+				has_country_flag = no_god
+			}
+		}
+		enable = {
+			has_country_flag = flower_roguelike_magic_ai
+			NOT = { has_country_flag = no_god }
+			has_tech = magic_weapons2
+			has_tech = magic_artillery2
+			date > 1940.12.1
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 12
+				magic_artillery = 4
+			}
+			regimental_support = {
+				fire_support = 3
+				anti_air_battery = 1
+			}
+			support = {
+				engineer = 1
+				recon = 1
+				maintenance_company = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	}
 }
 
 #科研实验室
@@ -1546,6 +1691,95 @@ flower_devour_steampunk_templates = {
 			support = {
 				armored_engineer = 1
 				mot_recon = 1
+				maintenance_company = 1
+				signal_company = 1
+				logistics_company = 1
+			}
+		}
+	}
+}
+
+#精锐魔法坦克突击师(36宽,受role_ratio与特种上限保护)
+flower_roguelike_magic_tank_templates = {
+	role = flower_magic_tank_armor
+	upgrade_prio = {
+		factor = 0
+		modifier = {
+			add = 7600
+			NOT = { has_country_flag = no_god }
+			has_tech = magic_tank_chassis
+			check_variable = { flower_ai_mtank_ver > 0 }
+		}
+	}
+	flower_magic_tank_early_tpl = {
+		upgrade_prio = {
+			factor = 7200
+			modifier = {
+				factor = 0
+				has_tech = magic_tank_2
+			}
+		}
+		enable = {
+			NOT = { has_country_flag = no_god }
+			has_tech = magic_tank_chassis
+			check_variable = { flower_ai_mtank_ver > 0 }
+			NOT = { has_tech = magic_tank_2 }
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { magic_tank_chassis > 150 }
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 12
+				magic_tank = 6
+			}
+			regimental_support = {
+				fire_support = 3
+				anti_air_battery = 1
+			}
+			support = {
+				engineer = 1
+				recon = 1
+				maintenance_company = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	}
+	flower_magic_tank_late_tpl = {
+		upgrade_prio = {
+			factor = 8400
+			modifier = {
+				factor = 0
+				NOT = { has_tech = magic_tank_2 }
+			}
+		}
+		enable = {
+			NOT = { has_country_flag = no_god }
+			has_tech = magic_tank_2
+			check_variable = { flower_ai_mtank_ver > 0 }
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { magic_tank_chassis > 250 }
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 10
+				magic_tank = 8
+			}
+			regimental_support = {
+				fire_support = 3
+				anti_air_battery = 1
+			}
+			support = {
+				engineer = 1
+				recon = 1
 				maintenance_company = 1
 				signal_company = 1
 				logistics_company = 1

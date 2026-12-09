@@ -28,7 +28,7 @@ flower_hq_recalc_costs = {
 			set_temp_variable = { t_res_ceil = 800 }
 			set_temp_variable = { t_inc_mult = 5 }
 			set_temp_variable = { t_pp_base = 60 }
-			set_variable = { flower_hq_tkt_cost = 2 }
+			set_variable = { flower_hq_tkt_cost = 1 }
 			set_temp_variable = { t_tkt_res_base = 150 }
 		}
 		else_if = {
@@ -37,7 +37,7 @@ flower_hq_recalc_costs = {
 			set_temp_variable = { t_res_ceil = 1400 }
 			set_temp_variable = { t_inc_mult = 6 }
 			set_temp_variable = { t_pp_base = 90 }
-			set_variable = { flower_hq_tkt_cost = 3 }
+			set_variable = { flower_hq_tkt_cost = 2 }
 			set_temp_variable = { t_tkt_res_base = 300 }
 		}
 		else = {
@@ -45,7 +45,7 @@ flower_hq_recalc_costs = {
 			set_temp_variable = { t_res_ceil = 2000 }
 			set_temp_variable = { t_inc_mult = 7 }
 			set_temp_variable = { t_pp_base = 120 }
-			set_variable = { flower_hq_tkt_cost = 4 }
+			set_variable = { flower_hq_tkt_cost = 3 }
 			set_temp_variable = { t_tkt_res_base = 450 }
 		}
 
@@ -68,7 +68,7 @@ flower_hq_recalc_costs = {
 					AND = { check_variable = { flower_hq_tier = 3 } date < 1940.1.1 }
 				}
 			}
-			multiply_temp_variable = { t_res_dyn = 1.5 }
+			multiply_temp_variable = { t_res_dyn = 1.2 }
 		}
 
 		#自动减费(每档-10%储备/-10政治点)
@@ -127,14 +127,32 @@ flower_hq_on_upgrade_done = {
 	clamp_variable = { var = flower_hq_tier min = 1 max = 4 }
 	set_variable = { flower_hq_discount_steps = 0 }
 	set_variable = { flower_hq_month_acc = 0 }
-	set_country_flag = { flag = flower_hq_upgrade_cd days = 270 value = 1 }
-	#卡62升阶返利
+	set_country_flag = { flag = flower_hq_upgrade_cd days = 150 value = 1 }
+	#升阶必赠1券+1验牌与持久化高阶首秀
+	add_to_variable = { flower_tavern_free_visits = 1 }
+	if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+	set_country_flag = flower_hq_promo_debut_roll
+	if = { limit = { check_variable = { flower_hq_tier > 2 } } flower_hq_roll_tactic_shop = yes }
+	#卡62阶梯升阶返利
 	clr_country_flag = flower_hq_promo_banner_rebate
 	if = {
 		limit = { has_country_flag = flower_card_owned_62 }
-		add_to_variable = { flower_tavern_free_visits = 1 }
-		add_to_variable = { ubs_save = 200 }
-		add_to_variable = { flower_free_reroll_charges = 1 }
+		if = {
+			limit = { check_variable = { flower_card_copies_62 > 2 } }
+			add_to_variable = { flower_tavern_free_visits = 2 }
+			add_to_variable = { ubs_save = 500 }
+			add_to_variable = { flower_free_reroll_charges = 1 }
+		}
+		else_if = {
+			limit = { check_variable = { flower_card_copies_62 = 2 } }
+			add_to_variable = { flower_tavern_free_visits = 1 }
+			add_to_variable = { ubs_save = 350 }
+			add_to_variable = { flower_free_reroll_charges = 1 }
+		}
+		else = {
+			add_to_variable = { flower_tavern_free_visits = 1 }
+			add_to_variable = { ubs_save = 200 }
+		}
 		set_country_flag = flower_hq_promo_banner_rebate
 	}
 	#升阶即刻战地嘉奖(6选1随机彩蛋,玩家与AI公平共享)
@@ -268,10 +286,22 @@ flower_hq_upgrade_by_ticket = {
 #重算卡81联合参谋总长动态修正
 flower_hq_recalc_81_dm = {
 	set_variable = { flower_hq81_lv_preview = flower_roguelike_combos_count }
-	add_to_variable = { flower_hq81_lv_preview = flower_gold_cards_count }
-	clamp_variable = { var = flower_hq81_lv_preview min = 1 max = 3 }
+	if = {
+		limit = { check_variable = { flower_gold_cards_earned_total > flower_gold_cards_count } }
+		add_to_variable = { flower_hq81_lv_preview = flower_gold_cards_earned_total }
+	}
+	else = {
+		add_to_variable = { flower_hq81_lv_preview = flower_gold_cards_count }
+	}
+	if = { limit = { has_country_flag = flower_st_claimed } add_to_variable = { flower_hq81_lv_preview = 1 } }
+	if = { limit = { has_country_flag = flower_lt_claimed } add_to_variable = { flower_hq81_lv_preview = 1 } }
+	if = { limit = { has_country_flag = flower_crown_claimed } add_to_variable = { flower_hq81_lv_preview = 1 } }
+	clamp_variable = { var = flower_hq81_lv_preview min = 1 max = 8 }
 	set_variable = { flower_hq81_var_preview = flower_hq81_lv_preview }
-	multiply_variable = { flower_hq81_var_preview = 0.05 }
+	multiply_variable = { flower_hq81_var_preview = 0.025 }
+	set_temp_variable = { t_hq81_def = flower_hq81_lv_preview }
+	multiply_temp_variable = { t_hq81_def = 0.02 }
+	if = { limit = { check_variable = { t_hq81_def > 0.15 } } set_temp_variable = { t_hq81_def = 0.15 } }
 	if = {
 		limit = { has_country_flag = flower_card_owned_81 }
 		if = {
@@ -281,6 +311,7 @@ flower_hq_recalc_81_dm = {
 		set_variable = { flower_hq81_crd_var = flower_hq81_var_preview }
 		set_variable = { flower_hq81_ic_var = flower_hq81_var_preview }
 		set_variable = { flower_hq81_org_var = flower_hq81_var_preview }
+		set_variable = { flower_hq81_def_var = t_hq81_def }
 	}
 	else_if = {
 		limit = { has_dynamic_modifier = { modifier = flower_hq_supreme_staff_dm } }
@@ -288,6 +319,7 @@ flower_hq_recalc_81_dm = {
 		clear_variable = flower_hq81_crd_var
 		clear_variable = flower_hq81_ic_var
 		clear_variable = flower_hq81_org_var
+		clear_variable = flower_hq81_def_var
 	}
 }
 
@@ -335,6 +367,49 @@ flower_hq_monthly_tick = {
 		else = { add_to_variable = { ubs_save = 25 } }
 		flower_ai_sync_hcp_ui = yes
 	}
+	#卡82每180天换装军备空投
+	if = {
+		limit = {
+			has_country_flag = flower_card_owned_82
+			NOT = { has_country_flag = flower_hq82_drop_cd }
+		}
+		set_country_flag = { flag = flower_hq82_drop_cd days = 180 value = 1 }
+		if = {
+			limit = { check_variable = { flower_card_copies_82 > 2 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 350 }
+			army_experience = 30
+			air_experience = 25
+		}
+		else_if = {
+			limit = { check_variable = { flower_card_copies_82 = 2 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 200 }
+			army_experience = 20
+			air_experience = 15
+		}
+		else = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 120 }
+			army_experience = 15
+		}
+	}
+	#战地锦囊储备直购库180天自动刷新
+	if = {
+		limit = {
+			check_variable = { flower_hq_tier > 2 }
+			OR = {
+				NOT = { has_country_flag = flower_tactic_shop_refresh_cd }
+				AND = {
+					check_variable = { flower_tactic_shop_slot_1 = 0 }
+					check_variable = { flower_tactic_shop_slot_2 = 0 }
+					check_variable = { flower_tactic_shop_slot_3 = 0 }
+				}
+			}
+		}
+		set_country_flag = { flag = flower_tactic_shop_refresh_cd days = 180 value = 1 }
+		flower_hq_roll_tactic_shop = yes
+	}
 	#卡83每180天赠抽牌券
 	if = {
 		limit = {
@@ -373,9 +448,9 @@ flower_hq_ai_evaluate_upgrade = {
 			NOT = { has_country_flag = flower_hq_upgrade_cd }
 		}
 		set_temp_variable = { t_safe_res = flower_hq_res_cost }
-		add_to_temp_variable = { t_safe_res = 100 }
+		add_to_temp_variable = { t_safe_res = 30 }
 		set_temp_variable = { t_safe_pp = flower_hq_pp_cost }
-		add_to_temp_variable = { t_safe_pp = 50 }
+		add_to_temp_variable = { t_safe_pp = 20 }
 		set_temp_variable = { t_can_safe_res = 0 }
 		if = {
 			limit = {
@@ -397,9 +472,9 @@ flower_hq_ai_evaluate_upgrade = {
 			set_temp_variable = { t_in_crisis = 1 }
 		}
 
-		#1.满编优先烧券或花钱冲高阶
+		#1.战策满编优先冲高阶或存券
 		if = {
-			limit = { flower_card_slots_full = yes }
+			limit = { flower_combat_slots_full = yes }
 			if = {
 				limit = { flower_hq_can_upgrade_tkt = yes }
 				flower_hq_upgrade_by_ticket = yes
@@ -407,6 +482,15 @@ flower_hq_ai_evaluate_upgrade = {
 			else_if = {
 				limit = { check_variable = { t_can_safe_res = 1 } }
 				flower_hq_upgrade_by_res = yes
+			}
+			else_if = {
+				limit = {
+					check_variable = { flower_tavern_free_visits > 0 }
+					check_variable = { flower_tavern_free_visits < flower_hq_tkt_cost }
+					NOT = { has_country_flag = flower_hq_ai_held_last_month }
+				}
+				set_country_flag = flower_hq_ai_hold_ticket
+				set_country_flag = { flag = flower_hq_ai_held_last_month days = 45 value = 1 }
 			}
 		}
 		#2.持有对子先升再碰
@@ -850,6 +934,8 @@ flower_hq_apply_new_card_by_id = {
 			limit = { check_variable = { t_gen_cnt < 3 } }
 			add_to_temp_variable = { t_gen_cnt = 1 }
 			add_attack = 1
+			add_defense = 1
+			add_planning = 1
 			add_logistics = 1
 		}
 		add_ace = { name = "Valkyrie" surname = "One" callsign = "Skyline" type = fighter_good }
@@ -876,7 +962,7 @@ flower_hq_apply_new_card_by_id = {
 			category = jet_technology
 			category = armor
 		}
-		add_timed_idea = { idea = flower_hq_tactic_75_idea days = 60 }
+		add_timed_idea = { idea = flower_hq_tactic_75_idea days = 90 }
 	}
 	else_if = {
 		limit = { check_variable = { temp_grant_card_id = 76 } }
@@ -1147,6 +1233,178 @@ flower_hq_pick_tier_debut_card = {
 			12 = { modifier = { factor = 0 has_country_flag = flower_hq_card_74_cd } set_variable = { flower_draft_temp = 74 } }
 			12 = { modifier = { factor = 0 has_country_flag = flower_hq_card_75_cd } set_variable = { flower_draft_temp = 75 } }
 			12 = { modifier = { factor = 0 has_country_flag = flower_hq_card_77_cd } set_variable = { flower_draft_temp = 77 } }
+		}
+	}
+}
+
+#AI魔导坦克满配蓝图自动签发与换代(100%合法槽位,按科技阶梯升阶)
+flower_ai_maintain_magic_tank_variants = {
+	if = {
+		limit = {
+			is_ai = yes
+			NOT = { has_country_flag = no_god }
+			has_tech = magic_tank_chassis
+			has_tech = gw_artillery
+		}
+		#3代终焉魔导坦(1947底盘+魔导重榴3/2)
+		if = {
+			limit = {
+				has_tech = magic_tank_3
+				has_tech = magic_artillery6
+				check_variable = { flower_ai_mtank_ver < 6 }
+			}
+			set_variable = { flower_ai_mtank_ver = 6 }
+			create_equipment_variant = {
+				name = "终焉魔导主战坦克"
+				type = magic_tank_chassis_3
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_magic_howitzer_3
+					turret_type_slot = tank_magic_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = secondary_turret_small_cannon
+					special_type_slot_2 = secondary_turret_small_cannon
+					special_type_slot_3 = sloped_armor
+					special_type_slot_4 = easy_maintenance
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 9
+					tank_nsb_armor_upgrade = 9
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_tech = magic_tank_3
+				has_tech = magic_artillery4
+				check_variable = { flower_ai_mtank_ver < 5 }
+			}
+			set_variable = { flower_ai_mtank_ver = 5 }
+			create_equipment_variant = {
+				name = "终焉魔导突击坦克"
+				type = magic_tank_chassis_3
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_magic_howitzer_2
+					turret_type_slot = tank_magic_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = secondary_turret_small_cannon
+					special_type_slot_2 = secondary_turret_small_cannon
+					special_type_slot_3 = sloped_armor
+					special_type_slot_4 = easy_maintenance
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 8
+					tank_nsb_armor_upgrade = 8
+				}
+			}
+		}
+		#2代圣魔重炮战车(1941底盘+魔导重榴2/1)
+		else_if = {
+			limit = {
+				has_tech = magic_tank_2
+				has_tech = magic_artillery4
+				check_variable = { flower_ai_mtank_ver < 4 }
+			}
+			set_variable = { flower_ai_mtank_ver = 4 }
+			create_equipment_variant = {
+				name = "圣魔重炮坦克II型"
+				type = magic_tank_chassis_2
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_magic_howitzer_2
+					turret_type_slot = tank_magic_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = secondary_turret_small_cannon
+					special_type_slot_2 = secondary_turret_small_cannon
+					special_type_slot_3 = easy_maintenance
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 6
+					tank_nsb_armor_upgrade = 6
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_tech = magic_tank_2
+				has_tech = magic_artillery2
+				check_variable = { flower_ai_mtank_ver < 3 }
+			}
+			set_variable = { flower_ai_mtank_ver = 3 }
+			create_equipment_variant = {
+				name = "圣魔突击坦克II型"
+				type = magic_tank_chassis_2
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_magic_howitzer_1
+					turret_type_slot = tank_magic_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_riveted_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = secondary_turret_small_cannon
+					special_type_slot_2 = secondary_turret_small_cannon
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 5
+					tank_nsb_armor_upgrade = 5
+				}
+			}
+		}
+		#1代魔导战车(1938底盘+魔导榴1或近战支援炮)
+		else_if = {
+			limit = {
+				has_tech = magic_artillery2
+				check_variable = { flower_ai_mtank_ver < 2 }
+			}
+			set_variable = { flower_ai_mtank_ver = 2 }
+			create_equipment_variant = {
+				name = "魔导榴弹坦克I型"
+				type = magic_tank_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_magic_howitzer_1
+					turret_type_slot = tank_magic_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_riveted_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = secondary_turret_small_cannon
+					special_type_slot_2 = secondary_turret_small_cannon
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 4
+					tank_nsb_armor_upgrade = 4
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { flower_ai_mtank_ver < 1 }
+			}
+			set_variable = { flower_ai_mtank_ver = 1 }
+			create_equipment_variant = {
+				name = "魔导突击坦克I型"
+				type = magic_tank_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_close_support_gun
+					turret_type_slot = tank_magic_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_riveted_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = secondary_turret_small_cannon
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 3
+					tank_nsb_armor_upgrade = 3
+				}
+			}
 		}
 	}
 }

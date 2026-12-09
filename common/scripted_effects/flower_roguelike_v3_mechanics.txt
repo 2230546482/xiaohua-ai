@@ -621,8 +621,10 @@ flower_ai_recalc_cash_power = {
 		if = { limit = { check_variable = { ubs_save > 1199 } } set_temp_variable = { temp_cp_lvl = 3 } }
 		if = { limit = { check_variable = { ubs_save > 1599 } } set_temp_variable = { temp_cp_lvl = 4 } }
 		set_variable = { flower_cash_atk_var = 0 }
-		if = { limit = { check_variable = { temp_cp_lvl > 3 } } set_variable = { flower_cash_atk_var = 0.10 } }
-		else_if = { limit = { check_variable = { temp_cp_lvl > 1 } } set_variable = { flower_cash_atk_var = 0.05 } }
+		set_variable = { flower_cash_brk_var = 0 }
+		if = { limit = { check_variable = { temp_cp_lvl > 3 } } set_variable = { flower_cash_atk_var = 0.15 } set_variable = { flower_cash_brk_var = 0.10 } }
+		else_if = { limit = { check_variable = { temp_cp_lvl > 2 } } set_variable = { flower_cash_atk_var = 0.10 } set_variable = { flower_cash_brk_var = 0.05 } }
+		else_if = { limit = { check_variable = { temp_cp_lvl > 1 } } set_variable = { flower_cash_atk_var = 0.05 } set_variable = { flower_cash_brk_var = 0.05 } }
 		set_variable = { flower_cash_ic_var = temp_cp_lvl }
 		multiply_variable = { flower_cash_ic_var = 0.05 }
 		set_variable = { flower_cash_cap_var = temp_cp_lvl }
@@ -735,6 +737,110 @@ flower_ai_tick_roguelike_v3_engines = {
 		country_event = { id = FLWAI.42 days = 1 }
 	}
 	flower_ai_recalc_cash_power = yes
+	#缺核流派引擎卡月度运营循环
+	if = {
+		limit = {
+			has_war = yes
+			has_country_flag = flower_card_owned_39
+			NOT = { has_country_flag = flower_card39_engine_cd }
+		}
+		set_country_flag = { flag = flower_card39_engine_cd days = 90 value = 1 }
+		if = { limit = { check_variable = { flower_card_copies_39 > 2 } } add_fuel = 12000 add_to_variable = { ubs_save = 150 } army_experience = 20 }
+		else_if = { limit = { check_variable = { flower_card_copies_39 = 2 } } add_fuel = 8000 add_to_variable = { ubs_save = 100 } army_experience = 15 }
+		else = { add_fuel = 5000 add_to_variable = { ubs_save = 60 } army_experience = 10 }
+		flower_ai_sync_hcp_ui = yes
+	}
+	if = {
+		limit = {
+			has_war = yes
+			has_country_flag = flower_card_owned_40
+			NOT = { has_country_flag = flower_card40_engine_cd }
+		}
+		set_country_flag = { flag = flower_card40_engine_cd days = 90 value = 1 }
+		if = { limit = { check_variable = { flower_card_copies_40 > 2 } } add_fuel = 15000 add_to_variable = { ubs_save = 180 } army_experience = 25 }
+		else_if = { limit = { check_variable = { flower_card_copies_40 = 2 } } add_fuel = 10000 add_to_variable = { ubs_save = 120 } army_experience = 15 }
+		else = { add_fuel = 6000 add_to_variable = { ubs_save = 75 } army_experience = 10 }
+		flower_ai_sync_hcp_ui = yes
+	}
+	if = {
+		limit = {
+			has_country_flag = flower_card_owned_41
+			NOT = { has_country_flag = flower_card41_engine_cd }
+		}
+		set_country_flag = { flag = flower_card41_engine_cd days = 120 value = 1 }
+		if = { limit = { check_variable = { flower_card_copies_41 > 2 } } add_to_variable = { ubs_save = 180 } add_command_power = 25 air_experience = 25 }
+		else_if = { limit = { check_variable = { flower_card_copies_41 = 2 } } add_to_variable = { ubs_save = 120 } add_command_power = 15 air_experience = 15 }
+		else = { add_to_variable = { ubs_save = 75 } add_command_power = 10 air_experience = 10 }
+		flower_ai_sync_hcp_ui = yes
+	}
+	if = {
+		limit = {
+			has_war = yes
+			has_country_flag = flower_card_owned_43
+			NOT = { has_country_flag = flower_card43_engine_cd }
+		}
+		set_country_flag = { flag = flower_card43_engine_cd days = 90 value = 1 }
+		if = { limit = { check_variable = { flower_card_copies_43 > 2 } } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 } army_experience = 25 }
+		else_if = { limit = { check_variable = { flower_card_copies_43 = 2 } } add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 } army_experience = 15 }
+		else = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 } army_experience = 10 }
+	}
+	if = {
+		limit = {
+			has_war = yes
+			has_country_flag = flower_card_owned_45
+			NOT = { has_country_flag = flower_card45_engine_cd }
+		}
+		set_country_flag = { flag = flower_card45_engine_cd days = 120 value = 1 }
+		if = { limit = { check_variable = { flower_card_copies_45 > 2 } } add_command_power = 30 add_to_variable = { ubs_save = 180 } }
+		else_if = { limit = { check_variable = { flower_card_copies_45 = 2 } } add_command_power = 20 add_to_variable = { ubs_save = 120 } }
+		else = { add_command_power = 15 add_to_variable = { ubs_save = 75 } }
+		flower_ai_sync_hcp_ui = yes
+	}
+	if = {
+		limit = {
+			has_war = yes
+			has_country_flag = flower_card_owned_47
+			NOT = { has_country_flag = flower_card47_engine_cd }
+		}
+		set_country_flag = { flag = flower_card47_engine_cd days = 90 value = 1 }
+		if = { limit = { check_variable = { flower_card_copies_47 > 2 } } add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 } add_equipment_to_stockpile = { type = support_equipment amount = 250 } add_to_variable = { ubs_save = 150 } }
+		else_if = { limit = { check_variable = { flower_card_copies_47 = 2 } } add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 } add_equipment_to_stockpile = { type = support_equipment amount = 150 } add_to_variable = { ubs_save = 100 } }
+		else = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 } add_to_variable = { ubs_save = 60 } }
+		flower_ai_sync_hcp_ui = yes
+	}
+	if = {
+		limit = {
+			has_country_flag = flower_card_owned_49
+			NOT = { has_country_flag = flower_card49_engine_cd }
+		}
+		set_country_flag = { flag = flower_card49_engine_cd days = 120 value = 1 }
+		if = { limit = { check_variable = { flower_card_copies_49 > 2 } } add_command_power = 35 army_experience = 25 add_to_variable = { ubs_save = 150 } }
+		else_if = { limit = { check_variable = { flower_card_copies_49 = 2 } } add_command_power = 25 army_experience = 15 add_to_variable = { ubs_save = 100 } }
+		else = { add_command_power = 15 army_experience = 10 add_to_variable = { ubs_save = 60 } }
+		flower_ai_sync_hcp_ui = yes
+	}
+	if = {
+		limit = {
+			has_country_flag = flower_card_owned_50
+			NOT = { has_country_flag = flower_card50_engine_cd }
+		}
+		set_country_flag = { flag = flower_card50_engine_cd days = 150 value = 1 }
+		if = { limit = { check_variable = { flower_card_copies_50 > 2 } } add_to_variable = { ubs_save = 200 } army_experience = 20 air_experience = 20 }
+		else_if = { limit = { check_variable = { flower_card_copies_50 = 2 } } add_to_variable = { ubs_save = 130 } army_experience = 15 air_experience = 15 }
+		else = { add_to_variable = { ubs_save = 80 } army_experience = 10 air_experience = 10 }
+		flower_ai_sync_hcp_ui = yes
+	}
+	if = {
+		limit = {
+			has_country_flag = flower_card_owned_51
+			NOT = { has_country_flag = flower_card51_engine_cd }
+		}
+		set_country_flag = { flag = flower_card51_engine_cd days = 90 value = 1 }
+		if = { limit = { check_variable = { flower_card_copies_51 > 2 } } add_to_variable = { ubs_save = 200 } }
+		else_if = { limit = { check_variable = { flower_card_copies_51 = 2 } } add_to_variable = { ubs_save = 130 } }
+		else = { add_to_variable = { ubs_save = 80 } }
+		flower_ai_sync_hcp_ui = yes
+	}
 }
 
 #占领敌方地区钩子

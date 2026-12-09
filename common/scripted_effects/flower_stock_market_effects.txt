@@ -443,6 +443,7 @@ flower_stock_check_margin_calls = {
 
 #每月初全局跳价、周期轮动、半年分红
 flower_stock_monthly_tick = {
+	every_country = { limit = { is_ai = no } flower_stk_fin_card_bonus = yes }
 	#若未初始化则安全补全
 	if = {
 		limit = { check_variable = { global.flower_stk_1_price < 1 } }
@@ -1381,7 +1382,39 @@ flower_stk_buy_factory_action = {
 }
 
 #AI证券交易逻辑
+#金融战术卡与股市联动
+flower_stk_fin_card_bonus = {
+	if = {
+		limit = { has_global_flag = flower_anomaly_3_active }
+		if = {
+			limit = { has_country_flag = flower_card_owned_51 NOT = { has_country_flag = flower_stk_51_cd } }
+			set_country_flag = { flag = flower_stk_51_cd days = 90 value = 1 }
+			add_to_variable = { ubs_save = 100 }
+			flower_ai_sync_hcp_ui = yes
+		}
+		if = {
+			limit = { has_country_flag = flower_card_owned_83 NOT = { has_country_flag = flower_stk_83_cd } }
+			set_country_flag = { flag = flower_stk_83_cd days = 150 value = 1 }
+			add_to_variable = { ubs_save = 150 }
+			flower_hq_add_discount_step = yes
+			flower_ai_sync_hcp_ui = yes
+		}
+	}
+}
+
 flower_stock_ai_monthly_trade = {
+	#开启全球交易所时为主要AI提供稳健月度对冲分红
+	if = {
+		limit = {
+			is_ai = yes
+			has_global_flag = flower_anomaly_3_active
+			flower_is_major_or_proxy_combat = yes
+			NOT = { has_country_flag = flower_stk_ai_div_cd }
+		}
+		set_country_flag = { flag = flower_stk_ai_div_cd days = 90 value = 1 }
+		add_to_variable = { ubs_save = 120 }
+		flower_ai_sync_hcp_ui = yes
+	}
 	#0.首次参股时按国情与性格分配投资风格
 	if = {
 		limit = { check_variable = { flower_ai_stk_style < 1 } }

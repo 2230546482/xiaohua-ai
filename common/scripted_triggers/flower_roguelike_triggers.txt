@@ -1282,16 +1282,99 @@ flower_ai_needs_role_pivot = {
 }
 
 #常驻战术卡槽满编判定
-flower_card_slots_full = {
+#后勤副槽卡判定(15张纯经济/科研/参谋卡)
+flower_temp_cid_is_econ_card = {
+	OR = {
+		check_variable = { temp_cid = 3 }
+		check_variable = { temp_cid = 5 }
+		check_variable = { temp_cid = 14 }
+		check_variable = { temp_cid = 17 }
+		check_variable = { temp_cid = 18 }
+		check_variable = { temp_cid = 38 }
+		check_variable = { temp_cid = 50 }
+		check_variable = { temp_cid = 51 }
+		check_variable = { temp_cid = 52 }
+		check_variable = { temp_cid = 53 }
+		check_variable = { temp_cid = 54 }
+		check_variable = { temp_cid = 55 }
+		check_variable = { temp_cid = 62 }
+		check_variable = { temp_cid = 64 }
+		check_variable = { temp_cid = 83 }
+	}
+}
+
+flower_v_card_is_econ_card = {
+	OR = {
+		check_variable = { v_card = 3 }
+		check_variable = { v_card = 5 }
+		check_variable = { v_card = 14 }
+		check_variable = { v_card = 17 }
+		check_variable = { v_card = 18 }
+		check_variable = { v_card = 38 }
+		check_variable = { v_card = 50 }
+		check_variable = { v_card = 51 }
+		check_variable = { v_card = 52 }
+		check_variable = { v_card = 53 }
+		check_variable = { v_card = 54 }
+		check_variable = { v_card = 55 }
+		check_variable = { v_card = 62 }
+		check_variable = { v_card = 64 }
+		check_variable = { v_card = 83 }
+	}
+}
+
+#战策主槽满编判定(4格,#78扩至5格)
+flower_combat_slots_full = {
 	OR = {
 		AND = {
 			has_country_flag = flower_card_slot_expanded
-			check_variable = { flower_owned_cards_array^num > 5 }
+			check_variable = { flower_combat_cards_count > 4 }
 		}
 		AND = {
 			NOT = { has_country_flag = flower_card_slot_expanded }
-			check_variable = { flower_owned_cards_array^num > 4 }
+			check_variable = { flower_combat_cards_count > 3 }
 		}
+	}
+}
+
+#后勤副槽满编判定(固定2格)
+flower_econ_slots_full = {
+	check_variable = { flower_econ_cards_count > 1 }
+}
+
+#双轨全满判定
+flower_card_slots_full = {
+	flower_combat_slots_full = yes
+	flower_econ_slots_full = yes
+}
+
+#战地锦囊储备直购库解锁判定
+flower_tactic_shop_unlocked = {
+	check_variable = { flower_hq_tier > 2 }
+}
+
+#终局隐藏组合11至13听牌判定
+flower_combo_11_near = {
+	NOT = { has_country_flag = flower_combo_11_done }
+	OR = {
+		AND = { has_country_flag = flower_card_owned_81 NOT = { has_country_flag = flower_card_owned_82 } }
+		AND = { has_country_flag = flower_card_owned_82 NOT = { has_country_flag = flower_card_owned_81 } }
+	}
+}
+
+flower_combo_12_near = {
+	NOT = { has_country_flag = flower_combo_12_done }
+	OR = {
+		AND = { has_country_flag = flower_card_owned_83 NOT = { has_country_flag = flower_card_owned_64 } }
+		AND = { has_country_flag = flower_card_owned_64 NOT = { has_country_flag = flower_card_owned_83 } }
+	}
+}
+
+flower_combo_13_near = {
+	NOT = { has_country_flag = flower_combo_13_done }
+	OR = {
+		AND = { has_country_flag = flower_card_owned_84 NOT = { has_country_flag = flower_card_owned_2 } NOT = { has_country_flag = flower_card_owned_34 } }
+		AND = { NOT = { has_country_flag = flower_card_owned_84 } OR = { has_country_flag = flower_card_owned_2 has_country_flag = flower_card_owned_34 } }
 	}
 }
 
