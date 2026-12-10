@@ -1,18 +1,18 @@
 #黑市契约、流派动态修正、魔导国超位魔
 
-#一、黑市6个月净收入契约
+#一、黑市4个月财政营收契约
 flower_ai_recalc_black_market_cost = {
-	set_variable = { flower_black_market_cost = AHES_Net_income }
+	set_temp_variable = { temp_bm_rev_base = AHES_Total_income }
+	set_temp_variable = { temp_bm_civ_floor = num_of_civilian_factories }
+	multiply_temp_variable = { temp_bm_civ_floor = 2 }
 	if = {
-		limit = { check_variable = { flower_black_market_cost > 0 } }
-		multiply_variable = { flower_black_market_cost = 6 }
+		limit = { check_variable = { temp_bm_rev_base < temp_bm_civ_floor } }
+		set_temp_variable = { temp_bm_rev_base = temp_bm_civ_floor }
 	}
-	else = {
-		set_variable = { flower_black_market_cost = AHES_Total_income }
-		multiply_variable = { flower_black_market_cost = 3 }
-	}
+	set_variable = { flower_black_market_cost = temp_bm_rev_base }
+	multiply_variable = { flower_black_market_cost = 4 }
 	round_variable = flower_black_market_cost
-	#按年份阶段动态抬升黑市契约保底价
+	#年份阶段底价
 	set_temp_variable = { temp_bm_floor = 250 }
 	if = {
 		limit = { date > 1939.12.31 }
@@ -62,20 +62,30 @@ flower_ai_pay_black_market_cost = {
 		subtract_from_variable = { ubs_save = flower_black_market_cost }
 	}
 	else = {
+		if = {
+			limit = { has_variable = temp_bm_shortfall }
+			clear_variable = temp_bm_shortfall
+		}
 		set_temp_variable = { temp_bm_shortfall = flower_black_market_cost }
 		if = {
 			limit = { check_variable = { ubs_save > 0 } }
-			subtract_from_variable = { temp_bm_shortfall = ubs_save }
+			subtract_from_temp_variable = { temp_bm_shortfall = ubs_save }
 			set_variable = { ubs_save = 0 }
 		}
 		multiply_temp_variable = { temp_bm_shortfall = 1.2 }
 		round_temp_variable = temp_bm_shortfall
 		add_to_variable = { ubs_load = temp_bm_shortfall }
 	}
-	#词条51《战争之王的供货单》：真正签
+	#词条51签约返现
 	if = {
 		limit = { has_country_flag = flower_card_owned_51 }
-		add_to_variable = { ubs_save = 200 }
+		if = {
+			limit = { check_variable = { flower_card_copies_51 > 2 } }
+			add_to_variable = { ubs_save = 400 }
+		}
+		else = {
+			add_to_variable = { ubs_save = 200 }
+		}
 	}
 	flower_ai_sync_hcp_ui = yes
 }

@@ -453,6 +453,70 @@ ai_res_magic_artillery4 = {
 	ai_strategy = { type = research_tech id = magic_artillery4 value = 65 }
 }
 
+#魔法坦克
+
+ai_res_magic_tank_prereq = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1937.6.1
+		NOT = { has_country_flag = no_god }
+		any_controlled_state = { is_coastal = yes }
+		OR = {
+			has_idea = mofa
+			num_of_military_factories > 29
+		}
+		NOT = { has_tech = basic_light_tank_chassis }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = basic_light_tank_chassis value = 80 }
+}
+
+ai_res_magic_tank_1 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1938.1.1
+		NOT = { has_country_flag = no_god }
+		has_tech = basic_light_tank_chassis
+		any_controlled_state = { is_coastal = yes }
+		OR = {
+			has_idea = mofa
+			AND = {
+				is_major = yes
+				num_of_military_factories > 29
+			}
+		}
+		NOT = { has_tech = magic_tank_chassis }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_tank_chassis value = 180 }
+}
+
+ai_res_magic_tank_2 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1940.9.1
+		NOT = { has_country_flag = no_god }
+		has_tech = magic_tank_chassis
+		any_controlled_state = { is_coastal = yes }
+		NOT = { has_tech = magic_tank_2 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_tank_2 value = 185 }
+}
+
+ai_res_magic_tank_3 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1946.9.1
+		NOT = { has_country_flag = no_god }
+		has_tech = magic_tank_2
+		any_controlled_state = { is_coastal = yes }
+		NOT = { has_tech = magic_tank_3 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_tank_3 value = 175 }
+}
+
 ai_res_suppress_inferior_specops = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {

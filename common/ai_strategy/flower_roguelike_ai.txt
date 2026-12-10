@@ -2123,7 +2123,27 @@ flower_roguelike_res_late_magic_1940 = {
 	ai_strategy = { type = research_tech id = magic_artillery6 value = 170 }
 }
 
-#魔导大国魔法坦克研发与精锐列装
+#魔法坦克研发与列装
+flower_roguelike_magic_tank_prereq = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		NOT = { has_country_flag = no_god }
+		is_major = yes
+		date > 1937.6.1
+		any_controlled_state = { is_coastal = yes }
+		NOT = { has_tech = basic_light_tank_chassis }
+		OR = {
+			has_country_flag = flower_roguelike_magic_ai
+			has_country_flag = flower_roguelike_tank_ai
+			has_country_flag = flower_roguelike_corp_ai
+			flower_ai_is_high_diff_tier = yes
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = basic_light_tank_chassis value = 120 }
+}
+
 flower_roguelike_magic_tank_research = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -2139,9 +2159,9 @@ flower_roguelike_magic_tank_research = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = research_tech id = magic_tank_chassis value = 170 }
-	ai_strategy = { type = research_tech id = magic_tank_2 value = 175 }
-	ai_strategy = { type = research_tech id = magic_tank_3 value = 165 }
+	ai_strategy = { type = research_tech id = magic_tank_chassis value = 200 }
+	ai_strategy = { type = research_tech id = magic_tank_2 value = 200 }
+	ai_strategy = { type = research_tech id = magic_tank_3 value = 180 }
 }
 
 flower_roguelike_magic_tank_deploy = {
@@ -2150,11 +2170,14 @@ flower_roguelike_magic_tank_deploy = {
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		NOT = { has_country_flag = no_god }
 		has_tech = magic_tank_chassis
-		check_variable = { flower_ai_mtank_ver > 0 }
+		has_tech = motorised_infantry
 		is_major = yes
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = role_ratio id = flower_magic_tank_armor value = 12 }
-	ai_strategy = { type = build_army id = flower_magic_tank_armor value = 90 }
+	ai_strategy = { type = role_ratio id = flower_magic_tank_armor value = 22 }
+	ai_strategy = { type = template_prio id = flower_magic_tank_armor value = 180 }
+	ai_strategy = { type = build_army id = flower_magic_tank_armor value = 140 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = magic_tank_chassis value = 8 }
+	ai_strategy = { type = equipment_variant_production_factor id = magic_tank_chassis value = 80 }
 	ai_strategy = { type = equipment_production_factor id = armor value = 120 }
 }

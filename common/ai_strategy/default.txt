@@ -4152,6 +4152,154 @@ AI_xp_and_doctrine_spend_priority = {
     }
 }
 
+#现代坦克设计经验优先
+AI_modern_tank_design_xp_prio = {
+    allowed = {
+        always = yes
+    }
+    enable = {
+        is_ai = yes
+        has_tech = main_battle_tank_chassis
+        has_equipment = { modern_tank_chassis < 50 }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = land_xp_spend_priority
+        id = equipment_variant
+        value = 300
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = armor
+        value = 60
+    }
+}
+
+#魔法坦克设计经验优先
+AI_magic_tank_design_xp_prio = {
+    allowed = {
+        always = yes
+    }
+    enable = {
+        is_ai = yes
+        NOT = { has_country_flag = no_god }
+        has_tech = magic_tank_chassis
+        has_equipment = { magic_tank_chassis < 50 }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = land_xp_spend_priority
+        id = equipment_variant
+        value = 300
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = armor
+        value = 60
+    }
+    ai_strategy = {
+        type = equipment_variant_production_factor
+        id = magic_tank_chassis
+        value = 80
+    }
+}
+
+#魔法坦克列装
+AI_magic_tank_deploy = {
+    allowed = {
+        NOT = {
+            OR = {
+                original_tag = ZDW
+                original_tag = WL1
+            }
+        }
+    }
+    enable = {
+        NOT = { has_country_flag = no_god }
+        has_tech = magic_tank_chassis
+        has_tech = motorised_infantry
+        num_of_military_factories > 24
+        NOT = {
+            AND = {
+                is_major = yes
+                OR = {
+                    has_global_flag = flower_anomaly_1_active
+                    has_global_flag = flower_anomaly_4_active
+                }
+            }
+        }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = role_ratio
+        id = magic_tank_armor
+        value = 18
+    }
+    ai_strategy = {
+        type = template_prio
+        id = magic_tank_armor
+        value = 150
+    }
+    ai_strategy = {
+        type = build_army
+        id = magic_tank_armor
+        value = 120
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories_archetype
+        id = magic_tank_chassis
+        value = 6
+    }
+    ai_strategy = {
+        type = equipment_variant_production_factor
+        id = magic_tank_chassis
+        value = 60
+    }
+}
+
+#魔导国家魔法坦克加成
+AI_magic_tank_deploy_mofa_boost = {
+    allowed = {
+        NOT = {
+            OR = {
+                original_tag = ZDW
+                original_tag = WL1
+            }
+        }
+    }
+    enable = {
+        NOT = { has_country_flag = no_god }
+        has_idea = mofa
+        has_tech = magic_tank_chassis
+        has_tech = motorised_infantry
+        num_of_military_factories > 40
+        NOT = {
+            AND = {
+                is_major = yes
+                OR = {
+                    has_global_flag = flower_anomaly_1_active
+                    has_global_flag = flower_anomaly_4_active
+                }
+            }
+        }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = role_ratio
+        id = magic_tank_armor
+        value = 10
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories_archetype
+        id = magic_tank_chassis
+        value = 4
+    }
+}
+
 #满仓盈余产能分配与军火市场调节
 AI_surplus_equipment_and_arms_market = {
     allowed = {

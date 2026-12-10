@@ -17,16 +17,18 @@ flower_hq_recalc_costs = {
 		set_variable = { flower_hq_tkt_res_cost = 0 }
 	}
 	else = {
-		set_temp_variable = { t_inc_base = AHES_Net_income }
+		set_temp_variable = { t_inc_base = AHES_Total_income }
+		set_temp_variable = { t_civ_floor = num_of_civilian_factories }
+		multiply_temp_variable = { t_civ_floor = 2 }
 		if = {
-			limit = { check_variable = { t_inc_base < 0 } }
-			set_temp_variable = { t_inc_base = 0 }
+			limit = { check_variable = { t_inc_base < t_civ_floor } }
+			set_temp_variable = { t_inc_base = t_civ_floor }
 		}
 		if = {
 			limit = { check_variable = { flower_hq_tier = 1 } }
 			set_temp_variable = { t_res_floor = 400 }
 			set_temp_variable = { t_res_ceil = 800 }
-			set_temp_variable = { t_inc_mult = 5 }
+			set_temp_variable = { t_inc_mult = 3 }
 			set_temp_variable = { t_pp_base = 60 }
 			set_variable = { flower_hq_tkt_cost = 1 }
 			set_temp_variable = { t_tkt_res_base = 150 }
@@ -35,7 +37,7 @@ flower_hq_recalc_costs = {
 			limit = { check_variable = { flower_hq_tier = 2 } }
 			set_temp_variable = { t_res_floor = 750 }
 			set_temp_variable = { t_res_ceil = 1400 }
-			set_temp_variable = { t_inc_mult = 6 }
+			set_temp_variable = { t_inc_mult = 4 }
 			set_temp_variable = { t_pp_base = 90 }
 			set_variable = { flower_hq_tkt_cost = 2 }
 			set_temp_variable = { t_tkt_res_base = 300 }
@@ -43,7 +45,7 @@ flower_hq_recalc_costs = {
 		else = {
 			set_temp_variable = { t_res_floor = 1100 }
 			set_temp_variable = { t_res_ceil = 2000 }
-			set_temp_variable = { t_inc_mult = 7 }
+			set_temp_variable = { t_inc_mult = 5 }
 			set_temp_variable = { t_pp_base = 120 }
 			set_variable = { flower_hq_tkt_cost = 3 }
 			set_temp_variable = { t_tkt_res_base = 450 }
@@ -1237,16 +1239,15 @@ flower_hq_pick_tier_debut_card = {
 	}
 }
 
-#AI魔导坦克满配蓝图自动签发与换代(100%合法槽位,按科技阶梯升阶)
+#魔法坦克蓝图维护
 flower_ai_maintain_magic_tank_variants = {
 	if = {
 		limit = {
 			is_ai = yes
 			NOT = { has_country_flag = no_god }
 			has_tech = magic_tank_chassis
-			has_tech = gw_artillery
 		}
-		#3代终焉魔导坦(1947底盘+魔导重榴3/2)
+		#3代魔法坦克
 		if = {
 			limit = {
 				has_tech = magic_tank_3
@@ -1264,9 +1265,9 @@ flower_ai_maintain_magic_tank_variants = {
 					suspension_type_slot = tank_bogie_suspension
 					armor_type_slot = tank_welded_armor
 					engine_type_slot = tank_diesel_engine
-					special_type_slot_1 = secondary_turret_small_cannon
-					special_type_slot_2 = secondary_turret_small_cannon
-					special_type_slot_3 = sloped_armor
+					special_type_slot_1 = tank_radio_3
+					special_type_slot_2 = sloped_armor
+					special_type_slot_3 = stabilizer
 					special_type_slot_4 = easy_maintenance
 				}
 				upgrades = {
@@ -1292,9 +1293,9 @@ flower_ai_maintain_magic_tank_variants = {
 					suspension_type_slot = tank_bogie_suspension
 					armor_type_slot = tank_welded_armor
 					engine_type_slot = tank_diesel_engine
-					special_type_slot_1 = secondary_turret_small_cannon
-					special_type_slot_2 = secondary_turret_small_cannon
-					special_type_slot_3 = sloped_armor
+					special_type_slot_1 = tank_radio_3
+					special_type_slot_2 = sloped_armor
+					special_type_slot_3 = stabilizer
 					special_type_slot_4 = easy_maintenance
 				}
 				upgrades = {
@@ -1303,7 +1304,7 @@ flower_ai_maintain_magic_tank_variants = {
 				}
 			}
 		}
-		#2代圣魔重炮战车(1941底盘+魔导重榴2/1)
+		#2代魔法坦克
 		else_if = {
 			limit = {
 				has_tech = magic_tank_2
@@ -1321,9 +1322,10 @@ flower_ai_maintain_magic_tank_variants = {
 					suspension_type_slot = tank_bogie_suspension
 					armor_type_slot = tank_welded_armor
 					engine_type_slot = tank_diesel_engine
-					special_type_slot_1 = secondary_turret_small_cannon
-					special_type_slot_2 = secondary_turret_small_cannon
-					special_type_slot_3 = easy_maintenance
+					special_type_slot_1 = tank_radio_2
+					special_type_slot_2 = sloped_armor
+					special_type_slot_3 = stabilizer
+					special_type_slot_4 = easy_maintenance
 				}
 				upgrades = {
 					tank_nsb_engine_upgrade = 6
@@ -1348,8 +1350,10 @@ flower_ai_maintain_magic_tank_variants = {
 					suspension_type_slot = tank_bogie_suspension
 					armor_type_slot = tank_riveted_armor
 					engine_type_slot = tank_diesel_engine
-					special_type_slot_1 = secondary_turret_small_cannon
-					special_type_slot_2 = secondary_turret_small_cannon
+					special_type_slot_1 = tank_radio_2
+					special_type_slot_2 = sloped_armor
+					special_type_slot_3 = easy_maintenance
+					special_type_slot_4 = additional_machine_guns
 				}
 				upgrades = {
 					tank_nsb_engine_upgrade = 5
@@ -1357,7 +1361,7 @@ flower_ai_maintain_magic_tank_variants = {
 				}
 			}
 		}
-		#1代魔导战车(1938底盘+魔导榴1或近战支援炮)
+		#1代魔法坦克
 		else_if = {
 			limit = {
 				has_tech = magic_artillery2
@@ -1374,8 +1378,10 @@ flower_ai_maintain_magic_tank_variants = {
 					suspension_type_slot = tank_bogie_suspension
 					armor_type_slot = tank_riveted_armor
 					engine_type_slot = tank_diesel_engine
-					special_type_slot_1 = secondary_turret_small_cannon
-					special_type_slot_2 = secondary_turret_small_cannon
+					special_type_slot_1 = tank_radio_1
+					special_type_slot_2 = sloped_armor
+					special_type_slot_3 = easy_maintenance
+					special_type_slot_4 = additional_machine_guns
 				}
 				upgrades = {
 					tank_nsb_engine_upgrade = 4
@@ -1385,6 +1391,7 @@ flower_ai_maintain_magic_tank_variants = {
 		}
 		else_if = {
 			limit = {
+				has_tech = gw_artillery
 				check_variable = { flower_ai_mtank_ver < 1 }
 			}
 			set_variable = { flower_ai_mtank_ver = 1 }
@@ -1398,7 +1405,34 @@ flower_ai_maintain_magic_tank_variants = {
 					suspension_type_slot = tank_bogie_suspension
 					armor_type_slot = tank_riveted_armor
 					engine_type_slot = tank_diesel_engine
-					special_type_slot_1 = secondary_turret_small_cannon
+					special_type_slot_1 = tank_radio_1
+					special_type_slot_2 = wet_ammo_storage
+					special_type_slot_3 = additional_machine_guns
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 3
+					tank_nsb_armor_upgrade = 3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { flower_ai_mtank_ver < 1 }
+			}
+			set_variable = { flower_ai_mtank_ver = 1 }
+			create_equipment_variant = {
+				name = "魔导突击坦克I型"
+				type = magic_tank_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_heavy_machine_gun
+					turret_type_slot = tank_magic_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_riveted_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = tank_radio_1
+					special_type_slot_2 = wet_ammo_storage
+					special_type_slot_3 = additional_machine_guns
 				}
 				upgrades = {
 					tank_nsb_engine_upgrade = 3

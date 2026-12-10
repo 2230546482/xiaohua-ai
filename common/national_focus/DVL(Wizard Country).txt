@@ -1616,11 +1616,12 @@ focus_tree = {
 			modifier = {
 				NOT = { has_country_flag = flower_super_gutou_enabled }
 				NOT = { has_global_flag = second_weltkrieg_has_started }
+				date < 1941.6.1
 				factor = 0
 			}
 			modifier = {
 				NOT = { has_country_flag = flower_super_gutou_enabled }
-				POL = { is_in_third_international = yes }
+				POL = { is_in_faction_with = SOV }
 				date < 1941.6.1
 				factor = 0
 			}
@@ -1629,7 +1630,28 @@ focus_tree = {
 				NOT = {
 					has_war_with = GER
 				}
+				NOT = {
+					AND = {
+						OR = {
+							POL = { is_in_faction_with = SOV }
+							POL = { exists = no }
+						}
+						date > 1941.5.31
+					}
+				}
 				factor = 0.1
+			}
+			modifier = {
+				OR = {
+					POL = { is_in_faction_with = SOV }
+					POL = { exists = no }
+				}
+				date > 1941.5.31
+				OR = {
+					has_completed_focus = DVL_Chop_grass_and_eradicate_roots
+					date > 1941.9.1
+				}
+				add = 500
 			}
 			modifier = {
 				has_country_flag = flower_super_gutou_enabled
@@ -1722,6 +1744,7 @@ focus_tree = {
 			modifier = {
 				NOT = { has_country_flag = flower_super_gutou_enabled }
 				NOT = { has_completed_focus = DVL_Chop_grass_and_eradicate_roots }
+				date < 1941.10.1
 				factor = 0
 			}
 			modifier = {
