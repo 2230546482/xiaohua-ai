@@ -1,0 +1,190 @@
+#超级苏联触发器
+flower_sov_has_super_sov = {
+	OR = {
+		has_idea = red_super_sov
+		has_idea = red_super_sov_phase2
+		has_idea = red_super_sov_phase3
+	}
+}
+
+flower_sov_is_frontline_engaged_target = {
+	OR = {
+		is_neighbor_of = SOV
+		any_controlled_state = {
+			any_neighbor_state = {
+				controller = {
+					OR = {
+						tag = SOV
+						is_in_faction_with = SOV
+						is_subject_of = SOV
+					}
+				}
+			}
+		}
+		any_controlled_state = {
+			is_core_of = SOV
+		}
+		SOV = {
+			any_controlled_state = {
+				is_core_of = PREV.PREV
+			}
+		}
+		capital_scope = {
+			OR = {
+				is_on_continent = europe
+				is_on_continent = asia
+			}
+		}
+	}
+}
+
+flower_sov_controls_east_central_europe = {
+	DVL = {
+		OR = {
+			exists = no
+			has_capitulated = yes
+			is_subject_of = SOV
+			is_in_faction_with = SOV
+		}
+	}
+	GER = {
+		OR = {
+			exists = no
+			has_capitulated = yes
+			is_subject_of = SOV
+			is_in_faction_with = SOV
+		}
+	}
+	POL = {
+		OR = {
+			exists = no
+			has_capitulated = yes
+			is_subject_of = SOV
+			is_in_faction_with = SOV
+		}
+	}
+	219 = {
+		controller = {
+			OR = {
+				tag = SOV
+				is_subject_of = SOV
+				is_in_faction_with = SOV
+			}
+		}
+	}
+	195 = {
+		controller = {
+			OR = {
+				tag = SOV
+				is_subject_of = SOV
+				is_in_faction_with = SOV
+			}
+		}
+	}
+	217 = {
+		controller = {
+			OR = {
+				tag = SOV
+				is_subject_of = SOV
+				is_in_faction_with = SOV
+			}
+		}
+	}
+	202 = {
+		controller = {
+			OR = {
+				tag = SOV
+				is_subject_of = SOV
+				is_in_faction_with = SOV
+			}
+		}
+	}
+	206 = {
+		controller = {
+			OR = {
+				tag = SOV
+				is_subject_of = SOV
+				is_in_faction_with = SOV
+			}
+		}
+	}
+	10 = {
+		controller = {
+			OR = {
+				tag = SOV
+				is_subject_of = SOV
+				is_in_faction_with = SOV
+			}
+		}
+	}
+	64 = {
+		controller = {
+			OR = {
+				tag = SOV
+				is_subject_of = SOV
+				is_in_faction_with = SOV
+			}
+		}
+	}
+	4 = {
+		controller = {
+			OR = {
+				tag = SOV
+				is_subject_of = SOV
+				is_in_faction_with = SOV
+			}
+		}
+	}
+	9 = {
+		controller = {
+			OR = {
+				tag = SOV
+				is_subject_of = SOV
+				is_in_faction_with = SOV
+			}
+		}
+	}
+}
+
+#苏联18个核心心脏本土州判定
+flower_is_sov_homeland_state = {
+	OR = {
+		state = 195
+		state = 205
+		state = 217
+		state = 218
+		state = 219
+		state = 220
+		state = 222
+		state = 223
+		state = 242
+		state = 246
+		state = 247
+		state = 248
+		state = 251
+		state = 252
+		state = 253
+		state = 254
+		state = 260
+		state = 1183
+	}
+}
+
+flower_enemy_occupies_sov_homeland = {
+	has_war_with = SOV
+	any_controlled_state = {
+		flower_is_sov_homeland_state = yes
+	}
+}
+
+flower_sov_homeland_invaded = {
+	SOV = {
+		exists = yes
+		has_war = yes
+		any_enemy_country = {
+			any_controlled_state = {
+				flower_is_sov_homeland_state = yes
+			}
+		}
+	}
+}

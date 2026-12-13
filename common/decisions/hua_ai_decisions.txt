@@ -363,6 +363,69 @@ hua_lunyi_decisions_categories = {
             }
         }
     }
+    hua_super_sov_decisions = {
+        icon = flower_dec_sov_kirov
+        priority = 58
+        allowed = { }
+
+        available = {
+            always = yes
+        }
+
+        visible = {
+            is_ai = no
+            has_country_flag = hua_ai_player
+            has_country_flag = flower_show_ai_buff_decisions
+        }
+        targets = { SOV }
+        target_root_trigger = {
+            is_ai = no
+        }
+        target_trigger = {
+            FROM = {
+                is_ai = yes
+                exists = yes
+                tag = SOV
+                NOT = { flower_sov_has_super_sov = yes }
+            }
+        }
+        fire_only_once = yes
+        ai_will_do = { base = 0 }
+
+        complete_effect = {
+            FROM = {
+                add_ideas = red_super_sov
+                set_country_flag = flower_super_sov_enabled
+            }
+        }
+    }
+    hua_super_sov_decisions_remove = {
+        icon = flower_dec_sov_ward
+        priority = 59
+        allowed = { }
+
+        available = {
+            always = yes
+        }
+
+        visible = {
+            is_ai = no
+            has_country_flag = hua_ai_player
+            has_country_flag = flower_show_ai_buff_decisions
+            SOV = { flower_sov_has_super_sov = yes }
+        }
+        fire_only_once = yes
+        ai_will_do = { base = 0 }
+
+        complete_effect = {
+            SOV = {
+                set_country_flag = flower_ai_manual_remove_sov
+                remove_ideas = { red_super_sov red_super_sov_phase2 red_super_sov_phase3 }
+                clr_country_flag = flower_super_sov_enabled
+                clr_country_flag = flower_ai_manual_remove_sov
+            }
+        }
+    }
     hua_teshujiaqiang_decisions_player = {
         icon = GFX_die_tec
         priority = 84
@@ -475,7 +538,7 @@ hua_lunyi_decisions_categories = {
 
     #展开给AI上Buff的决议列表
     hua_show_ai_buff_decisions = {
-        icon = GFX_exchange_good_luck
+        icon = flower_dec_diff_up
         priority = 100
         allowed = { }
         available = {

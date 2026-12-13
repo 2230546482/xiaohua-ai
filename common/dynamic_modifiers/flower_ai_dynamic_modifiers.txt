@@ -223,3 +223,46 @@ flower_hq_supreme_staff_dm = {
 	army_org_regain = flower_hq81_org_var
 	army_defence_factor = flower_hq81_def_var
 }
+
+#基洛夫重弹焦土修正
+flower_sov_kirov_ruin_mod = {
+	icon = GFX_modifiers_flower_sov_kirov_ruin
+	enable = { always = yes }
+	remove_trigger = {
+		NOT = { has_state_flag = flower_sov_ruin_active }
+	}
+	local_supplies = -0.50
+	state_production_speed_buildings_factor = -0.50
+	local_org_regain = -0.35
+	attrition = 0.20
+	army_speed_factor_for_controller = -0.20
+}
+
+#铁幕磁场干扰修正
+flower_sov_iron_curtain_field_mod = {
+	icon = GFX_modifiers_flower_sov_iron_curtain
+	enable = { always = yes }
+	remove_trigger = {
+		NOT = { has_state_flag = flower_sov_field_active }
+	}
+	attrition = 0.30
+	army_speed_factor_for_controller = -0.25
+	local_org_regain = -0.35
+	local_supplies = -0.40
+}
+
+#苏联核心州敌后焦土游击修正
+flower_sov_partisan_scorch_mod = {
+	icon = GFX_modifiers_flower_sov_kirov_ruin
+	enable = { always = yes }
+	remove_trigger = {
+		OR = {
+			NOT = { has_state_flag = flower_sov_partisan_active }
+			is_controlled_by = SOV
+		}
+	}
+	attrition = 0.25
+	local_supplies = -0.40
+	army_speed_factor_for_controller = -0.25
+	resistance_growth = 0.35
+}

@@ -148,6 +148,7 @@ flower_badge_on_claim_lt = {
 		limit = { check_variable = { temp_badge_id = 12 } }
 		#黑市庄家金印：立即附赠1张免费抽牌券与200储备
 		add_to_variable = { flower_tavern_free_visits = 1 }
+		flower_ai_recalc_pending_drafts = yes
 		add_to_variable = { ubs_save = 200 }
 		flower_ai_sync_hcp_ui = yes
 	}
@@ -182,6 +183,7 @@ flower_badge_on_claim_lt = {
 		#主权抵押协议：返现500储备并附赠2张免费抽牌券
 		add_to_variable = { ubs_save = 500 }
 		add_to_variable = { flower_tavern_free_visits = 2 }
+		flower_ai_recalc_pending_drafts = yes
 		flower_ai_sync_hcp_ui = yes
 	}
 }
@@ -194,6 +196,7 @@ flower_badge_on_claim_crown = {
 		limit = { check_variable = { temp_crown_slot = 1 } }
 		#决战战争机器：发放2张免费抽牌券并激活90天总攻限时精神
 		add_to_variable = { flower_tavern_free_visits = 2 }
+		flower_ai_recalc_pending_drafts = yes
 		add_timed_idea = { idea = flower_badge_crown_total_war_idea days = 90 }
 	}
 	else_if = {
@@ -651,6 +654,7 @@ flower_badge_monthly_fun_tick = {
 		set_country_flag = { flag = flower_bdg_lt12_cd days = 360 value = 1 }
 		add_to_variable = { ubs_save = 400 }
 		add_to_variable = { flower_tavern_free_visits = 1 }
+		flower_ai_on_free_visit_granted = yes
 		add_timed_idea = { idea = flower_badge_blackmarket_windfall_idea days = 90 }
 		flower_ai_sync_hcp_ui = yes
 	}
@@ -691,6 +695,7 @@ flower_badge_monthly_fun_tick = {
 		}
 		set_country_flag = { flag = flower_bdg_lt16_cd days = 180 value = 1 }
 		add_to_variable = { flower_tavern_free_visits = 1 }
+		flower_ai_on_free_visit_granted = yes
 	}
 	#元帅权杖：每180天随机提拔1名在任将领计划+1、防御+1（至多4次）
 	if = {
@@ -868,6 +873,7 @@ flower_badge_on_state_captured = {
 				add_to_variable = { ubs_save = 300 }
 				add_to_variable = { flower_tavern_free_visits = 1 }
 				flower_ai_sync_hcp_ui = yes
+				flower_ai_on_free_visit_granted = yes
 			}
 		}
 	}
@@ -1004,6 +1010,7 @@ flower_badge_on_enemy_capitulated = {
 				}
 				set_country_flag = { flag = flower_bdg_museum_cap_cd days = 90 value = 1 }
 				add_to_variable = { flower_tavern_free_visits = 1 }
+				flower_ai_on_free_visit_granted = yes
 			}
 		}
 	}
@@ -1027,7 +1034,7 @@ flower_badge_midgame_resonance_effect = {
 		flower_ai_sync_hcp_ui = yes
 		if = {
 			limit = { is_ai = no }
-			scoped_sound_effect = "alert_pick_new_idea_sound"
+			scoped_sound_effect = "flower_sfx_draft_bell"
 		}
 	}
 }

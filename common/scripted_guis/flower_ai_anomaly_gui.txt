@@ -34,6 +34,7 @@ scripted_gui = {
 				OR = {
 					check_variable = { flower_draft_gui_mode > 0 }
 					check_variable = { flower_tavern_free_visits > 0 }
+					flower_tactic_shop_unlocked = yes
 				}
 			}
 			flower_dock_history_glow_visible = {
@@ -113,6 +114,10 @@ scripted_gui = {
 				if = {
 					limit = { has_country_flag = flower_roguelike_gui_open }
 					clr_country_flag = flower_roguelike_gui_open
+					if = {
+						limit = { check_variable = { flower_draft_gui_mode = 4 } check_variable = { flower_draft_slot_1 < 1 } }
+						set_variable = { flower_draft_gui_mode = 0 }
+					}
 				}
 				else_if = {
 					limit = { check_variable = { flower_draft_gui_mode > 0 } }
@@ -136,6 +141,25 @@ scripted_gui = {
 					set_country_flag = flower_draft_manual_open
 					flower_ai_open_roguelike_draft = yes
 				}
+				else_if = {
+					limit = { flower_tactic_shop_unlocked = yes }
+					clr_country_flag = flower_anomaly_panel_open
+					set_country_flag = flower_anomaly_panel_minimized
+					clr_country_flag = flower_history_gui_open
+					clr_country_flag = flower_pivot_just_done
+					clr_country_flag = flower_stock_gui_open
+					clr_country_flag = flower_badge_hub_open
+					if = {
+						limit = {
+							check_variable = { flower_tactic_shop_slot_1 < 65 }
+							check_variable = { flower_tactic_shop_slot_2 < 65 }
+							check_variable = { flower_tactic_shop_slot_3 < 65 }
+						}
+						flower_hq_roll_tactic_shop = yes
+					}
+					set_variable = { flower_draft_gui_mode = 4 }
+					set_country_flag = flower_roguelike_gui_open
+				}
 			}
 			flower_dock_history_btn_click = {
 				if = {
@@ -157,9 +181,24 @@ scripted_gui = {
 				if = {
 					limit = { has_country_flag = flower_draft_silent_popup }
 					clr_country_flag = flower_draft_silent_popup
+					flower_ai_play_draft_ready_bell = yes
+					if = {
+						limit = { check_variable = { flower_draft_gui_mode > 0 } }
+						clr_country_flag = flower_anomaly_panel_open
+						set_country_flag = flower_anomaly_panel_minimized
+						clr_country_flag = flower_history_gui_open
+						clr_country_flag = flower_stock_gui_open
+						clr_country_flag = flower_badge_hub_open
+						set_country_flag = flower_roguelike_gui_open
+					}
+					else_if = {
+						limit = { check_variable = { flower_tavern_free_visits > 0 } }
+						flower_ai_on_free_visit_granted = yes
+					}
 				}
 				else = {
 					set_country_flag = flower_draft_silent_popup
+					flower_ai_play_draft_ready_bell = yes
 				}
 			}
 			flower_dock_stock_btn_click = {

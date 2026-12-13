@@ -35,6 +35,10 @@ flower_ai_recalc_pending_drafts = {
 		limit = { check_variable = { flower_queue_hex > 0 } }
 		add_to_variable = { flower_total_pending_drafts = flower_queue_hex }
 	}
+	if = {
+		limit = { check_variable = { flower_tavern_free_visits > 0 } }
+		add_to_variable = { flower_total_pending_drafts = flower_tavern_free_visits }
+	}
 	#同步流派进阶分支卡面专属图标帧号
 	if = {
 		limit = { check_variable = { flower_branch_id = 1 } }
@@ -109,6 +113,380 @@ flower_ai_recalc_pending_drafts = {
 	}
 }
 
+#播放新词条就绪响铃
+flower_ai_play_draft_ready_bell = {
+	if = {
+		limit = {
+			is_ai = no
+			NOT = { check_variable = { temp_card_sfx_played_this_frame = 1 } }
+		}
+		hidden_effect = { scoped_sound_effect = "flower_sfx_draft_bell" }
+	}
+}
+
+#免费抽牌自动展开与响铃
+flower_ai_on_free_visit_granted = {
+	if = {
+		limit = {
+			is_ai = no
+			check_variable = { flower_tavern_free_visits > 0 }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = flower_draft_silent_popup } }
+			if = {
+				limit = { NOT = { has_country_flag = flower_floating_dock_fully_off } }
+				clr_country_flag = flower_floating_dock_hidden
+			}
+			if = {
+				limit = {
+					check_variable = { flower_draft_gui_mode = 0 }
+					NOT = { has_country_flag = flower_badge_hub_open }
+					NOT = { has_country_flag = flower_history_gui_open }
+				}
+				subtract_from_variable = { flower_tavern_free_visits = 1 }
+				flower_ai_open_roguelike_draft = yes
+			}
+			else = {
+				if = {
+					limit = {
+						check_variable = { flower_draft_gui_mode > 0 }
+						NOT = { has_country_flag = flower_roguelike_gui_open }
+						NOT = { has_country_flag = flower_badge_hub_open }
+						NOT = { has_country_flag = flower_history_gui_open }
+					}
+					clr_country_flag = flower_anomaly_panel_open
+					set_country_flag = flower_anomaly_panel_minimized
+					clr_country_flag = flower_stock_gui_open
+					set_country_flag = flower_roguelike_gui_open
+				}
+				flower_ai_recalc_pending_drafts = yes
+				flower_ai_play_draft_ready_bell = yes
+			}
+		}
+		else = {
+			flower_ai_recalc_pending_drafts = yes
+			flower_ai_play_draft_ready_bell = yes
+		}
+	}
+}
+
+#播放战术卡选择音效
+flower_ai_play_card_chosen_sfx = {
+	if = {
+		limit = {
+			is_ai = no
+			NOT = { check_variable = { flower_skip_card_meme_sfx = 1 } }
+		}
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 }
+		if = {
+			limit = { check_variable = { flower_record_card_id = 1 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_ma_baoguo" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 2 }
+					check_variable = { flower_record_card_id = 65 }
+					check_variable = { flower_record_card_id = 84 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_truck_horn" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 3 }
+					check_variable = { flower_record_card_id = 31 }
+					check_variable = { flower_record_card_id = 38 }
+					check_variable = { flower_record_card_id = 66 }
+					check_variable = { flower_record_card_id = 74 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_2_corp" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 4 }
+					check_variable = { flower_record_card_id = 71 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_mgs_alert" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 5 }
+					check_variable = { flower_record_card_id = 37 }
+					check_variable = { flower_record_card_id = 64 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_lj_loot" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 6 }
+					check_variable = { flower_record_card_id = 49 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_10_magic" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 7 }
+					check_variable = { flower_record_card_id = 61 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_9_youshi" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 8 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_nanomachines" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 9 }
+					check_variable = { flower_record_card_id = 62 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_wang_shijian" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 10 }
+					check_variable = { flower_record_card_id = 30 }
+					check_variable = { flower_record_card_id = 41 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_5_air" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 11 }
+					check_variable = { flower_record_card_id = 48 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_defib" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 12 }
+					check_variable = { flower_record_card_id = 54 }
+					check_variable = { flower_record_card_id = 67 }
+					check_variable = { flower_record_card_id = 82 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_4_tank" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 13 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_9_undead" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 14 }
+					check_variable = { flower_record_card_id = 35 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_5whips" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 15 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_timestop_dio" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 16 }
+					check_variable = { flower_record_card_id = 32 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_1_slayer" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 17 }
+					check_variable = { flower_record_card_id = 24 }
+					check_variable = { flower_record_card_id = 51 }
+					check_variable = { flower_record_card_id = 53 }
+					check_variable = { flower_record_card_id = 63 }
+					check_variable = { flower_record_card_id = 83 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stonks_money" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 18 }
+					check_variable = { flower_record_card_id = 50 }
+					check_variable = { flower_record_card_id = 68 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_11_steampunk" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 19 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_12_look_eyes" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 20 }
+					check_variable = { flower_record_card_id = 39 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_cavalry_charge" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 21 }
+					check_variable = { flower_record_card_id = 22 }
+					check_variable = { flower_record_card_id = 78 }
+					check_variable = { flower_record_card_id = 79 }
+					check_variable = { flower_record_card_id = 80 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_combo_awakening" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 23 }
+					check_variable = { flower_record_card_id = 52 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_12_gambler" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 25 }
+					check_variable = { flower_record_card_id = 45 }
+					check_variable = { flower_record_card_id = 46 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_7_nightingale" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 26 }
+					check_variable = { flower_record_card_id = 47 }
+					check_variable = { flower_record_card_id = 72 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_8_guerrilla" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 27 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_heroes_revive" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 28 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_touhou_spark" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 29 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_sakuya_world" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 33 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_eat_tuva" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 34 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_mambo" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 36 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_zhenxiang" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 40 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_deja_vu" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 42 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stuka_shampoo" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 43 }
+					check_variable = { flower_record_card_id = 44 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_6_wave" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 55 }
+					check_variable = { flower_record_card_id = 70 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_italian_cannon" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 56 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_bugle" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 57 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_steiner_heroes" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 58 }
+					check_variable = { flower_record_card_id = 59 }
+					check_variable = { flower_record_card_id = 69 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_12_waterworld" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 60 }
+					check_variable = { flower_record_card_id = 76 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_2_kongcheng" }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					check_variable = { flower_record_card_id = 73 }
+					check_variable = { flower_record_card_id = 81 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_yellow_rally_thunder" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 75 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_ufo_watermeter" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 77 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_bob_triple" }
+		}
+		else = {
+			hidden_effect = { scoped_sound_effect = "flower_sfx_combo_awakening" }
+		}
+	}
+}
+
 #记录玩家已选词条卡牌ID到动态图鉴数组
 flower_ai_record_chosen_card = {
 	if = {
@@ -126,159 +504,7 @@ flower_ai_record_chosen_card = {
 			value = flower_record_card_id
 		}
 	}
-	if = {
-		limit = {
-			is_ai = no
-			NOT = { has_country_flag = flower_auto_meme_sfx_cd }
-			NOT = { check_variable = { flower_skip_card_meme_sfx = 1 } }
-		}
-		set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
-		#词条卡专属音效
-		if = {
-			#卡1大意了没有闪
-			limit = { check_variable = { flower_record_card_id = 1 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_ma_baoguo" }
-		}
-		else_if = {
-			#卡4对面开全图挂了
-			limit = { check_variable = { flower_record_card_id = 4 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_mgs_alert" }
-		}
-		else_if = {
-			#卡9从从容容总参谋部
-			limit = { check_variable = { flower_record_card_id = 9 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_wang_shijian" }
-		}
-		else_if = {
-			#卡10全图绿空谁问你了
-			limit = { check_variable = { flower_record_card_id = 10 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_5_air" }
-		}
-		else_if = {
-			#卡11战地华佗还能抢救
-			limit = { check_variable = { flower_record_card_id = 11 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_defib" }
-		}
-		else_if = {
-			#卡27复活吧我的爱人
-			limit = { check_variable = { flower_record_card_id = 27 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_heroes_revive" }
-		}
-		else_if = {
-			#卡17凭本事借的钱与卡24义父的租借法案
-			limit = {
-				OR = {
-					check_variable = { flower_record_card_id = 17 }
-					check_variable = { flower_record_card_id = 24 }
-				}
-			}
-			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stonks_money" }
-		}
-		else_if = {
-			#卡18这科研正常吗与卡50牛顿的棺材
-			limit = {
-				OR = {
-					check_variable = { flower_record_card_id = 18 }
-					check_variable = { flower_record_card_id = 50 }
-				}
-			}
-			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_11_steampunk" }
-		}
-		else_if = {
-			#卡19回答我为什么不冲
-			limit = { check_variable = { flower_record_card_id = 19 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_12_look_eyes" }
-		}
-		else_if = {
-			#卡23赛博盲盒拆一发与卡52非酋保底
-			limit = {
-				OR = {
-					check_variable = { flower_record_card_id = 23 }
-					check_variable = { flower_record_card_id = 52 }
-				}
-			}
-			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_12_gambler" }
-		}
-		else_if = {
-			#卡25午夜消音突袭包
-			limit = { check_variable = { flower_record_card_id = 25 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_7_nightingale" }
-		}
-		else_if = {
-			#卡26敌后破坏手册
-			limit = { check_variable = { flower_record_card_id = 26 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_8_guerrilla" }
-		}
-		else_if = {
-			#卡28孙连长的开光马刀
-			limit = { check_variable = { flower_record_card_id = 28 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_touhou_spark" }
-		}
-		else_if = {
-			#卡29银怀表极速穿插手册
-			limit = { check_variable = { flower_record_card_id = 29 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_sakuya_world" }
-		}
-		else = {
-			clr_country_flag = flower_auto_meme_sfx_cd
-		}
-	}
-	if = {
-		limit = {
-			is_ai = no
-			NOT = { has_country_flag = flower_auto_meme_sfx_cd }
-			NOT = { check_variable = { flower_skip_card_meme_sfx = 1 } }
-		}
-		set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
-		if = {
-			#卡34全军狂奔加速鞋
-			limit = { check_variable = { flower_record_card_id = 34 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_mambo" }
-		}
-		else_if = {
-			#卡36这合理吗满地图纸
-			limit = { check_variable = { flower_record_card_id = 36 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_zhenxiang" }
-		}
-		else_if = {
-			#卡37战利品的事能算偷吗
-			limit = { check_variable = { flower_record_card_id = 37 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_lj_loot" }
-		}
-		else_if = {
-			#卡39全员上车！一个别落下
-			limit = { check_variable = { flower_record_card_id = 39 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_cavalry_charge" }
-		}
-		else_if = {
-			#卡40排水渠过河大法
-			limit = { check_variable = { flower_record_card_id = 40 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_deja_vu" }
-		}
-		else_if = {
-			#卡42天降正义专业户
-			limit = { check_variable = { flower_record_card_id = 42 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stuka_shampoo" }
-		}
-		else_if = {
-			#卡44看你子弹多还是我人多
-			limit = { check_variable = { flower_record_card_id = 44 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_6_wave" }
-		}
-		else_if = {
-			#卡48电击器一下就满血
-			limit = { check_variable = { flower_record_card_id = 48 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_meme_defib" }
-		}
-		else_if = {
-			#卡57施泰纳真的带着救兵来了
-			limit = { check_variable = { flower_record_card_id = 57 } }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_steiner_heroes" }
-		}
-		else = {
-			clr_country_flag = flower_auto_meme_sfx_cd
-		}
-	}
+	flower_ai_play_card_chosen_sfx = yes
 }
 
 #弹出下一轮待选界面
@@ -316,6 +542,15 @@ flower_ai_pop_next_queued_draft = {
 			set_country_flag = flower_draft_manual_open
 			flower_ai_open_roguelike_draft = yes
 		}
+		else_if = {
+			limit = {
+				check_variable = { flower_tavern_free_visits > 0 }
+				NOT = { has_country_flag = flower_draft_silent_popup }
+			}
+			subtract_from_variable = { flower_tavern_free_visits = 1 }
+			set_country_flag = flower_draft_manual_open
+			flower_ai_open_roguelike_draft = yes
+		}
 		else = {
 			if = {
 				limit = { check_variable = { flower_queue_branch > 0 } }
@@ -326,7 +561,6 @@ flower_ai_pop_next_queued_draft = {
 		}
 	}
 }
-
 
 #AI智能流派决策引擎
 flower_ai_smart_pick_archetype = {
@@ -516,6 +750,7 @@ flower_ai_check_archetype_milestones = {
 			set_country_flag = flower_milestone_arch_1_done
 			army_experience = 50
 			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_ai_on_free_visit_granted = yes
 		}
 		#流派2里程碑：全国工厂总数达75座
 		if = {
@@ -529,6 +764,7 @@ flower_ai_check_archetype_milestones = {
 			add_to_variable = { ubs_save = 200 }
 			flower_ai_sync_hcp_ui = yes
 			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_ai_on_free_visit_granted = yes
 		}
 		#流派3里程碑：战时骑摩机成军或卡车/现役规模达标
 		if = {
@@ -545,6 +781,7 @@ flower_ai_check_archetype_milestones = {
 			set_country_flag = flower_milestone_arch_3_done
 			army_experience = 50
 			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_ai_on_free_visit_granted = yes
 		}
 		#流派4里程碑
 		if = {
@@ -561,6 +798,7 @@ flower_ai_check_archetype_milestones = {
 			set_country_flag = flower_milestone_arch_4_done
 			army_experience = 50
 			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_ai_on_free_visit_granted = yes
 		}
 		#流派5里程碑
 		if = {
@@ -577,6 +815,7 @@ flower_ai_check_archetype_milestones = {
 			set_country_flag = flower_milestone_arch_5_done
 			air_experience = 50
 			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_ai_on_free_visit_granted = yes
 		}
 		#流派6里程碑：现役陆军达80师
 		if = {
@@ -588,6 +827,7 @@ flower_ai_check_archetype_milestones = {
 			set_country_flag = flower_milestone_arch_6_done
 			army_experience = 50
 			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_ai_on_free_visit_granted = yes
 		}
 		#流派7里程碑：战时百骑劫魏营流派达二阶以上
 		if = {
@@ -603,6 +843,7 @@ flower_ai_check_archetype_milestones = {
 			set_country_flag = flower_milestone_arch_7_done
 			add_command_power = 40
 			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_ai_on_free_visit_granted = yes
 		}
 		#流派8里程碑：战时野火游击流派达二阶以上
 		if = {
@@ -618,6 +859,7 @@ flower_ai_check_archetype_milestones = {
 			set_country_flag = flower_milestone_arch_8_done
 			army_experience = 50
 			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_ai_on_free_visit_granted = yes
 		}
 		#流派9里程碑：战时绝境血炉流派达二阶以上
 		if = {
@@ -633,6 +875,7 @@ flower_ai_check_archetype_milestones = {
 			set_country_flag = flower_milestone_arch_9_done
 			army_experience = 50
 			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_ai_on_free_visit_granted = yes
 		}
 		#流派10里程碑：战时王牌特种流派达二
 		if = {
@@ -652,6 +895,7 @@ flower_ai_check_archetype_milestones = {
 			army_experience = 50
 			add_command_power = 40
 			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_ai_on_free_visit_granted = yes
 		}
 		#流派11里程碑
 		if = {
@@ -675,6 +919,7 @@ flower_ai_check_archetype_milestones = {
 				value = 1
 			}
 			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_ai_on_free_visit_granted = yes
 		}
 		#流派12里程碑：怪蛋破壳或半年军令状达标
 		if = {
@@ -690,6 +935,7 @@ flower_ai_check_archetype_milestones = {
 			set_country_flag = flower_milestone_arch_12_done
 			set_country_flag = flower_gambler_insured
 			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_ai_on_free_visit_granted = yes
 		}
 	}
 }
@@ -863,6 +1109,7 @@ flower_ai_recalc_slayer_book = {
 		set_country_flag = flower_slayer_milestone_10_done
 		army_experience = 50
 		add_to_variable = { flower_tavern_free_visits = 1 }
+		flower_ai_on_free_visit_granted = yes
 	}
 	flower_ai_check_dual_mastery_synergy = yes
 }
@@ -1110,6 +1357,7 @@ flower_ai_trigger_roguelike_wave = {
 			}
 			add_to_variable = { flower_tavern_free_visits = 1 }
 			add_to_variable = { flower_free_reroll_charges = 1 }
+			flower_ai_on_free_visit_granted = yes
 		}
 	}
 }
@@ -1462,6 +1710,7 @@ flower_ai_lock_in_anomalies_and_start = {
 			}
 			add_to_variable = { flower_tavern_free_visits = 1 }
 			flower_tavern_recount_slot_types = yes
+			flower_ai_recalc_pending_drafts = yes
 		}
 	}
 	else_if = {

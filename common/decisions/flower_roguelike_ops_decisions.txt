@@ -25,6 +25,180 @@ flower_roguelike_ops_cat = {
 	}
 
 
+	#超级苏联总攻与铁幕预警任务
+	flower_sov_kirov_warning_mission = {
+		icon = flower_dec_sov_kirov
+		allowed = { always = yes }
+		activation = { always = no }
+		available = { always = no }
+		is_good = no
+		days_mission_timeout = 18
+		selectable_mission = no
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = SOV }
+				SOV = { exists = no }
+			}
+		}
+		cancel_effect = {
+			flower_ai_clear_sov_warning_state = yes
+		}
+		timeout_effect = {
+			flower_ai_execute_sov_strike = yes
+		}
+	}
+
+	flower_sov_iron_curtain_warning_mission = {
+		icon = flower_dec_sov_kirov
+		allowed = { always = yes }
+		activation = { always = no }
+		available = { always = no }
+		is_good = no
+		days_mission_timeout = 14
+		selectable_mission = no
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = SOV }
+				SOV = { exists = no }
+			}
+		}
+		cancel_effect = {
+			flower_ai_clear_sov_warning_state = yes
+		}
+		timeout_effect = {
+			flower_ai_execute_sov_strike = yes
+		}
+	}
+
+	flower_sov_homeland_parade_mission = {
+		icon = flower_dec_sov_kirov
+		allowed = { always = yes }
+		activation = { always = no }
+		available = { always = no }
+		is_good = no
+		days_mission_timeout = 3
+		selectable_mission = no
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = SOV }
+				SOV = { exists = no }
+			}
+		}
+		cancel_effect = {
+			flower_ai_clear_sov_warning_state = yes
+		}
+		timeout_effect = {
+			flower_ai_execute_sov_strike = yes
+		}
+	}
+
+	#奇袭飞艇锚地
+	flower_sov_op_rail_dec = {
+		icon = flower_dec_sov_ward
+		priority = 99
+		visible = {
+			has_country_flag = flower_sov_warning_active
+			NOT = { has_country_flag = flower_sov_op_rail_done }
+			NOT = { has_country_flag = flower_sov_homeland_uncounterable }
+			has_war_with = SOV
+		}
+		available = {
+			OR = {
+				AND = {
+					command_power > 39.99
+					has_air_experience > 34.99
+				}
+				AND = {
+					command_power > 49.99
+					NOT = { check_variable = { ubs_save < 350 } }
+				}
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 1.5 has_air_experience > 50 }
+			modifier = { factor = 0 check_variable = { flower_sov_disrupt > 69 } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = flower_sov_op_rail_dec_tt
+			flower_ai_sov_op_rail = yes
+		}
+	}
+
+	#前置防空火网
+	flower_sov_op_arty_dec = {
+		icon = flower_dec_op_arty
+		priority = 98
+		visible = {
+			has_country_flag = flower_sov_warning_active
+			NOT = { has_country_flag = flower_sov_op_arty_done }
+			NOT = { has_country_flag = flower_sov_homeland_uncounterable }
+			has_war_with = SOV
+		}
+		available = {
+			command_power > 44.99
+			has_manpower > 3999
+			has_equipment = { infantry_equipment > 1199 }
+		}
+		ai_will_do = {
+			base = 18
+			modifier = { factor = 1.4 has_manpower > 300000 }
+			modifier = { factor = 0 check_variable = { flower_sov_disrupt > 69 } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = flower_sov_op_arty_dec_tt
+			flower_ai_sov_op_arty = yes
+		}
+	}
+
+	#干扰导航信标
+	flower_sov_op_comms_dec = {
+		icon = flower_dec_sov_ward
+		priority = 97
+		visible = {
+			has_country_flag = flower_sov_warning_active
+			NOT = { has_country_flag = flower_sov_op_comms_done }
+			NOT = { has_country_flag = flower_sov_homeland_uncounterable }
+			has_war_with = SOV
+		}
+		available = {
+			has_political_power > 59.99
+			NOT = { check_variable = { ubs_save < 400 } }
+		}
+		ai_will_do = {
+			base = 18
+			modifier = { factor = 1.5 has_intelligence_agency = yes }
+			modifier = { factor = 0 check_variable = { flower_sov_disrupt > 69 } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = flower_sov_op_comms_dec_tt
+			flower_ai_sov_op_comms = yes
+		}
+	}
+
+	#增筑防空掩体
+	flower_sov_op_line_dec = {
+		icon = flower_dec_sov_ward
+		priority = 96
+		visible = {
+			has_country_flag = flower_sov_warning_active
+			NOT = { has_country_flag = flower_sov_op_line_done }
+			NOT = { has_country_flag = flower_sov_homeland_uncounterable }
+			has_war_with = SOV
+		}
+		available = {
+			has_political_power > 49.99
+		}
+		ai_will_do = {
+			base = 25
+			modifier = { factor = 0 check_variable = { flower_sov_disrupt > 79 } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = flower_sov_op_line_dec_tt
+			flower_ai_sov_op_line = yes
+		}
+	}
+
 	#总控1：开启战术卡抽取
 	flower_tavern_refresh_dec = {
 		icon = flower_dec_draft_cat
@@ -295,11 +469,11 @@ flower_roguelike_ops_cat = {
 				amount = -1500
 			}
 			add_equipment_to_stockpile = {
-				type = artillery_equipment
+				type = artillery_equipment_1
 				amount = 150
 			}
 			add_equipment_to_stockpile = {
-				type = support_equipment
+				type = support_equipment_1
 				amount = 150
 			}
 			add_fuel = 10000

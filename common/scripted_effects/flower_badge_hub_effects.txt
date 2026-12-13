@@ -74,8 +74,9 @@ flower_quest_recalc_total_wealth = {
 flower_quest_on_state_captured = {
 	if = {
 		limit = { ROOT = { has_war_with = FROM } }
+		set_temp_variable = { t_wager_pts = 1 }
 		FROM.FROM = {
-			set_temp_variable = { t_wager_pts = 1 }
+			save_event_target_as = flower_cap_state
 			if = {
 				limit = {
 					OR = {
@@ -136,73 +137,73 @@ flower_quest_on_state_captured = {
 					}
 				}
 			}
-			#盟友傀儡协同归属
-			FROM = {
-				every_enemy_country = {
-					limit = {
-						NOT = { tag = ROOT }
-						OR = {
-							AND = {
-								has_country_flag = flower_st_task_assigned
-								NOT = { has_country_flag = flower_st_claimed }
-								NOT = { has_country_flag = flower_st_task_done }
-							}
-							has_country_flag = flower_bounty_active
-							has_idea = flower_blood_wager_active_idea
-						}
-						OR = {
-							is_in_faction_with = ROOT
-							has_subject = ROOT
-							is_subject_of = ROOT
-						}
-						OR = {
-							has_subject = ROOT
-							divisions_in_state = {
-								state = PREV.PREV
-								size > 0
-							}
-						}
-					}
-					if = {
-						limit = {
+		}
+		#盟友傀儡协同归属
+		FROM = {
+			every_enemy_country = {
+				limit = {
+					NOT = { tag = ROOT }
+					OR = {
+						AND = {
 							has_country_flag = flower_st_task_assigned
 							NOT = { has_country_flag = flower_st_claimed }
 							NOT = { has_country_flag = flower_st_task_done }
-							PREV.PREV = { NOT = { has_state_flag = flower_st_cap_@PREV } }
 						}
-						PREV.PREV = { set_state_flag = flower_st_cap_@PREV }
-						add_to_variable = { flower_st_war_caps = 1 }
-						if = {
-							limit = { is_ai = no flower_quest_st_ready = yes }
-							set_country_flag = flower_badge_hub_alert
-							flower_badge_hub_sync_state = yes
+						has_country_flag = flower_bounty_active
+						has_idea = flower_blood_wager_active_idea
+					}
+					OR = {
+						is_in_faction_with = ROOT
+						has_subject = ROOT
+						is_subject_of = ROOT
+					}
+					OR = {
+						has_subject = ROOT
+						divisions_in_state = {
+							state = event_target:flower_cap_state
+							size > 0
 						}
 					}
-					if = {
-						limit = {
-							has_country_flag = flower_bounty_active
-							PREV.PREV = { NOT = { has_state_flag = flower_bounty_cap_@PREV } }
-						}
-						PREV.PREV = { set_state_flag = flower_bounty_cap_@PREV }
-						add_to_variable = { flower_bounty_war_caps = 1 }
-						if = {
-							limit = { is_ai = no flower_quest_bounty_ready = yes }
-							set_country_flag = flower_badge_hub_alert
-							flower_badge_hub_sync_state = yes
-						}
+				}
+				if = {
+					limit = {
+						has_country_flag = flower_st_task_assigned
+						NOT = { has_country_flag = flower_st_claimed }
+						NOT = { has_country_flag = flower_st_task_done }
+						event_target:flower_cap_state = { NOT = { has_state_flag = flower_st_cap_@PREV } }
 					}
+					event_target:flower_cap_state = { set_state_flag = flower_st_cap_@PREV }
+					add_to_variable = { flower_st_war_caps = 1 }
 					if = {
-						limit = {
-							has_idea = flower_blood_wager_active_idea
-							PREV.PREV = { NOT = { has_state_flag = flower_wager_cap_@PREV } }
-						}
-						PREV.PREV = { set_state_flag = flower_wager_cap_@PREV }
-						add_to_variable = { flower_wager_ind_caps = t_wager_pts }
-						if = {
-							limit = { is_ai = no flower_quest_wager_ready = yes }
-							set_country_flag = flower_badge_hub_alert
-							flower_badge_hub_sync_state = yes
-						}
+						limit = { is_ai = no flower_quest_st_ready = yes }
+						set_country_flag = flower_badge_hub_alert
+						flower_badge_hub_sync_state = yes
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = flower_bounty_active
+						event_target:flower_cap_state = { NOT = { has_state_flag = flower_bounty_cap_@PREV } }
+					}
+					event_target:flower_cap_state = { set_state_flag = flower_bounty_cap_@PREV }
+					add_to_variable = { flower_bounty_war_caps = 1 }
+					if = {
+						limit = { is_ai = no flower_quest_bounty_ready = yes }
+						set_country_flag = flower_badge_hub_alert
+						flower_badge_hub_sync_state = yes
+					}
+				}
+				if = {
+					limit = {
+						has_idea = flower_blood_wager_active_idea
+						event_target:flower_cap_state = { NOT = { has_state_flag = flower_wager_cap_@PREV } }
+					}
+					event_target:flower_cap_state = { set_state_flag = flower_wager_cap_@PREV }
+					add_to_variable = { flower_wager_ind_caps = t_wager_pts }
+					if = {
+						limit = { is_ai = no flower_quest_wager_ready = yes }
+						set_country_flag = flower_badge_hub_alert
+						flower_badge_hub_sync_state = yes
 					}
 				}
 			}
@@ -584,9 +585,9 @@ flower_quest_accept_bounty = {
 
 #交付黑市动态悬赏并领取奖励（完成后冷却180天，按军火订单达标时扣减库存装备）
 flower_quest_claim_bounty = {
-	flower_hq_add_discount_step = yes
 	if = {
 		limit = { flower_quest_bounty_ready = yes }
+		flower_hq_add_discount_step = yes
 		flower_tavern_calc_dynamic_goals = yes
 		#若未走战地夺地或空军扩编，则真实交付军火订单库存
 		if = {
@@ -625,6 +626,7 @@ flower_quest_claim_bounty = {
 		add_to_variable = { ubs_save = flower_bounty_reward_hcp }
 		add_command_power = 25
 		add_to_variable = { flower_tavern_free_visits = 1 }
+		flower_ai_recalc_pending_drafts = yes
 		if = {
 			limit = { has_idea = flower_st_econ_vip }
 			add_to_variable = { ubs_save = 150 }
@@ -713,6 +715,7 @@ flower_quest_claim_wager = {
 		else = {
 			add_to_variable = { ubs_save = flower_wager_reward_hcp }
 			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_ai_recalc_pending_drafts = yes
 			add_breakthrough_points = { specialization = specialization_land value = 1 }
 		}
 		if = {

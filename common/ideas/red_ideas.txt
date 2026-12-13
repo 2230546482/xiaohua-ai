@@ -818,6 +818,95 @@ ideas = {
                 cas_damage_reduction = 0.25
             }
         }
+
+        red_super_sov = {
+            #超级苏联
+            removal_cost = -1
+            allowed = { always = no }
+            picture = flower_ai_emeng
+            modifier = {
+            }
+            available = {
+                not = {
+                    any_enemy_country = {
+                        or = {
+                            is_ai = no
+                            tag = DVL
+                        }
+                    }
+                }
+            }
+            cancel = {
+                any_enemy_country = {
+                    or = {
+                        is_ai = no
+                        tag = DVL
+                    }
+                }
+            }
+            targeted_modifier = { tag = UKR attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            targeted_modifier = { tag = FIN attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            targeted_modifier = { tag = POL attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            targeted_modifier = { tag = ROM attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            targeted_modifier = { tag = BAL attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            targeted_modifier = { tag = KMS attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            targeted_modifier = { tag = TAM attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            targeted_modifier = { tag = PER attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            targeted_modifier = { tag = AFG attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            targeted_modifier = { tag = TUR attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            targeted_modifier = { tag = MAN attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            targeted_modifier = { tag = MON attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            targeted_modifier = { tag = HUN attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            targeted_modifier = { tag = BUL attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            targeted_modifier = { tag = SLO attack_bonus_against = 2 defense_bonus_against = 2 breakthrough_bonus_against = 2 }
+            on_remove = {
+                if = {
+                    limit = {
+                        NOT = { has_country_flag = flower_ai_manual_remove_sov }
+                        NOT = { has_country_flag = flower_ai_upgrading_sov_phase3 }
+                        is_ai = yes
+                        exists = yes
+                    }
+                    add_ideas = red_super_sov_phase2
+                }
+            }
+        }
+        red_super_sov_phase2 = {
+            removal_cost = -1
+            allowed = { always = no }
+            picture = flower_ai_emeng
+            modifier = {
+                army_attack_factor = 0.15
+                breakthrough_factor = 0.25
+                army_defence_factor = 0.20
+                army_org_factor = 0.20
+                army_morale_factor = 0.25
+                land_reinforce_rate = 0.10
+                industrial_capacity_factory = 0.35
+                production_factory_efficiency_gain_factor = 0.25
+                supply_consumption_factor = -0.25
+                cas_damage_reduction = 0.15
+            }
+        }
+        red_super_sov_phase3 = {
+            removal_cost = -1
+            allowed = { always = no }
+            picture = flower_sov_phase3
+            modifier = {
+                army_attack_factor = 0.25
+                breakthrough_factor = 0.35
+                army_defence_factor = 0.35
+                army_org_factor = 0.30
+                army_morale_factor = 0.30
+                land_reinforce_rate = 0.15
+                industrial_capacity_factory = 0.50
+                production_factory_max_efficiency_factor = 0.15
+                supply_consumption_factor = -0.35
+                conscription_factor = 0.25
+                army_strength_factor = 0.25
+                cas_damage_reduction = 0.20
+            }
+        }
         #开局畸变全局精神（畸变2：许家印空城计）
         flower_anomaly_blitz_idea = {
             removal_cost = -1
@@ -2093,6 +2182,106 @@ ideas = {
                 out_of_supply_factor = -0.50
                 winter_attrition_factor = -0.50
                 army_defence_factor = 0.10
+            }
+        }
+        #超级苏联大招与反制状态精神
+        flower_sov_at_fort_shield_idea = {
+            removal_cost = -1
+            allowed = { always = no }
+            picture = flower_ico_op_punk_for
+            modifier = {
+                industry_repair_factor = 0.50
+                army_core_defence_factor = 0.10
+            }
+        }
+        flower_sov_at_fort_prep_idea = {
+            removal_cost = -1
+            allowed = { always = no }
+            picture = flower_ico_op_punk_for
+            modifier = {
+                production_speed_bunker_factor = 0.25
+                industry_repair_factor = 0.25
+                army_defence_factor = 0.10
+            }
+        }
+        flower_sov_offensive_backlash_idea = {
+            removal_cost = -1
+            allowed = { always = no }
+            picture = flower_sov_backlash
+            modifier = {
+                army_attack_factor = -0.15
+                breakthrough_factor = -0.15
+                army_org_regain = -0.15
+                industrial_capacity_factory = -0.15
+            }
+        }
+        flower_sov_offensive_triumph_idea = {
+            removal_cost = -1
+            allowed = { always = no }
+            picture = flower_sov_triumph
+            modifier = {
+                army_attack_factor = 0.10
+                breakthrough_factor = 0.10
+                army_org_regain = 0.10
+                planning_speed = 0.15
+            }
+        }
+        flower_sov_iron_curtain_backlash_idea = {
+            removal_cost = -1
+            allowed = { always = no }
+            picture = flower_sov_backlash
+            modifier = {
+                army_armor_attack_factor = -0.15
+                breakthrough_factor = -0.20
+                army_defence_factor = -0.15
+                industrial_capacity_factory = -0.15
+            }
+        }
+        flower_sov_kirov_shock_idea = {
+            removal_cost = -1
+            allowed = { always = no }
+            picture = flower_sov_kirov_scar
+            modifier = {
+                army_defence_factor = -0.15
+                army_org_regain = -0.25
+                industrial_capacity_factory = -0.15
+                supply_consumption_factor = 0.20
+                command_power_gain_mult = -0.25
+            }
+        }
+        flower_sov_iron_curtain_panic_idea = {
+            removal_cost = -1
+            allowed = { always = no }
+            picture = flower_sov_iron_curtain
+            modifier = {
+                army_org_regain = -0.30
+                army_defence_factor = -0.20
+                army_attack_factor = -0.15
+                planning_speed = -0.25
+                army_speed_factor = -0.15
+                org_loss_when_moving = 0.20
+            }
+        }
+        flower_sov_iron_curtain_armor_idea = {
+            removal_cost = -1
+            allowed = { always = no }
+            picture = flower_sov_iron_curtain
+            modifier = {
+                army_armor_attack_factor = 0.15
+                breakthrough_factor = 0.20
+                army_defence_factor = 0.20
+                cas_damage_reduction = 0.25
+            }
+        }
+        flower_sov_ural_rush_idea = {
+            removal_cost = -1
+            allowed = { always = no }
+            picture = flower_ai_jungong
+            modifier = {
+                industrial_capacity_factory = 0.25
+                production_speed_arms_factory_factor = 0.25
+                production_factory_efficiency_gain_factor = 0.25
+                army_core_defence_factor = 0.15
             }
         }
         #流派11分支11A：疯狂实验室原型机（持续180天，带趣味小代价）

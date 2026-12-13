@@ -4,13 +4,17 @@
 flower_ai_open_starter_selection = {
 	if = {
 		limit = { is_ai = no }
-		hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
+		flower_ai_play_draft_ready_bell = yes
 		if = {
 			limit = { check_variable = { flower_draft_gui_mode > 0 } }
 			add_to_variable = { flower_queue_starter = 1 }
 			flower_ai_recalc_pending_drafts = yes
 			if = {
 				limit = { has_country_flag = flower_draft_manual_open }
+				if = {
+					limit = { NOT = { has_country_flag = flower_floating_dock_fully_off } }
+					clr_country_flag = flower_floating_dock_hidden
+				}
 				clr_country_flag = flower_anomaly_panel_open
 				clr_country_flag = flower_history_gui_open
 				set_country_flag = flower_roguelike_gui_open
@@ -27,6 +31,10 @@ flower_ai_open_starter_selection = {
 						has_country_flag = flower_draft_manual_open
 						NOT = { has_country_flag = flower_draft_silent_popup }
 					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = flower_floating_dock_fully_off } }
+					clr_country_flag = flower_floating_dock_hidden
 				}
 				clr_country_flag = flower_anomaly_panel_open
 				clr_country_flag = flower_history_gui_open
@@ -137,7 +145,7 @@ flower_ai_pick_archetype_1 = {
 			is_ai = no
 			NOT = { has_country_flag = flower_pivot_batch_upgrading }
 		}
-		hidden_effect = { scoped_sound_effect = "flower_sfx_arch_1_slayer" }
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_1_slayer" }
 	}
 	flower_ai_add_slayer_stack = yes
 	flower_tavern_check_golden_synthesis = yes
@@ -159,7 +167,7 @@ flower_ai_pick_archetype_1 = {
 			}
 			else = {
 				set_country_flag = flower_evo_slayer_done
-				hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
+				flower_ai_play_draft_ready_bell = yes
 				set_variable = { flower_branch_id = 4 }
 				set_variable = { flower_draft_gui_mode = 3 }
 				set_country_flag = flower_roguelike_gui_open
@@ -191,7 +199,7 @@ flower_ai_pick_archetype_2 = {
 			is_ai = no
 			NOT = { has_country_flag = flower_pivot_batch_upgrading }
 		}
-		hidden_effect = { scoped_sound_effect = "flower_sfx_arch_2_corp" }
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_2_corp" }
 	}
 	if = {
 		limit = { check_variable = { flower_builder_stacks < 1 } }
@@ -237,7 +245,7 @@ flower_ai_pick_archetype_2 = {
 			}
 			else = {
 				set_country_flag = flower_evo_corp_done
-				hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
+				flower_ai_play_draft_ready_bell = yes
 				set_variable = { flower_branch_id = 5 }
 				set_variable = { flower_draft_gui_mode = 3 }
 				set_country_flag = flower_roguelike_gui_open
@@ -270,7 +278,7 @@ flower_ai_pick_archetype_3 = {
 			is_ai = no
 			NOT = { has_country_flag = flower_pivot_batch_upgrading }
 		}
-		hidden_effect = { scoped_sound_effect = "flower_sfx_meme_cavalry_charge" }
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_meme_cavalry_charge" }
 	}
 	if = {
 		limit = { has_idea = flower_arty_stage_2_idea }
@@ -385,7 +393,7 @@ flower_ai_pick_archetype_3 = {
 				}
 				else = {
 					set_country_flag = flower_evo_arty_done
-					hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
+					flower_ai_play_draft_ready_bell = yes
 					set_variable = { flower_branch_id = 6 }
 					set_variable = { flower_draft_gui_mode = 3 }
 					set_country_flag = flower_roguelike_gui_open
@@ -470,10 +478,10 @@ flower_ai_pick_archetype_4 = {
 		}
 		if = {
 			limit = { has_idea = flower_tank_stage_2_idea }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_timestop_dio" }
+			set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_branch_timestop_dio" }
 		}
 		else = {
-			hidden_effect = { scoped_sound_effect = "flower_sfx_arch_4_tank" }
+			set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_4_tank" }
 		}
 	}
 	if = {
@@ -527,7 +535,7 @@ flower_ai_pick_archetype_4 = {
 				}
 				else = {
 					set_country_flag = flower_evo_tank_done
-					hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
+					flower_ai_play_draft_ready_bell = yes
 					set_variable = { flower_branch_id = 7 }
 					set_variable = { flower_draft_gui_mode = 3 }
 					set_country_flag = flower_roguelike_gui_open
@@ -613,7 +621,7 @@ flower_ai_pick_archetype_5 = {
 			is_ai = no
 			NOT = { has_country_flag = flower_pivot_batch_upgrading }
 		}
-		hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stuka_shampoo" }
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stuka_shampoo" }
 	}
 	if = {
 		limit = { has_idea = flower_air_stage_2_idea }
@@ -701,7 +709,7 @@ flower_ai_pick_archetype_5 = {
 				}
 				else = {
 					set_country_flag = flower_evo_air_done
-					hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
+					flower_ai_play_draft_ready_bell = yes
 					set_variable = { flower_branch_id = 8 }
 					set_variable = { flower_draft_gui_mode = 3 }
 					set_country_flag = flower_roguelike_gui_open
@@ -762,7 +770,7 @@ flower_ai_pick_archetype_6 = {
 			is_ai = no
 			NOT = { has_country_flag = flower_pivot_batch_upgrading }
 		}
-		hidden_effect = { scoped_sound_effect = "flower_sfx_arch_6_wave" }
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_6_wave" }
 	}
 	if = {
 		limit = { has_idea = flower_wave_stage_2_idea }
@@ -814,7 +822,7 @@ flower_ai_pick_archetype_6 = {
 				}
 				else = {
 					set_country_flag = flower_evo_wave_done
-					hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
+					flower_ai_play_draft_ready_bell = yes
 					set_variable = { flower_branch_id = 9 }
 					set_variable = { flower_draft_gui_mode = 3 }
 					set_country_flag = flower_roguelike_gui_open
@@ -868,7 +876,7 @@ flower_ai_pick_archetype_7 = {
 			is_ai = no
 			NOT = { has_country_flag = flower_pivot_batch_upgrading }
 		}
-		hidden_effect = { scoped_sound_effect = "flower_sfx_arch_7_nightingale" }
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_7_nightingale" }
 	}
 	if = {
 		limit = { has_idea = flower_nightingale_stage_2_idea }
@@ -918,7 +926,7 @@ flower_ai_pick_archetype_7 = {
 				}
 				else = {
 					set_country_flag = flower_evo_nightingale_done
-					hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
+					flower_ai_play_draft_ready_bell = yes
 					set_variable = { flower_branch_id = 1 }
 					set_variable = { flower_draft_gui_mode = 3 }
 					set_country_flag = flower_roguelike_gui_open
@@ -976,7 +984,7 @@ flower_ai_pick_archetype_8 = {
 			is_ai = no
 			NOT = { has_country_flag = flower_pivot_batch_upgrading }
 		}
-		hidden_effect = { scoped_sound_effect = "flower_sfx_arch_8_guerrilla" }
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_8_guerrilla" }
 	}
 	if = {
 		limit = { has_idea = flower_guerrilla_stage_2_idea }
@@ -1023,7 +1031,7 @@ flower_ai_pick_archetype_8 = {
 				}
 				else = {
 					set_country_flag = flower_evo_guerrilla_done
-					hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
+					flower_ai_play_draft_ready_bell = yes
 					set_variable = { flower_branch_id = 2 }
 					set_variable = { flower_draft_gui_mode = 3 }
 					set_country_flag = flower_roguelike_gui_open
@@ -1079,7 +1087,7 @@ flower_ai_pick_archetype_9 = {
 			is_ai = no
 			NOT = { has_country_flag = flower_pivot_batch_upgrading }
 		}
-		hidden_effect = { scoped_sound_effect = "flower_sfx_arch_9_undead" }
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_9_undead" }
 	}
 	if = {
 		limit = { has_idea = flower_undead_stage_2_idea }
@@ -1130,7 +1138,7 @@ flower_ai_pick_archetype_9 = {
 				}
 				else = {
 					set_country_flag = flower_evo_undead_done
-					hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
+					flower_ai_play_draft_ready_bell = yes
 					set_variable = { flower_branch_id = 3 }
 					set_variable = { flower_draft_gui_mode = 3 }
 					set_country_flag = flower_roguelike_gui_open
@@ -1186,7 +1194,7 @@ flower_ai_pick_archetype_10 = {
 			is_ai = no
 			NOT = { has_country_flag = flower_pivot_batch_upgrading }
 		}
-		hidden_effect = { scoped_sound_effect = "flower_sfx_arch_10_magic" }
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_10_magic" }
 	}
 	if = {
 		limit = { has_idea = flower_magic_stage_2_idea }
@@ -1243,7 +1251,7 @@ flower_ai_pick_archetype_10 = {
 				}
 				else = {
 					set_country_flag = flower_evo_magic_done
-					hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
+					flower_ai_play_draft_ready_bell = yes
 					set_variable = { flower_branch_id = 10 }
 					set_variable = { flower_draft_gui_mode = 3 }
 					set_country_flag = flower_roguelike_gui_open
@@ -1353,7 +1361,7 @@ flower_ai_pick_archetype_11 = {
 			is_ai = no
 			NOT = { has_country_flag = flower_pivot_batch_upgrading }
 		}
-		hidden_effect = { scoped_sound_effect = "flower_sfx_arch_11_steampunk" }
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_11_steampunk" }
 	}
 	if = {
 		limit = { has_idea = flower_steampunk_stage_2_idea }
@@ -1421,7 +1429,7 @@ flower_ai_pick_archetype_11 = {
 				}
 				else = {
 					set_country_flag = flower_evo_punk_done
-					hidden_effect = { scoped_sound_effect = "alert_pick_new_idea_sound" }
+					flower_ai_play_draft_ready_bell = yes
 					set_variable = { flower_branch_id = 11 }
 					set_variable = { flower_draft_gui_mode = 3 }
 					set_country_flag = flower_roguelike_gui_open
@@ -1503,9 +1511,10 @@ flower_ai_pick_archetype_12 = {
 			is_ai = no
 			NOT = { has_country_flag = flower_pivot_batch_upgrading }
 		}
-		hidden_effect = { scoped_sound_effect = "flower_sfx_arch_12_gambler" }
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_12_gambler" }
 	}
 	flower_tavern_check_golden_synthesis = yes
+	flower_ai_check_chemical_combos = yes
 	flower_ai_close_draft_gui_done = yes
 	clr_country_flag = flower_gambler_bribed_this_roll
 	flower_ai_roll_gambler_fate = yes
@@ -1516,74 +1525,74 @@ flower_ai_pick_archetype_12 = {
 flower_ai_apply_branch_choice_1 = {
 	if = {
 		limit = { check_variable = { flower_branch_id = 1 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_arch_7_nightingale" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_7_nightingale" } }
 		add_ideas = flower_evo_nightingale_blood_idea
 		add_command_power = 40
 		army_experience = 50
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 2 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_arch_8_guerrilla" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_8_guerrilla" } }
 		add_ideas = flower_evo_guerrilla_scorch_idea
 		army_experience = 25
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 3 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_arch_9_undead" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_9_undead" } }
 		add_ideas = flower_evo_undead_plague_idea
 		army_experience = 25
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 4 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_arch_1_slayer" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_1_slayer" } }
 		add_ideas = flower_evo_slayer_dismantle_idea
 		flower_ai_add_slayer_stack = yes
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 5 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_branch_stonks_money" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stonks_money" } }
 		add_ideas = flower_evo_corp_trust_idea
 		add_to_variable = { ubs_save = 250 }
 		flower_ai_sync_hcp_ui = yes
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 6 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_meme_cavalry_charge" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_meme_cavalry_charge" } }
 		add_ideas = flower_evo_arty_carpet_idea
 		flower_ai_recalc_arty_density = yes
 		army_experience = 25
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 7 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_branch_timestop_dio" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_branch_timestop_dio" } }
 		add_ideas = flower_evo_tank_timestop_idea
 		flower_ai_recalc_blitz_momentum = yes
 		army_experience = 50
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 8 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_branch_stuka_shampoo" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stuka_shampoo" } }
 		add_ideas = flower_evo_air_cas_idea
 		flower_ai_recalc_ace_prestige = yes
 		air_experience = 100
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 9 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_arch_6_wave" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_6_wave" } }
 		add_ideas = flower_evo_wave_meatgrinder_idea
 		flower_ai_recalc_veteran_furnace = yes
 		army_experience = 25
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 10 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_arch_10_magic" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_10_magic" } }
 		add_ideas = flower_evo_magic_chosen_idea
 		flower_ai_recalc_elite_small_army = yes
 		army_experience = 35
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 11 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_branch_ufo_watermeter" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_branch_ufo_watermeter" } }
 		add_ideas = flower_evo_punk_ufo_idea
 		set_country_flag = { flag = flower_proto_box_cd days = 180 value = 1 }
 		country_event = { id = FLWAI.42 days = 1 }
@@ -1606,32 +1615,32 @@ flower_ai_apply_branch_choice_1 = {
 flower_ai_apply_branch_choice_2 = {
 	if = {
 		limit = { check_variable = { flower_branch_id = 1 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_meme_nanomachines" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_meme_nanomachines" } }
 		add_ideas = flower_evo_nightingale_iron_idea
 		army_experience = 25
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 2 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_branch_italian_cannon" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_branch_italian_cannon" } }
 		set_country_flag = flower_evo_guerrilla_heavy_ai
 		add_ideas = flower_evo_guerrilla_heavy_idea
 		army_experience = 25
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 3 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_meme_defib" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_meme_defib" } }
 		add_ideas = flower_evo_undead_king_idea
 		army_experience = 35
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 4 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_arch_1_slayer" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_1_slayer" } }
 		add_ideas = flower_evo_slayer_retrofit_idea
 		army_experience = 50
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 5 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_arch_2_corp" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_2_corp" } }
 		add_ideas = flower_evo_corp_megaproject_idea
 		flower_ai_corp_prospect_mineral = yes
 		if = {
@@ -1642,35 +1651,35 @@ flower_ai_apply_branch_choice_2 = {
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 6 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_meme_bugle" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_meme_bugle" } }
 		add_ideas = flower_evo_arty_mobile_idea
 		flower_ai_recalc_arty_density = yes
 		army_experience = 25
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 7 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_meme_truck_horn" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_meme_truck_horn" } }
 		add_ideas = flower_evo_tank_fortress_idea
 		flower_ai_recalc_blitz_momentum = yes
 		army_experience = 50
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 8 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_arch_5_air" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_5_air" } }
 		add_ideas = flower_evo_air_superiority_idea
 		flower_ai_recalc_ace_prestige = yes
 		air_experience = 100
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 9 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_branch_steiner_heroes" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_branch_steiner_heroes" } }
 		add_ideas = flower_evo_wave_banzai_idea
 		flower_ai_recalc_veteran_furnace = yes
 		army_experience = 25
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 10 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_combo_awakening" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_combo_awakening" } }
 		add_ideas = flower_evo_magic_grimoire_idea
 		flower_ai_recalc_elite_small_army = yes
 		add_breakthrough_points = { specialization = specialization_land value = 1 }
@@ -1678,7 +1687,7 @@ flower_ai_apply_branch_choice_2 = {
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 11 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_arch_11_steampunk" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_11_steampunk" } }
 		add_ideas = flower_evo_punk_elfsteam_idea
 		army_experience = 35
 	}
@@ -1690,20 +1699,20 @@ flower_ai_apply_branch_choice_2 = {
 flower_ai_apply_branch_choice_3 = {
 	if = {
 		limit = { check_variable = { flower_branch_id = 1 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_arch_7_nightingale" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_7_nightingale" } }
 		add_ideas = flower_evo_nightingale_alchemy_idea
 		add_command_power = 25
 		army_experience = 25
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 2 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_arch_8_guerrilla" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_8_guerrilla" } }
 		add_ideas = flower_evo_guerrilla_sea_idea
 		army_experience = 25
 	}
 	else_if = {
 		limit = { check_variable = { flower_branch_id = 3 } }
-		hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_branch_stonks_money" } }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stonks_money" } }
 		add_ideas = flower_evo_undead_sweatshop_idea
 		flower_ai_recalc_blood_labor = yes
 		add_to_variable = { ubs_save = 250 }

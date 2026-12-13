@@ -744,6 +744,7 @@ flower_tavern_sync_pivot_cd_rem = {
 #同步图鉴转型状态
 flower_tavern_pivot_ui_sync = {
 	flower_tavern_recount_slot_types = yes
+	flower_ai_check_chemical_combos = yes
 	#成长进度计数
 	if = {
 		limit = { has_country_flag = flower_roguelike_corp_ai check_variable = { flower_builder_next_goal > 0 } }
@@ -1156,11 +1157,14 @@ flower_tavern_apply_saved_stage_after_pivot = {
 	if = {
 		limit = { has_idea = flower_lt_econ_pivot }
 		add_to_variable = { flower_tavern_free_visits = 1 }
+		flower_ai_recalc_pending_drafts = yes
 		add_to_variable = { ubs_save = 200 }
 		flower_ai_sync_hcp_ui = yes
 	}
 	flower_tavern_recalc_trinket_dynamics = yes
 	flower_tavern_check_golden_synthesis = yes
+	flower_ai_check_chemical_combos = yes
+	flower_ai_check_dual_mastery_synergy = yes
 }
 
 #四、流派大成检测
@@ -2025,11 +2029,7 @@ flower_tavern_on_card_pair = {
 	if = {
 		limit = { is_ai = no }
 		hidden_effect = {
-			random_list = {
-				34 = { scoped_sound_effect = "flower_sfx_bob_pair_1" }
-				33 = { scoped_sound_effect = "flower_sfx_bob_pair_2" }
-				33 = { scoped_sound_effect = "flower_sfx_bob_pair_3" }
-			}
+			set_temp_variable = { temp_card_sfx_played_this_frame = 1 } scoped_sound_effect = "flower_sfx_bob_pair"
 		}
 	}
 }
@@ -2050,7 +2050,7 @@ flower_tavern_try_play_can_triple_vo = {
 			}
 		}
 		set_country_flag = flower_can_triple_vo_played_this_roll
-		hidden_effect = { scoped_sound_effect = "flower_sfx_bob_can_triple" }
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_bob_can_triple" }
 	}
 }
 
@@ -2087,7 +2087,7 @@ flower_tavern_on_card_triple_gold = {
 	flower_ai_sync_hcp_ui = yes
 	if = {
 		limit = { is_ai = no }
-		hidden_effect = { scoped_sound_effect = "flower_sfx_bob_triple" }
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_bob_triple" }
 		if = {
 			limit = { check_variable = { flower_draft_gui_mode > 0 } }
 			add_to_variable = { flower_queue_triple_reward = 1 }
@@ -2201,6 +2201,7 @@ flower_tavern_sell_card_by_id = {
 			if = { limit = { has_idea = flower_st_econ_ledger } set_temp_variable = { t_sell_hcp = 600 } army_experience = 75 }
 			else = { set_temp_variable = { t_sell_hcp = 500 } army_experience = 50 }
 			add_to_variable = { flower_tavern_free_visits = 1 }
+			flower_ai_recalc_pending_drafts = yes
 		}
 		else_if = {
 			limit = { check_variable = { t_sell_tier = 2 } }
@@ -2363,6 +2364,15 @@ flower_tavern_grant_card_by_id = {
 		}
 		set_temp_variable = { flower_record_card_id = temp_grant_card_id }
 		flower_ai_record_chosen_card = yes
+	}
+	else = {
+		set_temp_variable = { flower_skip_card_meme_sfx = 0 }
+		if = {
+			limit = { check_variable = { flower_force_skip_first_grant_sfx = 1 } }
+			set_temp_variable = { flower_skip_card_meme_sfx = 1 }
+		}
+		set_temp_variable = { flower_record_card_id = temp_grant_card_id }
+		flower_ai_play_card_chosen_sfx = yes
 	}
 	if = {
 		limit = { check_variable = { temp_grant_card_id = 1 } }
@@ -3866,6 +3876,9 @@ flower_tavern_acquire_card_with_cap = {
 		}
 		if = {
 			limit = { is_ai = no }
+			set_temp_variable = { flower_skip_card_meme_sfx = 0 }
+			set_temp_variable = { flower_record_card_id = temp_grant_card_id }
+			flower_ai_play_card_chosen_sfx = yes
 			if = {
 				limit = { check_variable = { flower_pending_new_card_id > 0 } }
 				add_to_array = { flower_pending_cards_queue = temp_grant_card_id }
@@ -3920,6 +3933,9 @@ flower_tavern_acquire_pair_card_with_cap = {
 		}
 		if = {
 			limit = { is_ai = no }
+			set_temp_variable = { flower_skip_card_meme_sfx = 0 }
+			set_temp_variable = { flower_record_card_id = temp_grant_card_id }
+			flower_ai_play_card_chosen_sfx = yes
 			if = {
 				limit = { check_variable = { flower_pending_new_card_id > 0 } }
 				add_to_array = { flower_pending_cards_queue = temp_grant_card_id }
@@ -4915,6 +4931,67 @@ flower_player_tick_auto_ops = {
 			is_ai = no
 			has_country_flag = flower_player_auto_ops_on
 		}
+		if = {
+			limit = { has_country_flag = flower_roguelike_slayer_ai NOT = { has_country_flag = flower_op_cd_slayer } has_political_power > 124.99 has_equipment = { infantry_equipment > 2499 } }
+			add_political_power = -25
+			activate_decision = flower_op_slayer_salvage
+		}
+		if = {
+			limit = {
+				has_country_flag = flower_roguelike_arty_ai
+				has_war = yes
+				NOT = { has_country_flag = flower_op_cd_arty }
+				command_power > 34.99
+				OR = {
+					has_equipment = { motorized_equipment > 249 }
+					has_equipment = { infantry_equipment > 1499 }
+					AND = {
+						has_country_flag = flower_card_owned_39
+						OR = {
+							has_equipment = { motorized_equipment > 119 }
+							has_equipment = { infantry_equipment > 799 }
+						}
+					}
+				}
+			}
+			activate_decision = flower_op_arty_barrage
+		}
+		if = {
+			limit = { has_country_flag = flower_roguelike_tank_ai has_war = yes NOT = { has_country_flag = flower_op_cd_tank } has_political_power > 124.99 command_power > 44.99 }
+			add_political_power = -20
+			activate_decision = flower_op_tank_timestop
+		}
+		if = {
+			limit = { has_country_flag = flower_roguelike_air_ai has_war = yes NOT = { has_country_flag = flower_op_cd_air } has_air_experience > 39.99 command_power > 34.99 }
+			activate_decision = flower_op_air_carpet
+		}
+		if = {
+			limit = { has_country_flag = flower_roguelike_nightingale_ai has_war = yes NOT = { has_country_flag = flower_op_cd_night } has_political_power > 124.99 command_power > 34.99 }
+			add_political_power = -25
+			activate_decision = flower_op_nightingale_raid
+		}
+		if = {
+			limit = { has_country_flag = flower_roguelike_guerrilla_ai has_war = yes NOT = { has_country_flag = flower_op_cd_guer } has_political_power > 124.99 has_equipment = { infantry_equipment > 1499 } }
+			add_political_power = -25
+			activate_decision = flower_op_guerrilla_sabotage
+		}
+		if = {
+			limit = { has_country_flag = flower_roguelike_magic_ai NOT = { has_country_flag = flower_op_cd_magic } has_political_power > 124.99 }
+			add_political_power = -25
+			activate_decision = flower_op_magic_rift
+		}
+		if = {
+			limit = { has_country_flag = flower_roguelike_steampunk_ai NOT = { has_country_flag = flower_op_cd_punk } has_political_power > 124.99 }
+			add_political_power = -25
+			activate_decision = flower_op_punk_expedition
+		}
+	}
+}
+
+#AI流派运营决议月度自动触发
+flower_ai_tick_archetype_ops = {
+	if = {
+		limit = { is_ai = yes }
 		if = {
 			limit = { has_country_flag = flower_roguelike_slayer_ai NOT = { has_country_flag = flower_op_cd_slayer } has_political_power > 124.99 has_equipment = { infantry_equipment > 2499 } }
 			add_political_power = -25

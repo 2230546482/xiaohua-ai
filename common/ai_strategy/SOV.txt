@@ -781,6 +781,7 @@ SOV_unit_production_apocalypse = {
 		enable = {
 			has_war_with = DVL
 			date < 1943.6.1
+			NOT = { has_country_flag = flower_super_sov_enabled }
 		}
 		abort_when_not_enabled = yes
 		ai_strategy = {
@@ -849,5 +850,40 @@ SOV_unit_production_apocalypse = {
 			type = force_defend_ally_borders
 			id = "BAL"
 			value = 50
+		}
+	}
+
+
+	flower_SOV_super_offensive_DVL = {
+		allowed = {
+			original_tag = SOV
+		}
+		enable = {
+			has_war_with = DVL
+			has_country_flag = flower_super_sov_enabled
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = conquer
+			id = "DVL"
+			value = 200
+		}
+		ai_strategy = {
+			type = front_unit_request
+			tag = DVL
+			value = 250
+		}
+		ai_strategy = {
+			type = front_armor_score
+			id = "DVL"
+			value = 9999
+		}
+		ai_strategy = {
+			type = front_control
+			priority = 220
+			tag = DVL
+			ratio > 0.35
+			execution_type = rush
+			execute_order = yes
 		}
 	}

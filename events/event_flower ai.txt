@@ -3108,3 +3108,241 @@ news_event = {
 		}
 	}
 }
+
+
+#超级苏联基洛夫空袭预警
+country_event = {
+	id = FLWAI.951
+	title = FLWAI.951.t
+	desc = FLWAI.951.d
+	picture = GFX_event_flower_sov_kirov
+	is_triggered_only = yes
+	trigger = {
+		SOV = {
+			exists = yes
+			has_war_with = ROOT
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_variable = { flower_sov_desp_mode = 0 }
+			if = {
+				limit = { NOT = { has_country_flag = flower_sov_warning_active } }
+				set_country_flag = { flag = flower_sov_warning_active days = 25 value = 1 }
+			}
+			if = {
+				limit = { NOT = { has_variable = flower_sov_enemy_cap_st } SOV = { exists = yes } }
+				SOV = { capital_scope = { set_variable = { ROOT.flower_sov_enemy_cap_st = THIS.id } } }
+			}
+			if = { limit = { has_variable = flower_sov_warn_st_1 NOT = { check_variable = { flower_sov_warn_st_1 = 0 } } } var:flower_sov_warn_st_1 = { save_event_target_as = flower_sov_target_st_1 } }
+			if = { limit = { has_variable = flower_sov_warn_st_2 NOT = { check_variable = { flower_sov_warn_st_2 = 0 } } } var:flower_sov_warn_st_2 = { save_event_target_as = flower_sov_target_st_2 } }
+			if = { limit = { has_variable = flower_sov_warn_st_3 NOT = { check_variable = { flower_sov_warn_st_3 = 0 } } } var:flower_sov_warn_st_3 = { save_event_target_as = flower_sov_target_st_3 } }
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_sov_kirov_warn" }
+			if = {
+				limit = {
+					has_war_with = SOV
+					NOT = { has_active_mission = flower_sov_kirov_warning_mission }
+				}
+				activate_mission = flower_sov_kirov_warning_mission
+			}
+			flower_ai_sov_spawn_target_markers = yes
+			flower_ai_recalc_sov_disrupt = yes
+		}
+	}
+
+	option = {
+		name = FLWAI.951.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = FLWAI.951.a_tt
+	}
+}
+
+#超级苏联铁幕突击预警
+country_event = {
+	id = FLWAI.952
+	title = FLWAI.952.t
+	desc = FLWAI.952.d
+	picture = GFX_event_flower_sov_iron_curtain
+	is_triggered_only = yes
+	trigger = {
+		SOV = {
+			exists = yes
+			has_war_with = ROOT
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_variable = { flower_sov_desp_mode = 1 }
+			if = {
+				limit = { NOT = { has_country_flag = flower_sov_warning_active } }
+				set_country_flag = { flag = flower_sov_warning_active days = 20 value = 1 }
+			}
+			if = {
+				limit = { NOT = { has_variable = flower_sov_enemy_cap_st } SOV = { exists = yes } }
+				SOV = { capital_scope = { set_variable = { ROOT.flower_sov_enemy_cap_st = THIS.id } } }
+			}
+			if = { limit = { has_variable = flower_sov_warn_st_1 NOT = { check_variable = { flower_sov_warn_st_1 = 0 } } } var:flower_sov_warn_st_1 = { save_event_target_as = flower_sov_target_st_1 } }
+			if = { limit = { has_variable = flower_sov_warn_st_2 NOT = { check_variable = { flower_sov_warn_st_2 = 0 } } } var:flower_sov_warn_st_2 = { save_event_target_as = flower_sov_target_st_2 } }
+			if = { limit = { has_variable = flower_sov_warn_st_3 NOT = { check_variable = { flower_sov_warn_st_3 = 0 } } } var:flower_sov_warn_st_3 = { save_event_target_as = flower_sov_target_st_3 } }
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_sov_kirov_warn" }
+			if = {
+				limit = {
+					has_war_with = SOV
+					NOT = { has_active_mission = flower_sov_iron_curtain_warning_mission }
+				}
+				activate_mission = flower_sov_iron_curtain_warning_mission
+			}
+			flower_ai_sov_spawn_target_markers = yes
+			flower_ai_recalc_sov_disrupt = yes
+		}
+	}
+
+	option = {
+		name = FLWAI.952.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = FLWAI.952.a_tt
+	}
+}
+
+#超级苏联红场阅兵本土反扑
+country_event = {
+	id = FLWAI.953
+	title = FLWAI.953.t
+	desc = FLWAI.953.d
+	picture = GFX_event_flower_sov_iron_curtain
+	is_triggered_only = yes
+	trigger = {
+		SOV = {
+			exists = yes
+			has_war_with = ROOT
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			set_variable = { flower_sov_desp_mode = 2 }
+			set_country_flag = { flag = flower_sov_homeland_uncounterable days = 15 value = 1 }
+			if = {
+				limit = { NOT = { has_country_flag = flower_sov_warning_active } }
+				set_country_flag = { flag = flower_sov_warning_active days = 15 value = 1 }
+			}
+			if = { limit = { has_variable = flower_sov_warn_st_1 NOT = { check_variable = { flower_sov_warn_st_1 = 0 } } } var:flower_sov_warn_st_1 = { save_event_target_as = flower_sov_target_st_1 } }
+			if = { limit = { has_variable = flower_sov_warn_st_2 NOT = { check_variable = { flower_sov_warn_st_2 = 0 } } } var:flower_sov_warn_st_2 = { save_event_target_as = flower_sov_target_st_2 } }
+			if = { limit = { has_variable = flower_sov_warn_st_3 NOT = { check_variable = { flower_sov_warn_st_3 = 0 } } } var:flower_sov_warn_st_3 = { save_event_target_as = flower_sov_target_st_3 } }
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_sov_kirov_warn" }
+			if = {
+				limit = {
+					has_war_with = SOV
+					NOT = { has_active_mission = flower_sov_homeland_parade_mission }
+				}
+				activate_mission = flower_sov_homeland_parade_mission
+			}
+			flower_ai_sov_spawn_target_markers = yes
+			flower_ai_recalc_sov_disrupt = yes
+		}
+	}
+
+	option = {
+		name = FLWAI.953.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = FLWAI.953.a_tt
+	}
+}
+
+#超级苏联3D爆发实体回收
+country_event = {
+	id = FLWAI.954
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		flower_ai_sov_clear_strike_entities = yes
+	}
+}
+
+#超级苏联残留实体同步回收
+country_event = {
+	id = FLWAI.955
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		flower_ai_sov_sync_lingering_fx = yes
+	}
+}
+
+#超级苏联三阶段世界苏维埃新闻
+news_event = {
+	id = FLWAI.960
+	title = FLWAI.960.t
+	desc = FLWAI.960.d
+	picture = GFX_flower_news_event_sov_europe
+	major = no
+	is_triggered_only = yes
+
+	option = {
+		name = FLWAI.960.a
+		trigger = {
+			NOT = { original_tag = SOV }
+			NOT = { tag = DVL }
+			has_war_with = SOV
+		}
+		hidden_effect = {
+			set_variable = { adorable_heart_super_event_var = 9902 }
+			adorable_heart_fire_super_event = yes
+		}
+	}
+	option = {
+		name = FLWAI.960.b
+		trigger = {
+			OR = {
+				original_tag = SOV
+				is_in_faction_with = SOV
+				is_subject_of = SOV
+			}
+		}
+		hidden_effect = {
+			set_variable = { adorable_heart_super_event_var = 9902 }
+			adorable_heart_fire_super_event = yes
+		}
+	}
+	option = {
+		name = FLWAI.960.c
+		trigger = {
+			tag = DVL
+			NOT = { is_in_faction_with = SOV }
+			NOT = { is_subject_of = SOV }
+		}
+		hidden_effect = {
+			set_variable = { adorable_heart_super_event_var = 9902 }
+			adorable_heart_fire_super_event = yes
+		}
+	}
+	option = {
+		name = FLWAI.960.e
+		trigger = {
+			NOT = { original_tag = SOV }
+			NOT = { tag = DVL }
+			NOT = { is_in_faction_with = SOV }
+			NOT = { is_subject_of = SOV }
+			NOT = { has_war_with = SOV }
+		}
+		hidden_effect = {
+			set_variable = { adorable_heart_super_event_var = 9902 }
+			adorable_heart_fire_super_event = yes
+		}
+	}
+}
+
+#双王对决新闻
+news_event = {
+	id = FLWAI.961
+	title = FLWAI.961.t
+	desc = FLWAI.961.d
+	picture = GFX_flower_news_event_sov_europe
+	major = no
+	is_triggered_only = yes
+
+	option = {
+		name = FLWAI.961.a
+	}
+}
