@@ -685,8 +685,18 @@ PAN_magic_assault_role_strat = {
 	abort_when_not_enabled = yes
 	ai_strategy = {
 		type = role_ratio
+		id = infantry
+		value = -20
+	}
+	ai_strategy = {
+		type = role_ratio
 		id = magic_assault
-		value = 35
+		value = 75
+	}
+	ai_strategy = {
+		type = template_prio
+		id = magic_assault
+		value = 220
 	}
 }
 
@@ -786,4 +796,20 @@ PAN_artifact_research_strat_42 = {
 		id = magic_artillery3
 		value = 90
 	}
+}
+
+#美洲魔导灵装魔坦产线保底
+PAN_magic_tank_priority = {
+	allowed = {
+		OR = { original_tag = PAN original_tag = CUB original_tag = PAJ original_tag = CHL original_tag = BRA original_tag = NGD }
+	}
+	enable = {
+		has_tech = magic_weapons1
+		has_tech = magic_tank_chassis
+		num_of_military_factories > 20
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = equipment_production_min_factories_archetype id = magic_assault_equipment value = 8 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = magic_tank_chassis value = 8 }
+	ai_strategy = { type = equipment_variant_production_factor id = magic_tank_chassis value = 120 }
 }

@@ -427,6 +427,433 @@ flower_ai_open_branch_evolution_event = {
 	}
 }
 
+#玩家流派进阶分支
+flower_ai_open_branch_evolution_player = {
+	if = {
+		limit = {
+			is_ai = no
+			check_variable = { flower_draft_gui_mode > 0 }
+		}
+		flower_ai_play_draft_ready_bell = yes
+		add_to_variable = { flower_queue_branch = 1 }
+		flower_ai_recalc_pending_drafts = yes
+		if = {
+			limit = { has_country_flag = flower_draft_manual_open }
+			clr_country_flag = flower_anomaly_panel_open
+			clr_country_flag = flower_history_gui_open
+			set_country_flag = flower_roguelike_gui_open
+			clr_country_flag = flower_draft_manual_open
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = flower_nightingale_stage_1_idea
+				has_idea = flower_nightingale_stage_2_idea
+				has_idea = flower_nightingale_stage_3_idea
+			}
+			NOT = { has_country_flag = flower_evo_nightingale_done }
+		}
+		set_country_flag = flower_evo_nightingale_done
+		if = {
+			limit = { is_ai = no }
+			flower_ai_play_draft_ready_bell = yes
+			set_variable = { flower_branch_id = 1 }
+			set_variable = { flower_draft_gui_mode = 3 }
+			flower_ai_recalc_pending_drafts = yes
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = flower_draft_manual_open
+						NOT = { has_country_flag = flower_draft_silent_popup }
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = flower_floating_dock_fully_off } }
+					clr_country_flag = flower_floating_dock_hidden
+				}
+				clr_country_flag = flower_anomaly_panel_open
+				clr_country_flag = flower_history_gui_open
+				set_country_flag = flower_roguelike_gui_open
+			}
+			clr_country_flag = flower_draft_manual_open
+		}
+		else = {
+			country_event = { id = FLWRG.11 }
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = flower_guerrilla_stage_1_idea
+				has_idea = flower_guerrilla_stage_2_idea
+				has_idea = flower_guerrilla_stage_3_idea
+			}
+			NOT = { has_country_flag = flower_evo_guerrilla_done }
+		}
+		set_country_flag = flower_evo_guerrilla_done
+		if = {
+			limit = { is_ai = no }
+			flower_ai_play_draft_ready_bell = yes
+			set_variable = { flower_branch_id = 2 }
+			set_variable = { flower_draft_gui_mode = 3 }
+			flower_ai_recalc_pending_drafts = yes
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = flower_draft_manual_open
+						NOT = { has_country_flag = flower_draft_silent_popup }
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = flower_floating_dock_fully_off } }
+					clr_country_flag = flower_floating_dock_hidden
+				}
+				clr_country_flag = flower_anomaly_panel_open
+				clr_country_flag = flower_history_gui_open
+				set_country_flag = flower_roguelike_gui_open
+			}
+			clr_country_flag = flower_draft_manual_open
+		}
+		else = {
+			country_event = { id = FLWRG.12 }
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = flower_undead_stage_1_idea
+				has_idea = flower_undead_stage_2_idea
+				has_idea = flower_undead_stage_3_idea
+			}
+			NOT = { has_country_flag = flower_evo_undead_done }
+		}
+		set_country_flag = flower_evo_undead_done
+		if = {
+			limit = { is_ai = no }
+			flower_ai_play_draft_ready_bell = yes
+			set_variable = { flower_branch_id = 3 }
+			set_variable = { flower_draft_gui_mode = 3 }
+			flower_ai_recalc_pending_drafts = yes
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = flower_draft_manual_open
+						NOT = { has_country_flag = flower_draft_silent_popup }
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = flower_floating_dock_fully_off } }
+					clr_country_flag = flower_floating_dock_hidden
+				}
+				clr_country_flag = flower_anomaly_panel_open
+				clr_country_flag = flower_history_gui_open
+				set_country_flag = flower_roguelike_gui_open
+			}
+			clr_country_flag = flower_draft_manual_open
+		}
+		else = {
+			country_event = { id = FLWRG.13 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = { modifier = flower_slayer_book_dynamic_mod }
+			NOT = { has_country_flag = flower_evo_slayer_done }
+		}
+		set_country_flag = flower_evo_slayer_done
+		if = {
+			limit = { is_ai = no }
+			flower_ai_play_draft_ready_bell = yes
+			set_variable = { flower_branch_id = 4 }
+			set_variable = { flower_draft_gui_mode = 3 }
+			flower_ai_recalc_pending_drafts = yes
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = flower_draft_manual_open
+						NOT = { has_country_flag = flower_draft_silent_popup }
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = flower_floating_dock_fully_off } }
+					clr_country_flag = flower_floating_dock_hidden
+				}
+				clr_country_flag = flower_anomaly_panel_open
+				clr_country_flag = flower_history_gui_open
+				set_country_flag = flower_roguelike_gui_open
+			}
+			clr_country_flag = flower_draft_manual_open
+		}
+		else = {
+			country_event = { id = FLWRG.14 }
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_dynamic_modifier = { modifier = flower_builder_ledger_dynamic_mod }
+				has_idea = flower_corp_stage_1_idea
+				has_idea = flower_corp_stage_2_idea
+				has_idea = flower_corp_stage_3_idea
+			}
+			NOT = { has_country_flag = flower_evo_corp_done }
+		}
+		set_country_flag = flower_evo_corp_done
+		if = {
+			limit = { is_ai = no }
+			flower_ai_play_draft_ready_bell = yes
+			set_variable = { flower_branch_id = 5 }
+			set_variable = { flower_draft_gui_mode = 3 }
+			flower_ai_recalc_pending_drafts = yes
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = flower_draft_manual_open
+						NOT = { has_country_flag = flower_draft_silent_popup }
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = flower_floating_dock_fully_off } }
+					clr_country_flag = flower_floating_dock_hidden
+				}
+				clr_country_flag = flower_anomaly_panel_open
+				clr_country_flag = flower_history_gui_open
+				set_country_flag = flower_roguelike_gui_open
+			}
+			clr_country_flag = flower_draft_manual_open
+		}
+		else = {
+			country_event = { id = FLWRG.15 }
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = flower_arty_stage_1_idea
+				has_idea = flower_arty_stage_2_idea
+				has_idea = flower_arty_stage_3_idea
+			}
+			NOT = { has_country_flag = flower_evo_arty_done }
+		}
+		set_country_flag = flower_evo_arty_done
+		if = {
+			limit = { is_ai = no }
+			flower_ai_play_draft_ready_bell = yes
+			set_variable = { flower_branch_id = 6 }
+			set_variable = { flower_draft_gui_mode = 3 }
+			flower_ai_recalc_pending_drafts = yes
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = flower_draft_manual_open
+						NOT = { has_country_flag = flower_draft_silent_popup }
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = flower_floating_dock_fully_off } }
+					clr_country_flag = flower_floating_dock_hidden
+				}
+				clr_country_flag = flower_anomaly_panel_open
+				clr_country_flag = flower_history_gui_open
+				set_country_flag = flower_roguelike_gui_open
+			}
+			clr_country_flag = flower_draft_manual_open
+		}
+		else = {
+			country_event = { id = FLWRG.16 }
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = flower_tank_stage_1_idea
+				has_idea = flower_tank_stage_2_idea
+				has_idea = flower_tank_stage_3_idea
+			}
+			NOT = { has_country_flag = flower_evo_tank_done }
+		}
+		set_country_flag = flower_evo_tank_done
+		if = {
+			limit = { is_ai = no }
+			flower_ai_play_draft_ready_bell = yes
+			set_variable = { flower_branch_id = 7 }
+			set_variable = { flower_draft_gui_mode = 3 }
+			flower_ai_recalc_pending_drafts = yes
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = flower_draft_manual_open
+						NOT = { has_country_flag = flower_draft_silent_popup }
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = flower_floating_dock_fully_off } }
+					clr_country_flag = flower_floating_dock_hidden
+				}
+				clr_country_flag = flower_anomaly_panel_open
+				clr_country_flag = flower_history_gui_open
+				set_country_flag = flower_roguelike_gui_open
+			}
+			clr_country_flag = flower_draft_manual_open
+		}
+		else = {
+			country_event = { id = FLWRG.17 }
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = flower_air_stage_1_idea
+				has_idea = flower_air_stage_2_idea
+				has_idea = flower_air_stage_3_idea
+			}
+			NOT = { has_country_flag = flower_evo_air_done }
+		}
+		set_country_flag = flower_evo_air_done
+		if = {
+			limit = { is_ai = no }
+			flower_ai_play_draft_ready_bell = yes
+			set_variable = { flower_branch_id = 8 }
+			set_variable = { flower_draft_gui_mode = 3 }
+			flower_ai_recalc_pending_drafts = yes
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = flower_draft_manual_open
+						NOT = { has_country_flag = flower_draft_silent_popup }
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = flower_floating_dock_fully_off } }
+					clr_country_flag = flower_floating_dock_hidden
+				}
+				clr_country_flag = flower_anomaly_panel_open
+				clr_country_flag = flower_history_gui_open
+				set_country_flag = flower_roguelike_gui_open
+			}
+			clr_country_flag = flower_draft_manual_open
+		}
+		else = {
+			country_event = { id = FLWRG.18 }
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = flower_wave_stage_1_idea
+				has_idea = flower_wave_stage_2_idea
+				has_idea = flower_wave_stage_3_idea
+			}
+			NOT = { has_country_flag = flower_evo_wave_done }
+		}
+		set_country_flag = flower_evo_wave_done
+		if = {
+			limit = { is_ai = no }
+			flower_ai_play_draft_ready_bell = yes
+			set_variable = { flower_branch_id = 9 }
+			set_variable = { flower_draft_gui_mode = 3 }
+			flower_ai_recalc_pending_drafts = yes
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = flower_draft_manual_open
+						NOT = { has_country_flag = flower_draft_silent_popup }
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = flower_floating_dock_fully_off } }
+					clr_country_flag = flower_floating_dock_hidden
+				}
+				clr_country_flag = flower_anomaly_panel_open
+				clr_country_flag = flower_history_gui_open
+				set_country_flag = flower_roguelike_gui_open
+			}
+			clr_country_flag = flower_draft_manual_open
+		}
+		else = {
+			country_event = { id = FLWRG.19 }
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = flower_magic_stage_1_idea
+				has_idea = flower_magic_stage_2_idea
+				has_idea = flower_magic_stage_3_idea
+			}
+			NOT = { has_country_flag = flower_evo_magic_done }
+		}
+		set_country_flag = flower_evo_magic_done
+		if = {
+			limit = { is_ai = no }
+			flower_ai_play_draft_ready_bell = yes
+			set_variable = { flower_branch_id = 10 }
+			set_variable = { flower_draft_gui_mode = 3 }
+			flower_ai_recalc_pending_drafts = yes
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = flower_draft_manual_open
+						NOT = { has_country_flag = flower_draft_silent_popup }
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = flower_floating_dock_fully_off } }
+					clr_country_flag = flower_floating_dock_hidden
+				}
+				clr_country_flag = flower_anomaly_panel_open
+				clr_country_flag = flower_history_gui_open
+				set_country_flag = flower_roguelike_gui_open
+			}
+			clr_country_flag = flower_draft_manual_open
+		}
+		else = {
+			country_event = { id = FLWRG.20 }
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = flower_steampunk_stage_1_idea
+				has_idea = flower_steampunk_stage_2_idea
+				has_idea = flower_steampunk_stage_3_idea
+			}
+			NOT = { has_country_flag = flower_evo_punk_done }
+		}
+		set_country_flag = flower_evo_punk_done
+		if = {
+			limit = { is_ai = no }
+			flower_ai_play_draft_ready_bell = yes
+			set_variable = { flower_branch_id = 11 }
+			set_variable = { flower_draft_gui_mode = 3 }
+			flower_ai_recalc_pending_drafts = yes
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = flower_draft_manual_open
+						NOT = { has_country_flag = flower_draft_silent_popup }
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = flower_floating_dock_fully_off } }
+					clr_country_flag = flower_floating_dock_hidden
+				}
+				clr_country_flag = flower_anomaly_panel_open
+				clr_country_flag = flower_history_gui_open
+				set_country_flag = flower_roguelike_gui_open
+			}
+			clr_country_flag = flower_draft_manual_open
+		}
+		else = {
+			country_event = { id = FLWRG.21 }
+		}
+	}
+	else = {
+		flower_ai_open_starter_gui_player = yes
+	}
+}
+
 #从60张词条牌库抽取一张不重复卡牌
 flower_ai_pick_one_draft_card = {
 	set_variable = { flower_draft_temp = 0 }
@@ -3244,7 +3671,7 @@ flower_ai_pick_one_draft_card = {
 }
 
 #洗牌并抽出3张互不相同的词条
-flower_ai_roll_roguelike_draft = {
+flower_ai_roll_roguelike_draft_once = {
 	if = {
 		limit = { NOT = { check_variable = { temp_keep_promo_banner = 1 } } }
 		set_variable = { flower_hq_promo_banner_tier = 0 }
@@ -3293,8 +3720,15 @@ flower_ai_roll_roguelike_draft = {
 		clr_country_flag = flower_guarantee_next_card22
 	}
 	else_if = {
-		limit = { always = no }
-		flower_ai_pick_one_draft_card = yes
+		limit = {
+			flower_card_slots_full = yes
+			check_variable = { flower_hq_tier > 2 }
+		}
+		flower_hq_pick_guaranteed_tactic = yes
+		if = {
+			limit = { check_variable = { flower_draft_temp = 0 } }
+			flower_ai_pick_one_draft_card = yes
+		}
 		set_variable = { flower_draft_slot_3 = flower_draft_temp }
 	}
 	else = {
@@ -3320,11 +3754,15 @@ flower_ai_roll_roguelike_draft = {
 	}
 	clr_country_flag = flower_draft_high_roller
 	flower_tavern_sync_draft_slot_tiers = yes
-	#AI智能消耗空闲验牌追对子与高阶核心卡
+	clr_country_flag = flower_can_triple_vo_played_this_roll
+}
+
+#洗牌并抽出3张词条(含AI单次免费重抽)
+flower_ai_roll_roguelike_draft = {
+	flower_ai_roll_roguelike_draft_once = yes
 	if = {
 		limit = {
 			is_ai = yes
-			NOT = { check_variable = { temp_ai_rerolled_once = 1 } }
 			check_variable = { flower_free_reroll_charges > 0 }
 			check_variable = { flower_draft_slot_1_owned = 0 }
 			check_variable = { flower_draft_slot_2_owned = 0 }
@@ -3340,10 +3778,8 @@ flower_ai_roll_roguelike_draft = {
 			check_variable = { flower_draft_slot_3 < 77 }
 		}
 		subtract_from_variable = { flower_free_reroll_charges = 1 }
-		set_temp_variable = { temp_ai_rerolled_once = 1 }
-		flower_ai_roll_roguelike_draft = yes
+		flower_ai_roll_roguelike_draft_once = yes
 	}
-	clr_country_flag = flower_can_triple_vo_played_this_roll
 }
 
 #开启一轮随机三选一
@@ -3380,6 +3816,7 @@ flower_ai_open_roguelike_draft = {
 			clr_country_flag = flower_draft_high_roller
 			set_variable = { flower_draft_rerolls_used = 0 }
 			flower_ai_roll_roguelike_draft = yes
+			set_country_flag = flower_draft_has_active_round
 			set_variable = { flower_draft_gui_mode = 2 }
 			flower_ai_recalc_pending_drafts = yes
 			if = {
@@ -4714,6 +5151,7 @@ flower_ai_open_triple_reward_draft = {
 		else = {
 			set_country_flag = flower_draft_is_triple_reward
 			flower_ai_roll_triple_reward_draft = yes
+			set_country_flag = flower_draft_has_active_round
 			set_variable = { flower_draft_gui_mode = 2 }
 			flower_ai_recalc_pending_drafts = yes
 			if = {

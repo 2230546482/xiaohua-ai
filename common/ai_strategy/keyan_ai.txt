@@ -116,40 +116,43 @@ ai_res_radio = {
 ai_res_interwar_artillery = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
-		OR = {
-			NOT = { has_idea = mofa }
-			NOT = { has_tech = magic_artillery1 }
-		}
 		NOT = { has_tech = interwar_artillery }
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = research_tech id = interwar_artillery value = 40 }
+	ai_strategy = { type = research_tech id = interwar_artillery value = 55 }
 }
 
 ai_res_artillery1 = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
 		date > 1938.6.1
-		NOT = { has_idea = mofa }
-		NOT = { has_tech = magic_artillery1 }
 		has_tech = interwar_artillery
 		NOT = { has_tech = artillery1 }
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = research_tech id = artillery1 value = 40 }
+	ai_strategy = { type = research_tech id = artillery1 value = 50 }
 }
 
 ai_res_artillery2 = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
 		date > 1939.6.1
-		NOT = { has_idea = mofa }
-		NOT = { has_tech = magic_artillery1 }
 		has_tech = artillery1
 		NOT = { has_tech = artillery2 }
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = research_tech id = artillery2 value = 35 }
+	ai_strategy = { type = research_tech id = artillery2 value = 55 }
+}
+
+ai_res_artillery3 = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1941.6.1
+		has_tech = artillery2
+		NOT = { has_tech = artillery3 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = artillery3 value = 50 }
 }
 
 ai_res_interwar_antiair = {
@@ -460,7 +463,6 @@ ai_res_magic_tank_prereq = {
 	enable = {
 		date > 1937.6.1
 		NOT = { has_country_flag = no_god }
-		any_controlled_state = { is_coastal = yes }
 		OR = {
 			has_idea = mofa
 			num_of_military_factories > 29
@@ -474,10 +476,9 @@ ai_res_magic_tank_prereq = {
 ai_res_magic_tank_1 = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
-		date > 1938.1.1
+		date > 1937.6.1
 		NOT = { has_country_flag = no_god }
 		has_tech = basic_light_tank_chassis
-		any_controlled_state = { is_coastal = yes }
 		OR = {
 			has_idea = mofa
 			AND = {
@@ -494,10 +495,9 @@ ai_res_magic_tank_1 = {
 ai_res_magic_tank_2 = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
-		date > 1940.9.1
+		date > 1940.3.1
 		NOT = { has_country_flag = no_god }
 		has_tech = magic_tank_chassis
-		any_controlled_state = { is_coastal = yes }
 		NOT = { has_tech = magic_tank_2 }
 	}
 	abort_when_not_enabled = yes
@@ -510,7 +510,6 @@ ai_res_magic_tank_3 = {
 		date > 1946.9.1
 		NOT = { has_country_flag = no_god }
 		has_tech = magic_tank_2
-		any_controlled_state = { is_coastal = yes }
 		NOT = { has_tech = magic_tank_3 }
 	}
 	abort_when_not_enabled = yes
@@ -779,4 +778,97 @@ ai_res_apocalypse_air_rush_42 = {
     abort_when_not_enabled = yes
     ai_strategy = { type = research_tech id = advanced_small_airframe value = 75 }
     ai_strategy = { type = research_tech id = engines_4 value = 75 }
+}
+
+#工兵步兵突破加成科技
+ai_res_flamethrower = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		date > 1936.6.1
+		num_of_military_factories > 15
+		NOT = { has_tech = flamethrower }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = flamethrower value = 75 }
+}
+
+#两栖登陆科技
+ai_res_naval_invasion_techs = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		any_owned_state = { is_coastal = yes }
+		num_of_naval_factories > 5
+		date > 1937.6.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = transport value = 50 }
+	ai_strategy = { type = research_tech id = mtg_transport value = 50 }
+	ai_strategy = { type = research_tech id = landing_craft value = 50 }
+	ai_strategy = { type = research_tech id = mtg_landing_craft value = 50 }
+}
+
+ai_res_naval_invasion_techs_late = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		any_owned_state = { is_coastal = yes }
+		num_of_naval_factories > 10
+		date > 1941.6.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = tank_landing_craft value = 50 }
+	ai_strategy = { type = research_tech id = mtg_tank_landing_craft value = 50 }
+}
+
+#雷达与合成橡胶
+ai_res_radar_and_synth = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		num_of_military_factories > 20
+		date > 1938.1.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = radio_detection value = 50 }
+	ai_strategy = { type = research_tech id = synth_oil_experiments value = 50 }
+}
+
+#主力海军船体更新
+ai_res_improved_naval_hulls = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		num_of_naval_factories > 12
+		date > 1939.1.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = improved_ship_hull_light value = 50 }
+	ai_strategy = { type = research_tech id = improved_ship_hull_cruiser value = 50 }
+	ai_strategy = { type = research_tech id = improved_ship_hull_heavy value = 50 }
+	ai_strategy = { type = research_tech id = improved_ship_hull_carrier value = 50 }
+}
+
+#后期基建与资源开采
+ai_res_late_industry_and_excavation = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		num_of_factories > 30
+		date > 1938.6.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = excavation1 value = 50 }
+	ai_strategy = { type = research_tech id = excavation2 value = 50 }
+	ai_strategy = { type = research_tech id = excavation3 value = 50 }
+	ai_strategy = { type = research_tech id = construction4 value = 50 }
+	ai_strategy = { type = research_tech id = construction5 value = 50 }
+}
+
+#后期先进中重坦底盘
+ai_res_late_tank_chassis = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		num_of_military_factories > 25
+		date > 1941.6.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = advanced_medium_tank_chassis value = 100 }
+	ai_strategy = { type = research_tech id = improved_heavy_tank_chassis value = 50 }
+	ai_strategy = { type = research_tech id = advanced_heavy_tank_chassis value = 50 }
 }

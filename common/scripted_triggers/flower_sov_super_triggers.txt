@@ -173,7 +173,13 @@ flower_is_sov_homeland_state = {
 flower_enemy_occupies_sov_homeland = {
 	has_war_with = SOV
 	any_controlled_state = {
-		flower_is_sov_homeland_state = yes
+		OR = {
+			flower_is_sov_homeland_state = yes
+			AND = {
+				is_core_of = SOV
+				SOV = { surrender_progress > 0.15 }
+			}
+		}
 	}
 }
 
@@ -182,9 +188,7 @@ flower_sov_homeland_invaded = {
 		exists = yes
 		has_war = yes
 		any_enemy_country = {
-			any_controlled_state = {
-				flower_is_sov_homeland_state = yes
-			}
+			flower_enemy_occupies_sov_homeland = yes
 		}
 	}
 }

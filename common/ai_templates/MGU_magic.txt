@@ -27,6 +27,11 @@ MGU_assault_APANA = {
 				has_tech = magic_artillery1
 				num_of_military_factories > 19
 			}
+		
+			modifier = {
+				factor = 0
+				has_tech = magic_tank_chassis
+			}
 		}
 		enable = {
 			NOT = { has_government = communism }
@@ -34,14 +39,11 @@ MGU_assault_APANA = {
 				has_tech = magic_weapons0
 				has_tech = magic_weapons1
 			}
-			NOT = {
-				AND = {
-					has_tech = magic_artillery1
-					num_of_military_factories > 19
-				}
-			}
 		}
 		target_template = {
+			regimental_support = {
+				field_guns = 5
+			}
 			regiments = {
 				magic_assault = 18
 			}
@@ -49,11 +51,12 @@ MGU_assault_APANA = {
 				engineer = 1
 				recon = 1
 				artillery = 1
+				anti_air = 1
 			}
 		}
 		replace_at_match = 0.80
 		replace_with = magic_assault_default
-		target_min_match = 0.70
+		target_min_match = 0.30
 	}
 	magic_assault_default = {
 		upgrade_prio = {
@@ -66,6 +69,11 @@ MGU_assault_APANA = {
 				factor = 0
 				has_tech = MGU_Magic_commissar
 			}
+		
+			modifier = {
+				factor = 0
+				has_tech = magic_tank_chassis
+			}
 		}
 		enable = {
 			NOT = { has_government = communism }
@@ -75,7 +83,6 @@ MGU_assault_APANA = {
 			}
 			has_tech = magic_artillery1
 			num_of_military_factories > 19
-			NOT = { has_tech = MGU_Magic_commissar }
 		}
 		target_template = {
 			regiments = {
@@ -83,8 +90,7 @@ MGU_assault_APANA = {
 				magic_artillery = 2
 			}
 			regimental_support = {
-				fire_support = 2
-				anti_air_battery = 1
+				field_guns = 4
 			}
 			support = {
 				engineer = 1
@@ -93,9 +99,9 @@ MGU_assault_APANA = {
 				recon = 1
 			}
 		}
-		replace_at_match = 0.85
-		replace_with = magic_assault_commissar
-		target_min_match = 0.75
+		replace_at_match = 0.80
+		replace_with = magic_assault_magic_tank
+		target_min_match = 0.30
 	}
 	magic_assault_commissar = {
 		upgrade_prio = {
@@ -103,6 +109,11 @@ MGU_assault_APANA = {
 			modifier = {
 				factor = 0
 				has_government = communism
+			}
+		
+			modifier = {
+				factor = 0
+				has_tech = magic_tank_chassis
 			}
 		}
 		enable = {
@@ -121,8 +132,7 @@ MGU_assault_APANA = {
 				magic_artillery = 2
 			}
 			regimental_support = {
-				fire_support = 2
-				anti_air_battery = 1
+				field_guns = 4
 			}
 			support = {
 				MGU_Magic_commissar_units = 1
@@ -130,6 +140,88 @@ MGU_assault_APANA = {
 				anti_air = 1
 				logistics_company = 1
 				recon = 1
+			}
+		}
+	
+		replace_at_match = 0.70
+		replace_with = magic_assault_magic_tank_commissar
+		target_min_match = 0.30
+	}
+	magic_assault_magic_tank = {
+		upgrade_prio = {
+			factor = 75
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+			modifier = {
+				factor = 0
+				has_tech = MGU_Magic_commissar
+			}
+		}
+		enable = {
+			NOT = { has_government = communism }
+			has_tech = magic_weapons1
+			has_tech = magic_tank_chassis
+			NOT = { has_tech = MGU_Magic_commissar }
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { magic_tank_chassis > 40 }
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 14
+				magic_tank = 4
+			}
+			regimental_support = {
+				field_guns = 4
+			}
+			support = {
+				engineer = 1
+				anti_air = 1
+				magic_tank_support = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+		}
+	}
+	magic_assault_magic_tank_commissar = {
+		upgrade_prio = {
+			factor = 90
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+		}
+		enable = {
+			NOT = { has_government = communism }
+			has_tech = magic_weapons1
+			has_tech = magic_tank_chassis
+			has_tech = MGU_Magic_commissar
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { magic_tank_chassis > 40 }
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 14
+				magic_tank = 4
+			}
+			regimental_support = {
+				field_guns = 4
+			}
+			support = {
+				MGU_Magic_commissar_units = 1
+				engineer = 1
+				anti_air = 1
+				magic_tank_support = 1
+				logistics_company = 1
 			}
 		}
 	}
@@ -172,7 +264,6 @@ MGU_magic_artillery_generic = {
 				has_tech = magic_weapons0
 				has_tech = magic_weapons1
 			}
-			NOT = { has_tech = MGU_Magic_commissar }
 		}
 		target_template = {
 			regiments = {
@@ -180,8 +271,7 @@ MGU_magic_artillery_generic = {
 				magic_artillery = 4
 			}
 			regimental_support = {
-				fire_support = 2
-				anti_air_battery = 1
+				field_guns = 5
 			}
 			support = {
 				engineer = 1
@@ -190,9 +280,9 @@ MGU_magic_artillery_generic = {
 				recon = 1
 			}
 		}
-		replace_at_match = 0.85
+		replace_at_match = 0.80
 		replace_with = magic_artillery_commissar
-		target_min_match = 0.75
+		target_min_match = 0.30
 	}
 	magic_artillery_commissar = {
 		upgrade_prio = {
@@ -217,8 +307,7 @@ MGU_magic_artillery_generic = {
 				magic_artillery = 4
 			}
 			regimental_support = {
-				fire_support = 2
-				anti_air_battery = 1
+				field_guns = 5
 			}
 			support = {
 				MGU_Magic_commissar_units = 1

@@ -111,49 +111,33 @@
 
 		ai_strategy = {
 			type = role_ratio
-			id = armor
-			value = 120
-		}
-		ai_strategy = {
-			type = template_prio
-			id = armor
-			value = 120
-		}
-		ai_strategy = {
-			type = role_ratio
 			id = special_armor
-			value = 80
+			value = 180
 		}
 		ai_strategy = {
 			type = template_prio
 			id = special_armor
-			value = 120
+			value = 240
 		}
 		ai_strategy = {
 			type = role_ratio
-			id = infantry
-			value = 260
+			id = armor
+			value = 40
 		}
 		ai_strategy = {
 			type = template_prio
-			id = infantry
-			value = 200
-		}
-		ai_strategy = {
-			type = role_ratio
-			id = magic_artillery
+			id = armor
 			value = 80
 		}
 		ai_strategy = {
-			type = template_prio
-			id = magic_artillery
-			value = 100
+			type = role_ratio
+			id = infantry
+			value = 200
 		}
-		
 		ai_strategy = {
 			type = template_prio
-			id = magic_artillery
-			value = 200
+			id = infantry
+			value = 160
 		}
 		
 	}
@@ -738,7 +722,10 @@ DVL_you_should_be_prepared_for_war = {
 	}
 	enable = {
 		num_divisions < 350
-		check_variable = { Debt_ratio < 0.85 }
+		OR = {
+			has_war = yes
+			check_variable = { Debt_ratio < 0.85 }
+		}
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
@@ -1001,15 +988,36 @@ DVL_blitz_france = {
 		value = 80 #+80%
 	}
 
-	ai_strategy = {
-		#Avoid the areas behind the Maginot line
-		type = force_concentration_target_weight
-		state = 18 #Champagne
-		state = 785 #Franche-Comte
-		state = 28 #Alsace-Lorraine
-		state = 27 #Bourgogne
+}
 
-		value = -60 #-60%
+#未破博丽大结界时暂避28州
+DVL_blitz_france_avoid_barrier = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		date < 1941.6.1
+		NOT = { has_global_flag = DVL_maginot_super_magic_used }
+		28 = {
+			NOT = { is_controlled_by = DVL }
+			any_province_building_level = {
+				province = {
+					all_provinces = yes
+					limit_to_border = yes
+				}
+				building = bunker
+				level > 5
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 18
+		state = 785
+		state = 28
+		state = 27
+		value = -60
 	}
 }
 
@@ -1981,5 +1989,334 @@ DVL_tank_production_late = {
 		type = equipment_production_min_factories
 		id = armor
 		value = 8
+	}
+}
+
+#魔法坦克与灵装抢研
+DVL_research_magic_tank_1 = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		date > 1937.3.1
+		has_tech = basic_light_tank_chassis
+		NOT = { has_tech = magic_tank_chassis }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = magic_tank_chassis
+		value = 260
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = magic_tank_chassis
+		value = 180
+	}
+}
+
+DVL_research_magic_tank_2 = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		date > 1940.1.1
+		has_tech = magic_tank_chassis
+		NOT = { has_tech = magic_tank_2 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = magic_tank_2
+		value = 260
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = magic_tank_2
+		value = 180
+	}
+}
+
+DVL_research_magic_tank_3 = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		date > 1946.1.1
+		has_tech = magic_tank_2
+		NOT = { has_tech = magic_tank_3 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = magic_tank_3
+		value = 240
+	}
+}
+
+DVL_research_magic_weapons_line = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		date > 1938.9.1
+		NOT = { has_tech = magic_weapons5 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = magic_weapons3
+		value = 180
+	}
+	ai_strategy = {
+		type = research_tech
+		id = magic_weapons4
+		value = 160
+	}
+	ai_strategy = {
+		type = research_tech
+		id = magic_weapons5
+		value = 150
+	}
+}
+
+#火炮科技强步兵炮
+DVL_research_field_guns_artillery = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		date > 1936.9.1
+		NOT = { has_tech = artillery3 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = interwar_artillery
+		value = 90
+	}
+	ai_strategy = {
+		type = research_tech
+		id = artillery1
+		value = 85
+	}
+	ai_strategy = {
+		type = research_tech
+		id = artillery2
+		value = 95
+	}
+	ai_strategy = {
+		type = research_tech
+		id = artillery3
+		value = 90
+	}
+}
+
+#灵装魔坦与步兵炮产线保底
+DVL_magic_production_core = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		has_tech = magic_weapons1
+		num_of_military_factories > 20
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = magic_assault_equipment
+		value = 10
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = artillery_equipment
+		value = 6
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = magic_assault_equipment
+		value = 80
+	}
+}
+
+DVL_magic_tank_production_core = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		has_tech = magic_tank_chassis
+		num_of_military_factories > 25
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = magic_tank_chassis
+		value = 12
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = magic_tank_chassis
+		value = 140
+	}
+	ai_strategy = {
+		type = build_army
+		id = special_armor
+		value = 260
+	}
+	ai_strategy = {
+		type = template_prio
+		id = special_armor
+		value = 200
+	}
+}
+
+#超级魔导全军超频
+DVL_super_gutou_overdrive = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		OR = {
+			has_country_flag = flower_super_gutou_enabled
+			flower_dvl_has_super_gutou = yes
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = force_build_armies
+		value = 160
+	}
+	ai_strategy = {
+		type = ai_wanted_divisions_factor
+		value = 35
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = special_armor
+		value = 100
+	}
+	ai_strategy = {
+		type = template_prio
+		id = special_armor
+		value = 200
+	}
+	ai_strategy = {
+		type = build_army
+		id = special_armor
+		value = 280
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = magic_assault_equipment
+		value = 10
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = magic_tank_chassis
+		value = 12
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = artillery_equipment
+		value = 6
+	}
+	ai_strategy = {
+		type = research_tech
+		id = magic_artillery1
+		value = 180
+	}
+	ai_strategy = {
+		type = research_tech
+		id = magic_artillery2
+		value = 200
+	}
+}
+
+#超级魔导缺源石补炼金工坊
+DVL_super_gutou_alchemy_boost = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		OR = {
+			has_country_flag = flower_super_gutou_enabled
+			flower_dvl_has_super_gutou = yes
+		}
+		has_tech = magic_weapons0
+		has_resources_in_country = {
+			resource = originium
+			amount < 25
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = Alchemy_Workshop
+		value = 12
+	}
+}
+
+#超级魔导对苏主攻
+DVL_super_gutou_offensive_SOV = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		has_war_with = SOV
+		OR = {
+			has_country_flag = flower_super_gutou_enabled
+			flower_dvl_has_super_gutou = yes
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = conquer
+		id = "SOV"
+		value = 200
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = SOV
+		value = 250
+	}
+	ai_strategy = {
+		type = front_armor_score
+		id = SOV
+		value = 9999
+	}
+	ai_strategy = {
+		type = front_control
+		priority = 220
+		tag = SOV
+		ratio = 0.5
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+}
+
+#高难魔导灵装满编
+DVL_high_diff_overdrive = {
+	allowed = {
+		original_tag = DVL
+	}
+	enable = {
+		flower_ai_is_high_diff_tier = yes
+		num_of_military_factories > 20
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = force_build_armies
+		value = 120
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = special_armor
+		value = 60
+	}
+	ai_strategy = {
+		type = build_army
+		id = special_armor
+		value = 180
 	}
 }

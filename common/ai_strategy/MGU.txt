@@ -190,13 +190,23 @@ MGU_magic_role_strat = {
     abort_when_not_enabled = yes
     ai_strategy = {
         type = role_ratio
+        id = infantry
+        value = -25
+    }
+    ai_strategy = {
+        type = role_ratio
         id = magic_assault
-        value = 45
+        value = 85
+    }
+    ai_strategy = {
+        type = template_prio
+        id = magic_assault
+        value = 220
     }
     ai_strategy = {
         type = build_army
         id = magic_assault
-        value = 150
+        value = 240
     }
 }
 
@@ -481,4 +491,22 @@ MGU_special_research_strike_4 = {
         id = strike_unit4
         value = 110
     }
+}
+
+#魔少灵装魔坦产线保底
+MGU_magic_tank_priority = {
+	allowed = {
+		OR = { original_tag = MGU original_tag = MST original_tag = MGS original_tag = MRB original_tag = MGC }
+	}
+	enable = {
+		NOT = { has_government = communism }
+		has_tech = magic_weapons1
+		has_tech = magic_tank_chassis
+		num_of_military_factories > 20
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio id = magic_artillery value = -15 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = magic_assault_equipment value = 8 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = magic_tank_chassis value = 8 }
+	ai_strategy = { type = equipment_variant_production_factor id = magic_tank_chassis value = 120 }
 }

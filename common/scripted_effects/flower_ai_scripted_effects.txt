@@ -16,7 +16,7 @@ flower_ai_sync_hcp_ui = {
 flower_ai_recalc_pending_drafts = {
 	set_variable = { flower_total_pending_drafts = 0 }
 	if = {
-		limit = { check_variable = { flower_draft_gui_mode > 0 } }
+		limit = { flower_has_active_draft_gui_mode = yes }
 		add_to_variable = { flower_total_pending_drafts = 1 }
 	}
 	if = {
@@ -514,6 +514,10 @@ flower_ai_pop_next_queued_draft = {
 			is_ai = no
 			NOT = { has_country_flag = flower_pivot_batch_upgrading }
 		}
+		clr_country_flag = flower_draft_has_active_round
+		set_variable = { flower_draft_slot_1 = 0 }
+		set_variable = { flower_draft_slot_2 = 0 }
+		set_variable = { flower_draft_slot_3 = 0 }
 		set_variable = { flower_draft_gui_mode = 0 }
 		if = {
 			limit = { check_variable = { flower_queue_triple_reward > 0 } }
@@ -525,7 +529,7 @@ flower_ai_pop_next_queued_draft = {
 			limit = { check_variable = { flower_queue_starter > 0 } }
 			subtract_from_variable = { flower_queue_starter = 1 }
 			set_country_flag = flower_draft_manual_open
-			flower_ai_open_starter_selection = yes
+			flower_ai_open_starter_gui_player = yes
 		}
 		else_if = {
 			limit = {
@@ -534,7 +538,7 @@ flower_ai_pop_next_queued_draft = {
 			}
 			subtract_from_variable = { flower_queue_branch = 1 }
 			set_country_flag = flower_draft_manual_open
-			flower_ai_open_branch_evolution_event = yes
+			flower_ai_open_branch_evolution_player = yes
 		}
 		else_if = {
 			limit = { check_variable = { flower_queue_hex > 0 } }
@@ -595,6 +599,7 @@ flower_ai_smart_pick_archetype = {
 			modifier = { factor = 0 has_global_flag = flower_tavern_pool_rolled NOT = { has_global_flag = flower_pool_arch_3 } }
 			modifier = { factor = 8.0 OR = { has_idea = flower_arty_stage_1_idea has_idea = flower_arty_stage_2_idea } }
 			modifier = { factor = 14.0 flower_ai_profile_cavalry_core = yes }
+			modifier = { factor = 0.25 OR = { original_tag = DVL original_tag = KMK original_tag = ENG } }
 			modifier = { factor = 2.0 OR = { original_tag = POL original_tag = SOV original_tag = ROP original_tag = RUS original_tag = HUN original_tag = ROM } }
 			modifier = { factor = 1.6 OR = { original_tag = GER original_tag = BAY original_tag = FRG original_tag = FRA original_tag = MON is_chinese_country = yes } }
 			modifier = { factor = 1.6 num_of_factories > 30 }
@@ -608,8 +613,10 @@ flower_ai_smart_pick_archetype = {
 			modifier = { factor = 0.08 OR = { original_tag = PAO original_tag = TAM } }
 			modifier = { factor = 0.25 flower_ai_profile_cavalry_core = yes NOT = { has_country_flag = flower_roguelike_arty_ai } flower_pool_arch_3_open = yes }
 			modifier = { factor = 3.5 flower_ai_profile_armor_core = yes }
-			modifier = { factor = 2.1 OR = { original_tag = KMK original_tag = KNM original_tag = GER original_tag = BAY original_tag = FRG } }
-			modifier = { factor = 1.7 OR = { original_tag = DVL original_tag = FRA original_tag = SOV original_tag = USA original_tag = DEN original_tag = PAU original_tag = PAN original_tag = PAY } }
+			modifier = { factor = 3.0 original_tag = KMK }
+			modifier = { factor = 2.4 original_tag = DVL }
+			modifier = { factor = 2.1 OR = { original_tag = KNM original_tag = GER original_tag = BAY original_tag = FRG } }
+			modifier = { factor = 1.8 OR = { original_tag = ENG original_tag = FRA original_tag = SOV original_tag = USA original_tag = DEN original_tag = PAU original_tag = PAN original_tag = PAY } }
 			modifier = { factor = 8.0 original_tag = XYK }
 			modifier = { factor = 2.2 num_of_factories > 55 }
 			modifier = { factor = 0.1 num_of_factories < 34 NOT = { original_tag = XYK } }
@@ -620,6 +627,8 @@ flower_ai_smart_pick_archetype = {
 		11 = {
 			modifier = { factor = 0 has_global_flag = flower_tavern_pool_rolled NOT = { has_global_flag = flower_pool_arch_5 } }
 			modifier = { factor = 0 has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } }
+			modifier = { factor = 0.45 has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = CAP_1000 } }
+			modifier = { factor = 0.70 has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = CAP_2000 } }
 			modifier = { factor = 8.0 OR = { has_idea = flower_air_stage_1_idea has_idea = flower_air_stage_2_idea } }
 			modifier = { factor = 0.25 flower_ai_profile_cavalry_core = yes NOT = { has_country_flag = flower_roguelike_arty_ai } flower_pool_arch_3_open = yes }
 			modifier = { factor = 2.4 flower_ai_profile_air_core = yes }
@@ -635,6 +644,7 @@ flower_ai_smart_pick_archetype = {
 			modifier = { factor = 0 has_global_flag = flower_tavern_pool_rolled NOT = { has_global_flag = flower_pool_arch_6 } }
 			modifier = { factor = 7.5 OR = { has_idea = flower_wave_stage_1_idea has_idea = flower_wave_stage_2_idea } }
 			modifier = { factor = 0.25 flower_ai_profile_cavalry_core = yes NOT = { has_country_flag = flower_roguelike_arty_ai } flower_pool_arch_3_open = yes }
+			modifier = { factor = 0.15 OR = { original_tag = DVL original_tag = KMK original_tag = ENG } }
 			modifier = { factor = 2.1 OR = { original_tag = SOV original_tag = ROP original_tag = RAJ is_chinese_country = yes } }
 			modifier = { factor = 1.5 OR = { original_tag = UKR original_tag = RUS original_tag = TUR } }
 			modifier = { factor = 2.4 has_manpower > 750000 }
@@ -661,6 +671,7 @@ flower_ai_smart_pick_archetype = {
 			modifier = { factor = 0 has_global_flag = flower_tavern_pool_rolled NOT = { has_global_flag = flower_pool_arch_8 } }
 			modifier = { factor = 7.5 OR = { has_idea = flower_guerrilla_stage_1_idea has_idea = flower_guerrilla_stage_2_idea } }
 			modifier = { factor = 0.25 flower_ai_profile_cavalry_core = yes NOT = { has_country_flag = flower_roguelike_arty_ai } flower_pool_arch_3_open = yes }
+			modifier = { factor = 0.15 OR = { original_tag = DVL original_tag = KMK original_tag = ENG } }
 			modifier = { factor = 3.5 flower_ai_profile_guerrilla_core = yes }
 			modifier = { factor = 2.1 OR = { is_chinese_country = yes original_tag = LHS original_tag = QYJ original_tag = TUR original_tag = FIN } }
 			modifier = { factor = 1.6 OR = { original_tag = SOV original_tag = PAU original_tag = PAM original_tag = POL original_tag = YUG original_tag = GRE original_tag = RAJ } }
@@ -675,7 +686,8 @@ flower_ai_smart_pick_archetype = {
 			modifier = { factor = 8.0 OR = { has_idea = flower_undead_stage_1_idea has_idea = flower_undead_stage_2_idea } }
 			modifier = { factor = 0.45 flower_ai_profile_cavalry_core = yes NOT = { has_country_flag = flower_roguelike_arty_ai } flower_pool_arch_3_open = yes }
 			modifier = { factor = 2.6 flower_ai_profile_pao_route1 = yes }
-			modifier = { factor = 2.1 OR = { original_tag = DVL original_tag = LHS original_tag = QYJ } }
+			modifier = { factor = 0.30 OR = { original_tag = DVL original_tag = KMK } }
+			modifier = { factor = 2.1 OR = { original_tag = LHS original_tag = QYJ } }
 			modifier = { factor = 1.6 OR = { original_tag = TUR original_tag = POL original_tag = ROM original_tag = HUN original_tag = PAJ original_tag = PAN original_tag = PAQ original_tag = PAW original_tag = PAY } }
 			modifier = { factor = 2.0 OR = { original_tag = KFL original_tag = XYK } }
 			modifier = { factor = 1.7 has_manpower < 500000 }
@@ -690,7 +702,11 @@ flower_ai_smart_pick_archetype = {
 			modifier = { factor = 0.15 OR = { original_tag = PAO original_tag = TAM has_country_flag = MGU_commisium_MTK } }
 			modifier = { factor = 4.5 flower_ai_profile_specops_core = yes }
 			modifier = { factor = 2.1 OR = { original_tag = JAP original_tag = RJE original_tag = SWE original_tag = ELF original_tag = LAN original_tag = PAU original_tag = LFC original_tag = PAQ } }
-			modifier = { factor = 1.7 OR = { original_tag = DVL original_tag = ENG original_tag = NFA original_tag = KMK original_tag = FIN original_tag = NPT } }
+			modifier = { factor = 0.25 has_country_flag = no_god }
+			modifier = { factor = 2.6 original_tag = DVL }
+			modifier = { factor = 2.4 original_tag = ENG }
+			modifier = { factor = 2.2 original_tag = KMK }
+			modifier = { factor = 1.7 OR = { original_tag = NFA original_tag = FIN original_tag = NPT } }
 			modifier = { factor = 2.4 OR = { original_tag = KFL original_tag = XYK original_tag = ELW original_tag = EWW original_tag = EFC original_tag = ELG original_tag = EDW original_tag = EBS } }
 			modifier = { factor = 1.8 num_of_factories > 38 }
 			modifier = { factor = 1.4 num_divisions < 61 }
@@ -1379,14 +1395,53 @@ flower_ai_clear_own_anomaly_votes = {
 	set_variable = { flower_own_voted_count = 0 }
 }
 
+#同步单国全局AI难度强化
+flower_ai_sync_global_difficulty_buff = {
+	if = {
+		limit = { is_ai = yes }
+		if = {
+			limit = {
+				NOT = {
+					has_idea = red_apocalypse_ai
+					has_idea = red_most_hard_ai
+					has_idea = red_hard_ai
+					has_idea = red_normal_hard_ai
+				}
+			}
+			if = {
+				limit = { has_global_flag = red_apocalypse_ai }
+				add_ideas = red_apocalypse_ai
+			}
+			else_if = {
+				limit = { has_global_flag = red_most_hard }
+				add_ideas = red_most_hard_ai
+			}
+			else_if = {
+				limit = { has_global_flag = red_hard }
+				add_ideas = red_hard_ai
+			}
+			else_if = {
+				limit = { has_global_flag = red_normal_hard }
+				add_ideas = red_normal_hard_ai
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = flower_anomaly_6_active
+				NOT = { has_idea = flower_anomaly_nightmare_ai_idea }
+			}
+			add_ideas = flower_anomaly_nightmare_ai_idea
+		}
+		flower_ai_sync_chaos_ai_compensation = yes
+	}
+}
+
 #同步单国混沌畸变AI适应性补偿
 flower_ai_sync_chaos_ai_compensation = {
 	if = {
 		limit = {
 			check_variable = { global.flower_chaos_extra_anomalies > 0 }
 			is_ai = yes
-			NOT = { tag = ZDW }
-			NOT = { tag = WL1 }
 		}
 		if = {
 			limit = { NOT = { has_dynamic_modifier = { modifier = flower_chaos_ai_adapt_dynamic_mod } } }
@@ -1680,13 +1735,15 @@ flower_ai_lock_in_anomalies_and_start = {
 	if = {
 		limit = { has_global_flag = flower_anomaly_6_active }
 		every_country = {
-			limit = {
-				is_ai = yes
-				NOT = { tag = ZDW }
-				NOT = { tag = WL1 }
-			}
+			limit = { is_ai = yes }
 			add_ideas = flower_anomaly_nightmare_ai_idea
-			flower_anom6_recruit_yellow_trio = yes
+			if = {
+				limit = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+				}
+				flower_anom6_recruit_yellow_trio = yes
+			}
 		}
 	}
 	#激活开局畸变7-12初始法则

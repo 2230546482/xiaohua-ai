@@ -1511,6 +1511,14 @@ flower_ai_sov_sync_lingering_fx = {
 flower_ai_clear_sov_warning_state = {
 	flower_ai_sov_clear_target_markers = yes
 	if = {
+		limit = { has_active_mission = flower_sov_kirov_warning_mission }
+		remove_mission = flower_sov_kirov_warning_mission
+	}
+	if = {
+		limit = { has_active_mission = flower_sov_iron_curtain_warning_mission }
+		remove_mission = flower_sov_iron_curtain_warning_mission
+	}
+	if = {
 		limit = { has_active_mission = flower_sov_homeland_parade_mission }
 		remove_mission = flower_sov_homeland_parade_mission
 	}
@@ -1547,13 +1555,13 @@ flower_ai_sov_trigger_perfect_break = {
 				limit = { check_variable = { flower_sov_desp_mode > 0 } }
 				SOV = {
 					hidden_effect = { if = { limit = { has_idea = flower_sov_iron_curtain_backlash_idea } remove_ideas = flower_sov_iron_curtain_backlash_idea } }
-					add_timed_idea = { idea = flower_sov_iron_curtain_backlash_idea days = 90 }
+					add_timed_idea = { idea = flower_sov_iron_curtain_backlash_idea days = 45 }
 				}
 			}
 			else = {
 				SOV = {
 					hidden_effect = { if = { limit = { has_idea = flower_sov_offensive_backlash_idea } remove_ideas = flower_sov_offensive_backlash_idea } }
-					add_timed_idea = { idea = flower_sov_offensive_backlash_idea days = 90 }
+					add_timed_idea = { idea = flower_sov_offensive_backlash_idea days = 45 }
 				}
 			}
 		}
@@ -1665,15 +1673,30 @@ flower_ai_start_sov_strike_warning = {
 			flower_ai_sov_spawn_target_markers = yes
 			if = {
 				limit = { has_country_flag = flower_sov_homeland_uncounterable }
+				if = {
+					limit = { NOT = { has_active_mission = flower_sov_homeland_parade_mission } }
+					activate_mission = flower_sov_homeland_parade_mission
+				}
+				flower_ai_recalc_sov_disrupt = yes
 				country_event = { id = FLWAI.953 }
 			}
 			else_if = {
 				limit = { check_variable = { flower_sov_desp_mode > 0 } }
-				country_event = { id = FLWAI.952 days = 1 }
+				if = {
+					limit = { NOT = { has_active_mission = flower_sov_iron_curtain_warning_mission } }
+					activate_mission = flower_sov_iron_curtain_warning_mission
+				}
+				flower_ai_recalc_sov_disrupt = yes
+				country_event = { id = FLWAI.952 }
 			}
 			else = {
-				set_country_flag = { flag = flower_sov_kirov_struck days = 180 value = 1 }
-				country_event = { id = FLWAI.951 days = 1 }
+				set_country_flag = { flag = flower_sov_kirov_struck days = 75 value = 1 }
+				if = {
+					limit = { NOT = { has_active_mission = flower_sov_kirov_warning_mission } }
+					activate_mission = flower_sov_kirov_warning_mission
+				}
+				flower_ai_recalc_sov_disrupt = yes
+				country_event = { id = FLWAI.951 }
 			}
 		}
 	}
@@ -2279,40 +2302,26 @@ flower_ai_check_sov_desperate_cast = {
 	if = {
 		limit = {
 			tag = SOV
+			is_ai = yes
 			has_war = yes
 			flower_sov_has_super_sov = yes
-			check_variable = { num_battalions_with_type@flower_apocalypse_guard < 100 }
 		}
+		#本土遇袭强断普通预警并瞬发3天红场反击
 		if = {
 			limit = {
-				any_enemy_country = {
-					flower_enemy_occupies_sov_homeland = yes
-					has_country_flag = flower_sov_warning_active
-					NOT = { has_country_flag = flower_sov_homeland_uncounterable }
-				}
-			}
-			every_enemy_country = {
-				limit = {
-					flower_enemy_occupies_sov_homeland = yes
-					has_country_flag = flower_sov_warning_active
-					NOT = { has_country_flag = flower_sov_homeland_uncounterable }
-				}
-				if = { limit = { has_active_mission = flower_sov_kirov_warning_mission } remove_mission = flower_sov_kirov_warning_mission }
-				if = { limit = { has_active_mission = flower_sov_iron_curtain_warning_mission } remove_mission = flower_sov_iron_curtain_warning_mission }
-				flower_ai_clear_sov_warning_state = yes
-				set_temp_variable = { flower_sov_strike_target = THIS.id }
-				set_temp_variable = { flower_sov_is_desperate = 2 }
-				flower_ai_start_sov_strike_warning = yes
-			}
-		}
-		else_if = {
-			limit = {
 				flower_sov_homeland_invaded = yes
-				NOT = { any_enemy_country = { has_country_flag = flower_sov_warning_active } }
+				NOT = { any_enemy_country = { has_country_flag = flower_sov_homeland_uncounterable } }
 				OR = {
 					NOT = { has_country_flag = flower_sov_desperate_emergency_used }
 					NOT = { has_country_flag = flower_sov_homeland_cast_cd }
 				}
+			}
+			every_enemy_country = {
+				limit = {
+					has_country_flag = flower_sov_warning_active
+					NOT = { has_country_flag = flower_sov_homeland_uncounterable }
+				}
+				flower_ai_clear_sov_warning_state = yes
 			}
 			if = {
 				limit = {
@@ -2323,7 +2332,7 @@ flower_ai_check_sov_desperate_cast = {
 					}
 				}
 				set_country_flag = flower_sov_desperate_emergency_used
-				set_country_flag = { flag = flower_sov_homeland_cast_cd days = 180 value = 1 }
+				set_country_flag = { flag = flower_sov_homeland_cast_cd days = 90 value = 1 }
 				random_enemy_country = {
 					limit = {
 						is_ai = no
@@ -2343,7 +2352,7 @@ flower_ai_check_sov_desperate_cast = {
 					}
 				}
 				set_country_flag = flower_sov_desperate_emergency_used
-				set_country_flag = { flag = flower_sov_homeland_cast_cd days = 180 value = 1 }
+				set_country_flag = { flag = flower_sov_homeland_cast_cd days = 90 value = 1 }
 				random_enemy_country = {
 					limit = {
 						NOT = { has_country_flag = flower_sov_warning_active }
@@ -2355,21 +2364,22 @@ flower_ai_check_sov_desperate_cast = {
 				}
 			}
 		}
+		#铁幕重装突击
 		else_if = {
 			limit = {
+				NOT = { has_idea = flower_sov_iron_curtain_backlash_idea }
+				NOT = { has_idea = flower_sov_offensive_backlash_idea }
 				NOT = { any_enemy_country = { has_country_flag = flower_sov_warning_active } }
-				OR = {
-					has_idea = red_super_sov_phase2
-					has_idea = red_super_sov_phase3
-				}
 				NOT = { has_country_flag = flower_sov_iron_curtain_cd }
 				any_enemy_country = {
 					OR = {
 						is_ai = no
 						is_major = yes
+						num_divisions > 10
+						num_of_factories > 15
 					}
 					is_neighbor_of = SOV
-					check_variable = { flower_sov_front_war_weeks > 7 }
+					check_variable = { flower_sov_front_war_weeks > 3 }
 				}
 			}
 			if = {
@@ -2377,15 +2387,15 @@ flower_ai_check_sov_desperate_cast = {
 					any_enemy_country = {
 						is_ai = no
 						is_neighbor_of = SOV
-						check_variable = { flower_sov_front_war_weeks > 7 }
+						check_variable = { flower_sov_front_war_weeks > 3 }
 					}
 				}
-				set_country_flag = { flag = flower_sov_iron_curtain_cd days = 240 value = 1 }
+				set_country_flag = { flag = flower_sov_iron_curtain_cd days = 120 value = 1 }
 				random_enemy_country = {
 					limit = {
 						is_ai = no
 						is_neighbor_of = SOV
-						check_variable = { flower_sov_front_war_weeks > 7 }
+						check_variable = { flower_sov_front_war_weeks > 3 }
 					}
 					set_temp_variable = { flower_sov_strike_target = THIS.id }
 					set_temp_variable = { flower_sov_is_desperate = 1 }
@@ -2397,10 +2407,10 @@ flower_ai_check_sov_desperate_cast = {
 					any_enemy_country = {
 						tag = DVL
 						is_neighbor_of = SOV
-						check_variable = { flower_sov_front_war_weeks > 7 }
+						check_variable = { flower_sov_front_war_weeks > 3 }
 					}
 				}
-				set_country_flag = { flag = flower_sov_iron_curtain_cd days = 240 value = 1 }
+				set_country_flag = { flag = flower_sov_iron_curtain_cd days = 120 value = 1 }
 				DVL = {
 					set_temp_variable = { flower_sov_strike_target = THIS.id }
 					set_temp_variable = { flower_sov_is_desperate = 1 }
@@ -2412,15 +2422,35 @@ flower_ai_check_sov_desperate_cast = {
 					any_enemy_country = {
 						is_major = yes
 						is_neighbor_of = SOV
-						check_variable = { flower_sov_front_war_weeks > 7 }
+						check_variable = { flower_sov_front_war_weeks > 3 }
 					}
 				}
-				set_country_flag = { flag = flower_sov_iron_curtain_cd days = 240 value = 1 }
+				set_country_flag = { flag = flower_sov_iron_curtain_cd days = 120 value = 1 }
 				random_enemy_country = {
 					limit = {
 						is_major = yes
 						is_neighbor_of = SOV
-						check_variable = { flower_sov_front_war_weeks > 7 }
+						check_variable = { flower_sov_front_war_weeks > 3 }
+					}
+					set_temp_variable = { flower_sov_strike_target = THIS.id }
+					set_temp_variable = { flower_sov_is_desperate = 1 }
+					flower_ai_start_sov_strike_warning = yes
+				}
+			}
+			else_if = {
+				limit = {
+					any_enemy_country = {
+						is_neighbor_of = SOV
+						OR = { num_divisions > 10 num_of_factories > 15 }
+						check_variable = { flower_sov_front_war_weeks > 3 }
+					}
+				}
+				set_country_flag = { flag = flower_sov_iron_curtain_cd days = 120 value = 1 }
+				random_enemy_country = {
+					limit = {
+						is_neighbor_of = SOV
+						OR = { num_divisions > 10 num_of_factories > 15 }
+						check_variable = { flower_sov_front_war_weeks > 3 }
 					}
 					set_temp_variable = { flower_sov_strike_target = THIS.id }
 					set_temp_variable = { flower_sov_is_desperate = 1 }
@@ -2435,62 +2465,101 @@ flower_ai_sov_check_player_war_warning = {
 	if = {
 		limit = {
 			tag = SOV
+			is_ai = yes
 			has_war = yes
 			flower_sov_has_super_sov = yes
+			NOT = { has_idea = flower_sov_iron_curtain_backlash_idea }
+			NOT = { has_idea = flower_sov_offensive_backlash_idea }
 		}
 		every_enemy_country = {
 			limit = {
-				is_ai = no
-				has_country_flag = flower_sov_kirov_struck
-				NOT = { has_country_flag = flower_sov_strike_actually_landed }
-				NOT = { has_country_flag = flower_sov_warning_active }
-				OR = {
-					NOT = { has_variable = flower_sov_warn_st_1 }
-					check_variable = { flower_sov_warn_st_1 = 0 }
-				}
+				has_country_flag = flower_sov_warning_active
+				NOT = { has_active_mission = flower_sov_kirov_warning_mission }
+				NOT = { has_active_mission = flower_sov_iron_curtain_warning_mission }
+				NOT = { has_active_mission = flower_sov_homeland_parade_mission }
 			}
-			clr_country_flag = flower_sov_kirov_struck
+			flower_ai_clear_sov_warning_state = yes
 		}
 		if = {
 			limit = {
-				any_enemy_country = {
-					is_ai = no
-					flower_sov_is_frontline_engaged_target = yes
-					NOT = { has_country_flag = flower_sov_kirov_struck }
-					NOT = { has_country_flag = flower_sov_warning_active }
-				}
+				NOT = { any_enemy_country = { has_country_flag = flower_sov_warning_active } }
 			}
-			random_enemy_country = {
+			every_enemy_country = {
 				limit = {
-					is_ai = no
-					flower_sov_is_frontline_engaged_target = yes
-					NOT = { has_country_flag = flower_sov_kirov_struck }
+					has_country_flag = flower_sov_kirov_struck
+					NOT = { has_country_flag = flower_sov_strike_actually_landed }
 					NOT = { has_country_flag = flower_sov_warning_active }
+					OR = {
+						NOT = { has_variable = flower_sov_warn_st_1 }
+						check_variable = { flower_sov_warn_st_1 = 0 }
+					}
 				}
-				set_temp_variable = { flower_sov_strike_target = THIS.id }
-				set_temp_variable = { flower_sov_is_desperate = 0 }
-				flower_ai_start_sov_strike_warning = yes
+				clr_country_flag = flower_sov_kirov_struck
 			}
-		}
-		else_if = {
-			limit = {
-				any_enemy_country = {
-					is_major = yes
-					flower_sov_is_frontline_engaged_target = yes
-					NOT = { has_country_flag = flower_sov_kirov_struck }
-					NOT = { has_country_flag = flower_sov_warning_active }
-				}
-			}
-			random_enemy_country = {
+			if = {
 				limit = {
-					is_major = yes
-					flower_sov_is_frontline_engaged_target = yes
-					NOT = { has_country_flag = flower_sov_kirov_struck }
-					NOT = { has_country_flag = flower_sov_warning_active }
+					any_enemy_country = {
+						is_ai = no
+						flower_sov_is_frontline_engaged_target = yes
+						NOT = { has_country_flag = flower_sov_kirov_struck }
+						NOT = { has_country_flag = flower_sov_warning_active }
+					}
 				}
-				set_temp_variable = { flower_sov_strike_target = THIS.id }
-				set_temp_variable = { flower_sov_is_desperate = 0 }
-				flower_ai_start_sov_strike_warning = yes
+				random_enemy_country = {
+					limit = {
+						is_ai = no
+						flower_sov_is_frontline_engaged_target = yes
+						NOT = { has_country_flag = flower_sov_kirov_struck }
+						NOT = { has_country_flag = flower_sov_warning_active }
+					}
+					set_temp_variable = { flower_sov_strike_target = THIS.id }
+					set_temp_variable = { flower_sov_is_desperate = 0 }
+					flower_ai_start_sov_strike_warning = yes
+				}
+			}
+			else_if = {
+				limit = {
+					any_enemy_country = {
+						is_major = yes
+						flower_sov_is_frontline_engaged_target = yes
+						NOT = { has_country_flag = flower_sov_kirov_struck }
+						NOT = { has_country_flag = flower_sov_warning_active }
+					}
+				}
+				random_enemy_country = {
+					limit = {
+						is_major = yes
+						flower_sov_is_frontline_engaged_target = yes
+						NOT = { has_country_flag = flower_sov_kirov_struck }
+						NOT = { has_country_flag = flower_sov_warning_active }
+					}
+					set_temp_variable = { flower_sov_strike_target = THIS.id }
+					set_temp_variable = { flower_sov_is_desperate = 0 }
+					flower_ai_start_sov_strike_warning = yes
+				}
+			}
+			else_if = {
+				limit = {
+					any_enemy_country = {
+						is_neighbor_of = SOV
+						OR = { num_divisions > 10 num_of_factories > 15 }
+						flower_sov_is_frontline_engaged_target = yes
+						NOT = { has_country_flag = flower_sov_kirov_struck }
+						NOT = { has_country_flag = flower_sov_warning_active }
+					}
+				}
+				random_enemy_country = {
+					limit = {
+						is_neighbor_of = SOV
+						OR = { num_divisions > 10 num_of_factories > 15 }
+						flower_sov_is_frontline_engaged_target = yes
+						NOT = { has_country_flag = flower_sov_kirov_struck }
+						NOT = { has_country_flag = flower_sov_warning_active }
+					}
+					set_temp_variable = { flower_sov_strike_target = THIS.id }
+					set_temp_variable = { flower_sov_is_desperate = 0 }
+					flower_ai_start_sov_strike_warning = yes
+				}
 			}
 		}
 	}

@@ -482,8 +482,6 @@ hua_lunyi_decisions_categories = {
             FROM = {
                 is_ai = yes
                 exists = yes
-                NOT = { tag = ZDW }
-                NOT = { tag = WL1 }
                 NOT = {
                     has_idea = red_most_hard_ai
                     has_idea = red_hard_ai
@@ -647,7 +645,7 @@ hua_lunyi_decisions_categories = {
                 clr_global_flag = red_most_hard
                 set_global_flag = red_apocalypse_ai
                 every_country = {
-                    limit = { is_ai = yes NOT = { tag = ZDW } NOT = { tag = WL1 } }
+                    limit = { is_ai = yes }
                     remove_ideas = { red_most_hard_ai red_hard_ai red_normal_hard_ai }
                     add_ideas = red_apocalypse_ai
                 }
@@ -662,7 +660,7 @@ hua_lunyi_decisions_categories = {
                 clr_global_flag = red_hard
                 set_global_flag = red_most_hard
                 every_country = {
-                    limit = { is_ai = yes NOT = { tag = ZDW } NOT = { tag = WL1 } NOT = { has_country_flag = flower_ai_single_apocalypse } }
+                    limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
                     remove_ideas = { red_hard_ai red_normal_hard_ai }
                     add_ideas = red_most_hard_ai
                 }
@@ -677,7 +675,7 @@ hua_lunyi_decisions_categories = {
                 clr_global_flag = red_normal_hard
                 set_global_flag = red_hard
                 every_country = {
-                    limit = { is_ai = yes NOT = { tag = ZDW } NOT = { tag = WL1 } NOT = { has_country_flag = flower_ai_single_apocalypse } }
+                    limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
                     remove_ideas = { red_normal_hard_ai }
                     add_ideas = red_hard_ai
                 }
@@ -686,7 +684,7 @@ hua_lunyi_decisions_categories = {
                 clr_global_flag = red_none_hard
                 set_global_flag = red_normal_hard
                 every_country = {
-                    limit = { is_ai = yes NOT = { tag = ZDW } NOT = { tag = WL1 } NOT = { has_country_flag = flower_ai_single_apocalypse } }
+                    limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
                     add_ideas = red_normal_hard_ai
                 }
             }
@@ -726,7 +724,7 @@ hua_lunyi_decisions_categories = {
                 clr_global_flag = red_apocalypse_ai
                 set_global_flag = red_most_hard
                 every_country = {
-                    limit = { is_ai = yes NOT = { tag = ZDW } NOT = { tag = WL1 } NOT = { has_country_flag = flower_ai_single_apocalypse } }
+                    limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
                     remove_ideas = { red_apocalypse_ai }
                     add_ideas = red_most_hard_ai
                 }
@@ -741,7 +739,7 @@ hua_lunyi_decisions_categories = {
                 clr_global_flag = red_most_hard
                 set_global_flag = red_hard
                 every_country = {
-                    limit = { is_ai = yes NOT = { tag = ZDW } NOT = { tag = WL1 } NOT = { has_country_flag = flower_ai_single_apocalypse } }
+                    limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
                     remove_ideas = { red_most_hard_ai }
                     add_ideas = red_hard_ai
                 }
@@ -755,7 +753,7 @@ hua_lunyi_decisions_categories = {
                 clr_global_flag = red_hard
                 set_global_flag = red_normal_hard
                 every_country = {
-                    limit = { is_ai = yes NOT = { tag = ZDW } NOT = { tag = WL1 } NOT = { has_country_flag = flower_ai_single_apocalypse } }
+                    limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
                     remove_ideas = { red_hard_ai }
                     add_ideas = red_normal_hard_ai
                 }
@@ -801,8 +799,6 @@ hua_lunyi_decisions_categories = {
             FROM = {
                 is_ai = yes
                 exists = yes
-                NOT = { tag = ZDW }
-                NOT = { tag = WL1 }
                 NOT = { has_idea = red_apocalypse_ai }
                 OR = {
                     flower_is_major_or_proxy_combat = yes
@@ -1008,16 +1004,18 @@ hua_lunyi_decisions_categories = {
             set_global_flag = flower_anomaly_6_active
             set_global_flag = flower_anomaly_1_active
             every_country = {
-                limit = {
-                    is_ai = yes
-                    NOT = { tag = ZDW }
-                    NOT = { tag = WL1 }
-                }
+                limit = { is_ai = yes }
                 if = {
                     limit = { NOT = { has_idea = flower_anomaly_nightmare_ai_idea } }
                     add_ideas = flower_anomaly_nightmare_ai_idea
                 }
-                flower_anom6_recruit_yellow_trio = yes
+                if = {
+                    limit = {
+                        NOT = { tag = ZDW }
+                        NOT = { tag = WL1 }
+                    }
+                    flower_anom6_recruit_yellow_trio = yes
+                }
             }
             clr_country_flag = flower_anom6_cutscene_played
             flower_anom6_play_yellow_rally_cutscene = yes

@@ -1,4 +1,4 @@
-#魔导国(DVL)步兵与魔法/常规双线装甲编制
+#魔导国专属编制
 infantry_DVL = {
 	available_for = {
 		DVL
@@ -20,8 +20,7 @@ infantry_DVL = {
 				field_hospital = 1
 			}
 			regimental_support = {
-				anti_air_battery = 1
-				fire_support = 3
+				field_guns = 3
 			}
 			regiments = {
 				infantry = 10
@@ -30,25 +29,26 @@ infantry_DVL = {
 	}
 }
 
+#灵装魔坦主力
 special_armor_DVL = {
 	available_for = {
 		DVL
 	}
 	role = special_armor
 	upgrade_prio = {
-		base = 100
+		base = 180
 	}
-	dvl_magic_medium_armor = {
+	dvl_magic_early = {
 		upgrade_prio = {
-			base = 100
+			base = 120
 			modifier = {
 				factor = 0
-				has_tech = main_battle_tank_chassis
+				has_tech = magic_tank_chassis
 			}
 		}
 		enable = {
 			has_idea = mofa
-			has_tech = magic_weapons0
+			has_tech = magic_weapons1
 		}
 		reinforce_prio = 1
 		target_template = {
@@ -60,52 +60,53 @@ special_armor_DVL = {
 				logistics_company = 1
 			}
 			regimental_support = {
-				fire_support = 3
-				medium_sp_anti_air_support = 2
+				field_guns = 5
 			}
 			regiments = {
-				magic_assault = 10
-				medium_armor = 10
+				magic_assault = 18
 			}
 		}
+		replace_at_match = 0.75
+		replace_with = dvl_magic_tank_main
+		target_min_match = 0.30
 	}
-	dvl_magic_modern_armor = {
+	dvl_magic_tank_main = {
 		upgrade_prio = {
-			base = 0
-			modifier = {
-				add = 150
-				has_tech = main_battle_tank_chassis
-			}
+			base = 260
 		}
 		enable = {
 			has_idea = mofa
-			has_tech = magic_weapons0
-			has_tech = main_battle_tank_chassis
+			has_tech = magic_weapons1
+			has_tech = magic_tank_chassis
 		}
 		can_upgrade_in_field = {
-			has_equipment = { modern_tank_chassis > 400 }
+			OR = {
+				has_equipment = { magic_tank_chassis > 40 }
+				has_country_flag = flower_super_gutou_enabled
+				flower_ai_is_high_diff_tier = yes
+			}
 		}
 		reinforce_prio = 1
 		target_template = {
 			support = {
 				engineer = 1
 				anti_air = 1
-				recon = 1
+				magic_tank_support = 1
 				field_hospital = 1
 				logistics_company = 1
 			}
 			regimental_support = {
-				fire_support = 3
-				medium_sp_anti_air_support = 2
+				field_guns = 4
 			}
 			regiments = {
-				magic_assault = 10
-				modern_armor = 10
+				magic_assault = 14
+				magic_tank = 4
 			}
 		}
 	}
 }
 
+#常规装甲副线
 armor_DVL = {
 	available_for = {
 		DVL
@@ -124,7 +125,6 @@ armor_DVL = {
 		}
 		enable = {
 			has_tech = motorised_infantry
-			NOT = { has_tech = mechanised_infantry }
 		}
 		reinforce_prio = 1
 		target_template = {
@@ -136,14 +136,17 @@ armor_DVL = {
 				logistics_company = 1
 			}
 			regimental_support = {
-				mot_fire_support = 2
-				medium_sp_anti_air_support = 1
+				field_guns = 3
 			}
 			regiments = {
 				motorized = 10
-				medium_armor = 10
+				medium_armor = 8
 			}
 		}
+	
+		replace_at_match = 0.80
+		replace_with = dvl_medium_armor_mech
+		target_min_match = 0.30
 	}
 	dvl_medium_armor_mech = {
 		upgrade_prio = {
@@ -161,7 +164,7 @@ armor_DVL = {
 			has_tech = mechanised_infantry
 		}
 		can_upgrade_in_field = {
-			has_equipment = { mechanized_equipment > 500 }
+			has_equipment = { mechanized_equipment > 120 }
 		}
 		reinforce_prio = 1
 		target_template = {
@@ -173,14 +176,17 @@ armor_DVL = {
 				logistics_company = 1
 			}
 			regimental_support = {
-				mot_fire_support = 3
-				medium_sp_anti_air_support = 2
+				field_guns = 3
 			}
 			regiments = {
 				mechanized = 10
-				medium_armor = 10
+				medium_armor = 8
 			}
 		}
+	
+		replace_at_match = 0.80
+		replace_with = dvl_modern_armor_mech
+		target_min_match = 0.30
 	}
 	dvl_modern_armor_mech = {
 		upgrade_prio = {
@@ -196,7 +202,7 @@ armor_DVL = {
 			has_tech = mechanised_infantry
 		}
 		can_upgrade_in_field = {
-			has_equipment = { modern_tank_chassis > 400 }
+			has_equipment = { modern_tank_chassis > 80 }
 		}
 		reinforce_prio = 1
 		target_template = {
@@ -208,12 +214,11 @@ armor_DVL = {
 				logistics_company = 1
 			}
 			regimental_support = {
-				mot_fire_support = 3
-				medium_sp_anti_air_support = 2
+				field_guns = 3
 			}
 			regiments = {
 				mechanized = 10
-				modern_armor = 10
+				modern_armor = 8
 			}
 		}
 	}

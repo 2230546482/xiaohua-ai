@@ -837,7 +837,10 @@ moren_divisions_tier_major = {
             num_of_military_factories > 50
         }
         num_divisions < 260
-        check_variable = { Debt_ratio < 0.85 }
+        OR = {
+            has_war = yes
+            check_variable = { Debt_ratio < 0.85 }
+        }
     }
     abort_when_not_enabled = yes
 
@@ -869,7 +872,10 @@ moren_divisions_tier_regional = {
         num_of_military_factories > 15
         num_of_military_factories < 51
         num_divisions < 85
-        check_variable = { Debt_ratio < 0.85 }
+        OR = {
+            has_war = yes
+            check_variable = { Debt_ratio < 0.85 }
+        }
     }
     abort_when_not_enabled = yes
 
@@ -900,7 +906,10 @@ moren_divisions_tier_minor = {
         is_major = no
         num_of_military_factories < 16
         num_divisions < 28
-        check_variable = { Debt_ratio < 0.85 }
+        OR = {
+            has_war = yes
+            check_variable = { Debt_ratio < 0.85 }
+        }
     }
     abort_when_not_enabled = yes
 
@@ -1560,21 +1569,15 @@ moren_artillery_production = {
         }
     }
     enable = {
-        has_equipment = { artillery_equipment < 200 }
-        num_of_military_factories > 35
-        NOT = {
-            AND = {
-                has_idea = mofa
-                has_tech = magic_artillery1
-            }
-        }
+        has_equipment = { artillery_equipment < 350 }
+        num_of_military_factories > 15
     }
     abort_when_not_enabled = yes
 
     ai_strategy = {
         type = equipment_production_min_factories
         id = artillery
-        value = 3
+        value = 4
     }
 }
 
@@ -2059,8 +2062,8 @@ flower_ai_late_air_soft_cap = {
         is_ai = yes
         NOT = { has_country_flag = flower_roguelike_air_ai }
         OR = {
-            has_deployed_air_force_size = { size > 2800 }
-            has_equipment = { small_plane_airframe > 2400 }
+            has_deployed_air_force_size = { size > 4000 }
+            has_equipment = { small_plane_airframe > 4000 }
         }
     }
     abort_when_not_enabled = yes
@@ -2226,16 +2229,16 @@ flower_ai_land_deficit_air_brake = {
         is_ai = yes
         num_of_military_factories > 15
         OR = {
-            has_equipment = { infantry_equipment < 5000 }
-            has_equipment = { artillery_equipment < 200 }
-            has_equipment = { support_equipment < 200 }
+            has_equipment = { infantry_equipment < 2000 }
+            has_equipment = { artillery_equipment < 100 }
+            has_equipment = { support_equipment < 100 }
         }
     }
     abort_when_not_enabled = yes
 
     ai_strategy = {
         type = air_factory_balance
-        value = -65
+        value = -50
     }
     ai_strategy = {
         type = equipment_production_factor
@@ -4169,6 +4172,7 @@ AI_magic_tank_deploy = {
     allowed = {
         NOT = {
             OR = {
+                original_tag = DVL
                 original_tag = ZDW
                 original_tag = WL1
             }
@@ -4223,6 +4227,7 @@ AI_magic_tank_deploy_mofa_boost = {
     allowed = {
         NOT = {
             OR = {
+                original_tag = DVL
                 original_tag = ZDW
                 original_tag = WL1
             }
@@ -5094,5 +5099,128 @@ AI_apocalypse_max_heavy_boost = {
     ai_strategy = {
         type = force_build_armies
         value = 100
+    }
+}
+
+#陆军经验优先改满最强编制
+AI_land_xp_prio_strongest_template = {
+    allowed = {
+        NOT = { tag = ZDW tag = WL1 }
+    }
+    enable = {
+        is_ai = yes
+        num_of_military_factories > 15
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = land_xp_spend_priority
+        id = division_template
+        value = 250
+    }
+    ai_strategy = {
+        type = land_xp_spend_priority
+        id = upgrade_xp_cutoff
+        value = 180
+    }
+}
+
+#魔法国全军向14灵装4魔坦最强编倾斜
+AI_strongest_template_shift_magic = {
+    allowed = {
+        NOT = {
+            OR = {
+                original_tag = DVL
+                original_tag = FRA
+                original_tag = PAO
+                original_tag = PAM
+                original_tag = ELF
+                original_tag = KNM
+                original_tag = KFL
+                original_tag = LHS
+                original_tag = PAU
+                original_tag = TAM
+                original_tag = XYK
+                original_tag = ZDW
+                original_tag = WL1
+            }
+        }
+    }
+    enable = {
+        NOT = { has_country_flag = no_god }
+        has_tech = magic_weapons1
+        has_tech = magic_tank_chassis
+        num_of_military_factories > 20
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = role_ratio id = infantry value = -30 }
+    ai_strategy = { type = role_ratio id = armor value = -25 }
+    ai_strategy = { type = role_ratio id = special_armor value = 55 }
+    ai_strategy = { type = role_ratio id = magic_tank_armor value = 45 }
+    ai_strategy = { type = role_ratio id = magic_elite value = 35 }
+    ai_strategy = { type = template_prio id = special_armor value = 220 }
+    ai_strategy = { type = template_prio id = magic_tank_armor value = 220 }
+    ai_strategy = { type = build_army id = special_armor value = 220 }
+    ai_strategy = { type = build_army id = magic_tank_armor value = 180 }
+    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_assault_equipment value = 8 }
+    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_tank_chassis value = 8 }
+    ai_strategy = { type = equipment_variant_production_factor id = magic_tank_chassis value = 120 }
+}
+
+#常规工业大国向36宽主力装甲倾斜
+AI_strongest_template_shift_armor = {
+    allowed = {
+        NOT = {
+            OR = {
+                original_tag = DVL
+                original_tag = FRA
+                original_tag = PAO
+                original_tag = PAM
+                original_tag = ELF
+                original_tag = KNM
+                original_tag = KFL
+                original_tag = LHS
+                original_tag = PAU
+                original_tag = TAM
+                original_tag = XYK
+                original_tag = ZDW
+                original_tag = WL1
+            }
+        }
+    }
+    enable = {
+        OR = {
+            has_country_flag = no_god
+            NOT = { has_tech = magic_tank_chassis }
+        }
+        has_tech = basic_medium_tank_chassis
+        num_of_military_factories > 30
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = role_ratio id = infantry value = -25 }
+    ai_strategy = { type = role_ratio id = armor value = 45 }
+    ai_strategy = { type = template_prio id = armor value = 180 }
+    ai_strategy = { type = build_army id = armor value = 200 }
+    ai_strategy = { type = equipment_production_factor id = armor value = 120 }
+    ai_strategy = { type = equipment_production_factor id = mechanized value = 100 }
+}
+
+#战时铁路与机场保障
+AI_wartime_logistics_infra_build = {
+    allowed = { NOT = { tag = ZDW tag = WL1 } }
+    enable = {
+        is_ai = yes
+        has_war = yes
+        num_of_civilian_factories > 20
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = build_building
+        id = rail_way
+        value = 50
+    }
+    ai_strategy = {
+        type = build_building
+        id = air_base
+        value = 50
     }
 }

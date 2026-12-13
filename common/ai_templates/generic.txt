@@ -19,10 +19,12 @@ infantry_default = {
 			}
 		}
 		enable = {
-			num_of_military_factories < 15
-			NOT = { flower_ai_is_high_diff_tier = yes }
+			always = yes
 		}
 		target_template = {
+			regimental_support = {
+				field_guns = 3
+			}
 			regiments = {
 				infantry = 9
 			}
@@ -33,7 +35,7 @@ infantry_default = {
 		}
 		replace_at_match = 0.80
 		replace_with = infantry_template_mid
-		target_min_match = 0.70
+		target_min_match = 0.30
 	}
 	infantry_template_mid = {
 		upgrade_prio = {
@@ -63,27 +65,13 @@ infantry_default = {
 				num_of_military_factories > 14
 				flower_ai_is_high_diff_tier = yes
 			}
-			NOT = {
-				OR = {
-					num_of_military_factories > 34
-					AND = {
-						flower_ai_is_mid_plus_diff_tier = yes
-						num_of_military_factories > 24
-					}
-					AND = {
-						flower_ai_is_high_diff_tier = yes
-						num_of_military_factories > 14
-					}
-				}
-			}
 		}
 		target_template = {
 			regiments = {
 				infantry = 9
 			}
 			regimental_support = {
-				fire_support = 1
-				anti_air_battery = 1
+				field_guns = 3
 			}
 			support = {
 				engineer = 1
@@ -92,9 +80,9 @@ infantry_default = {
 				recon = 1
 			}
 		}
-		replace_at_match = 0.85
+		replace_at_match = 0.80
 		replace_with = infantry_template_large
-		target_min_match = 0.75
+		target_min_match = 0.30
 	}
 	infantry_template_large = {
 		upgrade_prio = {
@@ -142,8 +130,7 @@ infantry_default = {
 				infantry = 9
 			}
 			regimental_support = {
-				fire_support = 2
-				anti_air_battery = 1
+				field_guns = 3
 			}
 			support = {
 				engineer = 1
@@ -153,9 +140,9 @@ infantry_default = {
 				logistics_company = 1
 			}
 		}
-		replace_at_match = 0.85
+		replace_at_match = 0.80
 		replace_with = infantry_template_assault_eng
-		target_min_match = 0.75
+		target_min_match = 0.30
 	}
 	infantry_template_assault_eng = {
 		upgrade_prio = {
@@ -175,7 +162,7 @@ infantry_default = {
 		}
 		can_upgrade_in_field = {
 			OR = {
-				has_equipment = { armored_support_vehicle > 120 }
+				has_equipment = { armored_support_vehicle > 30 }
 				AND = {
 					flower_ai_is_high_diff_tier = yes
 					has_equipment = { armored_support_vehicle > 40 }
@@ -187,8 +174,7 @@ infantry_default = {
 				infantry = 9
 			}
 			regimental_support = {
-				fire_support = 3
-				anti_air_battery = 1
+				field_guns = 3
 			}
 			support = {
 				assault_engineer = 1
@@ -243,15 +229,20 @@ AI_magic_elite = {
 					has_tech = magic_artillery1
 				}
 			}
+		
+			modifier = {
+				factor = 0
+				has_tech = magic_tank_chassis
+			}
 		}
 		enable = {
 			NOT = { has_country_flag = no_god }
 			has_tech = magic_weapons1
-			NOT = { has_tech = magic_artillery1 }
-			num_of_military_factories < 20
-			NOT = { flower_ai_is_mid_plus_diff_tier = yes }
 		}
 		target_template = {
+			regimental_support = {
+				field_guns = 4
+			}
 			regiments = {
 				magic_assault = 12
 			}
@@ -262,9 +253,9 @@ AI_magic_elite = {
 				logistics_company = 1
 			}
 		}
-		replace_at_match = 0.85
+		replace_at_match = 0.80
 		replace_with = magic_elite_early
-		target_min_match = 0.75
+		target_min_match = 0.30
 	}
 	magic_elite_early = {
 		upgrade_prio = {
@@ -281,11 +272,15 @@ AI_magic_elite = {
 				factor = 0
 				has_tech = magic_artillery1
 			}
+		
+			modifier = {
+				factor = 0
+				has_tech = magic_tank_chassis
+			}
 		}
 		enable = {
 			NOT = { has_country_flag = no_god }
 			has_tech = magic_weapons1
-			NOT = { has_tech = magic_artillery1 }
 			OR = {
 				num_of_military_factories > 19
 				flower_ai_is_mid_plus_diff_tier = yes
@@ -296,8 +291,7 @@ AI_magic_elite = {
 				magic_assault = 18
 			}
 			regimental_support = {
-				fire_support = 1
-				anti_air_battery = 1
+				field_guns = 5
 			}
 			support = {
 				engineer = 1
@@ -307,9 +301,9 @@ AI_magic_elite = {
 				field_hospital = 1
 			}
 		}
-		replace_at_match = 0.85
+		replace_at_match = 0.80
 		replace_with = magic_elite_main
-		target_min_match = 0.75
+		target_min_match = 0.30
 	}
 	magic_elite_main = {
 		upgrade_prio = {
@@ -330,12 +324,16 @@ AI_magic_elite = {
 				factor = 0
 				flower_ai_is_high_diff_tier = yes
 			}
+		
+			modifier = {
+				factor = 0
+				has_tech = magic_tank_chassis
+			}
 		}
 		enable = {
 			NOT = { has_country_flag = no_god }
 			has_tech = magic_weapons1
 			has_tech = magic_artillery1
-			NOT = { flower_ai_is_high_diff_tier = yes }
 		}
 		target_template = {
 			regiments = {
@@ -343,8 +341,7 @@ AI_magic_elite = {
 				magic_artillery = 2
 			}
 			regimental_support = {
-				fire_support = 2
-				anti_air_battery = 1
+				field_guns = 4
 			}
 			support = {
 				engineer = 1
@@ -354,9 +351,9 @@ AI_magic_elite = {
 				field_hospital = 1
 			}
 		}
-		replace_at_match = 0.85
-		replace_with = magic_elite_apoc
-		target_min_match = 0.75
+		replace_at_match = 0.80
+		replace_with = magic_elite_magic_tank
+		target_min_match = 0.30
 	}
 	magic_elite_apoc = {
 		upgrade_prio = {
@@ -368,6 +365,11 @@ AI_magic_elite = {
 			modifier = {
 				factor = 0
 				NOT = { flower_ai_is_high_diff_tier = yes }
+			}
+		
+			modifier = {
+				factor = 0
+				has_tech = magic_tank_chassis
 			}
 		}
 		enable = {
@@ -382,8 +384,7 @@ AI_magic_elite = {
 				magic_artillery = 2
 			}
 			regimental_support = {
-				fire_support = 3
-				anti_air_battery = 1
+				field_guns = 4
 			}
 			support = {
 				engineer = 1
@@ -391,6 +392,46 @@ AI_magic_elite = {
 				recon = 1
 				logistics_company = 1
 				field_hospital = 1
+			}
+		}
+	
+		replace_at_match = 0.70
+		replace_with = magic_elite_magic_tank
+		target_min_match = 0.30
+	}
+	magic_elite_magic_tank = {
+		upgrade_prio = {
+			factor = 220
+			modifier = {
+				factor = 0
+				has_country_flag = no_god
+			}
+		}
+		enable = {
+			NOT = { has_country_flag = no_god }
+			has_tech = magic_weapons1
+			has_tech = magic_tank_chassis
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { magic_tank_chassis > 40 }
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 14
+				magic_tank = 4
+			}
+			regimental_support = {
+				field_guns = 4
+			}
+			support = {
+				engineer = 1
+				anti_air = 1
+				magic_tank_support = 1
+				field_hospital = 1
+				logistics_company = 1
 			}
 		}
 	}
@@ -407,10 +448,6 @@ AI_armor = {
 		modifier = {
 			add = 30
 			has_tech = basic_medium_tank_chassis
-			OR = {
-				date > 1938.1.1
-				flower_ai_is_mid_plus_diff_tier = yes
-			}
 		}
 	}
 	MEDIUM_ARMOR_1 = {
@@ -429,7 +466,6 @@ AI_armor = {
 		enable = {
 			has_tech = basic_medium_tank_chassis
 			has_tech = motorised_infantry
-			NOT = { has_tech = mechanised_infantry }
 		}
 		target_template = {
 			regiments = {
@@ -437,8 +473,7 @@ AI_armor = {
 				medium_armor = 8
 			}
 			regimental_support = {
-				mot_fire_support = 2
-				medium_sp_anti_air_support = 1
+				field_guns = 3
 			}
 			support = {
 				engineer = 1
@@ -448,9 +483,9 @@ AI_armor = {
 				maintenance_company = 1
 			}
 		}
-		replace_at_match = 0.85
+		replace_at_match = 0.80
 		replace_with = MEDIUM_ARMOR_2
-		target_min_match = 0.75
+		target_min_match = 0.30
 	}
 	MEDIUM_ARMOR_2 = {
 		upgrade_prio = {
@@ -471,11 +506,10 @@ AI_armor = {
 		enable = {
 			has_tech = basic_medium_tank_chassis
 			has_tech = mechanised_infantry
-			NOT = { has_tech = main_battle_tank_chassis }
 		}
 		can_upgrade_in_field = {
 			OR = {
-				has_equipment = { mechanized_equipment > 360 }
+				has_equipment = { mechanized_equipment > 120 }
 				flower_ai_is_high_diff_tier = yes
 			}
 		}
@@ -485,20 +519,19 @@ AI_armor = {
 				medium_armor = 8
 			}
 			regimental_support = {
-				mot_fire_support = 3
-				medium_sp_anti_air_support = 2
+				field_guns = 3
 			}
 			support = {
 				engineer = 1
 				mot_recon = 1
 				logistics_company = 1
-				signal_company = 1
+				anti_air = 1
 				maintenance_company = 1
 			}
 		}
-		replace_at_match = 0.85
+		replace_at_match = 0.80
 		replace_with = MEDIUM_ARMOR_2_AE
-		target_min_match = 0.75
+		target_min_match = 0.30
 	}
 	MEDIUM_ARMOR_2_AE = {
 		upgrade_prio = {
@@ -512,13 +545,12 @@ AI_armor = {
 			has_tech = basic_medium_tank_chassis
 			has_tech = mechanised_infantry
 			has_tech = sp_armored_engineer_tech
-			NOT = { has_tech = main_battle_tank_chassis }
 		}
 		can_upgrade_in_field = {
 			OR = {
 				AND = {
-					has_equipment = { mechanized_equipment > 360 }
-					has_equipment = { armored_support_vehicle > 80 }
+					has_equipment = { mechanized_equipment > 120 }
+					has_equipment = { armored_support_vehicle > 30 }
 				}
 				AND = {
 					flower_ai_is_high_diff_tier = yes
@@ -532,20 +564,19 @@ AI_armor = {
 				medium_armor = 8
 			}
 			regimental_support = {
-				mot_fire_support = 3
-				medium_sp_anti_air_support = 2
+				field_guns = 3
 			}
 			support = {
 				armored_engineer = 1
 				mot_recon = 1
 				logistics_company = 1
-				signal_company = 1
+				anti_air = 1
 				maintenance_company = 1
 			}
 		}
-		replace_at_match = 0.85
+		replace_at_match = 0.80
 		replace_with = MODERN_ARMOR_3
-		target_min_match = 0.75
+		target_min_match = 0.30
 	}
 	MODERN_ARMOR_3 = {
 		upgrade_prio = {
@@ -563,7 +594,7 @@ AI_armor = {
 		}
 		can_upgrade_in_field = {
 			OR = {
-				has_equipment = { modern_tank_chassis > 350 }
+				has_equipment = { modern_tank_chassis > 80 }
 				flower_ai_is_high_diff_tier = yes
 			}
 		}
@@ -573,20 +604,19 @@ AI_armor = {
 				modern_armor = 8
 			}
 			regimental_support = {
-				mot_fire_support = 3
-				medium_sp_anti_air_support = 2
+				field_guns = 3
 			}
 			support = {
 				engineer = 1
 				mot_recon = 1
 				logistics_company = 1
-				signal_company = 1
+				anti_air = 1
 				maintenance_company = 1
 			}
 		}
-		replace_at_match = 0.85
+		replace_at_match = 0.80
 		replace_with = MODERN_ARMOR_3_AE
-		target_min_match = 0.75
+		target_min_match = 0.30
 	}
 	MODERN_ARMOR_3_AE = {
 		upgrade_prio = {
@@ -606,8 +636,8 @@ AI_armor = {
 		can_upgrade_in_field = {
 			OR = {
 				AND = {
-					has_equipment = { modern_tank_chassis > 350 }
-					has_equipment = { armored_support_vehicle > 80 }
+					has_equipment = { modern_tank_chassis > 80 }
+					has_equipment = { armored_support_vehicle > 30 }
 				}
 				AND = {
 					flower_ai_is_high_diff_tier = yes
@@ -621,14 +651,13 @@ AI_armor = {
 				modern_armor = 8
 			}
 			regimental_support = {
-				mot_fire_support = 3
-				medium_sp_anti_air_support = 2
+				field_guns = 3
 			}
 			support = {
 				armored_engineer = 1
 				mot_recon = 1
 				logistics_company = 1
-				signal_company = 1
+				anti_air = 1
 				maintenance_company = 1
 			}
 		}
@@ -646,8 +675,11 @@ AI_special_armor = {
 		modifier = {
 			add = 70
 			NOT = { has_country_flag = no_god }
-			has_tech = basic_medium_tank_chassis
 			has_tech = magic_weapons1
+			OR = {
+				has_tech = magic_tank_chassis
+				has_tech = basic_medium_tank_chassis
+			}
 		}
 	}
 	special_armor_main = {
@@ -665,12 +697,16 @@ AI_special_armor = {
 				factor = 0
 				has_tech = main_battle_tank_chassis
 			}
+		
+			modifier = {
+				factor = 0
+				has_tech = magic_tank_chassis
+			}
 		}
 		enable = {
 			NOT = { has_country_flag = no_god }
 			has_tech = basic_medium_tank_chassis
 			has_tech = magic_weapons1
-			NOT = { has_tech = main_battle_tank_chassis }
 		}
 		target_template = {
 			regiments = {
@@ -678,20 +714,19 @@ AI_special_armor = {
 				medium_armor = 8
 			}
 			regimental_support = {
-				fire_support = 3
-				medium_sp_anti_air_support = 2
+				field_guns = 3
 			}
 			support = {
 				engineer = 1
 				recon = 1
 				logistics_company = 1
-				signal_company = 1
+				anti_air = 1
 				maintenance_company = 1
 			}
 		}
-		replace_at_match = 0.85
-		replace_with = special_armor_ae
-		target_min_match = 0.75
+		replace_at_match = 0.80
+		replace_with = special_armor_magic_tank
+		target_min_match = 0.30
 	}
 	special_armor_ae = {
 		upgrade_prio = {
@@ -704,17 +739,21 @@ AI_special_armor = {
 				factor = 0
 				has_tech = main_battle_tank_chassis
 			}
+		
+			modifier = {
+				factor = 0
+				has_tech = magic_tank_chassis
+			}
 		}
 		enable = {
 			NOT = { has_country_flag = no_god }
 			has_tech = basic_medium_tank_chassis
 			has_tech = magic_weapons1
 			has_tech = sp_armored_engineer_tech
-			NOT = { has_tech = main_battle_tank_chassis }
 		}
 		can_upgrade_in_field = {
 			OR = {
-				has_equipment = { armored_support_vehicle > 80 }
+				has_equipment = { armored_support_vehicle > 30 }
 				AND = {
 					flower_ai_is_high_diff_tier = yes
 					has_equipment = { armored_support_vehicle > 40 }
@@ -727,20 +766,19 @@ AI_special_armor = {
 				medium_armor = 8
 			}
 			regimental_support = {
-				fire_support = 3
-				medium_sp_anti_air_support = 2
+				field_guns = 3
 			}
 			support = {
 				armored_engineer = 1
 				recon = 1
 				logistics_company = 1
-				signal_company = 1
+				anti_air = 1
 				maintenance_company = 1
 			}
 		}
-		replace_at_match = 0.85
-		replace_with = special_armor_modern
-		target_min_match = 0.75
+		replace_at_match = 0.80
+		replace_with = special_armor_magic_tank
+		target_min_match = 0.30
 	}
 	special_armor_modern = {
 		upgrade_prio = {
@@ -748,6 +786,11 @@ AI_special_armor = {
 			modifier = {
 				factor = 0
 				has_country_flag = no_god
+			}
+		
+			modifier = {
+				factor = 0
+				has_tech = magic_tank_chassis
 			}
 		}
 		enable = {
@@ -757,7 +800,7 @@ AI_special_armor = {
 		}
 		can_upgrade_in_field = {
 			OR = {
-				has_equipment = { modern_tank_chassis > 350 }
+				has_equipment = { modern_tank_chassis > 80 }
 				flower_ai_is_high_diff_tier = yes
 			}
 		}
@@ -767,15 +810,54 @@ AI_special_armor = {
 				modern_armor = 8
 			}
 			regimental_support = {
-				fire_support = 3
-				medium_sp_anti_air_support = 2
+				field_guns = 3
 			}
 			support = {
 				engineer = 1
 				recon = 1
 				logistics_company = 1
-				signal_company = 1
+				anti_air = 1
 				maintenance_company = 1
+			}
+		}
+	
+		replace_at_match = 0.70
+		replace_with = special_armor_magic_tank
+		target_min_match = 0.30
+	}
+	special_armor_magic_tank = {
+		upgrade_prio = {
+			factor = 720
+			modifier = {
+				factor = 0
+				has_country_flag = no_god
+			}
+		}
+		enable = {
+			NOT = { has_country_flag = no_god }
+			has_tech = magic_weapons1
+			has_tech = magic_tank_chassis
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { magic_tank_chassis > 40 }
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 14
+				magic_tank = 4
+			}
+			regimental_support = {
+				field_guns = 4
+			}
+			support = {
+				engineer = 1
+				anti_air = 1
+				magic_tank_support = 1
+				field_hospital = 1
+				logistics_company = 1
 			}
 		}
 	}
@@ -783,6 +865,9 @@ AI_special_armor = {
 
 #魔法坦克
 AI_magic_tank_armor = {
+	blocked_for = {
+		DVL
+	}
 	role = magic_tank_armor
 	upgrade_prio = {
 		base = 0
@@ -804,12 +889,16 @@ AI_magic_tank_armor = {
 				factor = 0
 				has_tech = mechanised_infantry
 			}
+		
+			modifier = {
+				factor = 0
+				has_tech = magic_weapons1
+			}
 		}
 		enable = {
 			NOT = { has_country_flag = no_god }
 			has_tech = magic_tank_chassis
 			has_tech = motorised_infantry
-			NOT = { has_tech = mechanised_infantry }
 		}
 		target_template = {
 			regiments = {
@@ -817,8 +906,7 @@ AI_magic_tank_armor = {
 				magic_tank = 6
 			}
 			regimental_support = {
-				mot_fire_support = 2
-				anti_air_battery = 1
+				field_guns = 3
 			}
 			support = {
 				engineer = 1
@@ -828,9 +916,9 @@ AI_magic_tank_armor = {
 				logistics_company = 1
 			}
 		}
-		replace_at_match = 0.85
-		replace_with = magic_tank_armor_mech
-		target_min_match = 0.75
+		replace_at_match = 0.80
+		replace_with = magic_tank_armor_magic_assault
+		target_min_match = 0.30
 	}
 	magic_tank_armor_mech = {
 		upgrade_prio = {
@@ -843,16 +931,20 @@ AI_magic_tank_armor = {
 				factor = 0
 				has_tech = magic_tank_2
 			}
+		
+			modifier = {
+				factor = 0
+				has_tech = magic_weapons1
+			}
 		}
 		enable = {
 			NOT = { has_country_flag = no_god }
 			has_tech = magic_tank_chassis
 			has_tech = mechanised_infantry
-			NOT = { has_tech = magic_tank_2 }
 		}
 		can_upgrade_in_field = {
 			OR = {
-				has_equipment = { mechanized_equipment > 200 }
+				has_equipment = { mechanized_equipment > 120 }
 				flower_ai_is_high_diff_tier = yes
 			}
 		}
@@ -862,20 +954,19 @@ AI_magic_tank_armor = {
 				magic_tank = 7
 			}
 			regimental_support = {
-				mot_fire_support = 3
-				anti_air_battery = 1
+				field_guns = 3
 			}
 			support = {
 				engineer = 1
 				mot_recon = 1
 				maintenance_company = 1
-				signal_company = 1
+				anti_air = 1
 				logistics_company = 1
 			}
 		}
-		replace_at_match = 0.85
-		replace_with = magic_tank_armor_late
-		target_min_match = 0.75
+		replace_at_match = 0.80
+		replace_with = magic_tank_armor_magic_assault
+		target_min_match = 0.30
 	}
 	magic_tank_armor_late = {
 		upgrade_prio = {
@@ -883,6 +974,11 @@ AI_magic_tank_armor = {
 			modifier = {
 				factor = 0
 				has_country_flag = no_god
+			}
+		
+			modifier = {
+				factor = 0
+				has_tech = magic_weapons1
 			}
 		}
 		enable = {
@@ -893,8 +989,8 @@ AI_magic_tank_armor = {
 		can_upgrade_in_field = {
 			OR = {
 				AND = {
-					has_equipment = { magic_tank_chassis > 150 }
-					has_equipment = { mechanized_equipment > 200 }
+					has_equipment = { magic_tank_chassis > 40 }
+					has_equipment = { mechanized_equipment > 120 }
 				}
 				flower_ai_is_high_diff_tier = yes
 			}
@@ -905,14 +1001,53 @@ AI_magic_tank_armor = {
 				magic_tank = 8
 			}
 			regimental_support = {
-				mot_fire_support = 3
-				anti_air_battery = 1
+				field_guns = 3
 			}
 			support = {
 				engineer = 1
 				mot_recon = 1
 				maintenance_company = 1
-				signal_company = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	
+		replace_at_match = 0.70
+		replace_with = magic_tank_armor_magic_assault
+		target_min_match = 0.30
+	}
+	magic_tank_armor_magic_assault = {
+		upgrade_prio = {
+			factor = 820
+			modifier = {
+				factor = 0
+				has_country_flag = no_god
+			}
+		}
+		enable = {
+			NOT = { has_country_flag = no_god }
+			has_tech = magic_weapons1
+			has_tech = magic_tank_chassis
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { magic_tank_chassis > 40 }
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 14
+				magic_tank = 4
+			}
+			regimental_support = {
+				field_guns = 4
+			}
+			support = {
+				engineer = 1
+				anti_air = 1
+				magic_tank_support = 1
+				field_hospital = 1
 				logistics_company = 1
 			}
 		}
@@ -1005,7 +1140,7 @@ marine_default = {
 				artillery_brigade = 2
 			}
 			regimental_support = {
-				fire_support = 1
+				field_guns = 3
 			}
 			support = {
 				engineer = 1
@@ -1015,9 +1150,9 @@ marine_default = {
 				recon = 1
 			}
 		}
-		replace_at_match = 0.85
+		replace_at_match = 0.80
 		replace_with = marine_template_amphib
-		target_min_match = 0.75
+		target_min_match = 0.30
 	}
 	marine_template_amphib = {
 		upgrade_prio = {
@@ -1044,7 +1179,7 @@ marine_default = {
 				amphibious_mechanized = 8
 			}
 			regimental_support = {
-				mot_fire_support = 2
+				field_guns = 5
 			}
 			support = {
 				engineer = 1
@@ -1087,7 +1222,7 @@ mountaineer_default = {
 				artillery_brigade = 1
 			}
 			regimental_support = {
-				fire_support = 1
+				field_guns = 3
 			}
 			support = {
 				recon = 1
