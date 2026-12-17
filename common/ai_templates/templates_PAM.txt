@@ -6,16 +6,42 @@ infantry_PAM = {
     upgrade_prio = {
         factor = 20
     }
+    infantry_template_base_PAM = {
+        upgrade_prio = {
+            factor = 14
+            modifier = {
+                factor = 0
+                has_tech = xrkl_tech
+            }
+            modifier = {
+                factor = 0
+                has_tech = youjidui_tech
+                num_of_military_factories > 19
+            }
+        }
+        enable = {
+            always = yes
+        }
+        target_template = {
+            regiments = {
+                infantry = 6
+            }
+        }
+        replace_at_match = 0.80
+        replace_with = infantry_template_small_PAM
+        target_min_match = 0.30
+    }
     infantry_template_small_PAM = {
         upgrade_prio = {
             factor = 15
             modifier = {
                 factor = 0
+                has_tech = youjidui_tech
                 num_of_military_factories > 19
             }
         }
         enable = {
-        	always = yes
+            has_tech = xrkl_tech
         }
         target_template = {
             regiments = {
@@ -48,14 +74,14 @@ infantry_PAM = {
                 artillery_brigade = 1
             }
             regimental_support = {
-            	field_guns = 3
+                field_guns = 3
             }
-			support = {
+            support = {
                 engineer = 1
                 field_hospital = 1
-                logistics_company = 1 #后勤连
+                logistics_company = 1
                 anti_air = 1
-                rangers_support = 1 #游骑兵支援连
+                rangers_support = 1
             }
         }
         replace_at_match = 0.80
@@ -72,7 +98,7 @@ infantry_PAM = {
         }
         enable = {
             has_tech = youjidui_tech
-                        num_of_military_factories > 49
+            num_of_military_factories > 49
         }
         target_template = {
             regiments = {
@@ -82,18 +108,19 @@ infantry_PAM = {
                 anti_air_brigade = 1
             }
             regimental_support = {
-            	field_guns = 4
+                field_guns = 4
             }
-			support = {
+            support = {
                 engineer = 1
                 field_hospital = 1
-                logistics_company = 1 #后勤连
+                logistics_company = 1
                 anti_air = 1
-                rangers_support = 1 #游骑兵支援连
+                rangers_support = 1
             }
         }
     }
 }
+
 PAM_armor = {
     available_for = {
         PAM
@@ -102,65 +129,62 @@ PAM_armor = {
     upgrade_prio = {
         factor = 20
     }
-    medium_armor_1 = {
+    PAM_medium_armor_base = {
         upgrade_prio = {
-            factor = 20
+            factor = 18
+            modifier = {
+                factor = 0
+                has_tech = youjidui_tech
+            }
+        }
+        enable = {
+            has_tech = basic_medium_tank_chassis
         }
         reinforce_prio = 1
         target_template = {
             regimental_support = {
-            	field_guns = 3
+                field_guns = 3
             }
-			support = {
-               #assault_engineer = 1  #突击工兵
+            support = {
                 engineer = 1
-                light_tank_recon = 1  #侦察坦克
-                logistics_company = 1  #后勤
+                light_tank_recon = 1
+                logistics_company = 1
                 anti_air = 1
-                maintenance_company = 1  #维修
-               #self_propelled_super_heavy_artillery = 1  #超重炮
-                #artillery = 1  #炮兵
-              #anti_air = 1  #防空
-               #medium_flame_tank = 1  #喷火坦克
+                maintenance_company = 1
+            }
+            regiments = {
+                medium_armor = 8
+                motorized = 10
+            }
+        }
+        replace_at_match = 0.80
+        replace_with = PAM_medium_armor_youji
+        target_min_match = 0.30
+    }
+    PAM_medium_armor_youji = {
+        upgrade_prio = {
+            factor = 20
+        }
+        enable = {
+            has_tech = basic_medium_tank_chassis
+            has_tech = youjidui_tech
+        }
+        reinforce_prio = 1
+        target_template = {
+            regimental_support = {
+                field_guns = 3
+            }
+            support = {
+                engineer = 1
+                light_tank_recon = 1
+                logistics_company = 1
+                anti_air = 1
+                maintenance_company = 1
             }
             regiments = {
                 medium_armor = 8
                 youjibudui = 10
-                #medium_sp_anti_air_brigade = 1
             }
         }
-
     }
 }
-#REGIMENTS:
-#infantry
-#light_armor
-#super_heavy_armor
-#modern_armor
-#heavy_armor
-#medium_armor
-#light_armor
-#anti_tank
-#cavalry
-#motorized
-#mechanized
-#marine
-#mountaineers
-#paratrooper
-#rocket_artillery
-#light_tank_destroyer
-#anti_air
-#artillery
-#SUPPORT:
-#engineer
-#recon
-#signal_company
-#maintenance_company
-#anti_tank_brigade
-#anti_air_brigade
-#artillery_brigade
-#field_hospital
-#logistics_company
-#military_police
-#light_sp_anti_air_brigade
-#light_sp_artillery_brigade
