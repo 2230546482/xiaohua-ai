@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import http.client
 import importlib.util
 import io
 import json
@@ -750,6 +751,188 @@ class CommitMessageCodexBackendTests(unittest.TestCase):
 
         self.assertEqual(code, 0)
         self.assertEqual(preserved, "111\n")
+
+
+class ResilienceAndQuotaTests(unittest.TestCase):
+    def test_retries_on_read_timeout_and_remote_disconnected(self) -> None:
+        calls = {"count": 0}
+
+        def fake_urlopen(request, timeout=0):
+            calls["count"] += 1
+            if calls["count"] == 1:
+                raise http.client.RemoteDisconnected("closed")
+            if calls["count"] == 2:
+                raise TimeoutError("The read operation timed out")
+            return FakeHttpResponse({"choices": [{"message": {"content": "OK"}}]})
+
+        with patch.dict(
+            os.environ,
+            {
+                "LLM_API_KEY": "test-key",
+                "LLM_BASE_URL": "https://example.com/v1",
+                "LLM_MODEL": "test-model",
+            },
+            clear=True,
+        ), patch.object(ai, "_windows_user_env", return_value=""), patch(
+            "urllib.request.urlopen", side_effect=fake_urlopen
+        ), patch("time.sleep", return_value=None):
+            result = ai._chat_completion([{"role": "user", "content": "hi"}])
+
+        self.assertEqual(result, "OK")
+        self.assertEqual(calls["count"], 3)
+
+    def test_reasoning_effort_strips_on_unsupported_400(self) -> None:
+        bodies: list[dict] = []
+
+        def fake_urlopen(request, timeout=0):
+            body = json.loads(request.data.decode("utf-8"))
+            bodies.append(body)
+            if "reasoning_effort" in body:
+                raise urllib.error.HTTPError(
+                    request.full_url,
+                    400,
+                    "Bad Request",
+                    hdrs=None,
+                    fp=io.BytesIO(b'{"error":"unknown field reasoning_effort"}'),
+                )
+            return FakeHttpResponse({"choices": [{"message": {"content": "DONE"}}]})
+
+        with patch.dict(
+            os.environ,
+            {
+                "LLM_API_KEY": "test-key",
+                "LLM_BASE_URL": "https://example.com/v1",
+                "LLM_MODEL": "test-model",
+                "LLM_REASONING_EFFORT": "none",
+            },
+            clear=True,
+        ), patch.object(ai, "_windows_user_env", return_value=""), patch(
+            "urllib.request.urlopen", side_effect=fake_urlopen
+        ):
+            result = ai._chat_completion([{"role": "user", "content": "hi"}])
+
+        self.assertEqual(result, "DONE")
+        self.assertEqual(len(bodies), 2)
+        self.assertEqual(bodies[0].get("reasoning_effort"), "none")
+        self.assertNotIn("reasoning_effort", bodies[1])
+
+    def test_empty_reasoning_exhausted_response_auto_retries(self) -> None:
+        bodies: list[dict] = []
+
+        def fake_urlopen(request, timeout=0):
+            body = json.loads(request.data.decode("utf-8"))
+            bodies.append(body)
+            if len(bodies) == 1:
+                return FakeHttpResponse(
+                    {
+                        "choices": [
+                            {
+                                "message": {
+                                    "role": "assistant",
+                                    "content": "",
+                                    "reasoning_content": "thinking...",
+                                },
+                                "finish_reason": "length",
+                            }
+                        ]
+                    }
+                )
+            return FakeHttpResponse(
+                {"choices": [{"message": {"content": '{"ok": true}'}}]}
+            )
+
+        with patch.dict(
+            os.environ,
+            {
+                "LLM_API_KEY": "test-key",
+                "LLM_BASE_URL": "https://example.com/v1",
+                "LLM_MODEL": "test-model",
+            },
+            clear=True,
+        ), patch.object(ai, "_windows_user_env", return_value=""), patch(
+            "urllib.request.urlopen", side_effect=fake_urlopen
+        ):
+            result = ai._chat_completion(
+                [{"role": "user", "content": "hi"}], max_tokens=512
+            )
+
+        self.assertEqual(result, '{"ok": true}')
+        self.assertEqual(len(bodies), 2)
+        self.assertGreaterEqual(bodies[1]["max_tokens"], 4096)
+        self.assertEqual(bodies[1].get("reasoning_effort"), "none")
+
+    def test_binary_files_do_not_starve_text_diff_quota(self) -> None:
+        # 50 个二进制 png 排在前面，不应挤占 max_files=2 的文本 diff 配额
+        entries = []
+        for i in range(50):
+            entries.extend(["M", f"gfx/pic_{i:03d}.png"])
+        entries.extend(["M", "localisation/PAU_l_simp_chinese.yml"])
+        raw_status = "\0".join(entries) + "\0"
+
+        def fake_run_git(args: list[str]) -> str:
+            if args[:3] == ["diff", "--cached", "--name-status"]:
+                return raw_status
+            if args[:2] == ["diff", "--cached"] and args[-1].endswith(".yml"):
+                return "@@ -1 +1 @@\n-old\n+new\n"
+            raise AssertionError(f"unexpected git args: {args}")
+
+        with patch.dict(os.environ, {"MAX_FILES": "2"}, clear=False), patch.object(
+            commit_msg, "run_git", side_effect=fake_run_git
+        ):
+            staged_files, omitted = commit_msg.collect_staged_diff()
+
+        self.assertEqual(omitted, 50)
+        text_entries = [x for x in staged_files if "diff" in x]
+        self.assertEqual(len(text_entries), 1)
+        self.assertEqual(text_entries[0]["path"], "localisation/PAU_l_simp_chinese.yml")
+        self.assertTrue(any("omitted_summary" in x for x in staged_files))
+
+    def test_binary_only_commit_still_rewrites_placeholder(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            msg_file = Path(tmp) / "COMMIT_EDITMSG"
+            msg_file.write_text("111\n", encoding="utf-8")
+            with patch.dict(
+                os.environ,
+                {
+                    "AI_COMMIT_MSG_BACKEND": "api",
+                    "LLM_API_KEY": "test-key",
+                    "LLM_BASE_URL": "https://example.com/v1",
+                    "LLM_MODEL": "test-model",
+                },
+                clear=True,
+            ), patch.object(ai, "_windows_user_env", return_value=""), patch.object(
+                commit_msg,
+                "collect_staged_diff",
+                return_value=(
+                    [
+                        {
+                            "path": "gfx/leaders/PAU/ax3.dds",
+                            "status": "M",
+                            "omitted_reason": "二进制/生成/锁文件，未发送内容",
+                        }
+                    ],
+                    1,
+                ),
+            ), patch.object(
+                commit_msg, "run_git", return_value="main"
+            ), patch.object(
+                ai,
+                "_chat_completion",
+                return_value=json.dumps(
+                    {
+                        "is_meaningless": True,
+                        "reason": "纯数字占位",
+                        "subject": "更新 PAU 角色立绘资源",
+                        "body": "- 更新 gfx/leaders/PAU/ax3.dds 立绘文件",
+                    },
+                    ensure_ascii=False,
+                ),
+            ):
+                code = commit_msg.main(["ai_commit_message.py", str(msg_file), "message"])
+            rewritten = msg_file.read_text(encoding="utf-8")
+
+        self.assertEqual(code, 0)
+        self.assertIn("更新 PAU 角色立绘资源", rewritten)
 
 
 if __name__ == "__main__":

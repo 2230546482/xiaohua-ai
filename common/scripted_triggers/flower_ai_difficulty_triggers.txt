@@ -25,3 +25,46 @@ flower_ai_is_mid_plus_diff_tier = {
 		has_global_flag = red_hard
 	}
 }
+
+#亡灵强化白名单
+flower_ai_undead_buff_eligible = {
+	OR = {
+		AND = {
+			tag = ZDW
+			LHS = {
+				exists = yes
+				has_country_flag = heguo
+				has_completed_focus = LHS_wldn
+			}
+		}
+		AND = {
+			tag = WL1
+			OR = {
+				has_cosmetic_tag = YZX
+				PAO = { has_country_flag = PAO_lxlygm7 }
+				PAO = { has_completed_focus = PAO_zwzg }
+			}
+		}
+		AND = {
+			OR = {
+				tag = ZDW
+				tag = WL1
+			}
+			PAM = {
+				has_country_flag = PAM_yeying1000
+			}
+		}
+	}
+}
+
+#允许获得AI强化
+flower_ai_can_receive_ai_buff = {
+	is_ai = yes
+	OR = {
+		AND = {
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+		}
+		flower_ai_undead_buff_eligible = yes
+	}
+}

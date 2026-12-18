@@ -92,6 +92,11 @@ assault_APANA = {
 	PAN_magic_assault_magic_tank = {
 		upgrade_prio = {
 			factor = 75
+			modifier = {
+				factor = 0
+				has_tech = flamethrower
+				has_tech = basic_medium_tank_chassis
+			}
 		}
 		enable = {
 			has_tech = magic_weapons1
@@ -116,6 +121,93 @@ assault_APANA = {
 				anti_air = 1
 				magic_tank_support = 1
 				field_hospital = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.75
+		replace_with = PAN_magic_assault_magic_tank_flame
+		target_min_match = 0.30
+	}
+	PAN_magic_assault_magic_tank_flame = {
+		upgrade_prio = {
+			factor = 85
+			modifier = {
+				factor = 0
+				has_tech = sp_armored_engineer_tech
+			}
+		}
+		enable = {
+			has_tech = magic_weapons1
+			has_tech = magic_tank_chassis
+			has_tech = flamethrower
+			has_tech = basic_medium_tank_chassis
+		}
+		can_upgrade_in_field = {
+			OR = {
+				AND = {
+					has_equipment = { magic_tank_chassis > 40 }
+					has_equipment = { medium_tank_flame_chassis > 20 }
+				}
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 14
+				magic_tank = 4
+			}
+			regimental_support = {
+				field_guns = 4
+			}
+			support = {
+				engineer = 1
+				anti_air = 1
+				magic_tank_support = 1
+				medium_flame_tank = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.80
+		replace_with = PAN_magic_assault_magic_tank_ae
+		target_min_match = 0.30
+	}
+	PAN_magic_assault_magic_tank_ae = {
+		upgrade_prio = {
+			factor = 95
+		}
+		enable = {
+			has_tech = magic_weapons1
+			has_tech = magic_tank_chassis
+			has_tech = flamethrower
+			has_tech = basic_medium_tank_chassis
+			has_tech = sp_armored_engineer_tech
+		}
+		can_upgrade_in_field = {
+			OR = {
+				AND = {
+					has_equipment = { magic_tank_chassis > 40 }
+					has_equipment = { medium_tank_flame_chassis > 20 }
+					has_equipment = { armored_support_vehicle > 30 }
+				}
+				AND = {
+					flower_ai_is_high_diff_tier = yes
+					has_equipment = { armored_support_vehicle > 40 }
+				}
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 14
+				magic_tank = 4
+			}
+			regimental_support = {
+				field_guns = 4
+			}
+			support = {
+				armored_engineer = 1
+				anti_air = 1
+				magic_tank_support = 1
+				medium_flame_tank = 1
 				logistics_company = 1
 			}
 		}

@@ -1285,25 +1285,50 @@ flower_ai_on_state_changed_anomalies_v2 = {
 					NOT = { has_country_flag = flower_anom9_transport_cd }
 					NOT = { tag = ZDW }
 					NOT = { tag = WL1 }
+					NOT = { tag = WRQ }
 				}
 				ROOT = {
 					NOT = { tag = ZDW }
 					NOT = { tag = WL1 }
+					NOT = { tag = WRQ }
 				}
 			}
 			FROM = {
-				set_country_flag = { flag = flower_anom9_transport_cd days = 60 value = 1 }
+				set_country_flag = { flag = flower_anom9_transport_cd days = 120 value = 1 }
 			}
-			ROOT = {
-				add_equipment_to_stockpile = {
-					type = infantry_equipment
-					amount = 1500
-					producer = FROM
+			if = {
+				limit = {
+					FROM = {
+						is_ai = yes
+						flower_ai_is_high_diff_tier = yes
+					}
+					ROOT = { is_ai = no }
 				}
-				add_equipment_to_stockpile = {
-					type = support_equipment_1
-					amount = 100
-					producer = FROM
+				ROOT = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 500
+						producer = FROM
+					}
+					add_equipment_to_stockpile = {
+						type = support_equipment_1
+						amount = 30
+						producer = FROM
+					}
+				}
+			}
+			else = {
+				ROOT = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 1500
+						producer = FROM
+					}
+					add_equipment_to_stockpile = {
+						type = support_equipment_1
+						amount = 100
+						producer = FROM
+					}
 				}
 			}
 			if = {

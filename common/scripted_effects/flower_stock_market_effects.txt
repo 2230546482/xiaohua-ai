@@ -195,11 +195,26 @@ flower_stock_check_milestones = {
 			check_variable = { flower_stk_realized_pnl < -999 }
 			NOT = { has_country_flag = flower_stock_rooftop_cd }
 			NOT = { has_idea = flower_stock_rooftop_idea }
+			NOT = {
+				AND = {
+					is_ai = yes
+					flower_ai_is_high_diff_tier = yes
+				}
+			}
 		}
 		set_country_flag = { flag = flower_stock_rooftop_cd days = 365 value = 1 }
-		add_timed_idea = {
-			idea = flower_stock_rooftop_idea
-			days = 180
+		if = {
+			limit = { is_ai = no }
+			add_timed_idea = {
+				idea = flower_stock_rooftop_idea
+				days = 180
+			}
+		}
+		else = {
+			add_timed_idea = {
+				idea = flower_stock_rooftop_idea
+				days = 60
+			}
 		}
 		if = {
 			limit = {
@@ -419,11 +434,26 @@ flower_stock_check_margin_calls = {
 			limit = {
 				NOT = { has_country_flag = flower_stock_rooftop_cd }
 				NOT = { has_idea = flower_stock_rooftop_idea }
+				NOT = {
+					AND = {
+						is_ai = yes
+						flower_ai_is_high_diff_tier = yes
+					}
+				}
 			}
 			set_country_flag = { flag = flower_stock_rooftop_cd days = 365 value = 1 }
-			add_timed_idea = {
-				idea = flower_stock_rooftop_idea
-				days = 180
+			if = {
+				limit = { is_ai = no }
+				add_timed_idea = {
+					idea = flower_stock_rooftop_idea
+					days = 180
+				}
+			}
+			else = {
+				add_timed_idea = {
+					idea = flower_stock_rooftop_idea
+					days = 60
+				}
 			}
 		}
 		if = {
@@ -443,7 +473,14 @@ flower_stock_check_margin_calls = {
 
 #每月初全局跳价、周期轮动、半年分红
 flower_stock_monthly_tick = {
-	every_country = { limit = { is_ai = no } flower_stk_fin_card_bonus = yes }
+	every_country = {
+		limit = {
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+			NOT = { tag = WRQ }
+		}
+		flower_stk_fin_card_bonus = yes
+	}
 	#若未初始化则安全补全
 	if = {
 		limit = { check_variable = { global.flower_stk_1_price < 1 } }
@@ -469,6 +506,9 @@ flower_stock_monthly_tick = {
 			modifier = { factor = 1.6 check_variable = { global.flower_stk_regime = 2 } }
 			modifier = { factor = 2.4 check_variable = { prev_hint = 5 } }
 			modifier = { factor = 0.4 check_variable = { prev_hint = 6 } }
+			modifier = { factor = 0.35 has_global_flag = flower_stk_depression_aftershock }
+			modifier = { factor = 0.25 has_global_flag = flower_stk_tech_adjust_lock }
+			modifier = { factor = 0.7 NOT = { has_global_flag = flower_stk_depression_aftershock } has_global_flag = THE_BIG_DEPRESSION_has_come ENG = { has_country_flag = FLAG_ENG_daxiaotiao } }
 			set_variable = { global.flower_stk_regime = 1 }
 		}
 		#2 = 温和慢牛
@@ -476,6 +516,8 @@ flower_stock_monthly_tick = {
 			modifier = { factor = 1.7 check_variable = { global.flower_stk_regime = 2 } }
 			modifier = { factor = 1.4 check_variable = { global.flower_stk_regime = 1 } }
 			modifier = { factor = 1.6 check_variable = { prev_hint = 5 } }
+			modifier = { factor = 0.55 has_global_flag = flower_stk_depression_aftershock }
+			modifier = { factor = 0.35 has_global_flag = flower_stk_tech_adjust_lock }
 			set_variable = { global.flower_stk_regime = 2 }
 		}
 		#3 = 横盘震荡
@@ -489,6 +531,9 @@ flower_stock_monthly_tick = {
 			modifier = { factor = 1.4 check_variable = { global.flower_stk_regime = 5 } }
 			modifier = { factor = 2.0 check_variable = { prev_hint = 6 } }
 			modifier = { factor = 0.4 check_variable = { prev_hint = 5 } }
+			modifier = { factor = 2.0 has_global_flag = flower_stk_depression_aftershock }
+			modifier = { factor = 2.6 has_global_flag = flower_stk_tech_adjust_lock }
+			modifier = { factor = 1.3 NOT = { has_global_flag = flower_stk_depression_aftershock } has_global_flag = THE_BIG_DEPRESSION_has_come ENG = { has_country_flag = FLAG_ENG_daxiaotiao } }
 			set_variable = { global.flower_stk_regime = 4 }
 		}
 		#5 = 黑色星期五：熔断股灾
@@ -497,6 +542,8 @@ flower_stock_monthly_tick = {
 			modifier = { factor = 1.6 check_variable = { global.flower_stk_regime = 4 } }
 			modifier = { factor = 2.5 check_variable = { prev_hint = 6 } }
 			modifier = { factor = 0.3 check_variable = { prev_hint = 5 } }
+			modifier = { factor = 2.2 has_global_flag = flower_stk_depression_aftershock }
+			modifier = { factor = 2.8 has_global_flag = flower_stk_tech_adjust_lock }
 			set_variable = { global.flower_stk_regime = 5 }
 		}
 	}
@@ -507,6 +554,8 @@ flower_stock_monthly_tick = {
 	else_if = { limit = { check_variable = { global.flower_stk_regime = 2 } } set_temp_variable = { macro_bias = 4 } }
 	else_if = { limit = { check_variable = { global.flower_stk_regime = 4 } } set_temp_variable = { macro_bias = -6 } }
 	else_if = { limit = { check_variable = { global.flower_stk_regime = 5 } } set_temp_variable = { macro_bias = -15 } }
+	if = { limit = { has_global_flag = flower_stk_depression_aftershock } add_to_temp_variable = { macro_bias = -5 } }
+	else_if = { limit = { has_global_flag = THE_BIG_DEPRESSION_has_come ENG = { has_country_flag = FLAG_ENG_daxiaotiao } } add_to_temp_variable = { macro_bias = -2 } }
 
 	#2.军工防务
 	set_temp_variable = { d1 = macro_bias }
@@ -742,14 +791,200 @@ flower_stock_monthly_tick = {
 		}
 		flower_stock_check_margin_calls = yes
 		flower_stock_recalc_country_pnl = yes
+		flower_stock_check_milestones = yes
 		if = {
 			limit = { is_ai = no }
-			flower_stock_check_milestones = yes
 			if = {
 				limit = { NOT = { has_country_flag = flower_stock_gui_open } }
 				if = { limit = { NOT = { has_country_flag = flower_stk_alert_muted } } set_country_flag = flower_stk_new_tick_unread }
 			}
 		}
+	}
+	if = {
+		limit = { has_global_flag = flower_stk_tech_adjust_lock }
+		clr_global_flag = flower_stk_tech_adjust_lock
+	}
+}
+
+#卡88军工拉盘
+flower_stock_boost_defense_by_card88 = {
+	if = {
+		limit = { check_variable = { global.flower_stk_1_price < 1 } }
+		flower_stock_init_market = yes
+	}
+	set_variable = { global.flower_stk_1_prev2 = global.flower_stk_1_prev }
+	set_variable = { global.flower_stk_1_prev = global.flower_stk_1_price }
+	multiply_variable = { global.flower_stk_1_price = 1.15 }
+	round_variable = global.flower_stk_1_price
+	if = {
+		limit = { check_variable = { global.flower_stk_1_price > 550 } }
+		set_variable = { global.flower_stk_1_price = 550 }
+	}
+	add_to_variable = { global.flower_stk_ai_flow_1 = 5 }
+	set_variable = { global.flower_stk_hint = 1 }
+	flower_stock_recalc_global_changes = yes
+	every_country = {
+		limit = {
+			OR = {
+				is_ai = no
+				check_variable = { flower_stk_1_shares > 0 }
+				check_variable = { flower_stk_2_shares > 0 }
+				check_variable = { flower_stk_3_shares > 0 }
+				check_variable = { flower_stk_4_shares > 0 }
+				check_variable = { flower_stk_1_loan > 0 }
+				check_variable = { flower_stk_2_loan > 0 }
+				check_variable = { flower_stk_3_loan > 0 }
+				check_variable = { flower_stk_4_loan > 0 }
+				check_variable = { flower_stk_1_short > 0 }
+				check_variable = { flower_stk_2_short > 0 }
+				check_variable = { flower_stk_3_short > 0 }
+				check_variable = { flower_stk_4_short > 0 }
+			}
+		}
+		flower_stock_check_margin_calls = yes
+		flower_stock_recalc_country_pnl = yes
+		flower_stock_check_milestones = yes
+	}
+}
+
+#卡89技术性砸盘
+flower_stock_crash_by_card89 = {
+	if = {
+		limit = { check_variable = { global.flower_stk_1_price < 1 } }
+		flower_stock_init_market = yes
+	}
+	set_variable = { global.flower_stk_1_prev2 = global.flower_stk_1_prev }
+	set_variable = { global.flower_stk_1_prev = global.flower_stk_1_price }
+	set_variable = { global.flower_stk_2_prev2 = global.flower_stk_2_prev }
+	set_variable = { global.flower_stk_2_prev = global.flower_stk_2_price }
+	set_variable = { global.flower_stk_3_prev2 = global.flower_stk_3_prev }
+	set_variable = { global.flower_stk_3_prev = global.flower_stk_3_price }
+	set_variable = { global.flower_stk_4_prev2 = global.flower_stk_4_prev }
+	set_variable = { global.flower_stk_4_prev = global.flower_stk_4_price }
+	multiply_variable = { global.flower_stk_1_price = 0.88 }
+	round_variable = global.flower_stk_1_price
+	if = { limit = { check_variable = { global.flower_stk_1_price < 30 } } set_variable = { global.flower_stk_1_price = 30 } }
+	multiply_variable = { global.flower_stk_2_price = 0.90 }
+	round_variable = global.flower_stk_2_price
+	if = { limit = { check_variable = { global.flower_stk_2_price < 45 } } set_variable = { global.flower_stk_2_price = 45 } }
+	multiply_variable = { global.flower_stk_3_price = 0.85 }
+	round_variable = global.flower_stk_3_price
+	if = { limit = { check_variable = { global.flower_stk_3_price < 25 } } set_variable = { global.flower_stk_3_price = 25 } }
+	multiply_variable = { global.flower_stk_4_price = 0.82 }
+	round_variable = global.flower_stk_4_price
+	if = { limit = { check_variable = { global.flower_stk_4_price < 15 } } set_variable = { global.flower_stk_4_price = 15 } }
+	set_variable = { global.flower_stk_regime = 4 }
+	set_variable = { global.flower_stk_hint = 6 }
+	set_global_flag = { flag = flower_stk_tech_adjust_lock days = 35 value = 1 }
+	flower_stock_recalc_global_changes = yes
+	every_country = {
+		limit = {
+			OR = {
+				is_ai = no
+				check_variable = { flower_stk_1_shares > 0 }
+				check_variable = { flower_stk_2_shares > 0 }
+				check_variable = { flower_stk_3_shares > 0 }
+				check_variable = { flower_stk_4_shares > 0 }
+				check_variable = { flower_stk_1_loan > 0 }
+				check_variable = { flower_stk_2_loan > 0 }
+				check_variable = { flower_stk_3_loan > 0 }
+				check_variable = { flower_stk_4_loan > 0 }
+				check_variable = { flower_stk_1_short > 0 }
+				check_variable = { flower_stk_2_short > 0 }
+				check_variable = { flower_stk_3_short > 0 }
+				check_variable = { flower_stk_4_short > 0 }
+			}
+		}
+		flower_stock_check_margin_calls = yes
+		flower_stock_recalc_country_pnl = yes
+		flower_stock_check_milestones = yes
+	}
+}
+
+#圣杯大萧条引爆全球股灾
+flower_stock_trigger_depression_crash = {
+	if = {
+		limit = {
+			has_global_flag = flower_anomaly_3_active
+			has_global_flag = THE_BIG_DEPRESSION_has_come
+			NOT = { has_global_flag = flower_stk_depression_crash_fired }
+			OR = {
+				date < 1936.6.1
+				ENG = { has_country_flag = FLAG_ENG_daxiaotiao }
+			}
+		}
+		set_global_flag = flower_stk_depression_crash_fired
+		set_global_flag = { flag = flower_stk_depression_aftershock days = 180 value = 1 }
+		if = {
+			limit = { check_variable = { global.flower_stk_1_price < 1 } }
+			flower_stock_init_market = yes
+		}
+		set_variable = { global.flower_stk_1_prev2 = global.flower_stk_1_prev }
+		set_variable = { global.flower_stk_1_prev = global.flower_stk_1_price }
+		set_variable = { global.flower_stk_2_prev2 = global.flower_stk_2_prev }
+		set_variable = { global.flower_stk_2_prev = global.flower_stk_2_price }
+		set_variable = { global.flower_stk_3_prev2 = global.flower_stk_3_prev }
+		set_variable = { global.flower_stk_3_prev = global.flower_stk_3_price }
+		set_variable = { global.flower_stk_4_prev2 = global.flower_stk_4_prev }
+		set_variable = { global.flower_stk_4_prev = global.flower_stk_4_price }
+		set_variable = { global.flower_stk_regime = 5 }
+		set_variable = { global.flower_stk_hint = 6 }
+		multiply_variable = { global.flower_stk_1_price = 0.72 }
+		round_variable = global.flower_stk_1_price
+		if = { limit = { check_variable = { global.flower_stk_1_price < 30 } } set_variable = { global.flower_stk_1_price = 30 } }
+		multiply_variable = { global.flower_stk_2_price = 0.65 }
+		round_variable = global.flower_stk_2_price
+		if = { limit = { check_variable = { global.flower_stk_2_price < 45 } } set_variable = { global.flower_stk_2_price = 45 } }
+		multiply_variable = { global.flower_stk_3_price = 0.62 }
+		round_variable = global.flower_stk_3_price
+		if = { limit = { check_variable = { global.flower_stk_3_price < 25 } } set_variable = { global.flower_stk_3_price = 25 } }
+		multiply_variable = { global.flower_stk_4_price = 0.58 }
+		round_variable = global.flower_stk_4_price
+		if = { limit = { check_variable = { global.flower_stk_4_price < 15 } } set_variable = { global.flower_stk_4_price = 15 } }
+		flower_stock_recalc_global_changes = yes
+		every_country = {
+			limit = {
+				OR = {
+					is_ai = no
+					check_variable = { flower_stk_1_loan > 0 }
+					check_variable = { flower_stk_2_loan > 0 }
+					check_variable = { flower_stk_3_loan > 0 }
+					check_variable = { flower_stk_4_loan > 0 }
+					check_variable = { flower_stk_1_short > 0 }
+					check_variable = { flower_stk_2_short > 0 }
+					check_variable = { flower_stk_3_short > 0 }
+					check_variable = { flower_stk_4_short > 0 }
+				}
+			}
+			flower_stock_check_margin_calls = yes
+			flower_stock_recalc_country_pnl = yes
+			flower_stock_check_milestones = yes
+			if = {
+				limit = { is_ai = no }
+				if = {
+					limit = { NOT = { has_country_flag = flower_stock_gui_open } }
+					if = { limit = { NOT = { has_country_flag = flower_stk_alert_muted } } set_country_flag = flower_stk_new_tick_unread }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
+					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
+					hidden_effect = { scoped_sound_effect = "flower_sfx_branch_rooftop_crash" }
+				}
+				set_temp_variable = { temp_alert_id = 944 }
+				set_temp_variable = { temp_tag = ENG.id }
+				set_temp_variable = { temp_tag2 = THIS.id }
+				flower_ai_push_bottom_right_alert = yes
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = THE_BIG_DEPRESSION_has_come
+			NOT = { has_global_flag = flower_stk_depression_crash_fired }
+			date > 1936.6.1
+			NOT = { ENG = { has_country_flag = FLAG_ENG_daxiaotiao } }
+		}
+		set_global_flag = flower_stk_depression_crash_fired
 	}
 }
 
@@ -1399,6 +1634,15 @@ flower_stk_fin_card_bonus = {
 			flower_hq_add_discount_step = yes
 			flower_ai_sync_hcp_ui = yes
 		}
+		if = {
+			limit = { has_country_flag = flower_combo_14_done }
+			add_to_variable = { ubs_save = 80 }
+			flower_ai_sync_hcp_ui = yes
+			if = {
+				limit = { check_variable = { flower_stk_1_shares > 0 } }
+				add_to_variable = { global.flower_stk_ai_flow_1 = 2 }
+			}
+		}
 	}
 }
 
@@ -1470,11 +1714,14 @@ flower_stock_ai_monthly_trade = {
 		if = {
 			limit = {
 				check_variable = { global.flower_stk_regime = 5 }
+				NOT = { has_country_flag = flower_stock_rooftop_cd }
 				NOT = { has_idea = flower_stock_rooftop_idea }
+				NOT = { flower_ai_is_high_diff_tier = yes }
 			}
+			set_country_flag = { flag = flower_stock_rooftop_cd days = 365 value = 1 }
 			add_timed_idea = {
 				idea = flower_stock_rooftop_idea
-				days = 180
+				days = 60
 			}
 		}
 	}

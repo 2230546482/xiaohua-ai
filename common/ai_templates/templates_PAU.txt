@@ -152,9 +152,10 @@ PAU_armor = {
         factor = 25
     }
 
-    #前期高机动轻坦师（吃满PAU专属全地形轻坦子学说与-50%设计成本）
+    #前期轻坦师
     light_armor_PAU = {
         enable = {
+            has_tech = motorised_infantry
             NOT = { has_country_flag = PAU_light_armor_doctrine_unlocked }
         }
         upgrade_prio = {
@@ -168,7 +169,7 @@ PAU_armor = {
         reinforce_prio = 1
         target_template = {
             regimental_support = {
-            	field_guns = 2
+                field_guns = 2
             }
             regiments = {
                 motorized = 6
@@ -184,9 +185,10 @@ PAU_armor = {
         }
     }
 
-    #专属子学说【不宿营轻装甲】全地形轻坦突击主力（南美山地/丛林/沼泽与登陆战核心）
+    #精锐轻坦师
     light_armor_elite_PAU = {
         enable = {
+            has_tech = motorised_infantry
             has_country_flag = PAU_light_armor_doctrine_unlocked
         }
         upgrade_prio = {
@@ -199,11 +201,16 @@ PAU_armor = {
                 factor = 1.2
                 has_tech = improved_light_tank_chassis
             }
+            modifier = {
+                factor = 0
+                has_tech = flamethrower
+                has_tech = basic_medium_tank_chassis
+            }
         }
         reinforce_prio = 1
         target_template = {
             regimental_support = {
-            	field_guns = 2
+                field_guns = 2
             }
             regiments = {
                 motorized = 6
@@ -217,12 +224,59 @@ PAU_armor = {
                 logistics_company = 1
             }
         }
+        replace_at_match = 0.80
+        replace_with = light_armor_elite_flame_PAU
+        target_min_match = 0.50
     }
 
-    #后期重型攻坚中坦师（跨洋决战高工业期与全地形轻坦并存互补）
+    light_armor_elite_flame_PAU = {
+        enable = {
+            has_tech = motorised_infantry
+            has_country_flag = PAU_light_armor_doctrine_unlocked
+            has_tech = flamethrower
+            has_tech = basic_medium_tank_chassis
+        }
+        can_upgrade_in_field = {
+            OR = {
+                has_equipment = { medium_tank_flame_chassis > 20 }
+                flower_ai_is_high_diff_tier = yes
+            }
+        }
+        upgrade_prio = {
+            factor = 32
+            modifier = {
+                factor = 1.4
+                NOT = { has_country_flag = has_PAU_xiaoyao7 }
+            }
+            modifier = {
+                factor = 1.2
+                has_tech = improved_light_tank_chassis
+            }
+        }
+        reinforce_prio = 1
+        target_template = {
+            regimental_support = {
+                field_guns = 2
+            }
+            regiments = {
+                motorized = 6
+                light_armor = 8
+            }
+            support = {
+                engineer = 1
+                light_tank_recon = 1
+                medium_flame_tank = 1
+                anti_air = 1
+                logistics_company = 1
+            }
+        }
+    }
+
+    #后期重装中坦师
     medium_armor_PAU = {
         enable = {
             has_tech = basic_medium_tank_chassis
+            has_tech = motorised_infantry
             num_of_military_factories > 55
             OR = {
                 has_country_flag = has_PAU_xiaoyao6
@@ -234,11 +288,15 @@ PAU_armor = {
                 factor = 1.3
                 has_country_flag = has_PAU_xiaoyao7
             }
+            modifier = {
+                factor = 0
+                has_tech = flamethrower
+            }
         }
         reinforce_prio = 1
         target_template = {
             regimental_support = {
-            	field_guns = 2
+                field_guns = 2
             }
             regiments = {
                 motorized = 8
@@ -252,10 +310,111 @@ PAU_armor = {
                 logistics_company = 1
             }
         }
+        replace_at_match = 0.80
+        replace_with = medium_armor_flame_PAU
+        target_min_match = 0.50
+    }
+
+    medium_armor_flame_PAU = {
+        enable = {
+            has_tech = basic_medium_tank_chassis
+            has_tech = motorised_infantry
+            has_tech = flamethrower
+            num_of_military_factories > 55
+            OR = {
+                has_country_flag = has_PAU_xiaoyao6
+            }
+        }
+        can_upgrade_in_field = {
+            OR = {
+                has_equipment = { medium_tank_flame_chassis > 20 }
+                flower_ai_is_high_diff_tier = yes
+            }
+        }
+        upgrade_prio = {
+            factor = 30
+            modifier = {
+                factor = 1.3
+                has_country_flag = has_PAU_xiaoyao7
+            }
+            modifier = {
+                factor = 0
+                has_tech = sp_armored_engineer_tech
+            }
+        }
+        reinforce_prio = 1
+        target_template = {
+            regimental_support = {
+                field_guns = 2
+            }
+            regiments = {
+                motorized = 8
+                medium_armor = 8
+            }
+            support = {
+                engineer = 1
+                medium_flame_tank = 1
+                field_hospital = 1
+                anti_air = 1
+                logistics_company = 1
+            }
+        }
+        replace_at_match = 0.80
+        replace_with = medium_armor_ae_PAU
+        target_min_match = 0.50
+    }
+
+    medium_armor_ae_PAU = {
+        enable = {
+            has_tech = basic_medium_tank_chassis
+            has_tech = motorised_infantry
+            has_tech = flamethrower
+            has_tech = sp_armored_engineer_tech
+            num_of_military_factories > 55
+            OR = {
+                has_country_flag = has_PAU_xiaoyao6
+            }
+        }
+        can_upgrade_in_field = {
+            OR = {
+                AND = {
+                    has_equipment = { medium_tank_flame_chassis > 20 }
+                    has_equipment = { armored_support_vehicle > 30 }
+                }
+                AND = {
+                    flower_ai_is_high_diff_tier = yes
+                    has_equipment = { armored_support_vehicle > 40 }
+                }
+            }
+        }
+        upgrade_prio = {
+            factor = 36
+            modifier = {
+                factor = 1.3
+                has_country_flag = has_PAU_xiaoyao7
+            }
+        }
+        reinforce_prio = 1
+        target_template = {
+            regimental_support = {
+                field_guns = 2
+            }
+            regiments = {
+                motorized = 8
+                medium_armor = 8
+            }
+            support = {
+                armored_engineer = 1
+                medium_flame_tank = 1
+                field_hospital = 1
+                anti_air = 1
+                logistics_company = 1
+            }
+        }
     }
 }
 
-#军改满36解锁专属王牌：白夜伞降轻装甲突击旅（全编制100%可空降，配套【空降装甲奇袭】炸毁基建雷达防空）
+#空降轻装甲旅
 PAU_airborne_armor_role = {
     available_for = {
         PAU

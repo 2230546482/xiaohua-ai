@@ -13,6 +13,11 @@ SOV_apocalypse_division = {
 	apocalypse_division_default = {
 		upgrade_prio = {
 			factor = 500
+			modifier = {
+				factor = 0
+				has_tech = flamethrower
+				has_tech = basic_medium_tank_chassis
+			}
 		}
 		enable = {
 			OR = {
@@ -37,6 +42,103 @@ SOV_apocalypse_division = {
 			support = {
 				engineer = 1
 				light_tank_recon = 1
+				field_hospital = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.75
+		replace_with = apocalypse_division_flame
+		target_min_match = 0.50
+	}
+	apocalypse_division_flame = {
+		upgrade_prio = {
+			factor = 650
+			modifier = {
+				factor = 0
+				has_tech = sp_armored_engineer_tech
+			}
+		}
+		enable = {
+			OR = {
+				has_tech = gwtank_chassis
+				has_tech = basic_heavy_tank_chassis
+			}
+			has_tech = mechanised_infantry
+			has_tech = flamethrower
+			has_tech = basic_medium_tank_chassis
+		}
+		can_upgrade_in_field = {
+			OR = {
+				AND = {
+					has_equipment = { heavy_tank_chassis > 80 }
+					has_equipment = { mechanized_equipment > 120 }
+					has_equipment = { medium_tank_flame_chassis > 20 }
+				}
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		reinforce_prio = 2.0
+		target_template = {
+			regiments = {
+				heavy_armor = 8
+				mechanized = 10
+			}
+			regimental_support = {
+				field_guns = 3
+			}
+			support = {
+				engineer = 1
+				medium_flame_tank = 1
+				field_hospital = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.80
+		replace_with = apocalypse_division_ae
+		target_min_match = 0.50
+	}
+	apocalypse_division_ae = {
+		upgrade_prio = {
+			factor = 800
+		}
+		enable = {
+			OR = {
+				has_tech = gwtank_chassis
+				has_tech = basic_heavy_tank_chassis
+			}
+			has_tech = mechanised_infantry
+			has_tech = flamethrower
+			has_tech = basic_medium_tank_chassis
+			has_tech = sp_armored_engineer_tech
+		}
+		can_upgrade_in_field = {
+			OR = {
+				AND = {
+					has_equipment = { heavy_tank_chassis > 80 }
+					has_equipment = { mechanized_equipment > 120 }
+					has_equipment = { medium_tank_flame_chassis > 20 }
+					has_equipment = { armored_support_vehicle > 30 }
+				}
+				AND = {
+					flower_ai_is_high_diff_tier = yes
+					has_equipment = { armored_support_vehicle > 40 }
+				}
+			}
+		}
+		reinforce_prio = 2.0
+		target_template = {
+			regiments = {
+				heavy_armor = 8
+				mechanized = 10
+			}
+			regimental_support = {
+				field_guns = 3
+			}
+			support = {
+				armored_engineer = 1
+				medium_flame_tank = 1
 				field_hospital = 1
 				anti_air = 1
 				logistics_company = 1

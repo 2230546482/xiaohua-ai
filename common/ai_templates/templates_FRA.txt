@@ -14,12 +14,23 @@ armored_FRA = {
 			modifier = {
 				factor = 0
 				has_tech = mechanised_infantry
+				OR = {
+					has_equipment = { mechanized_equipment > 120 }
+					flower_ai_is_high_diff_tier = yes
+				}
 			}
+		}
+		enable = {
+			has_tech = basic_medium_tank_chassis
+			has_tech = motorised_infantry
 		}
 		division_names_group = FRA_ARM_01
 		reinforce_prio = 1.0
 		can_upgrade_in_field = {
-			has_equipment = { medium_tank_chassis > 100 }
+			OR = {
+				has_equipment = { medium_tank_chassis > 100 }
+				flower_ai_is_high_diff_tier = yes
+			}
 		}
 		target_template = {
 			regiments = {
@@ -37,10 +48,9 @@ armored_FRA = {
 				logistics_company = 1
 			}
 		}
-	
 		replace_at_match = 0.80
 		replace_with = medium_armor_mechanized_FRA
-		target_min_match = 0.30
+		target_min_match = 0.50
 	}
 	medium_armor_mechanized_FRA = {
 		division_names_group = FRA_ARM_01
@@ -52,8 +62,22 @@ armored_FRA = {
 			}
 			modifier = {
 				factor = 0
+				has_tech = flamethrower
+			}
+			modifier = {
+				factor = 0
 				has_tech = antitank_b
 				has_tech = main_battle_tank_chassis
+			}
+		}
+		enable = {
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { mechanized_equipment > 120 }
+				flower_ai_is_high_diff_tier = yes
 			}
 		}
 		reinforce_prio = 2.0
@@ -73,10 +97,108 @@ armored_FRA = {
 				signal_company = 1
 			}
 		}
-	
+		replace_at_match = 0.80
+		replace_with = medium_armor_mechanized_flame_FRA
+		target_min_match = 0.50
+	}
+	medium_armor_mechanized_flame_FRA = {
+		division_names_group = FRA_ARM_01
+		upgrade_prio = {
+			factor = 1100
+			modifier = {
+				factor = 0
+				has_tech = sp_armored_engineer_tech
+			}
+			modifier = {
+				factor = 0
+				has_tech = antitank_b
+				has_tech = main_battle_tank_chassis
+			}
+		}
+		enable = {
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+			has_tech = flamethrower
+		}
+		can_upgrade_in_field = {
+			OR = {
+				AND = {
+					has_equipment = { mechanized_equipment > 120 }
+					has_equipment = { medium_tank_flame_chassis > 20 }
+				}
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		reinforce_prio = 2.0
+		target_template = {
+			regiments = {
+				medium_armor = 8
+				mechanized = 10
+			}
+			regimental_support = {
+				field_guns = 3
+			}
+			support = {
+				engineer = 1
+				anti_air = 1
+				medium_flame_tank = 1
+				logistics_company = 1
+				signal_company = 1
+			}
+		}
+		replace_at_match = 0.80
+		replace_with = medium_armor_mechanized_ae_FRA
+		target_min_match = 0.50
+	}
+	medium_armor_mechanized_ae_FRA = {
+		division_names_group = FRA_ARM_01
+		upgrade_prio = {
+			factor = 1200
+			modifier = {
+				factor = 0
+				has_tech = antitank_b
+				has_tech = main_battle_tank_chassis
+			}
+		}
+		enable = {
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+			has_tech = flamethrower
+			has_tech = sp_armored_engineer_tech
+		}
+		can_upgrade_in_field = {
+			OR = {
+				AND = {
+					has_equipment = { mechanized_equipment > 120 }
+					has_equipment = { medium_tank_flame_chassis > 20 }
+					has_equipment = { armored_support_vehicle > 30 }
+				}
+				AND = {
+					flower_ai_is_high_diff_tier = yes
+					has_equipment = { armored_support_vehicle > 40 }
+				}
+			}
+		}
+		reinforce_prio = 2.0
+		target_template = {
+			regiments = {
+				medium_armor = 8
+				mechanized = 10
+			}
+			regimental_support = {
+				field_guns = 3
+			}
+			support = {
+				armored_engineer = 1
+				anti_air = 1
+				medium_flame_tank = 1
+				logistics_company = 1
+				signal_company = 1
+			}
+		}
 		replace_at_match = 0.80
 		replace_with = modern_armor_FRA
-		target_min_match = 0.30
+		target_min_match = 0.50
 	}
 	modern_armor_FRA = {
 		division_names_group = FRA_ARM_01
@@ -87,10 +209,22 @@ armored_FRA = {
 				has_tech = main_battle_tank_chassis
 				has_tech = antitank_b
 			}
+			modifier = {
+				factor = 0
+				has_tech = flamethrower
+				has_tech = basic_medium_tank_chassis
+			}
+		}
+		enable = {
+			has_tech = main_battle_tank_chassis
+			has_tech = mechanised_infantry
 		}
 		reinforce_prio = 2.0
 		can_upgrade_in_field = {
-			has_equipment = { modern_tank_chassis > 80 }
+			OR = {
+				has_equipment = { modern_tank_chassis > 80 }
+				flower_ai_is_high_diff_tier = yes
+			}
 		}
 		target_template = {
 			regiments = {
@@ -104,6 +238,107 @@ armored_FRA = {
 				engineer = 1
 				anti_air = 1
 				mot_recon = 1
+				logistics_company = 1
+				signal_company = 1
+			}
+		}
+		replace_at_match = 0.80
+		replace_with = modern_armor_flame_FRA
+		target_min_match = 0.50
+	}
+	modern_armor_flame_FRA = {
+		division_names_group = FRA_ARM_01
+		upgrade_prio = {
+			base = 300
+			modifier = {
+				factor = 5
+				has_tech = main_battle_tank_chassis
+				has_tech = antitank_b
+			}
+			modifier = {
+				factor = 0
+				has_tech = sp_armored_engineer_tech
+			}
+		}
+		enable = {
+			has_tech = main_battle_tank_chassis
+			has_tech = mechanised_infantry
+			has_tech = flamethrower
+			has_tech = basic_medium_tank_chassis
+		}
+		reinforce_prio = 2.0
+		can_upgrade_in_field = {
+			OR = {
+				AND = {
+					has_equipment = { modern_tank_chassis > 80 }
+					has_equipment = { medium_tank_flame_chassis > 20 }
+				}
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				modern_armor = 8
+				mechanized = 10
+			}
+			regimental_support = {
+				field_guns = 3
+			}
+			support = {
+				engineer = 1
+				anti_air = 1
+				medium_flame_tank = 1
+				logistics_company = 1
+				signal_company = 1
+			}
+		}
+		replace_at_match = 0.80
+		replace_with = modern_armor_ae_FRA
+		target_min_match = 0.50
+	}
+	modern_armor_ae_FRA = {
+		division_names_group = FRA_ARM_01
+		upgrade_prio = {
+			base = 350
+			modifier = {
+				factor = 5
+				has_tech = main_battle_tank_chassis
+				has_tech = antitank_b
+			}
+		}
+		enable = {
+			has_tech = main_battle_tank_chassis
+			has_tech = mechanised_infantry
+			has_tech = flamethrower
+			has_tech = basic_medium_tank_chassis
+			has_tech = sp_armored_engineer_tech
+		}
+		reinforce_prio = 2.0
+		can_upgrade_in_field = {
+			OR = {
+				AND = {
+					has_equipment = { modern_tank_chassis > 80 }
+					has_equipment = { medium_tank_flame_chassis > 20 }
+					has_equipment = { armored_support_vehicle > 30 }
+				}
+				AND = {
+					flower_ai_is_high_diff_tier = yes
+					has_equipment = { armored_support_vehicle > 40 }
+				}
+			}
+		}
+		target_template = {
+			regiments = {
+				modern_armor = 8
+				mechanized = 10
+			}
+			regimental_support = {
+				field_guns = 3
+			}
+			support = {
+				armored_engineer = 1
+				anti_air = 1
+				medium_flame_tank = 1
 				logistics_company = 1
 				signal_company = 1
 			}
@@ -130,6 +365,10 @@ infantry_FRA = {
 				OR = {
 					has_tech = mechanised_infantry
 					has_tech = mechanised_infantry2
+				}
+				OR = {
+					has_equipment = { mechanized_equipment > 120 }
+					flower_ai_is_high_diff_tier = yes
 				}
 			}
 		}
@@ -161,6 +400,10 @@ infantry_FRA = {
 					has_tech = mechanised_infantry2
 				}
 			}
+		}
+		enable = {
+			has_tech = mechanised_infantry
+			has_tech = basic_medium_tank_chassis
 		}
 		can_upgrade_in_field = {
 			has_equipment = { mechanized_equipment > 120 }
@@ -201,11 +444,14 @@ magic_FRA = {
 		custom_icon = 16
 		upgrade_prio = {
 			factor = 500
-		
 			modifier = {
 				factor = 0
 				has_tech = magic_tank_chassis
 			}
+		}
+		enable = {
+			has_tech = magic_weapons1
+			has_tech = basic_medium_tank_chassis
 		}
 		target_template = {
 			support = {
@@ -223,7 +469,6 @@ magic_FRA = {
 				magic_assault = 10
 			}
 		}
-	
 		replace_at_match = 0.70
 		replace_with = magic_tank_FRA
 		target_min_match = 0.30
@@ -237,11 +482,14 @@ magic_FRA = {
 				has_tech = main_battle_tank_chassis
 				has_tech = antitank_b
 			}
-		
 			modifier = {
 				factor = 0
 				has_tech = magic_tank_chassis
 			}
+		}
+		enable = {
+			has_tech = magic_weapons1
+			has_tech = main_battle_tank_chassis
 		}
 		reinforce_prio = 2.0
 		can_upgrade_in_field = {
@@ -263,7 +511,6 @@ magic_FRA = {
 				anti_air = 1
 			}
 		}
-	
 		replace_at_match = 0.70
 		replace_with = magic_tank_FRA
 		target_min_match = 0.30
@@ -273,6 +520,11 @@ magic_FRA = {
 		custom_icon = 16
 		upgrade_prio = {
 			base = 1600
+			modifier = {
+				factor = 0
+				has_tech = flamethrower
+				has_tech = basic_medium_tank_chassis
+			}
 		}
 		enable = {
 			has_tech = magic_weapons1
@@ -298,6 +550,99 @@ magic_FRA = {
 				anti_air = 1
 				magic_tank_support = 1
 				field_hospital = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.75
+		replace_with = magic_tank_flame_FRA
+		target_min_match = 0.30
+	}
+	magic_tank_flame_FRA = {
+		division_names_group = FRA_MAA_01
+		custom_icon = 16
+		upgrade_prio = {
+			base = 1800
+			modifier = {
+				factor = 0
+				has_tech = sp_armored_engineer_tech
+			}
+		}
+		enable = {
+			has_tech = magic_weapons1
+			has_tech = magic_tank_chassis
+			has_tech = flamethrower
+			has_tech = basic_medium_tank_chassis
+		}
+		reinforce_prio = 2.0
+		can_upgrade_in_field = {
+			OR = {
+				AND = {
+					has_equipment = { magic_tank_chassis > 40 }
+					has_equipment = { medium_tank_flame_chassis > 20 }
+				}
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 14
+				magic_tank = 4
+			}
+			regimental_support = {
+				field_guns = 4
+			}
+			support = {
+				engineer = 1
+				anti_air = 1
+				magic_tank_support = 1
+				medium_flame_tank = 1
+				logistics_company = 1
+			}
+		}
+		replace_at_match = 0.80
+		replace_with = magic_tank_ae_FRA
+		target_min_match = 0.30
+	}
+	magic_tank_ae_FRA = {
+		division_names_group = FRA_MAA_01
+		custom_icon = 16
+		upgrade_prio = {
+			base = 2000
+		}
+		enable = {
+			has_tech = magic_weapons1
+			has_tech = magic_tank_chassis
+			has_tech = flamethrower
+			has_tech = basic_medium_tank_chassis
+			has_tech = sp_armored_engineer_tech
+		}
+		reinforce_prio = 2.0
+		can_upgrade_in_field = {
+			OR = {
+				AND = {
+					has_equipment = { magic_tank_chassis > 40 }
+					has_equipment = { medium_tank_flame_chassis > 20 }
+					has_equipment = { armored_support_vehicle > 30 }
+				}
+				AND = {
+					flower_ai_is_high_diff_tier = yes
+					has_equipment = { armored_support_vehicle > 40 }
+				}
+			}
+		}
+		target_template = {
+			regiments = {
+				magic_assault = 14
+				magic_tank = 4
+			}
+			regimental_support = {
+				field_guns = 4
+			}
+			support = {
+				armored_engineer = 1
+				anti_air = 1
+				magic_tank_support = 1
+				medium_flame_tank = 1
 				logistics_company = 1
 			}
 		}

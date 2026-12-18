@@ -38,8 +38,18 @@ country_event = {
 			modifier = { factor = 4.2 OR = { check_variable = { flower_draft_slot_1 = 62 } check_variable = { flower_draft_slot_1 = 64 } } has_country_flag = flower_card_owned_83 NOT = { has_country_flag = flower_combo_12_done } }
 			modifier = { factor = 4.0 check_variable = { flower_draft_slot_1 = 84 } OR = { has_country_flag = flower_card_owned_2 has_country_flag = flower_card_owned_34 } NOT = { has_country_flag = flower_combo_13_done } }
 			modifier = { factor = 4.0 OR = { check_variable = { flower_draft_slot_1 = 2 } check_variable = { flower_draft_slot_1 = 34 } } has_country_flag = flower_card_owned_84 NOT = { has_country_flag = flower_combo_13_done } }
+			#组合14至16抢牌
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_1 = 90 } flower_combo_14_right_ready = yes NOT = { has_country_flag = flower_combo_14_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_1 = 88 } has_country_flag = flower_card_owned_90 NOT = { has_country_flag = flower_combo_14_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_1 = 85 } has_country_flag = flower_card_owned_28 NOT = { has_country_flag = flower_combo_15_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_1 = 28 } flower_combo_15_left_ready = yes NOT = { has_country_flag = flower_combo_15_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_1 = 93 } has_country_flag = flower_card_owned_5 NOT = { has_country_flag = flower_combo_16_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_1 = 5 } has_country_flag = flower_card_owned_93 NOT = { has_country_flag = flower_combo_16_done } }
 			#战时高价值即时锦囊加权
-			modifier = { factor = 3.2 has_war = yes OR = { check_variable = { flower_draft_slot_1 = 67 } check_variable = { flower_draft_slot_1 = 70 } check_variable = { flower_draft_slot_1 = 71 } check_variable = { flower_draft_slot_1 = 72 } check_variable = { flower_draft_slot_1 = 73 } check_variable = { flower_draft_slot_1 = 74 } check_variable = { flower_draft_slot_1 = 76 } } }
+			modifier = { factor = 3.2 has_war = yes OR = { check_variable = { flower_draft_slot_1 = 67 } check_variable = { flower_draft_slot_1 = 70 } check_variable = { flower_draft_slot_1 = 71 } check_variable = { flower_draft_slot_1 = 72 } check_variable = { flower_draft_slot_1 = 73 } check_variable = { flower_draft_slot_1 = 74 } check_variable = { flower_draft_slot_1 = 76 } check_variable = { flower_draft_slot_1 = 85 } check_variable = { flower_draft_slot_1 = 86 } check_variable = { flower_draft_slot_1 = 87 } } }
+			modifier = { factor = 2.6 has_global_flag = flower_anomaly_3_active OR = { check_variable = { flower_draft_slot_1 = 88 } check_variable = { flower_draft_slot_1 = 89 } } }
+			modifier = { factor = 2.6 has_war = yes OR = { check_variable = { flower_draft_slot_1 = 90 } check_variable = { flower_draft_slot_1 = 91 } check_variable = { flower_draft_slot_1 = 92 } check_variable = { flower_draft_slot_1 = 93 } } }
+			modifier = { factor = 2.4 OR = { check_variable = { flower_draft_slot_1 = 94 } check_variable = { flower_draft_slot_1 = 95 } check_variable = { flower_draft_slot_1 = 96 } } }
 			#主动凑齐10组化学羁绊（缺对应羁绊时极高权重抢牌）
 			modifier = { factor = 4.0 check_variable = { flower_draft_slot_1 = 14 } NOT = { has_country_flag = flower_combo_1_done } has_country_flag = flower_roguelike_undead_ai has_manpower > 450000 }
 			modifier = { factor = 4.0 check_variable = { flower_draft_slot_1 = 31 } NOT = { has_country_flag = flower_combo_1_done } has_country_flag = flower_roguelike_undead_ai }
@@ -93,7 +103,11 @@ country_event = {
 			modifier = { factor = 3.5 check_variable = { flower_draft_slot_1 = 38 } has_country_flag = flower_roguelike_corp_ai }
 			modifier = { factor = 3.5 check_variable = { flower_draft_slot_1 = 39 } has_country_flag = flower_roguelike_arty_ai }
 			modifier = { factor = 2.4 check_variable = { flower_draft_slot_1 = 39 } flower_ai_profile_cavalry_core = yes }
-			modifier = { factor = 0.15 has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } OR = { check_variable = { flower_draft_slot_1 = 10 } check_variable = { flower_draft_slot_1 = 30 } check_variable = { flower_draft_slot_1 = 41 } check_variable = { flower_draft_slot_1 = 42 } } }
+			modifier = { factor = 0 flower_ai_air_card_hard_avoid = yes OR = { check_variable = { flower_draft_slot_1 = 10 } check_variable = { flower_draft_slot_1 = 30 } check_variable = { flower_draft_slot_1 = 41 } check_variable = { flower_draft_slot_1 = 42 } } }
+			modifier = { factor = 0.25 flower_ai_air_card_soft_avoid = yes OR = { check_variable = { flower_draft_slot_1 = 10 } check_variable = { flower_draft_slot_1 = 30 } check_variable = { flower_draft_slot_1 = 42 } } }
+			modifier = { factor = 0.15 check_variable = { flower_draft_slot_1 = 41 } flower_ai_air_prod_card_avoid = yes }
+			modifier = { factor = 0.25 check_variable = { flower_draft_slot_1 = 41 } flower_ai_air_card_soft_avoid = yes NOT = { flower_ai_air_prod_card_avoid = yes } }
+			modifier = { factor = 0.65 has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } check_variable = { flower_draft_slot_1 = 75 } }
 			modifier = { factor = 3.2 check_variable = { flower_draft_slot_1 = 40 } has_country_flag = flower_roguelike_tank_ai }
 			modifier = { factor = 3.5 check_variable = { flower_draft_slot_1 = 41 } has_country_flag = flower_roguelike_air_ai }
 			modifier = { factor = 2.8 check_variable = { flower_draft_slot_1 = 42 } has_country_flag = flower_roguelike_air_ai }
@@ -157,8 +171,18 @@ country_event = {
 			modifier = { factor = 4.2 OR = { check_variable = { flower_draft_slot_2 = 62 } check_variable = { flower_draft_slot_2 = 64 } } has_country_flag = flower_card_owned_83 NOT = { has_country_flag = flower_combo_12_done } }
 			modifier = { factor = 4.0 check_variable = { flower_draft_slot_2 = 84 } OR = { has_country_flag = flower_card_owned_2 has_country_flag = flower_card_owned_34 } NOT = { has_country_flag = flower_combo_13_done } }
 			modifier = { factor = 4.0 OR = { check_variable = { flower_draft_slot_2 = 2 } check_variable = { flower_draft_slot_2 = 34 } } has_country_flag = flower_card_owned_84 NOT = { has_country_flag = flower_combo_13_done } }
+			#组合14至16抢牌
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_2 = 90 } flower_combo_14_right_ready = yes NOT = { has_country_flag = flower_combo_14_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_2 = 88 } has_country_flag = flower_card_owned_90 NOT = { has_country_flag = flower_combo_14_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_2 = 85 } has_country_flag = flower_card_owned_28 NOT = { has_country_flag = flower_combo_15_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_2 = 28 } flower_combo_15_left_ready = yes NOT = { has_country_flag = flower_combo_15_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_2 = 93 } has_country_flag = flower_card_owned_5 NOT = { has_country_flag = flower_combo_16_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_2 = 5 } has_country_flag = flower_card_owned_93 NOT = { has_country_flag = flower_combo_16_done } }
 			#战时高价值即时锦囊加权
-			modifier = { factor = 3.2 has_war = yes OR = { check_variable = { flower_draft_slot_2 = 67 } check_variable = { flower_draft_slot_2 = 70 } check_variable = { flower_draft_slot_2 = 71 } check_variable = { flower_draft_slot_2 = 72 } check_variable = { flower_draft_slot_2 = 73 } check_variable = { flower_draft_slot_2 = 74 } check_variable = { flower_draft_slot_2 = 76 } } }
+			modifier = { factor = 3.2 has_war = yes OR = { check_variable = { flower_draft_slot_2 = 67 } check_variable = { flower_draft_slot_2 = 70 } check_variable = { flower_draft_slot_2 = 71 } check_variable = { flower_draft_slot_2 = 72 } check_variable = { flower_draft_slot_2 = 73 } check_variable = { flower_draft_slot_2 = 74 } check_variable = { flower_draft_slot_2 = 76 } check_variable = { flower_draft_slot_2 = 85 } check_variable = { flower_draft_slot_2 = 86 } check_variable = { flower_draft_slot_2 = 87 } } }
+			modifier = { factor = 2.6 has_global_flag = flower_anomaly_3_active OR = { check_variable = { flower_draft_slot_2 = 88 } check_variable = { flower_draft_slot_2 = 89 } } }
+			modifier = { factor = 2.6 has_war = yes OR = { check_variable = { flower_draft_slot_2 = 90 } check_variable = { flower_draft_slot_2 = 91 } check_variable = { flower_draft_slot_2 = 92 } check_variable = { flower_draft_slot_2 = 93 } } }
+			modifier = { factor = 2.4 OR = { check_variable = { flower_draft_slot_2 = 94 } check_variable = { flower_draft_slot_2 = 95 } check_variable = { flower_draft_slot_2 = 96 } } }
 			#主动凑齐10组化学羁绊（缺对应羁绊时极高权重抢牌）
 			modifier = { factor = 4.0 check_variable = { flower_draft_slot_2 = 14 } NOT = { has_country_flag = flower_combo_1_done } has_country_flag = flower_roguelike_undead_ai has_manpower > 450000 }
 			modifier = { factor = 4.0 check_variable = { flower_draft_slot_2 = 31 } NOT = { has_country_flag = flower_combo_1_done } has_country_flag = flower_roguelike_undead_ai }
@@ -212,7 +236,11 @@ country_event = {
 			modifier = { factor = 3.5 check_variable = { flower_draft_slot_2 = 38 } has_country_flag = flower_roguelike_corp_ai }
 			modifier = { factor = 3.5 check_variable = { flower_draft_slot_2 = 39 } has_country_flag = flower_roguelike_arty_ai }
 			modifier = { factor = 2.4 check_variable = { flower_draft_slot_2 = 39 } flower_ai_profile_cavalry_core = yes }
-			modifier = { factor = 0.15 has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } OR = { check_variable = { flower_draft_slot_2 = 10 } check_variable = { flower_draft_slot_2 = 30 } check_variable = { flower_draft_slot_2 = 41 } check_variable = { flower_draft_slot_2 = 42 } } }
+			modifier = { factor = 0 flower_ai_air_card_hard_avoid = yes OR = { check_variable = { flower_draft_slot_2 = 10 } check_variable = { flower_draft_slot_2 = 30 } check_variable = { flower_draft_slot_2 = 41 } check_variable = { flower_draft_slot_2 = 42 } } }
+			modifier = { factor = 0.25 flower_ai_air_card_soft_avoid = yes OR = { check_variable = { flower_draft_slot_2 = 10 } check_variable = { flower_draft_slot_2 = 30 } check_variable = { flower_draft_slot_2 = 42 } } }
+			modifier = { factor = 0.15 check_variable = { flower_draft_slot_2 = 41 } flower_ai_air_prod_card_avoid = yes }
+			modifier = { factor = 0.25 check_variable = { flower_draft_slot_2 = 41 } flower_ai_air_card_soft_avoid = yes NOT = { flower_ai_air_prod_card_avoid = yes } }
+			modifier = { factor = 0.65 has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } check_variable = { flower_draft_slot_2 = 75 } }
 			modifier = { factor = 3.2 check_variable = { flower_draft_slot_2 = 40 } has_country_flag = flower_roguelike_tank_ai }
 			modifier = { factor = 3.5 check_variable = { flower_draft_slot_2 = 41 } has_country_flag = flower_roguelike_air_ai }
 			modifier = { factor = 2.8 check_variable = { flower_draft_slot_2 = 42 } has_country_flag = flower_roguelike_air_ai }
@@ -276,8 +304,18 @@ country_event = {
 			modifier = { factor = 4.2 OR = { check_variable = { flower_draft_slot_3 = 62 } check_variable = { flower_draft_slot_3 = 64 } } has_country_flag = flower_card_owned_83 NOT = { has_country_flag = flower_combo_12_done } }
 			modifier = { factor = 4.0 check_variable = { flower_draft_slot_3 = 84 } OR = { has_country_flag = flower_card_owned_2 has_country_flag = flower_card_owned_34 } NOT = { has_country_flag = flower_combo_13_done } }
 			modifier = { factor = 4.0 OR = { check_variable = { flower_draft_slot_3 = 2 } check_variable = { flower_draft_slot_3 = 34 } } has_country_flag = flower_card_owned_84 NOT = { has_country_flag = flower_combo_13_done } }
+			#组合14至16抢牌
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_3 = 90 } flower_combo_14_right_ready = yes NOT = { has_country_flag = flower_combo_14_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_3 = 88 } has_country_flag = flower_card_owned_90 NOT = { has_country_flag = flower_combo_14_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_3 = 85 } has_country_flag = flower_card_owned_28 NOT = { has_country_flag = flower_combo_15_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_3 = 28 } flower_combo_15_left_ready = yes NOT = { has_country_flag = flower_combo_15_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_3 = 93 } has_country_flag = flower_card_owned_5 NOT = { has_country_flag = flower_combo_16_done } }
+			modifier = { factor = 4.2 check_variable = { flower_draft_slot_3 = 5 } has_country_flag = flower_card_owned_93 NOT = { has_country_flag = flower_combo_16_done } }
 			#战时高价值即时锦囊加权
-			modifier = { factor = 3.2 has_war = yes OR = { check_variable = { flower_draft_slot_3 = 67 } check_variable = { flower_draft_slot_3 = 70 } check_variable = { flower_draft_slot_3 = 71 } check_variable = { flower_draft_slot_3 = 72 } check_variable = { flower_draft_slot_3 = 73 } check_variable = { flower_draft_slot_3 = 74 } check_variable = { flower_draft_slot_3 = 76 } } }
+			modifier = { factor = 3.2 has_war = yes OR = { check_variable = { flower_draft_slot_3 = 67 } check_variable = { flower_draft_slot_3 = 70 } check_variable = { flower_draft_slot_3 = 71 } check_variable = { flower_draft_slot_3 = 72 } check_variable = { flower_draft_slot_3 = 73 } check_variable = { flower_draft_slot_3 = 74 } check_variable = { flower_draft_slot_3 = 76 } check_variable = { flower_draft_slot_3 = 85 } check_variable = { flower_draft_slot_3 = 86 } check_variable = { flower_draft_slot_3 = 87 } } }
+			modifier = { factor = 2.6 has_global_flag = flower_anomaly_3_active OR = { check_variable = { flower_draft_slot_3 = 88 } check_variable = { flower_draft_slot_3 = 89 } } }
+			modifier = { factor = 2.6 has_war = yes OR = { check_variable = { flower_draft_slot_3 = 90 } check_variable = { flower_draft_slot_3 = 91 } check_variable = { flower_draft_slot_3 = 92 } check_variable = { flower_draft_slot_3 = 93 } } }
+			modifier = { factor = 2.4 OR = { check_variable = { flower_draft_slot_3 = 94 } check_variable = { flower_draft_slot_3 = 95 } check_variable = { flower_draft_slot_3 = 96 } } }
 			#主动凑齐10组化学羁绊（缺对应羁绊时极高权重抢牌）
 			modifier = { factor = 4.0 check_variable = { flower_draft_slot_3 = 14 } NOT = { has_country_flag = flower_combo_1_done } has_country_flag = flower_roguelike_undead_ai has_manpower > 450000 }
 			modifier = { factor = 4.0 check_variable = { flower_draft_slot_3 = 31 } NOT = { has_country_flag = flower_combo_1_done } has_country_flag = flower_roguelike_undead_ai }
@@ -331,7 +369,11 @@ country_event = {
 			modifier = { factor = 3.5 check_variable = { flower_draft_slot_3 = 38 } has_country_flag = flower_roguelike_corp_ai }
 			modifier = { factor = 3.5 check_variable = { flower_draft_slot_3 = 39 } has_country_flag = flower_roguelike_arty_ai }
 			modifier = { factor = 2.4 check_variable = { flower_draft_slot_3 = 39 } flower_ai_profile_cavalry_core = yes }
-			modifier = { factor = 0.15 has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } OR = { check_variable = { flower_draft_slot_3 = 10 } check_variable = { flower_draft_slot_3 = 30 } check_variable = { flower_draft_slot_3 = 41 } check_variable = { flower_draft_slot_3 = 42 } } }
+			modifier = { factor = 0 flower_ai_air_card_hard_avoid = yes OR = { check_variable = { flower_draft_slot_3 = 10 } check_variable = { flower_draft_slot_3 = 30 } check_variable = { flower_draft_slot_3 = 41 } check_variable = { flower_draft_slot_3 = 42 } } }
+			modifier = { factor = 0.25 flower_ai_air_card_soft_avoid = yes OR = { check_variable = { flower_draft_slot_3 = 10 } check_variable = { flower_draft_slot_3 = 30 } check_variable = { flower_draft_slot_3 = 42 } } }
+			modifier = { factor = 0.15 check_variable = { flower_draft_slot_3 = 41 } flower_ai_air_prod_card_avoid = yes }
+			modifier = { factor = 0.25 check_variable = { flower_draft_slot_3 = 41 } flower_ai_air_card_soft_avoid = yes NOT = { flower_ai_air_prod_card_avoid = yes } }
+			modifier = { factor = 0.65 has_game_rule = { rule = FLOWER_AI_AIR_CAP_RULE option = NO_AIR } check_variable = { flower_draft_slot_3 = 75 } }
 			modifier = { factor = 3.2 check_variable = { flower_draft_slot_3 = 40 } has_country_flag = flower_roguelike_tank_ai }
 			modifier = { factor = 3.5 check_variable = { flower_draft_slot_3 = 41 } has_country_flag = flower_roguelike_air_ai }
 			modifier = { factor = 2.8 check_variable = { flower_draft_slot_3 = 42 } has_country_flag = flower_roguelike_air_ai }

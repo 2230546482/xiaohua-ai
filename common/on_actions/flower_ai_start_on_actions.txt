@@ -260,6 +260,14 @@ on_actions = {
                 limit = { NOT = { has_global_flag = flower_global_month_tick_cd } }
                 set_global_flag = { flag = flower_global_month_tick_cd days = 25 value = 1 }
                 add_to_variable = { global.flower_months_elapsed = 1 }
+                flower_ai_recalc_global_late_tier = yes
+                if = {
+                    limit = {
+                        has_global_flag = flower_anomaly_voting_settled
+                        NOT = { has_global_flag = flower_chaos_v2_recalc_done }
+                    }
+                    flower_ai_recalc_chaos_ai_compensation = yes
+                }
             }
             if = {
                 limit = { is_ai = no }
@@ -689,6 +697,16 @@ on_actions = {
                 }
             }
             flower_ai_sync_global_difficulty_buff = yes
+            if = {
+                limit = {
+                    is_ai = yes
+                    NOT = { tag = ZDW }
+                    NOT = { tag = WL1 }
+                    NOT = { tag = WRQ }
+                }
+                flower_ai_sync_wartime_laws = yes
+                flower_ai_sync_late_game_scaling = yes
+            }
             #新生国家补齐全局畸变
             if = {
                 limit = {
@@ -1021,6 +1039,55 @@ on_actions = {
             #畸变10《从从容容
             ROOT = { flower_ai_anom10_on_enter_war = yes }
             FROM = { flower_ai_anom10_on_enter_war = yes }
+            #卡91宣战破防
+            if = {
+                limit = {
+                    ROOT = { has_country_flag = flower_card_owned_91 }
+                    FROM = {
+                        NOT = { tag = ZDW }
+                        NOT = { tag = WL1 }
+                        NOT = { tag = WRQ }
+                        has_capitulated = no
+                        NOT = { has_country_flag = flower_card91_enemy_cd }
+                    }
+                }
+                FROM = { set_country_flag = { flag = flower_card91_enemy_cd days = 60 value = 1 } }
+                if = {
+                    limit = { ROOT = { check_variable = { flower_card_copies_91 > 2 } } }
+                    FROM = { add_timed_idea = { idea = flower_card91_shamed_enemy_idea days = 120 } }
+                }
+                else_if = {
+                    limit = { ROOT = { check_variable = { flower_card_copies_91 = 2 } } }
+                    FROM = { add_timed_idea = { idea = flower_card91_shamed_enemy_idea days = 90 } }
+                }
+                else = {
+                    FROM = { add_timed_idea = { idea = flower_card91_shamed_enemy_idea days = 60 } }
+                }
+            }
+            if = {
+                limit = {
+                    FROM = { has_country_flag = flower_card_owned_91 }
+                    ROOT = {
+                        NOT = { tag = ZDW }
+                        NOT = { tag = WL1 }
+                        NOT = { tag = WRQ }
+                        has_capitulated = no
+                        NOT = { has_country_flag = flower_card91_enemy_cd }
+                    }
+                }
+                ROOT = { set_country_flag = { flag = flower_card91_enemy_cd days = 60 value = 1 } }
+                if = {
+                    limit = { FROM = { check_variable = { flower_card_copies_91 > 2 } } }
+                    ROOT = { add_timed_idea = { idea = flower_card91_shamed_enemy_idea days = 120 } }
+                }
+                else_if = {
+                    limit = { FROM = { check_variable = { flower_card_copies_91 = 2 } } }
+                    ROOT = { add_timed_idea = { idea = flower_card91_shamed_enemy_idea days = 90 } }
+                }
+                else = {
+                    ROOT = { add_timed_idea = { idea = flower_card91_shamed_enemy_idea days = 60 } }
+                }
+            }
             if = {
                 limit = {
                     SOV = { is_ai = yes flower_sov_has_super_sov = yes }
@@ -2130,9 +2197,17 @@ on_actions = {
             }
         }
     }
-    #黑市契约净值日度同步
+    #黑市契约净值日度同步与大萧条股灾
     on_daily = {
         effect = {
+            if = {
+                limit = {
+                    has_global_flag = flower_anomaly_3_active
+                    has_global_flag = THE_BIG_DEPRESSION_has_come
+                    NOT = { has_global_flag = flower_stk_depression_crash_fired }
+                }
+                flower_stock_trigger_depression_crash = yes
+            }
             if = {
                 limit = {
                     is_ai = no

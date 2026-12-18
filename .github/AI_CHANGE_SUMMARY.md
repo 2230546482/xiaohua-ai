@@ -11,14 +11,12 @@
 
 - GitHub Actions Secret：`LLM_API_KEY`（加密保存，不在仓库里）
 - GitHub Actions Variables：
-  - `LLM_BASE_URL` = `https://v6-api.ishinnkutv.top:18300/v1`
-  - `LLM_MODEL` = `gemini-4-carbon`
+  - `LLM_BASE_URL` = `https://api.deepseek.com/v1`
+  - `LLM_MODEL` = `deepseek-chat`
   - `SUMMARY_LANGUAGE` = `zh-CN`
   - `LLM_MAX_TOKENS` = `3000`
 - 本机用户环境变量已设置 `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL`
 - 当前 clone 已执行 `git config core.hooksPath .githooks`
-
-> 注意：`v6-api.ishinnkutv.top` 为纯 IPv6 域名，本地或代理网络需具备 IPv6 出站能力；GitHub 官方托管的 `ubuntu-latest` runner 目前不支持 IPv6 出站，若 Actions 侧访问失败会自动回退为基础文件统计。
 
 ## 本地钩子用法
 
@@ -69,12 +67,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/setup_window
 脚本会显示厂商菜单：
 
 ```text
-1. 团队默认接口（ishinnkutv）
-2. DeepSeek 官方
-3. 通义千问兼容模式
-4. OpenAI 官方
-5. 智谱 GLM 兼容接口
-6. 自定义 OpenAI 兼容接口
+1. DeepSeek 官方
+2. 通义千问兼容模式
+3. OpenAI 官方
+4. 智谱 GLM 兼容接口
+5. 自定义 OpenAI 兼容接口
 ```
 
 选择后脚本会：
@@ -87,9 +84,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .github/scripts/setup_window
 
 本地钩子是每台电脑独立配置的，所以每个人可以：
 
-- 都选 `1`（默认），粘贴团队共用的 Key
+- 都选 `1`，粘贴团队共用的 DeepSeek Key
 - 各自选自己的厂商，粘贴自己的 Key
-- 选 `6`，填任意 OpenAI 兼容的 Base URL 和模型名
+- 选 `5`，填任意 OpenAI 兼容的 Base URL 和模型名
 
 GitHub Actions 是仓库统一配置，只有一套 `LLM_BASE_URL` / `LLM_MODEL` / Secret，不会跟随每个组员本地的厂商选择。
 
@@ -102,8 +99,8 @@ GitHub Actions 是仓库统一配置，只有一套 `LLM_BASE_URL` / `LLM_MODEL`
 ```powershell
 # PowerShell：当前用户永久生效（把 <你的 key> 换成实际值，不要提交）
 [Environment]::SetEnvironmentVariable("LLM_API_KEY", "<你的 key>", "User")
-[Environment]::SetEnvironmentVariable("LLM_BASE_URL", "https://v6-api.ishinnkutv.top:18300/v1", "User")
-[Environment]::SetEnvironmentVariable("LLM_MODEL", "gemini-4-carbon", "User")
+[Environment]::SetEnvironmentVariable("LLM_BASE_URL", "https://api.deepseek.com/v1", "User")
+[Environment]::SetEnvironmentVariable("LLM_MODEL", "deepseek-chat", "User")
 ```
 
 设置后需要新开终端 / 重启 Git GUI 才会读到新环境变量。
@@ -144,7 +141,7 @@ PR 的 AI 区块使用标记保存，重复执行原地替换，人工写在区�
 - `.env`、私钥、证书、`credentials` 等敏感文件不发送内容。
 - 发送前对 GitHub / OpenAI / AWS / Slack 等常见 token 做脱敏。
 - 不执行 PR 或功能分支里的代码；Action 只读取 GitHub API 返回的 diff。
-- API 失败时本地钩子保留原提交信息，Action 回退到基础文件统计，不阻塞提交。
+- API 失败时本地钩子保留原提交信息，Action 回退到基础文件统计，不阻塞提交；本地钩子同时将脱敏摘要记录在 `.git/ai_commit_msg.log`（仅存本机 `.git` 目录，不进入版本库），便于在 GitHub Desktop 提交后排查原因。
 
 注意：启用后，暂存区/PR 的 diff 会发送到配置的外部模型服务。私有内容请确认服务商数据政策，或把 `LLM_BASE_URL` 指向自建模型。
 
@@ -153,12 +150,19 @@ PR 的 AI 区块使用标记保存，重复执行原地替换，人工写在区�
 | 名称 | 默认值 | 说明 |
 | --- | --- | --- |
 | `LLM_API_KEY` | 无 | 必填，只放环境变量/Secret |
-| `LLM_BASE_URL` | `https://v6-api.ishinnkutv.top:18300/v1` | 模型 API 地址 |
-| `LLM_MODEL` | `gemini-4-carbon` | 模型名 |
+| `LLM_BASE_URL` | `https://api.deepseek.com/v1` | 模型 API 地址 |
+| `LLM_MODEL` | `deepseek-chat` | 模型名 |
 | `LLM_WIRE_API` | `auto` | 协议模式：`auto`（优先 `chat/completions`，404/405 自动回退 `responses`）、`chat`、`responses` |
+| `LLM_REASONING_EFFORT` | 无 | 可选推理强度（如 `none`/`minimal`/`low`）；对默认开启长思考的 Flash/推理模型可显著提速并防耗尽 `max_tokens`；若厂商不支持会自动忽略重试 |
+| `LLM_TIMEOUT_SECONDS` | `60` | 单次模型请求超时（秒） |
+| `AI_COMMIT_MSG_BACKEND` | `api` | 本地钩子后端：`api`（OpenAI 兼容接口）或 `codex`（调用本机 Codex CLI，仅本机生效） |
+| `AI_COMMIT_MSG_CODEX_BIN` | 自动查找 `codex` | 仅 `codex` 后端使用，指定本机 Codex CLI 路径 |
+| `AI_COMMIT_MSG_CODEX_MODEL` | 沿用本机 Codex 配置 | 仅 `codex` 后端使用，可选覆盖模型名 |
+| `AI_COMMIT_MSG_CODEX_REASONING_EFFORT` | `low` | 仅 `codex` 后端使用，推理强度档位 |
+| `AI_COMMIT_MSG_CODEX_NO_PROXY` | 无 | 仅 `codex` 后端使用，子进程 `NO_PROXY`（设为 `*` 可跳过代理直连） |
 | `SUMMARY_LANGUAGE` | `zh-CN` | 输出语言 |
 | `LLM_MAX_TOKENS` | `3000` | Action 最大输出 token |
-| `AI_COMMIT_MSG_MAX_TOKENS` | `1800` | 本地钩子最大输出 token |
+| `AI_COMMIT_MSG_MAX_TOKENS` | `2048` | 本地钩子最大输出 token |
 | `MAX_FILES` | `80` | 最多分析文件数 |
 | `MAX_FILE_PATCH_CHARS` | `12000` | 单文件 diff 上限 |
 | `MAX_DIFF_CHARS` | `60000` | 总 diff 上限 |

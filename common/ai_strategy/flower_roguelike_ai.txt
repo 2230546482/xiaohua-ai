@@ -498,22 +498,14 @@ flower_roguelike_norm_xyk = {
 	}
 }
 
-#苏联(SOV)天启双联炮基盘归一化
+#苏联天启流派微调
 flower_roguelike_norm_sov_apocalypse = {
 	allowed = { original_tag = SOV }
 	enable = {
 		is_special_project_completed = sp:sp_tank_dual_mounted_cannon
 		OR = {
-			has_country_flag = flower_roguelike_slayer_ai
-			has_country_flag = flower_roguelike_corp_ai
-			has_country_flag = flower_roguelike_arty_ai
-			has_country_flag = flower_roguelike_tank_ai
 			has_country_flag = flower_roguelike_wave_ai
-			has_country_flag = flower_roguelike_nightingale_ai
 			has_country_flag = flower_roguelike_guerrilla_ai
-			has_country_flag = flower_roguelike_undead_ai
-			has_country_flag = flower_roguelike_magic_ai
-			has_country_flag = flower_roguelike_steampunk_ai
 		}
 	}
 	abort_when_not_enabled = yes
@@ -521,17 +513,7 @@ flower_roguelike_norm_sov_apocalypse = {
 	ai_strategy = {
 		type = role_ratio
 		id = apocalypse
-		value = -1940
-	}
-	ai_strategy = {
-		type = template_prio
-		id = apocalypse
-		value = -1940
-	}
-	ai_strategy = {
-		type = build_army
-		id = apocalypse
-		value = -1940
+		value = -40
 	}
 }
 
@@ -686,7 +668,7 @@ flower_roguelike_norm_generic_heavy = {
 
 #一、12大肉鸽流派专属AI编制占比、产线与战略打法
 
-#流派一：战地扒装备AI（主力替代型：目标占比55%-65%，以步炮突击师为主力以战养战）
+#流派一扒装主力
 flower_roguelike_slayer_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -702,11 +684,6 @@ flower_roguelike_slayer_ai_strat = {
 	}
 	ai_strategy = {
 		type = equipment_production_factor
-		id = artillery
-		value = 160
-	}
-	ai_strategy = {
-		type = equipment_production_factor
 		id = infantry
 		value = 140
 	}
@@ -716,7 +693,24 @@ flower_roguelike_slayer_ai_strat = {
 	}
 }
 
-#流派二：大基建五年计划AI（重装转型型：工业成型后精锐装甲机步稳占30%-40%）
+#流派一火炮产线
+flower_roguelike_slayer_arty_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_slayer_ai
+		has_equipment = { artillery_equipment < 3000 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = artillery
+		value = 100
+	}
+}
+
+#流派二大基建重装
 flower_roguelike_corp_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -740,10 +734,22 @@ flower_roguelike_corp_ai_strat = {
 		id = armor
 		value = 140
 	}
+}
+
+#流派二卡车产线
+flower_roguelike_corp_mot_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_corp_ai
+		has_equipment = { motorized_equipment < 3000 }
+	}
+	abort_when_not_enabled = yes
+
 	ai_strategy = {
 		type = equipment_production_factor
 		id = motorized
-		value = 140
+		value = 90
 	}
 }
 flower_roguelike_corp_heavy_role_strat = {
@@ -767,7 +773,7 @@ flower_roguelike_corp_heavy_role_strat = {
 	}
 }
 
-#流派三：骑兵连，进攻！AI（骑兵开局过渡到摩托化/半履带机械化主力）
+#流派三机步主力
 flower_roguelike_arty_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -781,11 +787,6 @@ flower_roguelike_arty_ai_strat = {
 		type = role_ratio
 		id = flower_zero_arty
 		value = 90
-	}
-	ai_strategy = {
-		type = equipment_production_factor
-		id = motorized
-		value = 260
 	}
 	ai_strategy = {
 		type = equipment_production_factor
@@ -804,6 +805,24 @@ flower_roguelike_arty_ai_strat = {
 	}
 }
 
+#流派三卡车产线
+flower_roguelike_arty_mot_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_arty_ai
+		NOT = { flower_ai_profile_cavalry_exclusive_preserve = yes }
+		has_equipment = { motorized_equipment < 3000 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = motorized
+		value = 150
+	}
+}
+
 flower_roguelike_arty_mot_min_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -811,6 +830,7 @@ flower_roguelike_arty_mot_min_strat = {
 		has_country_flag = flower_roguelike_arty_ai
 		NOT = { flower_ai_profile_cavalry_exclusive_preserve = yes }
 		num_of_military_factories > 25
+		has_equipment = { motorized_equipment < 3000 }
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = equipment_production_min_factories id = motorized value = 4 }
@@ -829,7 +849,7 @@ flower_roguelike_arty_mech_min_strat = {
 	ai_strategy = { type = equipment_production_min_factories id = mechanized value = 6 }
 }
 
-#专属骑兵营流派三保驾策略
+#专属骑兵保驾
 flower_roguelike_arty_exclusive_cav_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -839,8 +859,20 @@ flower_roguelike_arty_exclusive_cav_strat = {
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = equipment_production_factor id = infantry value = 160 }
-	ai_strategy = { type = equipment_production_factor id = artillery value = 140 }
 	ai_strategy = { type = equipment_production_factor id = support value = 130 }
+}
+
+#专属骑兵火炮产线
+flower_roguelike_arty_exclusive_cav_arty_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_arty_ai
+		flower_ai_profile_cavalry_exclusive_preserve = yes
+		has_equipment = { artillery_equipment < 3000 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = equipment_production_factor id = artillery value = 90 }
 }
 flower_roguelike_arty_pao_qshj_supply_strat = {
 	allowed = { original_tag = PAO }
@@ -855,7 +887,7 @@ flower_roguelike_arty_pao_qshj_supply_strat = {
 	ai_strategy = { type = equipment_production_min_factories_archetype id = magic_artillery_equipment value = 5 }
 }
 
-#流派四：时停装甲闪电战AI
+#流派四装甲闪电战
 flower_roguelike_tank_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -875,14 +907,26 @@ flower_roguelike_tank_ai_strat = {
 		value = 280
 	}
 	ai_strategy = {
-		type = equipment_production_factor
-		id = motorized
-		value = 180
-	}
-	ai_strategy = {
 		type = building_target
 		id = synthetic_refinery
 		value = 10
+	}
+}
+
+#流派四卡车产线
+flower_roguelike_tank_mot_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_tank_ai
+		has_equipment = { motorized_equipment < 3000 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = motorized
+		value = 100
 	}
 }
 
@@ -957,7 +1001,7 @@ flower_roguelike_air_s2_heli_strat = {
 	}
 }
 
-#流派六：督战队人海AI（主力替代型：目标占比58%-65%，铺满12步2炮高HP重填线师）
+#流派六人海主力
 flower_roguelike_wave_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -980,14 +1024,26 @@ flower_roguelike_wave_ai_strat = {
 		id = infantry
 		value = 260
 	}
+}
+
+#流派六火炮产线
+flower_roguelike_wave_arty_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_wave_ai
+		has_equipment = { artillery_equipment < 3000 }
+	}
+	abort_when_not_enabled = yes
+
 	ai_strategy = {
 		type = equipment_production_factor
 		id = artillery
-		value = 120
+		value = 85
 	}
 }
 
-#流派七：百骑劫魏营AI（主力替代型：高侦察高主动夜战快反步炮师）
+#流派七夜战快反
 flower_roguelike_nightingale_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -1006,14 +1062,26 @@ flower_roguelike_nightingale_ai_strat = {
 		id = infantry
 		value = 160
 	}
+}
+
+#流派七火炮产线
+flower_roguelike_nightingale_arty_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_nightingale_ai
+		has_equipment = { artillery_equipment < 3000 }
+	}
+	abort_when_not_enabled = yes
+
 	ai_strategy = {
 		type = equipment_production_factor
 		id = artillery
-		value = 140
+		value = 90
 	}
 }
 
-#流派八：敌后游击战AI（主力替代型：低补给反坦步炮游击主力）
+#流派八敌后游击
 flower_roguelike_guerrilla_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -1033,17 +1101,29 @@ flower_roguelike_guerrilla_ai_strat = {
 		value = 180
 	}
 	ai_strategy = {
-		type = equipment_production_factor
-		id = artillery
-		value = 130
-	}
-	ai_strategy = {
 		type = force_build_armies
 		value = 150
 	}
 }
 
-#流派九：战地敢死队AI（高韧性医院步炮师，吃满老兵保全与极速组织度恢复）
+#流派八火炮产线
+flower_roguelike_guerrilla_arty_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_guerrilla_ai
+		has_equipment = { artillery_equipment < 3000 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = artillery
+		value = 90
+	}
+}
+
+#流派九敢死医院
 flower_roguelike_undead_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -1066,10 +1146,22 @@ flower_roguelike_undead_ai_strat = {
 		id = infantry
 		value = 170
 	}
+}
+
+#流派九火炮产线
+flower_roguelike_undead_arty_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_undead_ai
+		has_equipment = { artillery_equipment < 3000 }
+	}
+	abort_when_not_enabled = yes
+
 	ai_strategy = {
 		type = equipment_production_factor
 		id = artillery
-		value = 130
+		value = 90
 	}
 }
 
@@ -1106,17 +1198,36 @@ flower_roguelike_magic_ai_strat = {
 	}
 	ai_strategy = {
 		type = equipment_production_factor
-		id = artillery
-		value = 160
-	}
-	ai_strategy = {
-		type = equipment_production_factor
 		id = support
 		value = 140
 	}
 }
 
-#流派十一：疯狂科研实验室AI（依托高科研与设计局优势组建精锐中坦机步师）
+#流派十火炮产线
+flower_roguelike_magic_arty_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 original_tag = PAQ } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_magic_ai
+		has_equipment = { artillery_equipment < 3000 }
+		OR = {
+			has_tech = magic_weapons1
+			AND = {
+				has_country_flag = no_god
+				has_tech = tech_mountaineers
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = artillery
+		value = 95
+	}
+}
+
+#流派十一科研装甲
 flower_roguelike_steampunk_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -1138,17 +1249,31 @@ flower_roguelike_steampunk_ai_strat = {
 		value = 220
 	}
 	ai_strategy = {
-		type = equipment_production_factor
-		id = motorized
-		value = 160
-	}
-	ai_strategy = {
 		type = air_factory_balance
 		value = 25
 	}
 }
 
-#畸变4吞噬蒸汽陆行舰后AI自动编练蒸汽装甲师
+#流派十一卡车产线
+flower_roguelike_steampunk_mot_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_steampunk_ai
+		has_tech = basic_medium_tank_chassis
+		has_tech = motorised_infantry
+		has_equipment = { motorized_equipment < 3000 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = motorized
+		value = 100
+	}
+}
+
+#畸变四蒸汽装甲
 flower_devour_steampunk_ai_strat = {
 	allowed = { NOT = { original_tag = DEN } }
 	enable = {
@@ -1172,7 +1297,7 @@ flower_devour_steampunk_ai_strat = {
 	}
 }
 
-#流派十二：赌徒流派AI灵活均衡配比
+#流派十二赌徒均衡
 flower_roguelike_gambler_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -1187,40 +1312,53 @@ flower_roguelike_gambler_ai_strat = {
 		value = 130
 	}
 	ai_strategy = {
-		type = equipment_production_factor
-		id = artillery
-		value = 140
-	}
-	ai_strategy = {
 		type = air_factory_balance
 		value = 15
 	}
 }
 
-#二、二阶演化分支AI产线特化
-
-#分叉特化AI：游击队《二营长的意大利炮》拉满火炮产线
-flower_evo_guerrilla_heavy_ai_strat = {
+#流派十二火炮产线
+flower_roguelike_gambler_arty_prod = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
-		has_country_flag = flower_evo_guerrilla_heavy_ai
+		has_country_flag = flower_roguelike_gambler_active
+		has_equipment = { artillery_equipment < 3000 }
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = equipment_production_factor
 		id = artillery
-		value = 240
+		value = 90
+	}
+}
+
+#二阶演化产线特化
+
+#游击重炮分支
+flower_evo_guerrilla_heavy_ai_strat = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_evo_guerrilla_heavy_ai
+		has_equipment = { artillery_equipment < 3000 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = artillery
+		value = 140
 	}
 	ai_strategy = {
 		type = equipment_production_min_factories
 		id = artillery
-		value = 12
+		value = 8
 	}
 }
 
-#分叉特化AI：百骑劫魏营《幽灵后勤快反》补强支援与火炮产线
+#夜战快反分支
 flower_evo_nightingale_alchemy_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -1231,13 +1369,25 @@ flower_evo_nightingale_alchemy_ai_strat = {
 
 	ai_strategy = {
 		type = equipment_production_factor
-		id = artillery
-		value = 180
-	}
-	ai_strategy = {
-		type = equipment_production_factor
 		id = infantry
 		value = 160
+	}
+}
+
+#夜战分支火炮产线
+flower_evo_nightingale_alchemy_arty_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_idea = flower_evo_nightingale_alchemy_idea
+		has_equipment = { artillery_equipment < 3000 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = artillery
+		value = 100
 	}
 }
 

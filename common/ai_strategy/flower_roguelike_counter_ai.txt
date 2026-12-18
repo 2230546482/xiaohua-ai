@@ -1,8 +1,8 @@
 #交战AI对位反制与分支配兵策略
 
-#一、交战AI侦测敌方玩家主流派对位反制（产线 + 穿甲/防空科技 + 战线姿态协同）
+#玩家流派对位反制
 
-#对位反制：敌方人类玩家走装甲闪电战/五年计划重装 -> 强化反坦克炮产线、高速穿甲科技与稳健防御纵深
+#对位反制装甲
 flower_counter_player_armor_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -20,9 +20,6 @@ flower_counter_player_armor_strat = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = equipment_production_factor id = anti_tank value = 180 }
-	ai_strategy = { type = equipment_production_min_factories id = anti_tank value = 4 }
-	ai_strategy = { type = equipment_production_factor id = artillery value = 65 }
 	ai_strategy = { type = research_tech id = interwar_antitank value = 80 }
 	ai_strategy = { type = research_tech id = antitank1 value = 80 }
 	ai_strategy = { type = research_tech id = antitank2 value = 75 }
@@ -31,7 +28,52 @@ flower_counter_player_armor_strat = {
 	ai_strategy = { type = research_tech id = antitank5 value = 70 }
 }
 
-#对位反制：敌方人类玩家走空军洗地 -> 强化防空炮、截击战斗机、雷达防空阵地与谨慎机动姿态
+#反装甲AT产线
+flower_counter_player_armor_at_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		is_ai = yes
+		has_war = yes
+		num_of_factories > 20
+		has_equipment = { anti_tank_equipment < 1500 }
+		any_enemy_country = {
+			is_ai = no
+			OR = {
+				has_country_flag = flower_roguelike_tank_ai
+				has_country_flag = flower_roguelike_corp_ai
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_production_factor id = anti_tank value = 75 }
+	ai_strategy = { type = equipment_production_min_factories id = anti_tank value = 3 }
+}
+
+#反装甲火炮产线
+flower_counter_player_armor_art_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		is_ai = yes
+		has_war = yes
+		num_of_factories > 20
+		has_equipment = { artillery_equipment < 2500 }
+		any_enemy_country = {
+			is_ai = no
+			OR = {
+				has_country_flag = flower_roguelike_tank_ai
+				has_country_flag = flower_roguelike_corp_ai
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_production_factor id = artillery value = 45 }
+}
+
+#对位反制空军
 flower_counter_player_air_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -46,8 +88,6 @@ flower_counter_player_air_strat = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = equipment_production_factor id = anti_air value = 200 }
-	ai_strategy = { type = equipment_production_min_factories id = anti_air value = 4 }
 	ai_strategy = { type = unit_ratio id = fighter value = 70 }
 	ai_strategy = { type = equipment_production_factor id = fighter value = 90 }
 	ai_strategy = { type = building_target id = anti_air_building value = 15 }
@@ -70,7 +110,27 @@ flower_counter_player_air_strat = {
 	}
 }
 
-#对位反制：敌方人类玩家走步兵人海/游击/敢死队/战地扒装备 -> 强化火炮软攻、近距支援与装甲压制
+#反空军AA产线
+flower_counter_player_air_aa_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		is_ai = yes
+		has_war = yes
+		num_of_factories > 20
+		has_equipment = { anti_air_equipment < 1500 }
+		any_enemy_country = {
+			is_ai = no
+			has_country_flag = flower_roguelike_air_ai
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_production_factor id = anti_air value = 85 }
+	ai_strategy = { type = equipment_production_min_factories id = anti_air value = 3 }
+}
+
+#对位反制步兵人海
 flower_counter_player_infantry_swarm_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -91,12 +151,36 @@ flower_counter_player_infantry_swarm_strat = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = equipment_production_factor id = artillery value = 160 }
 	ai_strategy = { type = equipment_production_factor id = cas value = 60 }
 	ai_strategy = { type = equipment_production_factor id = armor value = 115 }
 }
 
-#对位反制：敌方人类玩家走骑兵机械化 -> 强化反坦克穿甲、近距对地与重炮火力压制高速集群
+#反人海火炮产线
+flower_counter_player_infantry_swarm_art_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		is_ai = yes
+		has_war = yes
+		num_of_factories > 25
+		has_equipment = { artillery_equipment < 2500 }
+		any_enemy_country = {
+			is_ai = no
+			OR = {
+				has_country_flag = flower_roguelike_slayer_ai
+				has_country_flag = flower_roguelike_wave_ai
+				has_country_flag = flower_roguelike_guerrilla_ai
+				has_country_flag = flower_roguelike_undead_ai
+				has_country_flag = flower_roguelike_nightingale_ai
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_production_factor id = artillery value = 75 }
+}
+
+#对位反制机步骑兵
 flower_counter_player_arty_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -111,14 +195,50 @@ flower_counter_player_arty_strat = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = equipment_production_factor id = anti_tank value = 150 }
-	ai_strategy = { type = equipment_production_factor id = artillery value = 140 }
 	ai_strategy = { type = equipment_production_factor id = cas value = 60 }
 	ai_strategy = { type = research_tech id = antitank1 value = 70 }
 	ai_strategy = { type = research_tech id = antitank2 value = 70 }
 }
 
-#对位反制：敌方人类玩家走王牌精兵/疯狂科研黑盒 -> 强化重炮软攻、高速穿甲科技与制空拦截
+#反机步AT产线
+flower_counter_player_arty_at_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		is_ai = yes
+		has_war = yes
+		num_of_factories > 30
+		has_equipment = { anti_tank_equipment < 1500 }
+		any_enemy_country = {
+			is_ai = no
+			has_country_flag = flower_roguelike_arty_ai
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_production_factor id = anti_tank value = 70 }
+}
+
+#反机步火炮产线
+flower_counter_player_arty_art_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		is_ai = yes
+		has_war = yes
+		num_of_factories > 30
+		has_equipment = { artillery_equipment < 2500 }
+		any_enemy_country = {
+			is_ai = no
+			has_country_flag = flower_roguelike_arty_ai
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_production_factor id = artillery value = 65 }
+}
+
+#对位反制精锐科研
 flower_counter_player_elite_tech_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -136,8 +256,6 @@ flower_counter_player_elite_tech_strat = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = equipment_production_factor id = artillery value = 140 }
-	ai_strategy = { type = equipment_production_factor id = anti_tank value = 135 }
 	ai_strategy = { type = equipment_production_factor id = fighter value = 55 }
 	ai_strategy = { type = equipment_production_factor id = cas value = 45 }
 	ai_strategy = { type = research_tech id = antitank1 value = 75 }
@@ -145,15 +263,61 @@ flower_counter_player_elite_tech_strat = {
 	ai_strategy = { type = research_tech id = antitank3 value = 70 }
 }
 
-#二、分支机制AI配兵与控师联动
+#反精锐火炮产线
+flower_counter_player_elite_tech_art_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		is_ai = yes
+		has_war = yes
+		num_of_factories > 25
+		has_equipment = { artillery_equipment < 2500 }
+		any_enemy_country = {
+			is_ai = no
+			OR = {
+				has_country_flag = flower_roguelike_magic_ai
+				has_country_flag = flower_roguelike_steampunk_ai
+			}
+		}
+	}
+	abort_when_not_enabled = yes
 
-#流派10分支10A（少师精锐）：师数逼近60师满档阈值时强力控军，保住高额少师精锐加成
+	ai_strategy = { type = equipment_production_factor id = artillery value = 65 }
+}
+
+#反精锐AT产线
+flower_counter_player_elite_tech_at_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		is_ai = yes
+		has_war = yes
+		num_of_factories > 25
+		has_equipment = { anti_tank_equipment < 1500 }
+		any_enemy_country = {
+			is_ai = no
+			OR = {
+				has_country_flag = flower_roguelike_magic_ai
+				has_country_flag = flower_roguelike_steampunk_ai
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_production_factor id = anti_tank value = 65 }
+}
+
+#分支配兵控师
+
+#分支10A小国控军
 flower_branch_10a_elite_cap_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		is_ai = yes
 		has_idea = flower_evo_magic_chosen_idea
+		NOT = { is_major = yes }
+		num_of_military_factories < 51
 		num_divisions > 54
 	}
 	abort_when_not_enabled = yes
@@ -162,7 +326,26 @@ flower_branch_10a_elite_cap_strat = {
 	ai_strategy = { type = ai_wanted_divisions_factor value = -300 }
 }
 
-#流派10分支10B（特种大军）：解除少师限制后大胆扩军并提高特种师比例
+#分支10A大国缓限
+flower_branch_10a_elite_cap_major_strat = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		is_ai = yes
+		has_idea = flower_evo_magic_chosen_idea
+		OR = {
+			is_major = yes
+			num_of_military_factories > 50
+		}
+		num_divisions > 120
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = force_build_armies value = -150 }
+	ai_strategy = { type = ai_wanted_divisions_factor value = -150 }
+}
+
+#分支10B特种扩军
 flower_branch_10b_grand_specops_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -176,7 +359,7 @@ flower_branch_10b_grand_specops_strat = {
 	ai_strategy = { type = role_ratio id = flower_summon_special value = 25 }
 }
 
-#流派3分支3B（钢铁半履带洪流）：补强半履带机步、摩托化与炼油产线支撑机械化主力
+#分支3B半履带机步
 flower_branch_3b_mobile_arty_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -187,11 +370,24 @@ flower_branch_3b_mobile_arty_strat = {
 	abort_when_not_enabled = yes
 
 	ai_strategy = { type = equipment_production_factor id = mechanized value = 240 }
-	ai_strategy = { type = equipment_production_factor id = motorized value = 160 }
 	ai_strategy = { type = building_target id = synthetic_refinery value = 12 }
 }
 
-#流派4分支4A（极速时停闪击）：强化炼油厂与摩托化补给支撑高机动穿插
+#分支3B卡车产线
+flower_branch_3b_mobile_mot_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		is_ai = yes
+		has_idea = flower_evo_arty_mobile_idea
+		has_equipment = { motorized_equipment < 2500 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_production_factor id = motorized value = 75 }
+}
+
+#分支4A闪击油料
 flower_branch_4a_blitz_fuel_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -202,10 +398,23 @@ flower_branch_4a_blitz_fuel_strat = {
 	abort_when_not_enabled = yes
 
 	ai_strategy = { type = building_target id = synthetic_refinery value = 14 }
-	ai_strategy = { type = equipment_production_factor id = motorized value = 150 }
 }
 
-#流派4分支4B（重装阵地平推）：拉满坦克与重炮产线稳扎稳打
+#分支4A卡车产线
+flower_branch_4a_blitz_mot_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		is_ai = yes
+		has_idea = flower_evo_tank_timestop_idea
+		has_equipment = { motorized_equipment < 2500 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_production_factor id = motorized value = 70 }
+}
+
+#分支4B重装平推
 flower_branch_4b_heavy_armor_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
@@ -216,7 +425,20 @@ flower_branch_4b_heavy_armor_strat = {
 	abort_when_not_enabled = yes
 
 	ai_strategy = { type = equipment_production_factor id = armor value = 220 }
-	ai_strategy = { type = equipment_production_factor id = artillery value = 120 }
+}
+
+#分支4B火炮产线
+flower_branch_4b_heavy_art_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		is_ai = yes
+		has_idea = flower_evo_tank_fortress_idea
+		has_equipment = { artillery_equipment < 2500 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_production_factor id = artillery value = 60 }
 }
 
 #全局战场动态反制
@@ -244,8 +466,34 @@ flower_dynamic_war_counter_armor = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_factor id = anti_tank value = 120 }
 	ai_strategy = { type = research_tech id = interwar_antitank value = 110 }
+}
+
+flower_dynamic_war_counter_armor_at_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		has_equipment = { anti_tank_equipment < 1500 }
+		OR = {
+			has_country_flag = no_god
+			NOT = { has_tech = magic_weapons1 }
+		}
+		any_enemy_country = {
+			OR = {
+				ROOT = {
+					estimated_intel_max_armor = {
+						tag = PREV
+						value > 25
+					}
+				}
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_heavy_tank_chassis
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = equipment_production_factor id = anti_tank value = 65 }
 }
 
 flower_dynamic_war_counter_armor_at1 = {
@@ -425,8 +673,21 @@ flower_dynamic_war_counter_air = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_factor id = anti_air value = 130 }
 	ai_strategy = { type = research_tech id = interwar_antiair value = 120 }
+}
+
+flower_dynamic_war_counter_air_aa_prod = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		is_ai = yes
+		has_war = yes
+		has_equipment = { anti_air_equipment < 1500 }
+		any_enemy_country = {
+			has_deployed_air_force_size = { size > 800 }
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = equipment_production_factor id = anti_air value = 65 }
 }
 
 flower_dynamic_war_counter_air_aa1 = {
@@ -483,12 +744,13 @@ flower_dynamic_war_counter_swarm = {
 	enable = {
 		is_ai = yes
 		has_war = yes
+		has_equipment = { artillery_equipment < 2500 }
 		any_enemy_country = {
 			num_divisions > 80
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = equipment_production_factor id = artillery value = 80 }
+	ai_strategy = { type = equipment_production_factor id = artillery value = 55 }
 }
 
 flower_dynamic_war_counter_swarm_art0 = {

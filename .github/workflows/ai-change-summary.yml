@@ -1,9 +1,9 @@
 name: AI change summary
 
 on:
-  # 使用 pull_request_target 而不是 pull_request，是为了让同仓库分支的 PR
-  # 能拿到 secret 和写权限；工作流始终使用默认分支版本，且不执行 PR 代码。
-  pull_request_target:
+  # GitHub 自 2026-12-02 起在公开仓库默认拦截 pull_request_target；
+  # 改用标准 pull_request，仅处理同仓库分支 PR（具备 secrets 与写权限），fork PR 自动跳过。
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: ["**"]
@@ -21,10 +21,16 @@ concurrency:
 
 jobs:
   describe:
-    # issue_comment 只允许仓库成员/合作者手动触发，评论里需包含 /ai-describe 或 /ai-summary
+    # 1. pull_request 仅对同仓库分支生效，跳过 fork PR（避免缺 secret/权限）；
+    # 2. issue_comment 只允许仓库成员/合作者手动触发，评论里需包含 /ai-describe 或 /ai-summary。
     if: >-
-      github.event_name != 'issue_comment' ||
       (
+        github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository
+      ) ||
+      github.event_name == 'push' ||
+      (
+        github.event_name == 'issue_comment' &&
         github.event.issue.pull_request != null &&
         (contains(github.event.comment.body, '/ai-describe') || contains(github.event.comment.body, '/ai-summary')) &&
         contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
@@ -33,12 +39,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout trusted workflow version
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           # PR 只 checkout base；push/评论事件使用默认分支上的受信任脚本。
-          # 绝不 checkout/执行 PR 或功能分支里的代码。
+          # 绝不 checkout/执行 PR 或功能分支里的代码；仅稀疏检出脚本目录避免下载整库资源。
           ref: ${{ github.event.pull_request.base.sha || github.event.repository.default_branch }}
           fetch-depth: 1
+          sparse-checkout: .github/scripts
           persist-credentials: false
 
       - name: Generate and fill change summary
@@ -49,6 +56,7 @@ jobs:
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
           LLM_WIRE_API: ${{ vars.LLM_WIRE_API }}
+          LLM_REASONING_EFFORT: ${{ vars.LLM_REASONING_EFFORT }}
           SUMMARY_LANGUAGE: ${{ vars.SUMMARY_LANGUAGE }}
           LLM_JSON_MODE: ${{ vars.LLM_JSON_MODE }}
           LLM_MAX_TOKENS: ${{ vars.LLM_MAX_TOKENS }}

@@ -1,10 +1,38 @@
 #PAU通用AI策略
 
-#一、全地形轻坦产线与科技
+#全地形轻坦产线
 PAU_xiaohua_light_armor_doctrine_plan = {
     allowed = { original_tag = PAU }
     enable = {
         has_country_flag = PAU_light_armor_doctrine_unlocked
+        has_equipment = { light_tank_chassis < 2500 }
+        NOT = {
+            AND = {
+                PAO = { is_ai = no }
+                LHS = { exists = yes is_ai = yes NOT = { has_war_with = PAO } }
+            }
+        }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = equipment_production_min_factories_archetype
+        id = light_tank_chassis
+        value = 5
+    }
+    ai_strategy = {
+        type = equipment_variant_production_factor
+        id = light_tank_chassis
+        value = 35
+    }
+}
+
+#改进轻坦底盘科研
+PAU_xiaohua_light_armor_research_imp = {
+    allowed = { original_tag = PAU }
+    enable = {
+        has_country_flag = PAU_light_armor_doctrine_unlocked
+        NOT = { has_tech = improved_light_tank_chassis }
         NOT = {
             AND = {
                 PAO = { is_ai = no }
@@ -19,24 +47,32 @@ PAU_xiaohua_light_armor_doctrine_plan = {
         id = improved_light_tank_chassis
         value = 1200
     }
+}
+
+#先进轻坦底盘科研
+PAU_xiaohua_light_armor_research_adv = {
+    allowed = { original_tag = PAU }
+    enable = {
+        has_country_flag = PAU_light_armor_doctrine_unlocked
+        has_tech = improved_light_tank_chassis
+        NOT = { has_tech = advanced_light_tank_chassis }
+        NOT = {
+            AND = {
+                PAO = { is_ai = no }
+                LHS = { exists = yes is_ai = yes NOT = { has_war_with = PAO } }
+            }
+        }
+    }
+    abort_when_not_enabled = yes
+
     ai_strategy = {
         type = research_tech
         id = advanced_light_tank_chassis
         value = 900
     }
-    ai_strategy = {
-        type = equipment_production_min_factories_archetype
-        id = light_tank_chassis
-        value = 5
-    }
-    ai_strategy = {
-        type = equipment_variant_production_factor
-        id = light_tank_chassis
-        value = 35
-    }
 }
 
-#二、白夜伞降轻装甲与运输机
+#伞降轻甲编制与运输机
 PAU_xiaohua_airborne_light_armor_plan = {
     allowed = { original_tag = PAU }
     enable = {
@@ -75,14 +111,32 @@ PAU_xiaohua_airborne_light_armor_plan = {
         id = transport_plane_equipment
         value = 25
     }
+}
+
+#伞降轻坦保底产线
+PAU_xiaohua_airborne_light_armor_prod = {
+    allowed = { original_tag = PAU }
+    enable = {
+        has_tech = PAU_airborne_light_armor_tech
+        NOT = { has_country_flag = PAU_light_armor_doctrine_unlocked }
+        has_equipment = { light_tank_chassis < 2500 }
+        NOT = {
+            AND = {
+                PAO = { is_ai = no }
+                LHS = { exists = yes is_ai = yes NOT = { has_war_with = PAO } }
+            }
+        }
+    }
+    abort_when_not_enabled = yes
+
     ai_strategy = {
         type = equipment_production_min_factories_archetype
         id = light_tank_chassis
-        value = 4
+        value = 2
     }
 }
 
-#三、阶段6~7跨太平洋反攻樱花（JAP）海空两栖协同强化
+#跨太平洋反攻海空协同
 PAU_xiaohua_pacific_invasion_JAP = {
     allowed = { original_tag = PAU }
     enable = {
@@ -129,6 +183,29 @@ PAU_xiaohua_pacific_invasion_JAP = {
         id = naval_bomber
         value = 3
     }
+}
+
+#反攻运输船保底
+PAU_xiaohua_pacific_invasion_JAP_convoy = {
+    allowed = { original_tag = PAU }
+    enable = {
+        OR = {
+            has_country_flag = has_PAU_xiaoyao6
+            has_country_flag = has_PAU_xiaoyao7
+        }
+        country_exists = JAP
+        num_of_naval_factories > 0
+        has_equipment = { convoy < 500 }
+        NOT = { has_country_flag = PAU_sakura_super_fired }
+        NOT = {
+            AND = {
+                PAO = { is_ai = no }
+                LHS = { exists = yes is_ai = yes NOT = { has_war_with = PAO } }
+            }
+        }
+    }
+    abort_when_not_enabled = yes
+
     ai_strategy = {
         type = equipment_production_min_factories
         id = convoy

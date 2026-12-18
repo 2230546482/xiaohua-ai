@@ -1257,20 +1257,74 @@ focus_tree = {
 				add = 100
 			}
 			modifier = {
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
+			}
+			modifier = {
 				NOT = { has_country_flag = flower_super_gutou_enabled }
 				NOT = { has_global_flag = second_weltkrieg_has_started }
 				date < 1939.10.1
 				factor = 0
 			}
 			modifier = {
-				has_country_flag = flower_super_gutou_enabled
-				add = 80
+				OR = {
+					FRA = {
+						exists = yes
+						has_capitulated = no
+						NOT = { is_subject_of = ROOT }
+						NOT = { is_in_faction_with = ROOT }
+					}
+					KMK = {
+						exists = yes
+						has_capitulated = no
+						NOT = { is_subject_of = ROOT }
+						NOT = { is_in_faction_with = ROOT }
+					}
+					KNM = {
+						exists = yes
+						has_capitulated = no
+						NOT = { is_subject_of = ROOT }
+						NOT = { is_in_faction_with = ROOT }
+					}
+				}
+				factor = 0
 			}
 		}
 		available = {
 			OR = { date > 1939.9.1 AND = { is_ai = yes has_country_flag = flower_super_gutou_enabled } }
 			is_subject = no
 			NOT = { is_in_faction_with = GER }
+			hidden_trigger = {
+				OR = {
+					is_ai = no
+					AND = {
+						FRA = {
+							OR = {
+								exists = no
+								has_capitulated = yes
+								is_subject_of = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+						KMK = {
+							OR = {
+								exists = no
+								has_capitulated = yes
+								is_subject_of = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+						KNM = {
+							OR = {
+								exists = no
+								has_capitulated = yes
+								is_subject_of = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+					}
+				}
+			}
 		}
 		bypass = {
 			OR = { date > 1939.9.1 AND = { is_ai = yes has_country_flag = flower_super_gutou_enabled } }
@@ -1614,54 +1668,76 @@ focus_tree = {
 				add = 30
 			}
 			modifier = {
-				NOT = { has_country_flag = flower_super_gutou_enabled }
-				NOT = { has_global_flag = second_weltkrieg_has_started }
-				date < 1941.6.1
-				factor = 0
-			}
-			modifier = {
-				NOT = { has_country_flag = flower_super_gutou_enabled }
-				POL = { is_in_faction_with = SOV }
-				date < 1941.6.1
-				factor = 0
-			}
-			modifier = {
-				GER = { is_faction_leader = yes }
-				NOT = {
-					has_war_with = GER
-				}
-				NOT = {
-					AND = {
-						OR = {
-							POL = { is_in_faction_with = SOV }
-							POL = { exists = no }
-						}
-						date > 1941.5.31
-					}
-				}
-				factor = 0.1
+				has_country_flag = flower_super_gutou_enabled
+				add = 80
 			}
 			modifier = {
 				OR = {
 					POL = { is_in_faction_with = SOV }
 					POL = { exists = no }
 				}
-				date > 1941.5.31
+				date > 1941.9.30
 				OR = {
-					has_completed_focus = DVL_Chop_grass_and_eradicate_roots
-					date > 1941.9.1
+					GER = {
+						OR = {
+							exists = no
+							has_capitulated = yes
+							is_subject_of = ROOT
+							is_in_faction_with = ROOT
+						}
+					}
+					date > 1942.1.1
 				}
 				add = 500
 			}
 			modifier = {
-				has_country_flag = flower_super_gutou_enabled
-				add = 80
+				NOT = { has_country_flag = flower_super_gutou_enabled }
+				NOT = { has_global_flag = second_weltkrieg_has_started }
+				date < 1941.6.1
+				factor = 0
+			}
+			modifier = {
+				GER = {
+					exists = yes
+					has_capitulated = no
+					NOT = { is_subject_of = ROOT }
+					NOT = { is_in_faction_with = ROOT }
+				}
+				date < 1942.1.1
+				factor = 0
+			}
+			modifier = {
+				POL = { is_in_faction_with = SOV }
+				date < 1941.10.1
+				factor = 0
 			}
 		}
 		available = {
 			OR = { date > 1939.9.1 AND = { is_ai = yes has_country_flag = flower_super_gutou_enabled } }
 			is_subject = no
 			NOT = { is_in_faction_with = POL }
+			hidden_trigger = {
+				OR = {
+					is_ai = no
+					AND = {
+						OR = {
+							date > 1941.12.31
+							GER = {
+								OR = {
+									exists = no
+									has_capitulated = yes
+									is_subject_of = ROOT
+									is_in_faction_with = ROOT
+								}
+							}
+						}
+						OR = {
+							date > 1941.9.30
+							NOT = { POL = { is_in_faction_with = SOV } }
+						}
+					}
+				}
+			}
 		}
 		bypass = {
 			OR = { date > 1939.9.1 AND = { is_ai = yes has_country_flag = flower_super_gutou_enabled } }
@@ -1728,24 +1804,8 @@ focus_tree = {
 		ai_will_do = {
 			base = 0
 			modifier = {
-				NOT = { has_country_flag = flower_super_gutou_enabled }
-					any_home_area_neighbor_country = {
-						has_war_with = ROOT
-						not = { tag = DEN }
-						not = { tag = ITA }
-						not = { tag = ALS }
-					}
-				factor = 0
-			}
-			modifier = {
-				date > 1941.5.1
+				date > 1941.9.30
 				add = 30000
-			}
-			modifier = {
-				NOT = { has_country_flag = flower_super_gutou_enabled }
-				NOT = { has_completed_focus = DVL_Chop_grass_and_eradicate_roots }
-				date < 1941.10.1
-				factor = 0
 			}
 			modifier = {
 				has_country_flag = flower_super_gutou_enabled
@@ -1757,9 +1817,43 @@ focus_tree = {
 				NOT = { has_completed_focus = DVL_Advance_into_Rome }
 				factor = 0.2
 			}
+			modifier = {
+				NOT = { has_country_flag = flower_super_gutou_enabled }
+				any_home_area_neighbor_country = {
+					has_war_with = ROOT
+					not = { tag = DEN }
+					not = { tag = ITA }
+					not = { tag = ALS }
+				}
+				factor = 0
+			}
+			modifier = {
+				GER = {
+					exists = yes
+					has_capitulated = no
+					NOT = { is_subject_of = ROOT }
+					NOT = { is_in_faction_with = ROOT }
+				}
+				date < 1942.1.1
+				factor = 0
+			}
 		}
 		available = {
 			is_subject = no
+			hidden_trigger = {
+				OR = {
+					is_ai = no
+					date > 1941.12.31
+					GER = {
+						OR = {
+							exists = no
+							has_capitulated = yes
+							is_subject_of = ROOT
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			}
 		}
 		bypass = {
 			SOV = {

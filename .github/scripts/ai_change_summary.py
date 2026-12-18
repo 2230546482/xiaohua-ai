@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -833,6 +834,7 @@ def _build_responses_body(
     max_tokens: int,
     temperature: float,
     json_mode: bool,
+    reasoning_effort: str = "",
 ) -> dict[str, Any]:
     instructions_parts: list[str] = []
     input_items: list[dict[str, str]] = []
@@ -854,7 +856,77 @@ def _build_responses_body(
         body["instructions"] = "\n\n".join(instructions_parts)
     if json_mode:
         body["text"] = {"format": {"type": "json_object"}}
+    if reasoning_effort:
+        body["reasoning"] = {"effort": reasoning_effort}
     return body
+
+
+def _reasoning_effort() -> str:
+    raw = env("LLM_REASONING_EFFORT").lower()
+    if raw in {"none", "minimal", "low", "medium", "high", "xhigh"}:
+        return raw
+    return ""
+
+
+def _host_matches_no_proxy(hostname: str, no_proxy_value: str) -> bool:
+    if not hostname or not no_proxy_value:
+        return False
+    host = hostname.lower().strip(".")
+    for item in no_proxy_value.split(","):
+        rule = item.strip().lower()
+        if not rule:
+            continue
+        if rule == "*":
+            return True
+        rule_host = rule.split(":", 1)[0].lstrip(".")
+        if host == rule_host or host.endswith("." + rule_host):
+            return True
+    return False
+
+
+def _should_bypass_proxy_for_endpoint(endpoint: str) -> bool:
+    """Windows 下兼容未重启的 GUI 进程读取最新的 HKCU NO_PROXY。"""
+    if os.name != "nt":
+        return False
+    if os.environ.get("NO_PROXY") or os.environ.get("no_proxy"):
+        return False
+    no_proxy = _windows_user_env("NO_PROXY") or _windows_user_env("no_proxy")
+    if not no_proxy:
+        return False
+    hostname = urllib.parse.urlparse(endpoint).hostname or ""
+    return _host_matches_no_proxy(hostname, no_proxy)
+
+
+def _urlopen_is_real() -> bool:
+    return getattr(urllib.request.urlopen, "__module__", "") == "urllib.request"
+
+
+def _has_configured_proxy(endpoint: str) -> bool:
+    scheme = urllib.parse.urlparse(endpoint).scheme.lower()
+    if scheme not in {"http", "https"}:
+        return False
+    try:
+        proxies = urllib.request.getproxies()
+    except Exception:
+        return False
+    return bool(proxies.get(scheme) or proxies.get("all"))
+
+
+def _open_llm_request(
+    request: urllib.request.Request, timeout: int, *, bypass_proxy: bool = False
+) -> Any:
+    if bypass_proxy and _urlopen_is_real():
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        return opener.open(request, timeout=timeout)
+    return urllib.request.urlopen(request, timeout=timeout)
+
+
+def _is_timeout_error(exc: BaseException) -> bool:
+    if isinstance(exc, TimeoutError):
+        return True
+    if isinstance(exc, urllib.error.URLError) and isinstance(exc.reason, TimeoutError):
+        return True
+    return "timed out" in str(exc).lower()
 
 
 def _post_llm_json(
@@ -867,14 +939,18 @@ def _post_llm_json(
     body = json.dumps(request_body, ensure_ascii=False).encode("utf-8")
     last_error: Exception | None = None
     last_http_code: int | None = None
-    last_detail = ""
+    bypass_proxy = _should_bypass_proxy_for_endpoint(endpoint)
+    tried_direct_fallback = bypass_proxy
+    timeout_retries = 0
 
     for attempt in range(3):
         request = urllib.request.Request(endpoint, data=body, method="POST")
         for key, value in headers.items():
             request.add_header(key, value)
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with _open_llm_request(
+                request, timeout=timeout, bypass_proxy=bypass_proxy
+            ) as response:
                 raw_response = response.read()
             parsed_response = json.loads(raw_response.decode("utf-8"))
             if not isinstance(parsed_response, dict):
@@ -893,10 +969,19 @@ def _post_llm_json(
                     pass
             detail = redact_secrets(detail)[:500]
             last_http_code = exc.code
-            last_detail = detail
             last_error = SummaryError(
                 f"模型 API 返回 HTTP {exc.code}" + (f"：{detail}" if detail else "")
             )
+            # 某些代理出口节点会触发中转站 403；若当前走了代理，自动直连重试一次。
+            if (
+                exc.code == 403
+                and not tried_direct_fallback
+                and _urlopen_is_real()
+                and _has_configured_proxy(endpoint)
+            ):
+                bypass_proxy = True
+                tried_direct_fallback = True
+                continue
             if exc.code not in {429, 500, 502, 503, 504} or attempt == 2:
                 break
             retry_after = exc.headers.get("Retry-After") if exc.headers else None
@@ -906,9 +991,29 @@ def _post_llm_json(
                 else 2**attempt
             )
             time.sleep(min(delay, 10))
-        except urllib.error.URLError as exc:
-            last_error = SummaryError(f"无法连接模型 API：{exc.reason}")
-            if attempt == 2:
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            http.client.HTTPException,
+            OSError,
+        ) as exc:
+            reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+            last_error = SummaryError(f"无法连接模型 API：{reason}")
+            if (
+                not tried_direct_fallback
+                and _urlopen_is_real()
+                and _has_configured_proxy(endpoint)
+                and not _is_timeout_error(exc)
+            ):
+                bypass_proxy = True
+                tried_direct_fallback = True
+                continue
+            if _is_timeout_error(exc):
+                timeout_retries += 1
+                max_timeout_attempts = 3 if timeout <= 30 else 2
+                if timeout_retries >= max_timeout_attempts or attempt == 2:
+                    break
+            elif attempt == 2:
                 break
             time.sleep(2**attempt)
         except (json.JSONDecodeError, SummaryError) as exc:
@@ -930,6 +1035,44 @@ def _should_fallback_to_responses(http_code: int | None, error_text: str) -> boo
     return False
 
 
+def _is_chat_reasoning_exhausted(response: dict[str, Any]) -> bool:
+    choices = response.get("choices")
+    if not isinstance(choices, list) or not choices:
+        return False
+    first = choices[0] if isinstance(choices[0], dict) else {}
+    message = first.get("message") if isinstance(first.get("message"), dict) else {}
+    finish = str(first.get("finish_reason") or "").lower()
+    has_reasoning = bool(message.get("reasoning_content") or message.get("reasoning"))
+    return finish == "length" or has_reasoning
+
+
+def _is_responses_incomplete_length(response: dict[str, Any]) -> bool:
+    if str(response.get("status") or "").lower() == "incomplete":
+        details = response.get("incomplete_details") or {}
+        if isinstance(details, dict) and details.get("reason") == "max_output_tokens":
+            return True
+    return False
+
+
+def _post_with_optional_reasoning(
+    endpoint: str,
+    headers: dict[str, str],
+    request_body: dict[str, Any],
+    timeout: int,
+    reasoning_key: str,
+) -> tuple[dict[str, Any] | None, int | None, str]:
+    parsed, http_code, err_msg = _post_llm_json(endpoint, headers, request_body, timeout)
+    if (
+        parsed is None
+        and reasoning_key in request_body
+        and http_code in {400, 422}
+        and not _should_fallback_to_responses(http_code, err_msg)
+    ):
+        stripped_body = {k: v for k, v in request_body.items() if k != reasoning_key}
+        return _post_llm_json(endpoint, headers, stripped_body, timeout)
+    return parsed, http_code, err_msg
+
+
 def _chat_completion(
     messages: list[dict[str, str]],
     *,
@@ -946,6 +1089,7 @@ def _chat_completion(
         max_tokens = env_int("LLM_MAX_TOKENS", 3000, minimum=256)
     if json_mode is None:
         json_mode = env_bool("LLM_JSON_MODE", False)
+    reasoning_effort = _reasoning_effort()
 
     headers = {
         "Authorization": f"Bearer {api_key}",
@@ -961,36 +1105,76 @@ def _chat_completion(
     ).path
     use_responses_first = wire_api == "responses" or "/responses" in raw_base_path
 
-    if use_responses_first:
+    def _run_responses(tokens: int, effort: str) -> tuple[dict[str, Any] | None, int | None, str]:
         responses_body = _build_responses_body(
             messages,
             model=model,
-            max_tokens=max_tokens,
+            max_tokens=tokens,
             temperature=temperature,
             json_mode=json_mode,
+            reasoning_effort=effort,
         )
-        parsed, _code, err_msg = _post_llm_json(
-            _responses_url(), headers, responses_body, timeout
+        return _post_with_optional_reasoning(
+            _responses_url(), headers, responses_body, timeout, "reasoning"
         )
+
+    def _extract_responses_with_retry(parsed: dict[str, Any]) -> str:
+        try:
+            return _responses_api_content(parsed)
+        except SummaryError:
+            if not _is_responses_incomplete_length(parsed):
+                raise
+            retry_tokens = max(max_tokens * 2, 4096)
+            retry_parsed, _code, retry_err = _run_responses(
+                retry_tokens, reasoning_effort or "low"
+            )
+            if retry_parsed is None:
+                raise SummaryError(retry_err)
+            return _responses_api_content(retry_parsed)
+
+    if use_responses_first:
+        parsed, _code, err_msg = _run_responses(max_tokens, reasoning_effort)
         if parsed is None:
             raise SummaryError(err_msg)
-        return _responses_api_content(parsed)
+        return _extract_responses_with_retry(parsed)
 
-    request_body: dict[str, Any] = {
-        "model": model,
-        "messages": messages,
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        "stream": False,
-    }
-    if json_mode:
-        request_body["response_format"] = {"type": "json_object"}
+    def _build_chat_body(tokens: int, effort: str) -> dict[str, Any]:
+        body: dict[str, Any] = {
+            "model": model,
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": tokens,
+            "stream": False,
+        }
+        if json_mode:
+            body["response_format"] = {"type": "json_object"}
+        if effort:
+            body["reasoning_effort"] = effort
+        return body
 
-    parsed, http_code, err_msg = _post_llm_json(
-        _chat_completions_url(), headers, request_body, timeout
+    chat_url = _chat_completions_url()
+    parsed, http_code, err_msg = _post_with_optional_reasoning(
+        chat_url, headers, _build_chat_body(max_tokens, reasoning_effort), timeout, "reasoning_effort"
     )
     if parsed is not None:
-        return _response_content(parsed)
+        try:
+            return _response_content(parsed)
+        except SummaryError:
+            # 思考模型在默认推理下可能把 max_tokens 耗尽导致 content=""，自动放大配额并尝试关闭思考重试一次。
+            if not _is_chat_reasoning_exhausted(parsed):
+                raise
+            retry_tokens = max(max_tokens * 2, 4096)
+            retry_effort = reasoning_effort or "none"
+            retry_parsed, _r_code, retry_err = _post_with_optional_reasoning(
+                chat_url,
+                headers,
+                _build_chat_body(retry_tokens, retry_effort),
+                timeout,
+                "reasoning_effort",
+            )
+            if retry_parsed is None:
+                raise SummaryError(retry_err)
+            return _response_content(retry_parsed)
 
     can_fallback = (
         wire_api == "auto"
@@ -998,18 +1182,9 @@ def _chat_completion(
         and _should_fallback_to_responses(http_code, err_msg)
     )
     if can_fallback:
-        responses_body = _build_responses_body(
-            messages,
-            model=model,
-            max_tokens=max_tokens,
-            temperature=temperature,
-            json_mode=json_mode,
-        )
-        fallback_parsed, _fb_code, fb_err = _post_llm_json(
-            _responses_url(), headers, responses_body, timeout
-        )
+        fallback_parsed, _fb_code, fb_err = _run_responses(max_tokens, reasoning_effort)
         if fallback_parsed is not None:
-            return _responses_api_content(fallback_parsed)
+            return _extract_responses_with_retry(fallback_parsed)
         raise SummaryError(f"{err_msg}；回退 /responses 也失败：{fb_err}")
 
     raise SummaryError(err_msg)
