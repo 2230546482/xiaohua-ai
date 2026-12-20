@@ -61,6 +61,30 @@ ROV_unit_production  = {
 
 
 
+FRA_COL_ai_research_gwtank = {
+	allowed = {
+		OR = {
+			original_tag = LIB
+			original_tag = COG
+			original_tag = ROV
+		}
+	}
+	enable = {
+		NOT = { has_tech = gwtank_chassis }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = gwtank_chassis
+		value = 100
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = gwtank_chassis
+		value = 320
+	}
+}
+
 FRA_COL_ai_research_38 = {#38年科技
 	allowed = {
 		or = {
@@ -83,17 +107,57 @@ FRA_COL_ai_research_38 = {#38年科技
 	ai_strategy = {
 		type = research_tech
 		id = basic_medium_tank_chassis
-		value = 80
+		value = 100
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_medium_tank_chassis
+		value = 320
 	}
 	ai_strategy = {
 		type = research_tech
 		id = infantry_weapons2
-		value = 75
+		value = 100
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = infantry_weapons2
+		value = 300
 	}
 	ai_strategy = {
 		type = research_tech
 		id = computing_machine
-		value = 65
+		value = 100
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = computing_machine
+		value = 260
+	}
+}
+
+FRA_COL_ai_research_combat_service = {
+	allowed = {
+		OR = {
+			original_tag = LIB
+			original_tag = COG
+			original_tag = ROV
+		}
+	}
+	enable = {
+		has_tech = motorised_infantry
+		NOT = { has_tech = r56_combat_service }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = r56_combat_service
+		value = 100
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = r56_combat_service
+		value = 280
 	}
 }
 
@@ -107,13 +171,19 @@ FRA_COL_ai_research_41_highway = {#41年公路
 	}
 	enable = {
 		date > 1940.9.1
+		has_tech = r56_combat_service
 		NOT = { has_tech = r56_convoy_highways }
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
 		type = research_tech
 		id = r56_convoy_highways
-		value = 60
+		value = 100
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = r56_convoy_highways
+		value = 240
 	}
 }
 
@@ -135,27 +205,52 @@ FRA_COL_ai_research_39 = { #39年科技
 	ai_strategy = { #重机枪
 		type = research_tech
 		id = aa_hmg
-		value = 400
+		value = 100
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_hmg
+		value = 660
 	}
 	ai_strategy = { #工兵连 II
 		type = research_tech
 		id = tech_engineers2
-		value = 200
+		value = 100
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers2
+		value = 520
 	}
 	ai_strategy = { #侦查连 II
 		type = research_tech
 		id = tech_recon2
-		value = 200
+		value = 100
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_recon2
+		value = 520
 	}
 	ai_strategy = { #维修连 II
 		type = research_tech
 		id = tech_maintenance_company2
-		value = 400
+		value = 100
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_maintenance_company2
+		value = 660
 	}
 	ai_strategy = { #后勤连 II
 		type = research_tech
 		id = tech_logistics_company2
-		value = 300
+		value = 100
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_logistics_company2
+		value = 620
 	}
 }
 

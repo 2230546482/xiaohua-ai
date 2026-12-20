@@ -157,6 +157,7 @@ flower_ai_on_free_visit_granted = {
 					clr_country_flag = flower_anomaly_panel_open
 					set_country_flag = flower_anomaly_panel_minimized
 					clr_country_flag = flower_stock_gui_open
+					if = { limit = { has_country_flag = flower_mc_gui_open } flower_mc_clear_grid = yes clr_country_flag = flower_mc_gui_open }
 					set_country_flag = flower_roguelike_gui_open
 				}
 				flower_ai_recalc_pending_drafts = yes
@@ -1440,6 +1441,7 @@ flower_ai_clear_own_anomaly_votes = {
 	if = { limit = { has_country_flag = flower_voted_card_10 } clr_country_flag = flower_voted_card_10 if = { limit = { check_variable = { global.flower_anomaly_vote_10 > 0 } } subtract_from_variable = { global.flower_anomaly_vote_10 = 1 } } }
 	if = { limit = { has_country_flag = flower_voted_card_11 } clr_country_flag = flower_voted_card_11 if = { limit = { check_variable = { global.flower_anomaly_vote_11 > 0 } } subtract_from_variable = { global.flower_anomaly_vote_11 = 1 } } }
 	if = { limit = { has_country_flag = flower_voted_card_12 } clr_country_flag = flower_voted_card_12 if = { limit = { check_variable = { global.flower_anomaly_vote_12 > 0 } } subtract_from_variable = { global.flower_anomaly_vote_12 = 1 } } }
+	if = { limit = { has_country_flag = flower_voted_card_13 } clr_country_flag = flower_voted_card_13 if = { limit = { check_variable = { global.flower_anomaly_vote_13 > 0 } } subtract_from_variable = { global.flower_anomaly_vote_13 = 1 } } }
 	set_variable = { flower_own_voted_count = 0 }
 }
 
@@ -1539,6 +1541,7 @@ flower_ai_recalc_anomaly_counts = {
 	if = { limit = { check_variable = { global.flower_anomaly_vote_10 > 0 } } add_to_variable = { global.flower_voted_anomaly_types = 1 } }
 	if = { limit = { check_variable = { global.flower_anomaly_vote_11 > 0 } } add_to_variable = { global.flower_voted_anomaly_types = 1 } }
 	if = { limit = { check_variable = { global.flower_anomaly_vote_12 > 0 } } add_to_variable = { global.flower_voted_anomaly_types = 1 } }
+	if = { limit = { check_variable = { global.flower_anomaly_vote_13 > 0 } } add_to_variable = { global.flower_voted_anomaly_types = 1 } }
 	set_variable = { global.flower_chaos_preview_extra = global.flower_voted_anomaly_types }
 	subtract_from_variable = { global.flower_chaos_preview_extra = 3 }
 	if = {
@@ -1560,6 +1563,7 @@ flower_ai_recalc_anomaly_counts = {
 		if = { limit = { has_country_flag = flower_voted_card_10 } add_to_variable = { flower_own_voted_count = 1 } }
 		if = { limit = { has_country_flag = flower_voted_card_11 } add_to_variable = { flower_own_voted_count = 1 } }
 		if = { limit = { has_country_flag = flower_voted_card_12 } add_to_variable = { flower_own_voted_count = 1 } }
+		if = { limit = { has_country_flag = flower_voted_card_13 } add_to_variable = { flower_own_voted_count = 1 } }
 	}
 }
 
@@ -1588,6 +1592,7 @@ flower_ai_recalc_anomaly_ready = {
 					has_country_flag = flower_voted_card_10
 					has_country_flag = flower_voted_card_11
 					has_country_flag = flower_voted_card_12
+					has_country_flag = flower_voted_card_13
 					has_country_flag = flower_anomaly_player_skip
 				}
 			}
@@ -1642,6 +1647,7 @@ flower_ai_pick_one_top_unpicked_anomaly = {
 	if = { limit = { NOT = { has_global_flag = flower_anomaly_10_picked } check_variable = { global.flower_anomaly_vote_10 > pick_max } } set_temp_variable = { pick_max = global.flower_anomaly_vote_10 } set_temp_variable = { pick_id = 10 } }
 	if = { limit = { NOT = { has_global_flag = flower_anomaly_11_picked } check_variable = { global.flower_anomaly_vote_11 > pick_max } } set_temp_variable = { pick_max = global.flower_anomaly_vote_11 } set_temp_variable = { pick_id = 11 } }
 	if = { limit = { NOT = { has_global_flag = flower_anomaly_12_picked } check_variable = { global.flower_anomaly_vote_12 > pick_max } } set_temp_variable = { pick_max = global.flower_anomaly_vote_12 } set_temp_variable = { pick_id = 12 } }
+	if = { limit = { NOT = { has_global_flag = flower_anomaly_13_picked } check_variable = { global.flower_anomaly_vote_13 > pick_max } } set_temp_variable = { pick_max = global.flower_anomaly_vote_13 } set_temp_variable = { pick_id = 13 } }
 	if = { limit = { check_variable = { pick_id = 1 } } set_global_flag = flower_anomaly_1_picked set_global_flag = flower_anomaly_1_active }
 	else_if = { limit = { check_variable = { pick_id = 2 } } set_global_flag = flower_anomaly_2_picked set_global_flag = flower_anomaly_2_active }
 	else_if = { limit = { check_variable = { pick_id = 3 } } set_global_flag = flower_anomaly_3_picked set_global_flag = flower_anomaly_3_active }
@@ -1659,6 +1665,7 @@ flower_ai_pick_one_top_unpicked_anomaly = {
 	else_if = { limit = { check_variable = { pick_id = 10 } } set_global_flag = flower_anomaly_10_picked set_global_flag = flower_anomaly_10_active }
 	else_if = { limit = { check_variable = { pick_id = 11 } } set_global_flag = flower_anomaly_11_picked set_global_flag = flower_anomaly_11_active }
 	else_if = { limit = { check_variable = { pick_id = 12 } } set_global_flag = flower_anomaly_12_picked set_global_flag = flower_anomaly_12_active }
+	else_if = { limit = { check_variable = { pick_id = 13 } } set_global_flag = flower_anomaly_13_picked set_global_flag = flower_anomaly_13_active }
 }
 
 #结算开局畸变投票并启动法则
@@ -1687,6 +1694,7 @@ flower_ai_lock_in_anomalies_and_start = {
 		if = { limit = { check_variable = { global.flower_anomaly_vote_10 > 0 } } set_global_flag = flower_anomaly_10_active set_global_flag = flower_anomaly_10_picked }
 		if = { limit = { check_variable = { global.flower_anomaly_vote_11 > 0 } } set_global_flag = flower_anomaly_11_active set_global_flag = flower_anomaly_11_picked }
 		if = { limit = { check_variable = { global.flower_anomaly_vote_12 > 0 } } set_global_flag = flower_anomaly_12_active set_global_flag = flower_anomaly_12_picked }
+		if = { limit = { check_variable = { global.flower_anomaly_vote_13 > 0 } } set_global_flag = flower_anomaly_13_active set_global_flag = flower_anomaly_13_picked }
 	}
 	else_if = {
 		limit = { has_global_flag = flower_anomaly_multi_mode }
@@ -1770,6 +1778,8 @@ flower_ai_lock_in_anomalies_and_start = {
 	}
 	#激活开局畸变7-12初始法则
 	flower_ai_activate_anomalies_v2 = yes
+	#激活开局畸变13方块生存法则
+	flower_ai_activate_anomaly_13 = yes
 	every_country = {
 		limit = { is_ai = no }
 		clr_country_flag = flower_anomaly_panel_open
@@ -1865,6 +1875,10 @@ flower_ai_sync_proxy_combat_tag_awakening = {
 			}
 			flower_anom6_recruit_yellow_trio = yes
 		}
+		if = {
+			limit = { has_global_flag = flower_anomaly_13_active }
+			flower_mc_init_country = yes
+		}
 	}
 }
 
@@ -1884,6 +1898,7 @@ flower_ai_recalc_chaos_ai_compensation = {
 	if = { limit = { OR = { has_global_flag = flower_anomaly_10_active has_global_flag = flower_anomaly_10_picked } } add_to_variable = { global.flower_active_anomaly_count = 1 } }
 	if = { limit = { OR = { has_global_flag = flower_anomaly_11_active has_global_flag = flower_anomaly_11_picked } } add_to_variable = { global.flower_active_anomaly_count = 1 } }
 	if = { limit = { OR = { has_global_flag = flower_anomaly_12_active has_global_flag = flower_anomaly_12_picked } } add_to_variable = { global.flower_active_anomaly_count = 1 } }
+	if = { limit = { OR = { has_global_flag = flower_anomaly_13_active has_global_flag = flower_anomaly_13_picked } } add_to_variable = { global.flower_active_anomaly_count = 1 } }
 	set_variable = { global.flower_chaos_extra_anomalies = global.flower_active_anomaly_count }
 	subtract_from_variable = { global.flower_chaos_extra_anomalies = 3 }
 	if = {
@@ -1891,8 +1906,8 @@ flower_ai_recalc_chaos_ai_compensation = {
 		set_variable = { global.flower_chaos_extra_anomalies = 0 }
 	}
 	if = {
-		limit = { check_variable = { global.flower_chaos_extra_anomalies > 4 } }
-		set_variable = { global.flower_chaos_extra_anomalies = 4 }
+		limit = { check_variable = { global.flower_chaos_extra_anomalies > 5 } }
+		set_variable = { global.flower_chaos_extra_anomalies = 5 }
 	}
 	if = {
 		limit = { check_variable = { global.flower_chaos_extra_anomalies > 0 } }

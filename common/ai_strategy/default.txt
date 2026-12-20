@@ -46,17 +46,6 @@ AI_start1 = {
         execution_type = balanced
         manual_attack = yes
     }
-    #基础科研优先级
-    ai_strategy = {
-        type = research_tech
-        id = infantry_weapons1
-        value = 80
-    }
-    ai_strategy = {
-        type = research_tech
-        id = electronic_mechanical_engineering
-        value = 60
-    }
     #情报局优先级
     ai_strategy = {
         type = become_spymaster
@@ -83,6 +72,74 @@ AI_start1 = {
         type = land_xp_spend_priority
         id = equipment_variant
         value = 200
+    }
+}
+
+AI_start1_research_infantry = {
+    allowed = {
+        NOT = {
+            OR = {
+                original_tag = PAO
+                original_tag = PAM
+                original_tag = ELF
+                original_tag = KNM
+                original_tag = KFL
+                original_tag = FRA
+                original_tag = LHS
+                original_tag = PAU
+                original_tag = TAM
+                original_tag = XYK
+            }
+        }
+    }
+    enable = {
+        NOT = { has_tech = infantry_weapons1 }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = research_tech
+        id = infantry_weapons1
+        value = 100
+    }
+    ai_strategy = {
+        type = research_weight_factor
+        id = infantry_weapons1
+        value = 320
+    }
+}
+
+AI_start1_research_electronics = {
+    allowed = {
+        NOT = {
+            OR = {
+                original_tag = PAO
+                original_tag = PAM
+                original_tag = ELF
+                original_tag = KNM
+                original_tag = KFL
+                original_tag = FRA
+                original_tag = LHS
+                original_tag = PAU
+                original_tag = TAM
+                original_tag = XYK
+            }
+        }
+    }
+    enable = {
+        NOT = { has_tech = electronic_mechanical_engineering }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = research_tech
+        id = electronic_mechanical_engineering
+        value = 100
+    }
+    ai_strategy = {
+        type = research_weight_factor
+        id = electronic_mechanical_engineering
+        value = 240
     }
 }
 
@@ -536,7 +593,12 @@ ai_research_mechanised = {
     ai_strategy = {
         type = research_tech
         id = mechanised_infantry
-        value = 70
+        value = 100
+    }
+    ai_strategy = {
+        type = research_weight_factor
+        id = mechanised_infantry
+        value = 280
     }
 }
 
@@ -564,7 +626,12 @@ ai_research_mechanised_2 = {
     ai_strategy = {
         type = research_tech
         id = mechanised_infantry2
-        value = 70
+        value = 100
+    }
+    ai_strategy = {
+        type = research_weight_factor
+        id = mechanised_infantry2
+        value = 280
     }
 }
 
@@ -592,7 +659,12 @@ ai_research_mechanised_3 = {
     ai_strategy = {
         type = research_tech
         id = mechanised_infantry3
-        value = 70
+        value = 100
+    }
+    ai_strategy = {
+        type = research_weight_factor
+        id = mechanised_infantry3
+        value = 280
     }
 }
 

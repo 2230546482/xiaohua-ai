@@ -1,0 +1,69 @@
+#方块生存动态修正
+flower_mc_gear_dm = {
+	icon = GFX_idea_flower_anom_13_mc
+	enable = { has_global_flag = flower_anomaly_13_active }
+	production_speed_buildings_factor = flower_mc_dm_bld_spd
+	local_resources_factor = flower_mc_dm_res_fac
+	dig_in_speed_factor = flower_mc_dm_dig_spd
+	production_speed_rail_way_factor = flower_mc_dm_rail_spd
+	army_org_regain = flower_mc_dm_org_reg
+	army_attack_factor = flower_mc_dm_atk
+	army_defence_factor = flower_mc_dm_def
+	breakthrough_factor = flower_mc_dm_brk
+	cas_damage_reduction = flower_mc_dm_cas_red
+	max_dig_in_factor = flower_mc_dm_max_dig
+	army_speed_factor = flower_mc_dm_spd
+	org_loss_when_moving = flower_mc_dm_move_org
+	industrial_capacity_factory = flower_mc_dm_ic
+	production_factory_max_efficiency_factor = flower_mc_dm_cap
+	production_factory_efficiency_gain_factor = flower_mc_dm_eff_gain
+	industry_air_damage_factor = flower_mc_dm_air_dmg
+	static_anti_air_hit_chance_factor = flower_mc_dm_aa_hit
+	recon_factor = flower_mc_dm_recon
+	land_night_attack = flower_mc_dm_night_atk
+	amphibious_invasion = flower_mc_dm_amphib
+	naval_speed_factor = flower_mc_dm_nav_spd
+}
+
+flower_mc_enchant_dm = {
+	icon = GFX_idea_flower_mc_beacon
+	enable = { has_global_flag = flower_anomaly_13_active }
+	army_attack_factor = flower_mc_enc_atk
+	army_defence_factor = flower_mc_enc_def
+	production_speed_buildings_factor = flower_mc_enc_bld
+	attrition = flower_mc_enc_att
+	equipment_capture_factor = flower_mc_enc_loot
+	river_crossing_factor = flower_mc_enc_river
+	supply_consumption_factor = flower_mc_enc_sup
+	no_supply_grace = flower_mc_enc_grace
+	army_speed_factor = flower_mc_enc_spd
+	production_speed_rail_way_factor = flower_mc_enc_rail
+	army_core_defence_factor = flower_mc_enc_core_def
+	research_speed_factor = flower_mc_enc_res_spd
+	planning_speed = flower_mc_enc_plan_spd
+}
+
+#前线火把照明区
+flower_mc_state_lit_mod = {
+	icon = GFX_modifiers_flower_mc_lit
+	enable = { always = yes }
+	remove_trigger = {
+		NOT = { has_state_flag = flower_mc_state_lit }
+	}
+	local_org_regain = 0.15
+	local_supplies = 0.15
+	dig_in_speed_factor = 0.15
+}
+
+#苦力怕爆破废墟
+flower_mc_state_creeper_mod = {
+	icon = GFX_modifiers_flower_mc_creeper
+	enable = { always = yes }
+	remove_trigger = {
+		NOT = { has_state_flag = flower_mc_creeper_ruin }
+	}
+	attrition = 0.15
+	local_supplies = -0.25
+	local_org_regain = -0.20
+	army_speed_factor_for_controller = -0.15
+}

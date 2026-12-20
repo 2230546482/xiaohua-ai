@@ -1,0 +1,62 @@
+#和谈夺取海军触发器
+flower_ai_peace_navy_enabled = {
+	NOT = {
+		has_game_rule = {
+			rule = FLOWER_AI_PEACE_NAVY_RULE
+			option = DISABLED
+		}
+	}
+}
+
+flower_ai_peace_navy_aggressive = {
+	has_game_rule = {
+		rule = FLOWER_AI_PEACE_NAVY_RULE
+		option = AGGRESSIVE
+	}
+}
+
+flower_ai_can_take_navy_winner = {
+	is_ai = yes
+	is_subject = no
+	any_owned_state = {
+		is_coastal = yes
+	}
+	OR = {
+		AND = {
+			is_major = yes
+			OR = {
+				num_of_naval_factories > 3
+				has_navy_size = { size > 19 }
+			}
+		}
+		num_of_naval_factories > 7
+		has_navy_size = { size > 34 }
+		AND = {
+			flower_ai_peace_navy_aggressive = yes
+			OR = {
+				num_of_naval_factories > 1
+				has_navy_size = { size > 9 }
+			}
+		}
+	}
+}
+
+flower_ai_is_major_naval_power = {
+	any_owned_state = {
+		is_coastal = yes
+	}
+	OR = {
+		num_of_naval_factories > 14
+		has_navy_size = { size > 69 }
+		has_navy_size = { size > 5 type = capital_ship }
+		has_navy_size = { size > 1 type = carrier }
+	}
+}
+
+flower_ai_loser_has_valuable_navy = {
+	OR = {
+		has_navy_size = { size > 0 type = carrier }
+		has_navy_size = { size > 1 type = capital_ship }
+		has_navy_size = { size > 14 }
+	}
+}

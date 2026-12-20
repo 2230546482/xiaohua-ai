@@ -197,6 +197,7 @@ on_actions = {
                 set_variable = { global.flower_anomaly_vote_10 = 0 }
                 set_variable = { global.flower_anomaly_vote_11 = 0 }
                 set_variable = { global.flower_anomaly_vote_12 = 0 }
+                set_variable = { global.flower_anomaly_vote_13 = 0 }
                 set_variable = { global.flower_months_elapsed = 0 }
                 flower_ai_recalc_anomaly_ready = yes
                 flower_badge_hub_sync_state = yes
@@ -459,6 +460,11 @@ on_actions = {
             }
             #开局畸变7-12月度巡检
             flower_ai_tick_anomalies_v2_monthly = yes
+            #开局畸变13方块生存月度采集与AI成长
+            if = {
+                limit = { has_global_flag = flower_anomaly_13_active }
+                flower_mc_monthly_tick = yes
+            }
             #魔导国超位魔法巡检已迁入主模组 DVL_super_magic_on_actions.txt
             #流派九与组合1战时定期补充储备与陆军经验
             if = {
@@ -1308,6 +1314,7 @@ on_actions = {
                 FROM = {
                     set_temp_variable = { temp_devour_victim = ROOT.id }
                     flower_ai_absorb_defeated_nation_special_techs = yes
+                    flower_mc_on_devour_inherit = yes
                 }
                 if = {
                     limit = {
@@ -1594,6 +1601,7 @@ on_actions = {
                 ROOT = {
                     set_temp_variable = { temp_devour_victim = FROM.id }
                     flower_ai_absorb_defeated_nation_special_techs = yes
+                    flower_mc_on_devour_inherit = yes
                 }
             }
             if = {
@@ -1886,6 +1894,10 @@ on_actions = {
                     }
                 }
                 flower_ai_on_state_changed_anomalies_v2 = yes
+            }
+            if = {
+                limit = { has_global_flag = flower_anomaly_13_active }
+                flower_mc_on_state_control_changed = yes
             }
             #魔导国战线变动：仅保留欧陆统一三阶段进阶检测（超位推进干扰与本土降级已迁入主模组）
             if = {

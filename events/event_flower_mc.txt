@@ -1,0 +1,329 @@
+add_namespace = FLWMC
+
+#下矿探险
+country_event = {
+	id = FLWMC.1
+	title = FLWMC.1.t
+	desc = FLWMC.1.d
+	picture = GFX_event_flower_ai_1
+	is_triggered_only = yes
+
+	option = {
+		name = FLWMC.1.a
+		custom_effect_tooltip = FLWMC.1.a_tt
+		add_to_variable = { flower_mc_inv^4 = 12 }
+		add_to_variable = { flower_mc_inv^14 = 8 }
+		add_to_variable = { flower_mc_inv^16 = 6 }
+		add_to_variable = { flower_mc_inv^21 = 6 }
+		add_to_variable = { flower_mc_xp_lv = 3 }
+		random_owned_controlled_state = { add_resource = { type = coal amount = 2 } }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_mine" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.1.b
+		trigger = { check_variable = { flower_mc_pick_tier > 2 } }
+		custom_effect_tooltip = FLWMC.1.b_tt
+		add_to_variable = { flower_mc_inv^16 = 8 }
+		add_to_variable = { flower_mc_inv^18 = 6 }
+		add_to_variable = { flower_mc_inv^23 = 10 }
+		add_to_variable = { flower_mc_inv^24 = 8 }
+		add_to_variable = { flower_mc_inv^25 = 3 }
+		add_to_variable = { flower_mc_xp_lv = 5 }
+		random_owned_controlled_state = { add_resource = { type = steel amount = 3 } add_resource = { type = tungsten amount = 2 } }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_mine" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.1.c
+		trigger = { check_variable = { flower_mc_pick_tier > 3 } }
+		custom_effect_tooltip = FLWMC.1.c_tt
+		add_to_variable = { flower_mc_inv^25 = 6 }
+		add_to_variable = { flower_mc_inv^27 = 8 }
+		add_to_variable = { flower_mc_inv^23 = 8 }
+		add_to_variable = { flower_mc_inv^26 = 3 }
+		add_to_variable = { flower_mc_xp_lv = 8 }
+		random_owned_controlled_state = { add_resource = { type = chromium amount = 2 } add_resource = { type = originium amount = 2 } }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_mine" } }
+		flower_mc_sync_ui = yes
+	}
+}
+
+#铁桶取液
+country_event = {
+	id = FLWMC.2
+	title = FLWMC.2.t
+	desc = FLWMC.2.d
+	picture = GFX_event_flower_ai_1
+	is_triggered_only = yes
+
+	option = {
+		name = FLWMC.2.a
+		custom_effect_tooltip = FLWMC.2.a_tt
+		subtract_from_variable = { flower_mc_inv^78 = 1 }
+		add_to_variable = { flower_mc_inv^79 = 1 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_bucket" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.2.b
+		custom_effect_tooltip = FLWMC.2.b_tt
+		subtract_from_variable = { flower_mc_inv^78 = 1 }
+		add_to_variable = { flower_mc_inv^80 = 1 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_bucket" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.2.c
+		custom_effect_tooltip = FLWMC.2.c_tt
+		add_to_variable = { flower_mc_inv^27 = 4 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_bucket" } }
+		flower_mc_sync_ui = yes
+	}
+}
+
+#药水口粮与牛奶使用
+country_event = {
+	id = FLWMC.3
+	title = FLWMC.3.t
+	desc = FLWMC.3.d
+	picture = GFX_event_flower_ai_2
+	is_triggered_only = yes
+
+	option = {
+		name = FLWMC.3.a
+		trigger = { check_variable = { flower_mc_inv^155 > 0 } }
+		subtract_from_variable = { flower_mc_inv^155 = 1 }
+		add_to_variable = { flower_mc_inv^153 = 1 }
+		add_timed_idea = { idea = flower_mc_pot_strength_idea days = 45 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_drink" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.3.b
+		trigger = { check_variable = { flower_mc_inv^156 > 0 } }
+		subtract_from_variable = { flower_mc_inv^156 = 1 }
+		add_to_variable = { flower_mc_inv^153 = 1 }
+		add_timed_idea = { idea = flower_mc_pot_swift_idea days = 45 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_drink" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.3.c
+		trigger = { check_variable = { flower_mc_inv^157 > 0 } }
+		subtract_from_variable = { flower_mc_inv^157 = 1 }
+		add_to_variable = { flower_mc_inv^153 = 1 }
+		add_timed_idea = { idea = flower_mc_pot_fire_idea days = 60 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_drink" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.3.e
+		trigger = { check_variable = { flower_mc_inv^158 > 0 } }
+		subtract_from_variable = { flower_mc_inv^158 = 1 }
+		add_to_variable = { flower_mc_inv^153 = 1 }
+		add_timed_idea = { idea = flower_mc_pot_night_idea days = 60 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_drink" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.3.f
+		trigger = { check_variable = { flower_mc_inv^122 > 0 } }
+		subtract_from_variable = { flower_mc_inv^122 = 1 }
+		add_timed_idea = { idea = flower_mc_golden_apple_idea days = 45 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_eat" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.3.h
+		trigger = { OR = { check_variable = { flower_mc_inv^196 > 0 } check_variable = { flower_mc_inv^198 > 0 } check_variable = { flower_mc_inv^194 > 0 } } }
+		if = { limit = { check_variable = { flower_mc_inv^196 > 0 } } subtract_from_variable = { flower_mc_inv^196 = 1 } }
+		else_if = { limit = { check_variable = { flower_mc_inv^198 > 0 } } subtract_from_variable = { flower_mc_inv^198 = 1 } add_to_variable = { flower_mc_inv^193 = 1 } }
+		else = { subtract_from_variable = { flower_mc_inv^194 = 1 } }
+		add_timed_idea = { idea = flower_mc_food_ration_idea days = 45 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_eat" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.3.g
+		trigger = { check_variable = { flower_mc_inv^80 > 0 } flower_mc_milk_has_target = yes }
+		flower_mc_drink_milk = yes
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_drink" } }
+	}
+}
+
+#绿宝石村民集市
+country_event = {
+	id = FLWMC.4
+	title = FLWMC.4.t
+	desc = FLWMC.4.d
+	picture = GFX_event_flower_ai_2
+	is_triggered_only = yes
+
+	option = {
+		name = FLWMC.4.a
+		trigger = { NOT = { has_country_flag = flower_mc_villager_cured } check_variable = { flower_mc_inv^159 > 0 } check_variable = { flower_mc_inv^122 > 0 } }
+		subtract_from_variable = { flower_mc_inv^159 = 1 }
+		subtract_from_variable = { flower_mc_inv^122 = 1 }
+		set_country_flag = flower_mc_villager_cured
+		add_ideas = flower_mc_hero_village_idea
+		add_to_variable = { flower_mc_inv^26 = 8 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_villager" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.4.b
+		trigger = { check_variable = { flower_mc_inv^26 > 2 } }
+		custom_effect_tooltip = FLWMC.4.b_tt
+		if = { limit = { has_country_flag = flower_mc_villager_cured } subtract_from_variable = { flower_mc_inv^26 = 1 } }
+		else = { subtract_from_variable = { flower_mc_inv^26 = 3 } }
+		add_to_variable = { flower_mc_inv^24 = 6 }
+		add_to_variable = { flower_mc_inv^61 = 3 }
+		add_to_variable = { flower_mc_inv^25 = 2 }
+		add_to_variable = { flower_mc_xp_lv = 6 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_villager" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.4.c
+		trigger = { check_variable = { flower_mc_inv^26 > 3 } }
+		custom_effect_tooltip = FLWMC.4.c_tt
+		subtract_from_variable = { flower_mc_inv^26 = 4 }
+		hidden_effect = { add_to_variable = { ubs_save = 120 } flower_ai_sync_hcp_ui = yes }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_villager" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.4.e
+		trigger = { NOT = { check_variable = { ubs_save < 120 } } }
+		custom_effect_tooltip = FLWMC.4.e_tt
+		hidden_effect = { subtract_from_variable = { ubs_save = 120 } flower_ai_sync_hcp_ui = yes }
+		add_to_variable = { flower_mc_inv^17 = 8 }
+		add_to_variable = { flower_mc_inv^19 = 6 }
+		add_to_variable = { flower_mc_inv^31 = 6 }
+		add_to_variable = { flower_mc_inv^40 = 8 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_villager" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.4.f
+		trigger = { check_variable = { flower_mc_inv^35 > 15 } }
+		custom_effect_tooltip = FLWMC.4.f_tt
+		subtract_from_variable = { flower_mc_inv^35 = 16 }
+		add_to_variable = { flower_mc_inv^26 = 3 }
+		add_to_variable = { flower_mc_xp_lv = 2 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_villager" } }
+		flower_mc_sync_ui = yes
+	}
+}
+
+#探险家地图副本
+country_event = {
+	id = FLWMC.5
+	title = FLWMC.5.t
+	desc = FLWMC.5.d
+	picture = GFX_event_flower_ai_1
+	is_triggered_only = yes
+
+	option = {
+		name = FLWMC.5.a
+		custom_effect_tooltip = FLWMC.5.a_tt
+		add_to_variable = { flower_mc_inv^119 = 1 }
+		add_to_variable = { flower_mc_inv^26 = 6 }
+		add_to_variable = { flower_mc_xp_lv = 8 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_xp" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.5.b
+		custom_effect_tooltip = FLWMC.5.b_tt
+		add_to_variable = { flower_mc_inv^68 = 1 }
+		add_to_variable = { flower_mc_inv^67 = 8 }
+		add_to_variable = { flower_mc_inv^72 = 1 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_xp" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.5.c
+		custom_effect_tooltip = FLWMC.5.c_tt
+		add_to_variable = { flower_mc_inv^69 = 1 }
+		add_to_variable = { flower_mc_inv^70 = 2 }
+		add_to_variable = { flower_mc_inv^25 = 4 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_xp" } }
+		flower_mc_sync_ui = yes
+	}
+}
+
+#下界远征
+country_event = {
+	id = FLWMC.6
+	title = FLWMC.6.t
+	desc = FLWMC.6.d
+	picture = GFX_event_flower_ai_2
+	is_triggered_only = yes
+
+	option = {
+		name = FLWMC.6.a
+		custom_effect_tooltip = FLWMC.6.a_tt
+		add_to_variable = { flower_mc_inv^52 = 6 }
+		add_to_variable = { flower_mc_inv^49 = 6 }
+		add_to_variable = { flower_mc_inv^65 = 2 }
+		add_to_variable = { flower_mc_inv^66 = 4 }
+		add_to_variable = { flower_mc_inv^55 = 2 }
+		add_to_variable = { flower_mc_xp_lv = 6 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_ignite" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.6.b
+		trigger = { check_variable = { flower_mc_inv^19 > 3 } }
+		custom_effect_tooltip = FLWMC.6.b_tt
+		subtract_from_variable = { flower_mc_inv^19 = 4 }
+		add_to_variable = { flower_mc_inv^61 = 6 }
+		add_to_variable = { flower_mc_inv^56 = 6 }
+		add_to_variable = { flower_mc_inv^50 = 12 }
+		add_to_variable = { flower_mc_inv^60 = 1 }
+		add_to_variable = { flower_mc_inv^48 = 8 }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_villager" } }
+		flower_mc_sync_ui = yes
+	}
+	option = {
+		name = FLWMC.6.c
+		trigger = { check_variable = { flower_mc_pick_tier > 3 } }
+		custom_effect_tooltip = FLWMC.6.c_tt
+		add_to_variable = { flower_mc_inv^57 = 4 }
+		add_to_variable = { flower_mc_inv^48 = 6 }
+		add_to_variable = { flower_mc_inv^47 = 8 }
+		if = { limit = { has_idea = flower_mc_pot_fire_idea } add_to_variable = { flower_mc_inv^57 = 4 } }
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_mine" } }
+		flower_mc_sync_ui = yes
+	}
+}
+
+#末地决战
+country_event = {
+	id = FLWMC.7
+	title = FLWMC.7.t
+	desc = FLWMC.7.d
+	picture = GFX_event_flower_ai_2
+	is_triggered_only = yes
+
+	option = {
+		name = FLWMC.7.a
+		custom_effect_tooltip = FLWMC.7.a_tt
+		set_country_flag = flower_mc_end_unlocked
+		add_to_variable = { flower_mc_inv^120 = 1 }
+		add_to_variable = { flower_mc_inv^63 = 4 }
+		add_to_variable = { flower_mc_inv^121 = 9 }
+		add_to_variable = { flower_mc_xp_lv = 30 }
+		if = {
+			limit = { is_ai = no }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_mc_dragon" }
+			set_temp_variable = { temp_alert_id = 947 }
+			set_temp_variable = { temp_tag = THIS.id }
+			set_temp_variable = { temp_tag2 = THIS.id }
+			flower_ai_push_bottom_right_alert = yes
+		}
+		flower_mc_sync_ui = yes
+	}
+}

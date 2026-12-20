@@ -1,0 +1,363 @@
+#方块生存世界互动与月度推进
+
+flower_mc_spawn_iron_golem_unit = {
+	hidden_effect = {
+		if = { limit = { NOT = { has_tech = flower_mc_iron_golem_tech } } set_technology = { flower_mc_iron_golem_tech = 1 popup = no } }
+		if = {
+			limit = { NOT = { has_template = "铁傀儡卫队" } }
+			division_template = {
+				name = "铁傀儡卫队"
+				is_locked = yes
+				regiments = {
+					flower_mc_iron_golem = { x = 0 y = 0 }
+					flower_mc_iron_golem = { x = 0 y = 1 }
+					flower_mc_iron_golem = { x = 1 y = 0 }
+					flower_mc_iron_golem = { x = 1 y = 1 }
+				}
+			}
+		}
+		add_manpower = 600
+		add_equipment_to_stockpile = { type = mc_iron_golem_equipment_0 amount = 80 producer = THIS }
+	}
+	if = {
+		limit = { capital_scope = { is_controlled_by = ROOT } }
+		capital_scope = {
+			create_unit = {
+				division = "name = \"铁傀儡卫队师\" division_template = \"铁傀儡卫队\" start_experience_factor = 0.6 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = ROOT
+			}
+		}
+	}
+	else = {
+		random_controlled_state = {
+			create_unit = {
+				division = "name = \"铁傀儡卫队师\" division_template = \"铁傀儡卫队\" start_experience_factor = 0.6 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+				owner = ROOT
+			}
+		}
+	}
+}
+
+flower_mc_summon_iron_golem = {
+	if = {
+		limit = {
+			any_controlled_state = { always = yes }
+			check_variable = { flower_mc_inv^71 > 3 }
+			check_variable = { flower_mc_inv^39 > 0 }
+			check_variable = { flower_mc_golem_summoned < 6 }
+		}
+		subtract_from_variable = { flower_mc_inv^71 = 4 }
+		subtract_from_variable = { flower_mc_inv^39 = 1 }
+		add_to_variable = { flower_mc_golem_summoned = 1 }
+		flower_mc_spawn_iron_golem_unit = yes
+		flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_drink_milk = {
+	if = {
+		limit = { check_variable = { flower_mc_inv^80 > 0 } flower_mc_milk_has_target = yes }
+		subtract_from_variable = { flower_mc_inv^80 = 1 }
+		add_to_variable = { flower_mc_inv^78 = 1 }
+		if = { limit = { has_idea = flower_mc_creeper_shock_idea } remove_ideas = flower_mc_creeper_shock_idea }
+		if = { limit = { has_idea = flower_mc_bad_omen_idea } remove_ideas = flower_mc_bad_omen_idea }
+		if = { limit = { has_idea = flower_mc_pot_weak_enemy_idea } remove_ideas = flower_mc_pot_weak_enemy_idea }
+		if = { limit = { has_idea = flower_anom10_digest_rush_idea } remove_ideas = flower_anom10_digest_rush_idea }
+		if = { limit = { has_idea = flower_anom10_zako_note_idea } remove_ideas = flower_anom10_zako_note_idea }
+		if = { limit = { has_idea = flower_anom10_exposed_idea } remove_ideas = flower_anom10_exposed_idea }
+		if = { limit = { has_idea = flower_anom10_rest67_idea } remove_ideas = flower_anom10_rest67_idea }
+		if = { limit = { has_idea = flower_anom10_snapped_idea } remove_ideas = flower_anom10_snapped_idea }
+		if = { limit = { has_idea = flower_anom10_antman_flushed_idea } remove_ideas = flower_anom10_antman_flushed_idea }
+		if = { limit = { has_idea = flower_anom10_antman_boom_idea } remove_ideas = flower_anom10_antman_boom_idea }
+		flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_set_beacon_mode = {
+	if = {
+		limit = {
+			check_variable = { flower_mc_inv^150 > 0 }
+			OR = { has_country_flag = flower_mc_beacon_pyramid_built check_variable = { flower_mc_inv^71 > 8 } check_variable = { flower_mc_inv^72 > 8 } check_variable = { flower_mc_inv^73 > 8 } check_variable = { flower_mc_inv^74 > 8 } }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = flower_mc_beacon_pyramid_built } }
+			set_country_flag = flower_mc_beacon_pyramid_built
+			if = { limit = { check_variable = { flower_mc_inv^71 > 8 } } subtract_from_variable = { flower_mc_inv^71 = 9 } }
+			else_if = { limit = { check_variable = { flower_mc_inv^72 > 8 } } subtract_from_variable = { flower_mc_inv^72 = 9 } }
+			else_if = { limit = { check_variable = { flower_mc_inv^74 > 8 } } subtract_from_variable = { flower_mc_inv^74 = 9 } }
+			else_if = { limit = { check_variable = { flower_mc_inv^73 > 8 } } subtract_from_variable = { flower_mc_inv^73 = 9 } }
+		}
+		if = { limit = { has_idea = flower_mc_beacon_speed_idea } remove_ideas = flower_mc_beacon_speed_idea }
+		if = { limit = { has_idea = flower_mc_beacon_haste_idea } remove_ideas = flower_mc_beacon_haste_idea }
+		if = { limit = { has_idea = flower_mc_beacon_resist_idea } remove_ideas = flower_mc_beacon_resist_idea }
+		if = { limit = { has_idea = flower_mc_beacon_strength_idea } remove_ideas = flower_mc_beacon_strength_idea }
+		if = { limit = { has_idea = flower_mc_beacon_regen_idea } remove_ideas = flower_mc_beacon_regen_idea }
+		if = { limit = { check_variable = { t_bmode = 1 } } add_ideas = flower_mc_beacon_speed_idea set_variable = { flower_mc_beacon_mode = 1 } }
+		else_if = { limit = { check_variable = { t_bmode = 2 } } add_ideas = flower_mc_beacon_haste_idea set_variable = { flower_mc_beacon_mode = 2 } }
+		else_if = { limit = { check_variable = { t_bmode = 3 } } add_ideas = flower_mc_beacon_resist_idea set_variable = { flower_mc_beacon_mode = 3 } }
+		else_if = { limit = { check_variable = { t_bmode = 4 } } add_ideas = flower_mc_beacon_strength_idea set_variable = { flower_mc_beacon_mode = 4 } }
+		else_if = { limit = { check_variable = { t_bmode = 5 } } add_ideas = flower_mc_beacon_regen_idea set_variable = { flower_mc_beacon_mode = 5 } }
+		flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_blast_enemy_front_state = {
+	random_enemy_country = {
+		limit = {
+			NOT = { tag = ZDW } NOT = { tag = WL1 } NOT = { tag = WRQ }
+			any_controlled_state = {
+				NOT = { has_state_flag = flower_mc_state_blast_cd }
+				NOT = { has_state_flag = flower_anom2_weiquan_active }
+				NOT = { has_state_flag = flower_anom2_lanwei_trap }
+				any_neighbor_state = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } }
+			}
+		}
+		random_controlled_state = {
+			limit = {
+				NOT = { has_state_flag = flower_mc_state_blast_cd }
+				NOT = { has_state_flag = flower_anom2_weiquan_active }
+				NOT = { has_state_flag = flower_anom2_lanwei_trap }
+				any_neighbor_state = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } }
+			}
+			set_state_flag = { flag = flower_mc_state_blast_cd days = 60 value = 1 }
+			set_state_flag = { flag = flower_mc_creeper_ruin days = 45 value = 1 }
+			if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_state_creeper_mod } } } add_dynamic_modifier = { modifier = flower_mc_state_creeper_mod } }
+			if = {
+				limit = { infrastructure > 1 }
+				if = { limit = { check_variable = { t_dmg_inf > 2 } } damage_building = { type = infrastructure damage = 3 } }
+				else_if = { limit = { check_variable = { t_dmg_inf > 1 } } damage_building = { type = infrastructure damage = 2 } }
+				else = { damage_building = { type = infrastructure damage = 1 } }
+			}
+			if = { limit = { industrial_complex > 1 } damage_building = { type = industrial_complex damage = 1 } }
+			if = { limit = { rail_way > 0 } damage_building = { type = rail_way damage = 1 } }
+		}
+	}
+}
+
+flower_mc_monthly_tick = {
+	if = {
+		limit = { flower_mc_is_active_country = yes }
+		flower_mc_init_country = yes
+		if = {
+			limit = { is_ai = no }
+			#基础采集
+			add_to_variable = { flower_mc_inv^1 = 2 }
+			add_to_variable = { flower_mc_inv^4 = 3 }
+			add_to_variable = { flower_mc_inv^14 = 2 }
+			#森林采伐
+			if = {
+				limit = { OR = { has_terrain = forest has_terrain = jungle } }
+				add_to_variable = { flower_mc_inv^1 = 3 } add_to_variable = { flower_mc_inv^36 = 1 } add_to_variable = { flower_mc_inv^39 = 1 } add_to_variable = { flower_mc_inv^43 = 1 } add_to_variable = { flower_mc_inv^197 = 1 }
+			}
+			else = { add_to_variable = { flower_mc_inv^36 = 1 } add_to_variable = { flower_mc_inv^39 = 1 } add_to_variable = { flower_mc_inv^43 = 1 } add_to_variable = { flower_mc_inv^197 = 1 } }
+			if = { limit = { check_variable = { flower_mc_axe_tier > 0 } } add_to_variable = { flower_mc_inv^1 = flower_mc_axe_tier } }
+			if = { limit = { check_variable = { flower_mc_axe_tier > 2 } } add_to_variable = { flower_mc_inv^36 = 1 } add_to_variable = { flower_mc_inv^197 = 1 } }
+			#平原农牧
+			if = {
+				limit = { has_terrain = plains }
+				add_to_variable = { flower_mc_inv^35 = 3 } add_to_variable = { flower_mc_inv^32 = 3 } add_to_variable = { flower_mc_inv^31 = 2 } add_to_variable = { flower_mc_inv^46 = 2 } add_to_variable = { flower_mc_inv^30 = 2 } add_to_variable = { flower_mc_inv^37 = 1 } add_to_variable = { flower_mc_inv^38 = 1 } add_to_variable = { flower_mc_inv^195 = 2 }
+			}
+			else = { add_to_variable = { flower_mc_inv^35 = 2 } add_to_variable = { flower_mc_inv^32 = 2 } add_to_variable = { flower_mc_inv^31 = 1 } add_to_variable = { flower_mc_inv^46 = 1 } add_to_variable = { flower_mc_inv^30 = 1 } add_to_variable = { flower_mc_inv^37 = 1 } add_to_variable = { flower_mc_inv^38 = 1 } add_to_variable = { flower_mc_inv^195 = 1 } }
+			if = { limit = { check_variable = { flower_mc_hoe_tier > 0 } } add_to_variable = { flower_mc_inv^35 = flower_mc_hoe_tier } add_to_variable = { flower_mc_inv^32 = 1 } add_to_variable = { flower_mc_inv^195 = 1 } }
+			if = { limit = { check_variable = { flower_mc_hoe_tier > 2 } } add_to_variable = { flower_mc_inv^37 = 1 } add_to_variable = { flower_mc_inv^38 = 1 } }
+			#山地采矿
+			if = {
+				limit = { OR = { has_terrain = hills has_terrain = mountain } }
+				add_to_variable = { flower_mc_inv^4 = 4 } add_to_variable = { flower_mc_inv^14 = 2 } add_to_variable = { flower_mc_inv^28 = 2 }
+				if = { limit = { check_variable = { flower_mc_pick_tier > 1 } } add_to_variable = { flower_mc_inv^16 = 3 } add_to_variable = { flower_mc_inv^21 = 2 } }
+				if = { limit = { check_variable = { flower_mc_pick_tier > 2 } } add_to_variable = { flower_mc_inv^18 = 2 } add_to_variable = { flower_mc_inv^23 = 3 } add_to_variable = { flower_mc_inv^24 = 2 } add_to_variable = { flower_mc_inv^25 = 1 } add_to_variable = { flower_mc_inv^26 = 1 } }
+			}
+			else = {
+				add_to_variable = { flower_mc_inv^28 = 1 }
+				if = { limit = { check_variable = { flower_mc_pick_tier > 1 } } add_to_variable = { flower_mc_inv^16 = 2 } add_to_variable = { flower_mc_inv^21 = 1 } }
+				if = { limit = { check_variable = { flower_mc_pick_tier > 2 } } add_to_variable = { flower_mc_inv^18 = 1 } add_to_variable = { flower_mc_inv^23 = 2 } add_to_variable = { flower_mc_inv^24 = 1 } }
+			}
+			#沙漠与铁锹挖沙掘燧石
+			if = {
+				limit = { has_terrain = desert }
+				add_to_variable = { flower_mc_inv^12 = 4 } add_to_variable = { flower_mc_inv^40 = 2 }
+			}
+			else = { add_to_variable = { flower_mc_inv^12 = 2 } }
+			if = { limit = { check_variable = { flower_mc_shovel_tier > 0 } } add_to_variable = { flower_mc_inv^12 = flower_mc_shovel_tier } add_to_variable = { flower_mc_inv^28 = 1 } }
+			#剪刀与钓鱼竿月产
+			if = { limit = { check_variable = { flower_mc_inv^174 > 0 } } add_to_variable = { flower_mc_inv^46 = 3 } }
+			if = { limit = { check_variable = { flower_mc_inv^175 > 0 } } add_to_variable = { flower_mc_inv^29 = 2 } add_to_variable = { flower_mc_inv^32 = 1 } add_to_variable = { flower_mc_xp_lv = 1 } }
+			#沿海特产
+			if = {
+				limit = { any_controlled_state = { is_coastal = yes } }
+				add_to_variable = { flower_mc_inv^32 = 2 } add_to_variable = { flower_mc_inv^67 = 1 }
+				if = { limit = { has_global_flag = flower_anomaly_12_active } add_to_variable = { flower_mc_inv^67 = 1 } }
+			}
+			#战时掉落
+			if = {
+				limit = { has_war = yes }
+				add_to_variable = { flower_mc_xp_lv = 2 } add_to_variable = { flower_mc_inv^40 = 2 } add_to_variable = { flower_mc_inv^29 = 2 } add_to_variable = { flower_mc_inv^42 = 1 } add_to_variable = { flower_mc_inv^41 = 1 } add_to_variable = { flower_mc_inv^61 = 1 }
+			}
+			else = { add_to_variable = { flower_mc_xp_lv = 1 } }
+			#生电产线月产
+			if = { limit = { has_country_flag = flower_mc_farm_cobble_built } add_to_variable = { flower_mc_inv^4 = 12 } add_to_variable = { flower_mc_inv^5 = 4 } }
+			if = {
+				limit = { has_country_flag = flower_mc_farm_iron_built }
+				add_to_variable = { flower_mc_inv^17 = 8 } add_to_variable = { flower_mc_iron_farm_tick = 1 }
+				if = {
+					limit = { check_variable = { flower_mc_iron_farm_tick > 2 } check_variable = { flower_mc_steel_farm_bonus < 20 } any_controlled_state = { always = yes } }
+					set_variable = { flower_mc_iron_farm_tick = 0 } add_to_variable = { flower_mc_steel_farm_bonus = 2 }
+					if = { limit = { capital_scope = { is_controlled_by = ROOT } } capital_scope = { add_resource = { type = steel amount = 2 } } }
+					else = { random_controlled_state = { add_resource = { type = steel amount = 2 } } }
+				}
+			}
+			if = { limit = { has_country_flag = flower_mc_farm_mob_built } add_to_variable = { flower_mc_inv^40 = 6 } add_to_variable = { flower_mc_inv^29 = 4 } add_to_variable = { flower_mc_inv^41 = 2 } add_to_variable = { flower_mc_xp_lv = 2 } }
+			if = { limit = { has_country_flag = flower_mc_farm_gold_built } add_to_variable = { flower_mc_inv^19 = 6 } add_to_variable = { flower_mc_inv^20 = 18 } add_to_variable = { flower_mc_xp_lv = 3 } hidden_effect = { add_to_variable = { ubs_save = 40 } flower_ai_sync_hcp_ui = yes } }
+			#苦力怕袭击
+			if = {
+				limit = { has_war = yes NOT = { has_country_flag = flower_mc_creeper_warn_cd } any_controlled_state = { NOT = { has_state_flag = flower_mc_state_lit } NOT = { has_state_flag = flower_mc_state_blast_cd } any_neighbor_state = { controller = { has_war_with = ROOT } } } }
+				random_list = {
+					35 = { set_country_flag = { flag = flower_mc_creeper_warn_cd days = 120 value = 1 } set_country_flag = { flag = flower_mc_creeper_active days = 35 value = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_creeper" } activate_mission = flower_mc_creeper_defuse_mission }
+					65 = {}
+				}
+			}
+			flower_mc_recalc_modifiers = yes
+			flower_mc_sync_ui = yes
+		}
+		else = {
+			#AI平滑成长线
+			if = {
+				limit = { date > 1936.9.1 check_variable = { flower_mc_inv^99 < 1 } }
+				set_variable = { flower_mc_inv^82 = 1 } set_variable = { flower_mc_inv^83 = 1 }
+				set_variable = { flower_mc_inv^99 = 1 } set_variable = { flower_mc_inv^107 = 1 }
+				set_variable = { flower_mc_inv^166 = 1 } set_variable = { flower_mc_inv^171 = 1 }
+				set_variable = { flower_mc_inv^104 = 1 } set_variable = { flower_mc_inv^109 = 1 }
+				set_variable = { flower_mc_inv^176 = 1 } set_variable = { flower_mc_inv^177 = 1 } set_variable = { flower_mc_inv^178 = 1 }
+				set_variable = { flower_mc_inv^112 = 1 } set_variable = { flower_mc_inv^129 = 3 } set_variable = { flower_mc_inv^131 = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { flower_mc_inv^100 < 1 }
+					OR = {
+						date > 1938.6.1
+						AND = { date > 1937.9.1 OR = { flower_is_major_or_proxy_combat = yes num_of_factories > 35 } }
+					}
+				}
+				set_variable = { flower_mc_inv^83 = 1 } set_variable = { flower_mc_inv^112 = 1 }
+				set_variable = { flower_mc_inv^100 = 1 } set_variable = { flower_mc_inv^108 = 1 }
+				set_variable = { flower_mc_inv^167 = 1 } set_variable = { flower_mc_inv^172 = 1 }
+				set_variable = { flower_mc_inv^105 = 1 } set_variable = { flower_mc_inv^110 = 1 }
+				set_variable = { flower_mc_inv^179 = 1 } set_variable = { flower_mc_inv^180 = 1 } set_variable = { flower_mc_inv^181 = 1 }
+				set_variable = { flower_mc_inv^113 = 1 } set_variable = { flower_mc_inv^114 = 4 }
+				set_variable = { flower_mc_inv^76 = 1 } set_variable = { flower_mc_inv^141 = 1 }
+				set_variable = { flower_mc_inv^129 = 3 } set_variable = { flower_mc_inv^131 = 1 }
+				set_variable = { flower_mc_inv^132 = 1 } set_variable = { flower_mc_inv^139 = 1 } set_variable = { flower_mc_inv^145 = 1 }
+				if = { limit = { check_variable = { flower_mc_enc_sharp < 1 } } set_variable = { flower_mc_enc_sharp = 1 } }
+				if = { limit = { check_variable = { flower_mc_enc_prot < 1 } } set_variable = { flower_mc_enc_prot = 1 } }
+				if = { limit = { check_variable = { flower_mc_enc_eff < 1 } } set_variable = { flower_mc_enc_eff = 1 } }
+				if = { limit = { NOT = { has_country_flag = flower_mc_ai_totem_granted } OR = { flower_is_major_or_proxy_combat = yes num_of_factories > 30 } } set_country_flag = flower_mc_ai_totem_granted add_to_variable = { flower_mc_inv^119 = 1 } }
+			}
+			if = {
+				limit = {
+					check_variable = { flower_mc_inv^101 < 1 }
+					OR = {
+						has_idea = flower_nightmare_final_boss_idea
+						AND = { date > 1940.1.1 OR = { flower_is_major_or_proxy_combat = yes num_of_factories > 60 } }
+						date > 1941.6.1
+					}
+				}
+				set_variable = { flower_mc_inv^83 = 1 } set_variable = { flower_mc_inv^112 = 1 }
+				set_variable = { flower_mc_inv^101 = 1 } set_variable = { flower_mc_inv^163 = 1 }
+				set_variable = { flower_mc_inv^168 = 1 } set_variable = { flower_mc_inv^173 = 1 }
+				set_variable = { flower_mc_inv^106 = 1 } set_variable = { flower_mc_inv^111 = 1 }
+				set_variable = { flower_mc_inv^182 = 1 } set_variable = { flower_mc_inv^183 = 1 } set_variable = { flower_mc_inv^184 = 1 }
+				set_variable = { flower_mc_inv^113 = 1 } set_variable = { flower_mc_inv^116 = 1 } set_variable = { flower_mc_inv^114 = 8 }
+				set_variable = { flower_mc_inv^76 = 1 } set_variable = { flower_mc_inv^141 = 1 } set_variable = { flower_mc_inv^142 = 1 }
+				set_variable = { flower_mc_inv^123 = 16 } set_variable = { flower_mc_inv^124 = 6 }
+				set_variable = { flower_mc_inv^138 = 1 } set_variable = { flower_mc_inv^145 = 1 }
+				set_variable = { flower_mc_inv^146 = 1 } set_variable = { flower_mc_inv^148 = 1 }
+				if = { limit = { check_variable = { flower_mc_enc_sharp < 2 } } set_variable = { flower_mc_enc_sharp = 2 } }
+				if = { limit = { check_variable = { flower_mc_enc_prot < 2 } } set_variable = { flower_mc_enc_prot = 2 } }
+				if = { limit = { check_variable = { flower_mc_enc_eff < 2 } } set_variable = { flower_mc_enc_eff = 2 } }
+				if = { limit = { check_variable = { flower_mc_enc_mend < 1 } } set_variable = { flower_mc_enc_mend = 1 } }
+				if = { limit = { has_idea = flower_nightmare_final_boss_idea } set_variable = { flower_mc_enc_sharp = 3 } set_variable = { flower_mc_enc_prot = 3 } set_variable = { flower_mc_enc_eff = 3 } set_variable = { flower_mc_inv^118 = 1 } }
+				if = {
+					limit = { NOT = { has_idea = flower_mc_beacon_strength_idea } NOT = { has_idea = flower_mc_beacon_resist_idea } NOT = { has_idea = flower_mc_beacon_haste_idea } OR = { has_idea = flower_nightmare_final_boss_idea flower_is_major_or_proxy_combat = yes num_of_factories > 60 } }
+					add_ideas = flower_mc_beacon_strength_idea
+				}
+			}
+			if = {
+				limit = {
+					has_war = yes has_capitulated = no
+					OR = { has_idea = flower_nightmare_final_boss_idea flower_ai_is_high_diff_tier = yes }
+					OR = { flower_is_major_or_proxy_combat = yes num_of_factories > 45 }
+					NOT = { has_country_flag = flower_mc_ai_pot_cd }
+				}
+				set_country_flag = { flag = flower_mc_ai_pot_cd days = 180 value = 1 }
+				add_timed_idea = { idea = flower_mc_pot_strength_idea days = 45 }
+			}
+			if = {
+				limit = {
+					has_war = yes has_capitulated = no
+					any_controlled_state = { always = yes }
+					surrender_progress > 0.20
+					flower_is_major_or_proxy_combat = yes
+					num_divisions < 180
+					check_variable = { flower_mc_golem_summoned < 2 }
+					NOT = { has_country_flag = flower_mc_ai_golem_cd }
+				}
+				set_country_flag = { flag = flower_mc_ai_golem_cd days = 90 value = 1 }
+				add_to_variable = { flower_mc_golem_summoned = 1 }
+				flower_mc_spawn_iron_golem_unit = yes
+			}
+			if = {
+				limit = {
+					has_capitulated = no
+					check_variable = { flower_mc_golem_summoned > 0 }
+					NOT = { has_country_flag = flower_mc_ai_golem_rep_cd }
+				}
+				set_country_flag = { flag = flower_mc_ai_golem_rep_cd days = 90 value = 1 }
+				add_equipment_to_stockpile = { type = mc_iron_golem_equipment_0 amount = 25 producer = THIS }
+			}
+			flower_mc_recalc_modifiers = yes
+		}
+	}
+}
+
+flower_mc_on_state_control_changed = {
+	if = {
+		limit = { has_global_flag = flower_anomaly_13_active ROOT = { has_war_with = FROM } }
+		ROOT = {
+			if = {
+				limit = { flower_mc_is_active_country = yes is_ai = no NOT = { has_country_flag = flower_mc_loot_cd } }
+				flower_mc_init_country = yes
+				set_country_flag = { flag = flower_mc_loot_cd days = 20 value = 1 }
+				add_to_variable = { flower_mc_xp_lv = 2 } add_to_variable = { flower_mc_inv^26 = 1 }
+				if = { limit = { check_variable = { flower_mc_enc_loot_lv > 0 } } add_to_variable = { flower_mc_inv^26 = 1 } add_to_variable = { flower_mc_inv^40 = 2 } }
+				if = { limit = { FROM.FROM = { is_capital = yes } } add_to_variable = { flower_mc_inv^25 = 3 } add_to_variable = { flower_mc_inv^61 = 2 } }
+				flower_mc_sync_ui = yes
+			}
+		}
+		FROM = {
+			if = {
+				limit = { flower_mc_is_active_country = yes has_capitulated = no FROM.FROM = { is_core_of = FROM } surrender_progress > 0.35 NOT = { has_country_flag = flower_mc_totem_cd } }
+				flower_mc_init_country = yes
+				if = {
+					limit = { check_variable = { flower_mc_inv^119 > 0 } }
+					subtract_from_variable = { flower_mc_inv^119 = 1 }
+					set_country_flag = { flag = flower_mc_totem_cd days = 180 value = 1 }
+					add_timed_idea = { idea = flower_mc_totem_pop_idea days = 60 }
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+					add_equipment_to_stockpile = { type = support_equipment_1 amount = 200 }
+					if = { limit = { has_idea = flower_mc_creeper_shock_idea } remove_ideas = flower_mc_creeper_shock_idea }
+					if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_totem" } set_temp_variable = { temp_alert_id = 945 } set_temp_variable = { temp_tag = THIS.id } set_temp_variable = { temp_tag2 = ROOT.id } flower_ai_push_bottom_right_alert = yes }
+					flower_mc_sync_ui = yes
+				}
+			}
+		}
+	}
+}
+
+flower_mc_on_devour_inherit = {
+	if = {
+		limit = { is_ai = no has_global_flag = flower_anomaly_13_active has_global_flag = flower_anomaly_4_active flower_mc_is_active_country = yes }
+		flower_mc_init_country = yes
+		add_to_variable = { flower_mc_inv^25 = 4 } add_to_variable = { flower_mc_inv^27 = 4 } add_to_variable = { flower_mc_inv^58 = 2 } add_to_variable = { flower_mc_xp_lv = 6 }
+		flower_mc_sync_ui = yes
+	}
+}

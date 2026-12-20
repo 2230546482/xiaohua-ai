@@ -1,0 +1,150 @@
+#方块生存判定触发器
+flower_mc_is_active_country = {
+	has_global_flag = flower_anomaly_13_active
+	NOT = { tag = ZDW }
+	NOT = { tag = WL1 }
+	NOT = { tag = WRQ }
+}
+
+flower_mc_has_workbench = { check_variable = { flower_mc_inv^81 > 0 } }
+flower_mc_has_furnace = { check_variable = { flower_mc_inv^82 > 0 } }
+flower_mc_has_blast_furnace = { check_variable = { flower_mc_inv^83 > 0 } }
+flower_mc_has_smoker = { check_variable = { flower_mc_inv^84 > 0 } }
+flower_mc_has_campfire = { check_variable = { flower_mc_inv^188 > 0 } }
+flower_mc_has_stonecutter = { check_variable = { flower_mc_inv^85 > 0 } }
+flower_mc_has_grindstone = { check_variable = { flower_mc_inv^86 > 0 } }
+flower_mc_has_smithing_table = { check_variable = { flower_mc_inv^87 > 0 } }
+flower_mc_has_anvil = { check_variable = { flower_mc_inv^88 > 0 } }
+flower_mc_has_enchanting_table = { check_variable = { flower_mc_inv^90 > 0 } }
+flower_mc_has_brewing_stand = { check_variable = { flower_mc_inv^91 > 0 } }
+flower_mc_has_nether_access = { has_country_flag = flower_mc_nether_unlocked }
+flower_mc_has_end_access = { has_country_flag = flower_mc_end_unlocked }
+
+flower_mc_has_igniter = {
+	OR = {
+		check_variable = { flower_mc_inv^117 > 0 }
+		check_variable = { flower_mc_inv^160 > 0 }
+	}
+}
+
+flower_mc_has_any_diamond_tool_upgrade = {
+	OR = {
+		check_variable = { flower_mc_inv^108 > 0 }
+		check_variable = { flower_mc_inv^167 > 0 }
+		check_variable = { flower_mc_inv^172 > 0 }
+	}
+}
+
+flower_mc_has_any_diamond_armor_piece = {
+	OR = {
+		check_variable = { flower_mc_inv^110 > 0 }
+		check_variable = { flower_mc_inv^179 > 0 }
+		check_variable = { flower_mc_inv^180 > 0 }
+		check_variable = { flower_mc_inv^181 > 0 }
+	}
+}
+
+flower_mc_can_pay_enchant = {
+	flower_mc_has_enchanting_table = yes
+	NOT = { check_variable = { flower_mc_inv^24 < 3 } }
+	NOT = { check_variable = { flower_mc_xp_lv < 10 } }
+}
+
+flower_mc_enc_tier2_open = {
+	NOT = { check_variable = { flower_mc_inv^89 < 6 } }
+	NOT = { check_variable = { flower_mc_xp_lv < 18 } }
+}
+
+flower_mc_enc_tier3_open = {
+	NOT = { check_variable = { flower_mc_inv^89 < 15 } }
+	NOT = { check_variable = { flower_mc_xp_lv < 30 } }
+}
+
+flower_mc_can_enc_sharp = {
+	flower_mc_can_pay_enchant = yes
+	OR = {
+		check_variable = { flower_mc_enc_sharp < 1 }
+		AND = { check_variable = { flower_mc_enc_sharp < 2 } flower_mc_enc_tier2_open = yes }
+		AND = { check_variable = { flower_mc_enc_sharp < 3 } flower_mc_enc_tier3_open = yes }
+	}
+}
+
+flower_mc_can_enc_prot = {
+	flower_mc_can_pay_enchant = yes
+	OR = {
+		check_variable = { flower_mc_enc_prot < 1 }
+		AND = { check_variable = { flower_mc_enc_prot < 2 } flower_mc_enc_tier2_open = yes }
+		AND = { check_variable = { flower_mc_enc_prot < 3 } flower_mc_enc_tier3_open = yes }
+	}
+}
+
+flower_mc_can_enc_eff = {
+	flower_mc_can_pay_enchant = yes
+	OR = {
+		check_variable = { flower_mc_enc_eff < 1 }
+		AND = { check_variable = { flower_mc_enc_eff < 2 } flower_mc_enc_tier2_open = yes }
+		AND = { check_variable = { flower_mc_enc_eff < 3 } flower_mc_enc_tier3_open = yes }
+	}
+}
+
+flower_mc_can_enc_mend = {
+	flower_mc_can_pay_enchant = yes
+	OR = {
+		check_variable = { flower_mc_enc_mend < 1 }
+		AND = { check_variable = { flower_mc_enc_mend < 2 } flower_mc_enc_tier2_open = yes }
+	}
+}
+
+flower_mc_can_enc_loot = {
+	flower_mc_can_pay_enchant = yes
+	OR = {
+		check_variable = { flower_mc_enc_loot_lv < 1 }
+		AND = { check_variable = { flower_mc_enc_loot_lv < 2 } flower_mc_enc_tier2_open = yes }
+		AND = { check_variable = { flower_mc_enc_loot_lv < 3 } flower_mc_enc_tier3_open = yes }
+	}
+}
+
+flower_mc_can_enc_frost = {
+	flower_mc_can_pay_enchant = yes
+	OR = {
+		check_variable = { flower_mc_enc_frost < 1 }
+		AND = { check_variable = { flower_mc_enc_frost < 2 } flower_mc_enc_tier2_open = yes }
+	}
+}
+
+flower_mc_can_anvil_boost = {
+	flower_mc_has_anvil = yes
+	check_variable = { flower_mc_anvil_penalty < 5 }
+	NOT = { check_variable = { flower_mc_xp_lv < 15 } }
+	check_variable = { flower_mc_inv^34 > 0 }
+	OR = {
+		check_variable = { flower_mc_enc_sharp < 3 }
+		check_variable = { flower_mc_enc_prot < 3 }
+		check_variable = { flower_mc_enc_eff < 3 }
+	}
+}
+
+flower_mc_panel_no_conflict = {
+	NOT = { has_country_flag = flower_roguelike_gui_open }
+	NOT = { has_country_flag = flower_history_gui_open }
+	NOT = { has_country_flag = flower_stock_gui_open }
+	NOT = { has_country_flag = flower_badge_hub_open }
+	NOT = { has_country_flag = flower_anomaly_panel_open }
+	NOT = { has_country_flag = flower_anom6_cutscene_open }
+	NOT = { has_country_flag = flower_anom6_trio_ui_open }
+}
+
+flower_mc_milk_has_target = {
+	OR = {
+		has_idea = flower_mc_creeper_shock_idea
+		has_idea = flower_mc_bad_omen_idea
+		has_idea = flower_mc_pot_weak_enemy_idea
+		has_idea = flower_anom10_digest_rush_idea
+		has_idea = flower_anom10_zako_note_idea
+		has_idea = flower_anom10_exposed_idea
+		has_idea = flower_anom10_rest67_idea
+		has_idea = flower_anom10_snapped_idea
+		has_idea = flower_anom10_antman_flushed_idea
+		has_idea = flower_anom10_antman_boom_idea
+	}
+}

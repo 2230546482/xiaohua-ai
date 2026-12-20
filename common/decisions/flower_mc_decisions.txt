@@ -1,0 +1,370 @@
+#方块生存法则决议与苦力怕倒计时
+flower_mc_ops_cat = {
+	#打开工作台面板
+	flower_mc_open_panel_dec = {
+		icon = flower_dec_mc_craft
+		visible = { is_ai = no has_global_flag = flower_anomaly_13_active }
+		available = { always = yes }
+		cost = 0
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			flower_mc_init_country = yes
+			clr_country_flag = flower_anomaly_panel_open
+			set_country_flag = flower_anomaly_panel_minimized
+			clr_country_flag = flower_roguelike_gui_open
+			clr_country_flag = flower_history_gui_open
+			clr_country_flag = flower_stock_gui_open
+			clr_country_flag = flower_badge_hub_open
+			set_country_flag = flower_mc_gui_open
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_click" } }
+			flower_mc_sync_ui = yes
+		}
+	}
+
+	#苦力怕前线偷袭倒计时
+	flower_mc_creeper_defuse_mission = {
+		icon = flower_dec_mc_tnt
+		allowed = { always = no }
+		available = { NOT = { has_country_flag = flower_mc_creeper_active } }
+		days_mission_timeout = 30
+		is_good = no
+		fire_only_once = no
+		selectable_mission = no
+		timeout_effect = {
+			clr_country_flag = flower_mc_creeper_active
+			add_timed_idea = { idea = flower_mc_creeper_shock_idea days = 30 }
+			random_controlled_state = {
+				limit = { NOT = { has_state_flag = flower_mc_state_lit } NOT = { has_state_flag = flower_mc_state_blast_cd } }
+				set_state_flag = { flag = flower_mc_state_blast_cd days = 60 value = 1 }
+				set_state_flag = { flag = flower_mc_creeper_ruin days = 30 value = 1 }
+				if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_state_creeper_mod } } } add_dynamic_modifier = { modifier = flower_mc_state_creeper_mod } }
+				if = { limit = { infrastructure > 1 } damage_building = { type = infrastructure damage = 1 } }
+			}
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_tnt" } }
+		}
+	}
+
+	#驱赶苦力怕
+	flower_mc_scare_creeper_dec = {
+		icon = flower_dec_mc_torch
+		visible = { has_country_flag = flower_mc_creeper_active }
+		available = { has_country_flag = flower_mc_creeper_active }
+		cost = 10
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			clr_country_flag = flower_mc_creeper_active
+			add_to_variable = { flower_mc_inv^40 = 4 }
+			add_to_variable = { flower_mc_xp_lv = 2 }
+			custom_effect_tooltip = flower_mc_scare_creeper_tt
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_cat_hiss" } }
+			flower_mc_sync_ui = yes
+		}
+	}
+
+	#下矿探险
+	flower_mc_mine_expedition_dec = {
+		icon = flower_dec_mc_mine
+		visible = { has_global_flag = flower_anomaly_13_active }
+		available = { custom_trigger_tooltip = { tooltip = flower_mc_need_any_pick_tt check_variable = { flower_mc_pick_tier > 0 } } }
+		cost = 15
+		days_re_enable = 60
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_mine" } }
+			country_event = { id = FLWMC.1 }
+		}
+	}
+
+	#牧场剪羊毛
+	flower_mc_shear_sheep_dec = {
+		icon = flower_dec_mc_craft
+		visible = { has_global_flag = flower_anomaly_13_active check_variable = { flower_mc_inv^174 > 0 } }
+		available = { check_variable = { flower_mc_inv^174 > 0 } }
+		cost = 5
+		days_re_enable = 45
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			add_to_variable = { flower_mc_inv^46 = 6 }
+			add_to_variable = { flower_mc_inv^29 = 2 }
+			custom_effect_tooltip = flower_mc_shear_sheep_tt
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_shear" } }
+			flower_mc_sync_ui = yes
+		}
+	}
+
+	#河岸垂钓
+	flower_mc_fishing_dec = {
+		icon = flower_dec_mc_mine
+		visible = { has_global_flag = flower_anomaly_13_active check_variable = { flower_mc_inv^175 > 0 } }
+		available = { check_variable = { flower_mc_inv^175 > 0 } }
+		cost = 10
+		days_re_enable = 45
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			add_to_variable = { flower_mc_inv^29 = 4 }
+			add_to_variable = { flower_mc_inv^67 = 1 }
+			add_to_variable = { flower_mc_inv^34 = 1 }
+			add_to_variable = { flower_mc_xp_lv = 3 }
+			custom_effect_tooltip = flower_mc_fishing_tt
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_xp" } }
+			flower_mc_sync_ui = yes
+		}
+	}
+
+	#前线插火把照明
+	flower_mc_place_torch_dec = {
+		icon = flower_dec_mc_torch
+		visible = { has_global_flag = flower_anomaly_13_active }
+		available = {
+			custom_trigger_tooltip = { tooltip = flower_mc_need_torch_4_tt check_variable = { flower_mc_inv^95 > 3 } }
+			any_controlled_state = { NOT = { has_state_flag = flower_mc_state_lit } }
+		}
+		cost = 10
+		days_re_enable = 45
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { flower_mc_inv^95 = 4 }
+			custom_effect_tooltip = flower_mc_place_torch_tt
+			if = {
+				limit = { any_controlled_state = { NOT = { has_state_flag = flower_mc_state_lit } any_neighbor_state = { controller = { has_war_with = ROOT } } } }
+				random_controlled_state = {
+					limit = { NOT = { has_state_flag = flower_mc_state_lit } any_neighbor_state = { controller = { has_war_with = ROOT } } }
+					set_state_flag = { flag = flower_mc_state_lit days = 180 value = 1 }
+					if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_state_lit_mod } } } add_dynamic_modifier = { modifier = flower_mc_state_lit_mod } }
+				}
+			}
+			else = {
+				random_controlled_state = {
+					limit = { NOT = { has_state_flag = flower_mc_state_lit } }
+					set_state_flag = { flag = flower_mc_state_lit days = 180 value = 1 }
+					if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_state_lit_mod } } } add_dynamic_modifier = { modifier = flower_mc_state_lit_mod } }
+				}
+			}
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_ignite" } }
+			flower_mc_sync_ui = yes
+		}
+	}
+
+	#铁桶取液
+	flower_mc_bucket_fill_dec = {
+		icon = flower_dec_mc_craft
+		visible = { has_global_flag = flower_anomaly_13_active check_variable = { flower_mc_inv^78 > 0 } }
+		available = { check_variable = { flower_mc_inv^78 > 0 } }
+		cost = 10
+		days_re_enable = 45
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_bucket" } }
+			country_event = { id = FLWMC.2 }
+		}
+	}
+
+	#TNT前线爆破
+	flower_mc_tnt_breach_dec = {
+		icon = flower_dec_mc_tnt
+		visible = { has_global_flag = flower_anomaly_13_active }
+		available = {
+			has_war = yes
+			custom_trigger_tooltip = { tooltip = flower_mc_need_tnt_2_tt OR = { AND = { check_variable = { flower_mc_inv^140 > 1 } flower_mc_has_igniter = yes } check_variable = { flower_mc_inv^128 > 0 } check_variable = { flower_mc_inv^147 > 0 } } }
+			any_enemy_country = { any_controlled_state = { NOT = { has_state_flag = flower_mc_state_blast_cd } NOT = { has_state_flag = flower_anom2_weiquan_active } NOT = { has_state_flag = flower_anom2_lanwei_trap } any_neighbor_state = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } } }
+		}
+		cost = 20
+		days_re_enable = 90
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			if = { limit = { check_variable = { flower_mc_inv^147 > 0 } } subtract_from_variable = { flower_mc_inv^147 = 1 } set_temp_variable = { t_dmg_inf = 3 } }
+			else_if = { limit = { check_variable = { flower_mc_inv^128 > 0 } } subtract_from_variable = { flower_mc_inv^128 = 1 } set_temp_variable = { t_dmg_inf = 2 } }
+			else = { subtract_from_variable = { flower_mc_inv^140 = 2 } if = { limit = { check_variable = { flower_mc_inv^117 < 1 } check_variable = { flower_mc_inv^160 > 0 } } subtract_from_variable = { flower_mc_inv^160 = 1 } } set_temp_variable = { t_dmg_inf = 2 } }
+			flower_mc_blast_enemy_front_state = yes
+			custom_effect_tooltip = flower_mc_tnt_breach_tt
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_tnt" } }
+			flower_mc_sync_ui = yes
+		}
+	}
+
+	#铁轨补给线速建
+	flower_mc_rail_express_dec = {
+		icon = flower_dec_mc_craft
+		visible = { has_global_flag = flower_anomaly_13_active }
+		available = { custom_trigger_tooltip = { tooltip = flower_mc_need_rails_tt check_variable = { flower_mc_inv^123 > 15 } check_variable = { flower_mc_inv^124 > 5 } } }
+		cost = 15
+		days_re_enable = 90
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { flower_mc_inv^123 = 16 }
+			subtract_from_variable = { flower_mc_inv^124 = 6 }
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = infrastructure size > 0 include_locked = no } }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_timed_idea = { idea = flower_mc_nether_iceway_idea days = 60 }
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_anvil" } }
+			flower_mc_sync_ui = yes
+		}
+	}
+
+	#药水食物与牛奶随身补给
+	flower_mc_use_consumable_dec = {
+		icon = flower_dec_mc_craft
+		visible = {
+			has_global_flag = flower_anomaly_13_active
+			OR = {
+				check_variable = { flower_mc_inv^122 > 0 }
+				check_variable = { flower_mc_inv^155 > 0 }
+				check_variable = { flower_mc_inv^156 > 0 }
+				check_variable = { flower_mc_inv^157 > 0 }
+				check_variable = { flower_mc_inv^158 > 0 }
+				check_variable = { flower_mc_inv^80 > 0 }
+				check_variable = { flower_mc_inv^194 > 0 }
+				check_variable = { flower_mc_inv^196 > 0 }
+				check_variable = { flower_mc_inv^198 > 0 }
+			}
+		}
+		available = { always = yes }
+		cost = 10
+		days_re_enable = 30
+		ai_will_do = { base = 0 }
+		complete_effect = { country_event = { id = FLWMC.3 } }
+	}
+
+	#绿宝石村民集市
+	flower_mc_villager_trade_dec = {
+		icon = flower_dec_mc_golem
+		visible = { has_global_flag = flower_anomaly_13_active }
+		available = { custom_trigger_tooltip = { tooltip = flower_mc_need_emerald_or_cure_tt OR = { check_variable = { flower_mc_inv^26 > 2 } check_variable = { flower_mc_inv^35 > 15 } AND = { check_variable = { flower_mc_inv^159 > 0 } check_variable = { flower_mc_inv^122 > 0 } } } } }
+		cost = 15
+		days_re_enable = 75
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_villager" } }
+			country_event = { id = FLWMC.4 }
+		}
+	}
+
+	#探险家地图副本
+	flower_mc_explorer_map_dec = {
+		icon = flower_dec_mc_mine
+		visible = { has_global_flag = flower_anomaly_13_active }
+		available = { custom_trigger_tooltip = { tooltip = flower_mc_need_map_tt check_variable = { flower_mc_inv^143 > 0 } check_variable = { flower_mc_weapon_tier > 2 } } }
+		cost = 25
+		days_re_enable = 150
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { flower_mc_inv^143 = 1 }
+			country_event = { id = FLWMC.5 }
+			flower_mc_sync_ui = yes
+		}
+	}
+
+	#点燃下界传送门
+	flower_mc_open_nether_dec = {
+		icon = flower_dec_mc_nether
+		visible = { has_global_flag = flower_anomaly_13_active NOT = { has_country_flag = flower_mc_nether_unlocked } }
+		available = { custom_trigger_tooltip = { tooltip = flower_mc_need_nether_portal_tt check_variable = { flower_mc_inv^27 > 9 } flower_mc_has_igniter = yes } }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { flower_mc_inv^27 = 10 }
+			if = { limit = { check_variable = { flower_mc_inv^117 < 1 } check_variable = { flower_mc_inv^160 > 0 } } subtract_from_variable = { flower_mc_inv^160 = 1 } }
+			set_country_flag = flower_mc_nether_unlocked
+			add_to_variable = { flower_mc_inv^47 = 12 }
+			add_to_variable = { flower_mc_inv^48 = 6 }
+			add_to_variable = { flower_mc_inv^49 = 4 }
+			add_to_variable = { flower_mc_inv^52 = 3 }
+			custom_effect_tooltip = flower_mc_open_nether_tt
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_portal" } }
+			flower_mc_sync_ui = yes
+		}
+	}
+
+	#下界远征
+	flower_mc_nether_expedition_dec = {
+		icon = flower_dec_mc_nether
+		visible = { has_global_flag = flower_anomaly_13_active has_country_flag = flower_mc_nether_unlocked }
+		available = { has_country_flag = flower_mc_nether_unlocked }
+		cost = 20
+		days_re_enable = 75
+		ai_will_do = { base = 0 }
+		complete_effect = { country_event = { id = FLWMC.6 } }
+	}
+
+	#下界床爆破
+	flower_mc_nether_bed_bomb_dec = {
+		icon = flower_dec_mc_tnt
+		visible = { has_global_flag = flower_anomaly_13_active has_country_flag = flower_mc_nether_unlocked }
+		available = {
+			has_war = yes
+			custom_trigger_tooltip = { tooltip = flower_mc_need_bed_tt check_variable = { flower_mc_inv^94 > 0 } }
+			any_enemy_country = { any_controlled_state = { NOT = { has_state_flag = flower_mc_state_blast_cd } NOT = { has_state_flag = flower_anom2_weiquan_active } NOT = { has_state_flag = flower_anom2_lanwei_trap } any_neighbor_state = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } } }
+		}
+		cost = 25
+		days_re_enable = 120
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { flower_mc_inv^94 = 1 }
+			set_temp_variable = { t_dmg_inf = 3 }
+			flower_mc_blast_enemy_front_state = yes
+			custom_effect_tooltip = flower_mc_nether_bed_bomb_tt
+			if = {
+				limit = { is_ai = no }
+				hidden_effect = { scoped_sound_effect = "flower_sfx_mc_tnt" }
+				set_temp_variable = { temp_alert_id = 946 }
+				set_temp_variable = { temp_tag = THIS.id }
+				set_temp_variable = { temp_tag2 = THIS.id }
+				flower_ai_push_bottom_right_alert = yes
+			}
+			flower_mc_sync_ui = yes
+		}
+	}
+
+	#召唤并讨伐凋灵
+	flower_mc_fight_wither_dec = {
+		icon = flower_dec_mc_nether
+		visible = { has_global_flag = flower_anomaly_13_active has_country_flag = flower_mc_nether_unlocked }
+		available = { custom_trigger_tooltip = { tooltip = flower_mc_need_wither_tt check_variable = { flower_mc_inv^66 > 3 } check_variable = { flower_mc_inv^65 > 2 } check_variable = { flower_mc_weapon_tier > 3 } } }
+		cost = 35
+		days_re_enable = 180
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { flower_mc_inv^66 = 4 }
+			subtract_from_variable = { flower_mc_inv^65 = 3 }
+			add_to_variable = { flower_mc_inv^64 = 1 }
+			add_to_variable = { flower_mc_xp_lv = 15 }
+			custom_effect_tooltip = flower_mc_fight_wither_tt
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_wither" } }
+			flower_mc_sync_ui = yes
+		}
+	}
+
+	#激活末地传送门并斩末影龙
+	flower_mc_open_end_dec = {
+		icon = flower_dec_mc_end
+		visible = { has_global_flag = flower_anomaly_13_active NOT = { has_country_flag = flower_mc_end_unlocked } }
+		available = { custom_trigger_tooltip = { tooltip = flower_mc_need_12_eyes_tt check_variable = { flower_mc_inv^62 > 11 } check_variable = { flower_mc_weapon_tier > 3 } } }
+		cost = 40
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { flower_mc_inv^62 = 12 }
+			country_event = { id = FLWMC.7 }
+			flower_mc_sync_ui = yes
+		}
+	}
+
+	#鞘翅烟花空降突击
+	flower_mc_elytra_raid_dec = {
+		icon = flower_dec_mc_end
+		visible = { has_global_flag = flower_anomaly_13_active check_variable = { flower_mc_inv^120 > 0 } }
+		available = { has_war = yes custom_trigger_tooltip = { tooltip = flower_mc_need_firework_3_tt check_variable = { flower_mc_inv^121 > 2 } } NOT = { has_idea = flower_mc_elytra_drop_idea } }
+		cost = 20
+		days_re_enable = 120
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			subtract_from_variable = { flower_mc_inv^121 = 3 }
+			add_timed_idea = { idea = flower_mc_elytra_drop_idea days = 45 }
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_firework" } }
+			flower_mc_sync_ui = yes
+		}
+	}
+}

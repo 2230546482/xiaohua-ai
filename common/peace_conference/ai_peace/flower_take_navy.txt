@@ -1,0 +1,94 @@
+#和谈AI夺取海军权重
+peace_ai_desires = {
+	flower_ai_take_navy_disabled_suppress = {
+		peace_action_type = take_navy
+		enable = {
+			NOT = { flower_ai_peace_navy_enabled = yes }
+		}
+		ai_desire = -2000
+	}
+
+	flower_ai_take_navy_block_unqualified = {
+		peace_action_type = take_navy
+		enable = {
+			ROOT = {
+				is_ai = yes
+				NOT = { flower_ai_can_take_navy_winner = yes }
+			}
+		}
+		ai_desire = -2000
+	}
+
+	flower_ai_take_navy_base_desire = {
+		peace_action_type = take_navy
+		enable = {
+			flower_ai_peace_navy_enabled = yes
+			ROOT = { flower_ai_can_take_navy_winner = yes }
+			ROOT.FROM.FROM = { flower_ai_loser_has_valuable_navy = yes }
+		}
+		ai_desire = 280
+	}
+
+	flower_ai_take_navy_major_naval_power = {
+		peace_action_type = take_navy
+		enable = {
+			flower_ai_peace_navy_enabled = yes
+			ROOT = {
+				flower_ai_can_take_navy_winner = yes
+				flower_ai_is_major_naval_power = yes
+			}
+			ROOT.FROM.FROM = { flower_ai_loser_has_valuable_navy = yes }
+		}
+		ai_desire = 240
+	}
+
+	flower_ai_take_navy_capital_prize = {
+		peace_action_type = take_navy
+		enable = {
+			flower_ai_peace_navy_enabled = yes
+			ROOT = { flower_ai_can_take_navy_winner = yes }
+			ROOT.FROM.FROM = {
+				OR = {
+					has_navy_size = { size > 0 type = carrier }
+					has_navy_size = { size > 3 type = capital_ship }
+				}
+			}
+		}
+		ai_desire = 220
+	}
+
+	flower_ai_take_navy_second_turn_push = {
+		peace_action_type = take_navy
+		enable = {
+			flower_ai_peace_navy_enabled = yes
+			pc_turn > 1
+			ROOT = { flower_ai_can_take_navy_winner = yes }
+			ROOT.FROM.FROM = { flower_ai_loser_has_valuable_navy = yes }
+		}
+		ai_desire = 180
+	}
+
+	flower_ai_take_navy_aggressive_mode = {
+		peace_action_type = take_navy
+		enable = {
+			flower_ai_peace_navy_aggressive = yes
+			ROOT = { flower_ai_can_take_navy_winner = yes }
+			ROOT.FROM.FROM = { flower_ai_loser_has_valuable_navy = yes }
+		}
+		ai_desire = 350
+	}
+
+	flower_ai_take_navy_avoid_tiny_fleet_early = {
+		peace_action_type = take_navy
+		enable = {
+			flower_ai_peace_navy_enabled = yes
+			NOT = { flower_ai_peace_navy_aggressive = yes }
+			pc_turn < 4
+			ROOT = { flower_ai_can_take_navy_winner = yes }
+			ROOT.FROM.FROM = {
+				NOT = { flower_ai_loser_has_valuable_navy = yes }
+			}
+		}
+		ai_desire = -250
+	}
+}

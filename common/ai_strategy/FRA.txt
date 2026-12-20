@@ -734,43 +734,126 @@ FRA_spare_no_pains_to_unify_country = {
 
 #科研
 
-	FRA_ai_research = { #研究方向
+	FRA_ai_research = {
 		allowed = {
 			original_tag = FRA
 		}
 		enable = {
-			NOT = { AND = { has_tech = antitank1 has_tech = tech_engineers has_tech = tech_field_hospital has_tech = tech_logistics_company has_tech = tech_signal_company has_tech = tech_maintenance_company } }
-			always = yes
+			has_tech = tech_support
+			has_tech = motorised_infantry
+			NOT = {
+				AND = {
+					has_tech = tech_engineers
+					has_tech = tech_field_hospital
+					has_tech = tech_logistics_company
+					has_tech = tech_maintenance_company
+				}
+			}
 		}
 		abort_when_not_enabled = yes
-		ai_strategy = { #at
-			type = research_tech
-			id = antitank1
-			value = 800
-		}
 		ai_strategy = {
 			type = research_tech
+			id = tech_engineers
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
 			id = tech_engineers
 			value = 800
 		}
 		ai_strategy = {
 			type = research_tech
 			id = tech_field_hospital
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = tech_field_hospital
 			value = 800
 		}
 		ai_strategy = {
 			type = research_tech
 			id = tech_logistics_company
-			value = 800
+			value = 100
 		}
 		ai_strategy = {
-			type = research_tech
-			id = tech_signal_company
+			type = research_weight_factor
+			id = tech_logistics_company
 			value = 800
 		}
 		ai_strategy = {
 			type = research_tech
 			id = tech_maintenance_company
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = tech_maintenance_company
+			value = 800
+		}
+	}
+
+	FRA_ai_research_interwar_at = {
+		allowed = {
+			original_tag = FRA
+		}
+		enable = {
+			NOT = { has_tech = interwar_antitank }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = interwar_antitank
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = interwar_antitank
+			value = 800
+		}
+	}
+
+	FRA_ai_research_antitank1 = {
+		allowed = {
+			original_tag = FRA
+		}
+		enable = {
+			date > 1938.4.1
+			has_tech = interwar_antitank
+			NOT = { has_tech = antitank1 }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = antitank1
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = antitank1
+			value = 800
+		}
+	}
+
+	FRA_ai_research_signal = {
+		allowed = {
+			original_tag = FRA
+		}
+		enable = {
+			has_tech = radio
+			has_tech = tech_support
+			has_tech = motorised_infantry
+			NOT = { has_tech = tech_signal_company }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = tech_signal_company
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = tech_signal_company
 			value = 800
 		}
 	}
@@ -781,94 +864,217 @@ FRA_spare_no_pains_to_unify_country = {
 		}
 		enable = {
 			date > 1938.6.1
+			has_tech = motorised_infantry
+			NOT = { has_tech = mechanised_infantry }
 		}
 		abort_when_not_enabled = yes
-		ai_strategy = { #机械化
+		ai_strategy = {
 			type = research_tech
+			id = mechanised_infantry
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
 			id = mechanised_infantry
 			value = 800
 		}
 	}
 
-	FRA_ai_research_38tank = { #38坦
+	FRA_ai_research_37_range = {
 		allowed = {
 			original_tag = FRA
 		}
 		enable = {
-			NOT = { AND = { has_tech = antiair1 has_tech = tech_maintenance_company2 has_tech = basic_medium_tank_chassis has_tech = antitank2 has_tech = aa_hmg has_tech = survivability_studies has_tech = range_improvements } }
-			date > 1937.3.1
+			date > 1936.4.1
+			has_tech = basic_small_airframe
+			NOT = { has_tech = range_improvements }
 		}
 		abort_when_not_enabled = yes
-		ai_strategy = { #aa
-			type = research_tech
-			id = antiair1
-			value = 800
-		}
-		ai_strategy = { #维修连 II
-			type = research_tech
-			id = tech_maintenance_company2
-			value = 800
-		}
 		ai_strategy = {
 			type = research_tech
-			id = basic_medium_tank_chassis
-			value = 400
-		}
-		ai_strategy = { #at
-			type = research_tech
-			id = antitank2
-			value = 800
-		}
-		ai_strategy = { #重机枪
-			type = research_tech
-			id = aa_hmg
-			value = 400
-		}
-		ai_strategy = { #生存性能研究
-			type = research_tech
-			id = survivability_studies
-			value = 400
-		}
-		ai_strategy = { #航程改进
-			type = research_tech
 			id = range_improvements
-			value = 400
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = range_improvements
+			value = 660
 		}
 	}
 
-	FRA_ai_research_38 = { #38年科技
+	FRA_ai_research_38tank = {
 		allowed = {
 			original_tag = FRA
 		}
 		enable = {
-			NOT = { AND = { has_tech = improved_radio has_tech = artillery1 has_tech = antiair2 has_tech = tech_engineers2 has_tech = tech_logistics_company2 } }
-			date > 1938.6.1
+			date > 1937.4.1
+			has_tech = gwtank_chassis
+			NOT = { has_tech = basic_medium_tank_chassis }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = basic_medium_tank_chassis
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = basic_medium_tank_chassis
+			value = 660
+		}
+	}
+
+	FRA_ai_research_38_radio = {
+		allowed = {
+			original_tag = FRA
+		}
+		enable = {
+			date > 1937.4.1
+			has_tech = radio
+			NOT = { has_tech = improved_radio }
 		}
 		abort_when_not_enabled = yes
 		ai_strategy = {
 			type = research_tech
 			id = improved_radio
-			value = 400
+			value = 100
 		}
-		ai_strategy = { #39炮
+		ai_strategy = {
+			type = research_weight_factor
+			id = improved_radio
+			value = 660
+		}
+	}
+
+	FRA_ai_research_39_aa_air = {
+		allowed = {
+			original_tag = FRA
+		}
+		enable = {
+			date > 1938.4.1
+			has_tech = interwar_antiair
+			has_tech = aa_lmg
+			has_tech = basic_small_airframe
+			NOT = {
+				AND = {
+					has_tech = antiair1
+					has_tech = aa_hmg
+					has_tech = survivability_studies
+				}
+			}
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
 			type = research_tech
-			id = artillery1
-			value = 200
+			id = antiair1
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = antiair1
+			value = 800
 		}
 		ai_strategy = {
 			type = research_tech
-			id = antiair2
+			id = aa_hmg
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = aa_hmg
+			value = 660
+		}
+		ai_strategy = {
+			type = research_tech
+			id = survivability_studies
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = survivability_studies
+			value = 660
+		}
+	}
+
+	FRA_ai_research_39_maint2 = {
+		allowed = {
+			original_tag = FRA
+		}
+		enable = {
+			date > 1938.4.1
+			has_tech = tech_maintenance_company
+			NOT = { has_tech = tech_maintenance_company2 }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = tech_maintenance_company2
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = tech_maintenance_company2
 			value = 800
 		}
-		ai_strategy = { #工兵连 II
+	}
+
+	FRA_ai_research_39_artillery = {
+		allowed = {
+			original_tag = FRA
+		}
+		enable = {
+			date > 1938.4.1
+			has_tech = interwar_artillery
+			NOT = { has_tech = artillery1 }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = artillery1
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = artillery1
+			value = 520
+		}
+	}
+
+	FRA_ai_research_38 = {
+		allowed = {
+			original_tag = FRA
+		}
+		enable = {
+			date > 1938.6.1
+			has_tech = tech_engineers
+			has_tech = tech_logistics_company
+			NOT = {
+				AND = {
+					has_tech = tech_engineers2
+					has_tech = tech_logistics_company2
+				}
+			}
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
 			type = research_tech
 			id = tech_engineers2
-			value = 200
+			value = 100
 		}
-		ai_strategy = { #后勤连 II
+		ai_strategy = {
+			type = research_weight_factor
+			id = tech_engineers2
+			value = 520
+		}
+		ai_strategy = {
 			type = research_tech
 			id = tech_logistics_company2
-			value = 300
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = tech_logistics_company2
+			value = 620
 		}
 	}
 
@@ -877,29 +1083,111 @@ FRA_spare_no_pains_to_unify_country = {
 			original_tag = FRA
 		}
 		enable = {
-			NOT = { AND = { has_tech = improved_small_airframe has_tech = engines_3 has_tech = heavy_bombs has_tech = advanced_radio } }
-			date > 1939.1.1
+			date > 1939.4.1
+			NOT = {
+				AND = {
+					has_tech = improved_small_airframe
+					has_tech = engines_3
+					has_tech = heavy_bombs
+				}
+			}
 		}
 		abort_when_not_enabled = yes
-		ai_strategy = { #改进型小型机身
+		ai_strategy = {
 			type = research_tech
+			id = improved_small_airframe
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
 			id = improved_small_airframe
 			value = 800
 		}
-		ai_strategy = { #引擎 III
+		ai_strategy = {
 			type = research_tech
+			id = engines_3
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
 			id = engines_3
 			value = 800
 		}
-		ai_strategy = { #大炸弹
+		ai_strategy = {
 			type = research_tech
 			id = heavy_bombs
-			value = 500
+			value = 100
 		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = heavy_bombs
+			value = 700
+		}
+	}
+
+	FRA_ai_research_40_at2 = {
+		allowed = {
+			original_tag = FRA
+		}
+		enable = {
+			date > 1939.4.1
+			has_tech = antitank1
+			NOT = { has_tech = antitank2 }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = antitank2
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = antitank2
+			value = 800
+		}
+	}
+
+	FRA_ai_research_40_aa2 = {
+		allowed = {
+			original_tag = FRA
+		}
+		enable = {
+			date > 1939.4.1
+			has_tech = antiair1
+			NOT = { has_tech = antiair2 }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = antiair2
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = antiair2
+			value = 800
+		}
+	}
+
+	FRA_ai_research_41_radio = {
+		allowed = {
+			original_tag = FRA
+		}
+		enable = {
+			date > 1940.4.1
+			has_tech = improved_radio
+			NOT = { has_tech = advanced_radio }
+		}
+		abort_when_not_enabled = yes
 		ai_strategy = {
 			type = research_tech
 			id = advanced_radio
-			value = 400
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = advanced_radio
+			value = 660
 		}
 	}
 
@@ -908,14 +1196,20 @@ FRA_spare_no_pains_to_unify_country = {
 			original_tag = FRA
 		}
 		enable = {
-			NOT = { has_tech = improved_medium_tank_chassis }
 			date > 1940.1.1
+			has_tech = basic_medium_tank_chassis
+			NOT = { has_tech = improved_medium_tank_chassis }
 		}
 		abort_when_not_enabled = yes
-		ai_strategy = { #先进型中型坦克底盘
+		ai_strategy = {
 			type = research_tech
 			id = improved_medium_tank_chassis
-			value = 400
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = improved_medium_tank_chassis
+			value = 660
 		}
 	}
 
@@ -932,7 +1226,12 @@ FRA_spare_no_pains_to_unify_country = {
 		ai_strategy = {
 			type = research_tech
 			id = antitank2
-			value = 75
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = antitank2
+			value = 300
 		}
 	}
 
@@ -949,7 +1248,12 @@ FRA_spare_no_pains_to_unify_country = {
 		ai_strategy = {
 			type = research_tech
 			id = antitank3
-			value = 75
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = antitank3
+			value = 300
 		}
 	}
 
@@ -966,7 +1270,12 @@ FRA_spare_no_pains_to_unify_country = {
 		ai_strategy = {
 			type = research_tech
 			id = antitank4
-			value = 75
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = antitank4
+			value = 300
 		}
 	}
 
@@ -983,7 +1292,12 @@ FRA_spare_no_pains_to_unify_country = {
 		ai_strategy = {
 			type = research_tech
 			id = antitank5
-			value = 75
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = antitank5
+			value = 300
 		}
 	}
 
@@ -1000,7 +1314,12 @@ FRA_spare_no_pains_to_unify_country = {
 		ai_strategy = {
 			type = research_tech
 			id = antitank_a
-			value = 75
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = antitank_a
+			value = 300
 		}
 	}
 
@@ -1017,7 +1336,12 @@ FRA_spare_no_pains_to_unify_country = {
 		ai_strategy = {
 			type = research_tech
 			id = antitank_b
-			value = 75
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = antitank_b
+			value = 300
 		}
 	}
 
@@ -1033,7 +1357,12 @@ FRA_spare_no_pains_to_unify_country = {
 		ai_strategy = {
 			type = research_tech
 			id = magic_artillery1
-			value = 95
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = magic_artillery1
+			value = 380
 		}
 	}
 
@@ -1050,7 +1379,12 @@ FRA_spare_no_pains_to_unify_country = {
 		ai_strategy = {
 			type = research_tech
 			id = magic_artillery2
-			value = 95
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = magic_artillery2
+			value = 380
 		}
 	}
 
@@ -1067,7 +1401,12 @@ FRA_spare_no_pains_to_unify_country = {
 		ai_strategy = {
 			type = research_tech
 			id = magic_artillery3
-			value = 95
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = magic_artillery3
+			value = 380
 		}
 	}
 
@@ -1084,7 +1423,12 @@ FRA_spare_no_pains_to_unify_country = {
 		ai_strategy = {
 			type = research_tech
 			id = magic_artillery4
-			value = 95
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = magic_artillery4
+			value = 380
 		}
 	}
 

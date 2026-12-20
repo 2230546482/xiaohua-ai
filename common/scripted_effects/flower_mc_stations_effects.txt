@@ -1,0 +1,262 @@
+#工站烧炼烟熏切石锻造附魔酿造生电
+flower_mc_fuel_add_coal = {
+	if = { limit = { check_variable = { flower_mc_inv^14 > 0 } } subtract_from_variable = { flower_mc_inv^14 = 1 } add_to_variable = { flower_mc_fuel_charge = 8 } flower_mc_sync_ui = yes }
+	else_if = { limit = { check_variable = { flower_mc_inv^15 > 0 } } subtract_from_variable = { flower_mc_inv^15 = 1 } add_to_variable = { flower_mc_fuel_charge = 8 } flower_mc_sync_ui = yes }
+}
+flower_mc_fuel_add_coal_block = {
+	if = { limit = { check_variable = { flower_mc_inv^75 > 0 } } subtract_from_variable = { flower_mc_inv^75 = 1 } add_to_variable = { flower_mc_fuel_charge = 80 } flower_mc_sync_ui = yes }
+}
+flower_mc_fuel_add_lava = {
+	if = { limit = { check_variable = { flower_mc_inv^79 > 0 } } subtract_from_variable = { flower_mc_inv^79 = 1 } add_to_variable = { flower_mc_inv^78 = 1 } add_to_variable = { flower_mc_fuel_charge = 100 } flower_mc_sync_ui = yes }
+}
+flower_mc_fuel_add_planks = {
+	if = { limit = { check_variable = { flower_mc_inv^2 > 1 } } subtract_from_variable = { flower_mc_inv^2 = 2 } add_to_variable = { flower_mc_fuel_charge = 3 } flower_mc_sync_ui = yes }
+}
+
+flower_mc_smelt_cobble = {
+	if = { limit = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^4 > 0 } }
+		subtract_from_variable = { flower_mc_inv^4 = 1 } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^5 = 1 } flower_mc_sync_ui = yes
+	}
+}
+flower_mc_smelt_smooth_stone = {
+	if = { limit = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^5 > 0 } }
+		subtract_from_variable = { flower_mc_inv^5 = 1 } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^6 = 1 } flower_mc_sync_ui = yes
+	}
+}
+flower_mc_smelt_sand = {
+	if = { limit = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^12 > 0 } }
+		subtract_from_variable = { flower_mc_inv^12 = 1 } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^13 = 1 } flower_mc_sync_ui = yes
+	}
+}
+flower_mc_smelt_charcoal = {
+	if = { limit = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^1 > 0 } }
+		subtract_from_variable = { flower_mc_inv^1 = 1 } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^15 = 1 } flower_mc_sync_ui = yes
+	}
+}
+flower_mc_smelt_iron = {
+	if = { limit = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^16 > 0 } }
+		set_temp_variable = { t_n = 1 }
+		if = { limit = { flower_mc_has_blast_furnace = yes check_variable = { flower_mc_inv^16 > 1 } } set_temp_variable = { t_n = 2 } }
+		subtract_from_variable = { flower_mc_inv^16 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^17 = t_n } add_to_variable = { flower_mc_xp_lv = 1 } flower_mc_sync_ui = yes
+	}
+}
+flower_mc_smelt_gold = {
+	if = { limit = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^18 > 0 } }
+		set_temp_variable = { t_n = 1 }
+		if = { limit = { flower_mc_has_blast_furnace = yes check_variable = { flower_mc_inv^18 > 1 } } set_temp_variable = { t_n = 2 } }
+		subtract_from_variable = { flower_mc_inv^18 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^19 = t_n } add_to_variable = { flower_mc_xp_lv = 1 } flower_mc_sync_ui = yes
+	}
+}
+flower_mc_smelt_copper = {
+	if = { limit = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^21 > 0 } }
+		set_temp_variable = { t_n = 1 }
+		if = { limit = { flower_mc_has_blast_furnace = yes check_variable = { flower_mc_inv^21 > 1 } } set_temp_variable = { t_n = 2 } }
+		subtract_from_variable = { flower_mc_inv^21 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^22 = t_n } flower_mc_sync_ui = yes
+	}
+}
+flower_mc_smelt_debris = {
+	if = { limit = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^57 > 0 } }
+		set_temp_variable = { t_n = 1 }
+		if = { limit = { flower_mc_has_blast_furnace = yes check_variable = { flower_mc_inv^57 > 1 } } set_temp_variable = { t_n = 2 } }
+		subtract_from_variable = { flower_mc_inv^57 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^58 = t_n } add_to_variable = { flower_mc_xp_lv = 2 } flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_smoke_beef = {
+	if = {
+		limit = {
+			check_variable = { flower_mc_inv^195 > 0 }
+			OR = {
+				flower_mc_has_campfire = yes
+				AND = { OR = { flower_mc_has_furnace = yes flower_mc_has_smoker = yes } check_variable = { flower_mc_fuel_charge > 0 } }
+			}
+		}
+		if = {
+			limit = { flower_mc_has_smoker = yes check_variable = { flower_mc_fuel_charge > 0 } }
+			set_temp_variable = { t_n = 1 }
+			if = { limit = { check_variable = { flower_mc_inv^195 > 1 } } set_temp_variable = { t_n = 2 } }
+			subtract_from_variable = { flower_mc_inv^195 = t_n }
+			subtract_from_variable = { flower_mc_fuel_charge = 1 }
+			add_to_variable = { flower_mc_inv^196 = t_n }
+			add_to_variable = { flower_mc_xp_lv = 1 }
+		}
+		else_if = {
+			limit = { flower_mc_has_campfire = yes }
+			subtract_from_variable = { flower_mc_inv^195 = 1 }
+			add_to_variable = { flower_mc_inv^196 = 1 }
+		}
+		else = {
+			subtract_from_variable = { flower_mc_inv^195 = 1 }
+			subtract_from_variable = { flower_mc_fuel_charge = 1 }
+			add_to_variable = { flower_mc_inv^196 = 1 }
+		}
+		flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_stonecut_bricks = {
+	if = { limit = { flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^5 > 0 } } subtract_from_variable = { flower_mc_inv^5 = 1 } add_to_variable = { flower_mc_inv^7 = 1 } flower_mc_sync_ui = yes }
+}
+flower_mc_stonecut_chiseled = {
+	if = { limit = { flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^7 > 0 } } subtract_from_variable = { flower_mc_inv^7 = 1 } add_to_variable = { flower_mc_inv^8 = 1 } flower_mc_sync_ui = yes }
+}
+flower_mc_stonecut_slab = {
+	if = { limit = { flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^5 > 0 } } subtract_from_variable = { flower_mc_inv^5 = 1 } add_to_variable = { flower_mc_inv^9 = 2 } flower_mc_sync_ui = yes }
+}
+
+flower_mc_smith_netherite_pick = {
+	if = { limit = { flower_mc_has_smithing_table = yes check_variable = { flower_mc_inv^60 > 0 } check_variable = { flower_mc_inv^100 > 0 } check_variable = { flower_mc_inv^59 > 0 } }
+		subtract_from_variable = { flower_mc_inv^60 = 1 } subtract_from_variable = { flower_mc_inv^100 = 1 } subtract_from_variable = { flower_mc_inv^59 = 1 }
+		add_to_variable = { flower_mc_inv^101 = 1 } flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+	}
+}
+flower_mc_smith_netherite_sword = {
+	if = { limit = { flower_mc_has_smithing_table = yes check_variable = { flower_mc_inv^60 > 0 } check_variable = { flower_mc_inv^105 > 0 } check_variable = { flower_mc_inv^59 > 0 } }
+		subtract_from_variable = { flower_mc_inv^60 = 1 } subtract_from_variable = { flower_mc_inv^105 = 1 } subtract_from_variable = { flower_mc_inv^59 = 1 }
+		add_to_variable = { flower_mc_inv^106 = 1 } flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+	}
+}
+flower_mc_smith_netherite_armor = {
+	if = { limit = { flower_mc_has_smithing_table = yes check_variable = { flower_mc_inv^60 > 0 } check_variable = { flower_mc_inv^59 > 0 } flower_mc_has_any_diamond_armor_piece = yes }
+		subtract_from_variable = { flower_mc_inv^60 = 1 } subtract_from_variable = { flower_mc_inv^59 = 1 }
+		if = { limit = { check_variable = { flower_mc_inv^110 > 0 } } subtract_from_variable = { flower_mc_inv^110 = 1 } add_to_variable = { flower_mc_inv^111 = 1 } }
+		else_if = { limit = { check_variable = { flower_mc_inv^179 > 0 } } subtract_from_variable = { flower_mc_inv^179 = 1 } add_to_variable = { flower_mc_inv^182 = 1 } }
+		else_if = { limit = { check_variable = { flower_mc_inv^180 > 0 } } subtract_from_variable = { flower_mc_inv^180 = 1 } add_to_variable = { flower_mc_inv^183 = 1 } }
+		else_if = { limit = { check_variable = { flower_mc_inv^181 > 0 } } subtract_from_variable = { flower_mc_inv^181 = 1 } add_to_variable = { flower_mc_inv^184 = 1 } }
+		flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+	}
+}
+flower_mc_smith_netherite_tool = {
+	if = { limit = { flower_mc_has_smithing_table = yes check_variable = { flower_mc_inv^60 > 0 } check_variable = { flower_mc_inv^59 > 0 } flower_mc_has_any_diamond_tool_upgrade = yes }
+		subtract_from_variable = { flower_mc_inv^60 = 1 } subtract_from_variable = { flower_mc_inv^59 = 1 }
+		if = { limit = { check_variable = { flower_mc_inv^108 > 0 } } subtract_from_variable = { flower_mc_inv^108 = 1 } add_to_variable = { flower_mc_inv^163 = 1 } }
+		else_if = { limit = { check_variable = { flower_mc_inv^167 > 0 } } subtract_from_variable = { flower_mc_inv^167 = 1 } add_to_variable = { flower_mc_inv^168 = 1 } }
+		else_if = { limit = { check_variable = { flower_mc_inv^172 > 0 } } subtract_from_variable = { flower_mc_inv^172 = 1 } add_to_variable = { flower_mc_inv^173 = 1 } }
+		flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_brew_add_fuel = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_inv^53 > 0 } } subtract_from_variable = { flower_mc_inv^53 = 1 } add_to_variable = { flower_mc_brew_fuel = 20 } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_awkward = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 0 } check_variable = { flower_mc_inv^153 > 2 } check_variable = { flower_mc_inv^49 > 0 } }
+		subtract_from_variable = { flower_mc_brew_fuel = 1 } subtract_from_variable = { flower_mc_inv^153 = 3 } subtract_from_variable = { flower_mc_inv^49 = 1 } add_to_variable = { flower_mc_inv^154 = 3 } flower_mc_sync_ui = yes
+	}
+}
+flower_mc_brew_strength = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^53 > 0 } check_variable = { flower_mc_inv^50 > 0 } }
+		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^154 = 3 } subtract_from_variable = { flower_mc_inv^53 = 1 } subtract_from_variable = { flower_mc_inv^50 = 1 } add_to_variable = { flower_mc_inv^155 = 3 } flower_mc_sync_ui = yes
+	}
+}
+flower_mc_brew_swift = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^44 > 0 } check_variable = { flower_mc_inv^50 > 0 } }
+		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^154 = 3 } subtract_from_variable = { flower_mc_inv^44 = 1 } subtract_from_variable = { flower_mc_inv^50 = 1 } add_to_variable = { flower_mc_inv^156 = 3 } flower_mc_sync_ui = yes
+	}
+}
+flower_mc_brew_fire_res = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^54 > 0 } check_variable = { flower_mc_inv^23 > 0 } }
+		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^154 = 3 } subtract_from_variable = { flower_mc_inv^54 = 1 } subtract_from_variable = { flower_mc_inv^23 = 1 } add_to_variable = { flower_mc_inv^157 = 3 } flower_mc_sync_ui = yes
+	}
+}
+flower_mc_brew_night_vision = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^151 > 0 } check_variable = { flower_mc_inv^23 > 0 } }
+		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^154 = 3 } subtract_from_variable = { flower_mc_inv^151 = 1 } subtract_from_variable = { flower_mc_inv^23 = 1 } add_to_variable = { flower_mc_inv^158 = 3 } flower_mc_sync_ui = yes
+	}
+}
+flower_mc_brew_splash_weak = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^153 > 2 } check_variable = { flower_mc_inv^45 > 0 } check_variable = { flower_mc_inv^40 > 0 } }
+		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^153 = 3 } subtract_from_variable = { flower_mc_inv^45 = 1 } subtract_from_variable = { flower_mc_inv^40 = 1 } add_to_variable = { flower_mc_inv^159 = 3 } flower_mc_sync_ui = yes
+	}
+}
+flower_mc_brew_healing = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^152 > 0 } check_variable = { flower_mc_inv^50 > 0 } }
+		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^154 = 3 } subtract_from_variable = { flower_mc_inv^152 = 1 } subtract_from_variable = { flower_mc_inv^50 = 1 }
+		add_to_variable = { flower_mc_inv^153 = 3 }
+		add_timed_idea = { idea = flower_mc_pot_heal_idea days = 45 }
+		flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_apply_enchant = {
+	set_temp_variable = { t_did = 0 }
+	if = { limit = { check_variable = { t_enc_kind = 1 } flower_mc_can_enc_sharp = yes } add_to_variable = { flower_mc_enc_sharp = 1 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 2 } flower_mc_can_enc_prot = yes } add_to_variable = { flower_mc_enc_prot = 1 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 3 } flower_mc_can_enc_eff = yes } add_to_variable = { flower_mc_enc_eff = 1 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 4 } flower_mc_can_enc_mend = yes } add_to_variable = { flower_mc_enc_mend = 1 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 5 } flower_mc_can_enc_loot = yes } add_to_variable = { flower_mc_enc_loot_lv = 1 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 6 } flower_mc_can_enc_frost = yes } add_to_variable = { flower_mc_enc_frost = 1 } set_temp_variable = { t_did = 1 } }
+	if = {
+		limit = { check_variable = { t_did > 0 } }
+		subtract_from_variable = { flower_mc_inv^24 = 3 } subtract_from_variable = { flower_mc_xp_lv = 3 }
+		flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_anvil_boost = {
+	if = { limit = { flower_mc_can_anvil_boost = yes }
+		subtract_from_variable = { flower_mc_inv^34 = 1 } subtract_from_variable = { flower_mc_xp_lv = 10 } add_to_variable = { flower_mc_anvil_penalty = 1 }
+		if = { limit = { check_variable = { flower_mc_enc_sharp < 3 } } add_to_variable = { flower_mc_enc_sharp = 1 } }
+		else_if = { limit = { check_variable = { flower_mc_enc_prot < 3 } } add_to_variable = { flower_mc_enc_prot = 1 } }
+		else_if = { limit = { check_variable = { flower_mc_enc_eff < 3 } } add_to_variable = { flower_mc_enc_eff = 1 } }
+		flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_grindstone_disenchant = {
+	if = {
+		limit = { flower_mc_has_grindstone = yes OR = { check_variable = { flower_mc_enc_sharp > 0 } check_variable = { flower_mc_enc_prot > 0 } check_variable = { flower_mc_enc_eff > 0 } check_variable = { flower_mc_enc_mend > 0 } check_variable = { flower_mc_enc_loot_lv > 0 } check_variable = { flower_mc_enc_frost > 0 } } }
+		set_temp_variable = { t_ref = flower_mc_enc_sharp } add_to_temp_variable = { t_ref = flower_mc_enc_prot } add_to_temp_variable = { t_ref = flower_mc_enc_eff } add_to_temp_variable = { t_ref = flower_mc_enc_mend } add_to_temp_variable = { t_ref = flower_mc_enc_loot_lv } add_to_temp_variable = { t_ref = flower_mc_enc_frost }
+		multiply_temp_variable = { t_ref = 3 } add_to_variable = { flower_mc_xp_lv = t_ref }
+		set_variable = { flower_mc_enc_sharp = 0 } set_variable = { flower_mc_enc_prot = 0 } set_variable = { flower_mc_enc_eff = 0 } set_variable = { flower_mc_enc_mend = 0 } set_variable = { flower_mc_enc_loot_lv = 0 } set_variable = { flower_mc_enc_frost = 0 } set_variable = { flower_mc_anvil_penalty = 0 }
+		flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_build_cobble_farm = {
+	if = { limit = { NOT = { has_country_flag = flower_mc_farm_cobble_built } check_variable = { flower_mc_inv^133 > 0 } check_variable = { flower_mc_inv^79 > 0 } check_variable = { flower_mc_inv^23 > 3 } }
+		subtract_from_variable = { flower_mc_inv^133 = 1 } subtract_from_variable = { flower_mc_inv^79 = 1 } subtract_from_variable = { flower_mc_inv^23 = 4 } add_to_variable = { flower_mc_inv^78 = 1 }
+		set_country_flag = flower_mc_farm_cobble_built flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+	}
+}
+flower_mc_build_iron_farm = {
+	if = { limit = { NOT = { has_country_flag = flower_mc_farm_iron_built } check_variable = { flower_mc_inv^94 > 2 } check_variable = { flower_mc_inv^129 > 1 } check_variable = { flower_mc_inv^79 > 0 } }
+		subtract_from_variable = { flower_mc_inv^94 = 3 } subtract_from_variable = { flower_mc_inv^129 = 2 } subtract_from_variable = { flower_mc_inv^79 = 1 } add_to_variable = { flower_mc_inv^78 = 1 }
+		set_country_flag = flower_mc_farm_iron_built flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+	}
+}
+flower_mc_build_mob_farm = {
+	if = { limit = { NOT = { has_country_flag = flower_mc_farm_mob_built } check_variable = { flower_mc_inv^136 > 0 } check_variable = { flower_mc_inv^137 > 0 } check_variable = { flower_mc_inv^129 > 1 } }
+		subtract_from_variable = { flower_mc_inv^136 = 1 } subtract_from_variable = { flower_mc_inv^137 = 1 } subtract_from_variable = { flower_mc_inv^129 = 2 }
+		set_country_flag = flower_mc_farm_mob_built flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+	}
+}
+flower_mc_build_gold_farm = {
+	if = { limit = { flower_mc_has_nether_access = yes NOT = { has_country_flag = flower_mc_farm_gold_built } check_variable = { flower_mc_inv^138 > 0 } check_variable = { flower_mc_inv^124 > 5 } check_variable = { flower_mc_inv^27 > 3 } }
+		subtract_from_variable = { flower_mc_inv^138 = 1 } subtract_from_variable = { flower_mc_inv^124 = 6 } subtract_from_variable = { flower_mc_inv^27 = 4 }
+		set_country_flag = flower_mc_farm_gold_built flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_repair_golems = {
+	if = { limit = { has_template = "铁傀儡卫队" check_variable = { flower_mc_golem_summoned > 0 } check_variable = { flower_mc_inv^17 > 0 } }
+		subtract_from_variable = { flower_mc_inv^17 = 1 }
+		add_equipment_to_stockpile = { type = mc_iron_golem_equipment_0 amount = 25 producer = THIS }
+		flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_disband_golems = {
+	if = {
+		limit = { OR = { has_template = "铁傀儡卫队" check_variable = { flower_mc_golem_summoned > 0 } } }
+		if = {
+			limit = { has_template = "铁傀儡卫队" }
+			delete_unit_template_and_units = {
+				division_template = "铁傀儡卫队"
+				disband = no
+			}
+		}
+		set_variable = { flower_mc_golem_summoned = 0 }
+		flower_mc_sync_ui = yes
+	}
+}
