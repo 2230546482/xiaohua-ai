@@ -607,6 +607,19 @@ focus_tree = {
 				add_building_construction = { type = air_base level = 10 instant_build = yes }
 				add_building_construction = { type = supply_node level = 1 province = 5023 instant_build = yes }
 			}
+			custom_effect_tooltip = SHY_ca_cores_prewar_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							is_core_of = PAN
+							is_core_of = GUA
+						}
+						NOT = { is_core_of = SHY }
+					}
+					add_core_of = SHY
+				}
+			}
 		}
 	}
 	focus = {
@@ -634,6 +647,18 @@ focus_tree = {
 		ai_will_do = { factor = 200 }
 		completion_reward = {
 			add_named_threat = { threat = 10 name = SHY_threat_central_america }
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							is_core_of = PAN
+							is_core_of = GUA
+						}
+						NOT = { is_core_of = SHY }
+					}
+					add_core_of = SHY
+				}
+			}
 			if = {
 				limit = {
 					304 = {
@@ -756,15 +781,35 @@ focus_tree = {
 		y = 1
 		ai_will_do = { factor = 120 }
 		completion_reward = {
-			every_state = {
-				limit = {
-					OR = {
-						is_core_of = PAN
-						is_core_of = GUA
-					}
-					NOT = { is_core_of = SHY }
+			add_political_power = 100
+			add_stability = 0.05
+			if = {
+				limit = { 304 = { is_controlled_by = SHY } }
+				304 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				}
-				add_core_of = SHY
+			}
+			if = {
+				limit = { 277 = { is_controlled_by = SHY } }
+				277 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							is_core_of = PAN
+							is_core_of = GUA
+						}
+						NOT = { is_core_of = SHY }
+					}
+					add_core_of = SHY
+				}
 			}
 		}
 	}
@@ -797,6 +842,19 @@ focus_tree = {
 			add_command_power = 50
 			add_to_variable = { SHY_dm_amphib = 0.15 }
 					custom_effect_tooltip = SHY_gaze_upon_south_america_dm_tt
+			custom_effect_tooltip = SHY_sa_cores_prewar_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							is_on_continent = south_america
+							is_core_of = PAS
+						}
+						NOT = { is_core_of = SHY }
+					}
+					add_core_of = SHY
+				}
+			}
 		}
 	}
 	focus = {
@@ -816,6 +874,16 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = SHY_south_american_war_tt
 			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							is_on_continent = south_america
+							is_core_of = PAS
+						}
+						NOT = { is_core_of = SHY }
+					}
+					add_core_of = SHY
+				}
 				set_global_flag = SHY_sa_port_landing_unlocked
 				every_country = {
 					limit = { is_ai = no }
