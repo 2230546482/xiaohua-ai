@@ -818,99 +818,229 @@ SHY_establish_gua_bridgehead_effect = {
 	}
 }
 
-# 在南美东西五港同步登陆建立桥头堡（303/279/492/278/500，仅 AI 控地时抢控）
+# 在南美环大陆九港一次性同步登陆建立桥头堡（共 62 师，仅 AI 控地抢控，支持玩家预警期满强刷）
 SHY_establish_sa_bridgehead_effect = {
-	SHY_ensure_templates_effect = yes
-	SHY = {
-		add_timed_idea = { idea = SHY_beachhead_supply_grace days = 120 }
-	}
 	if = {
-		limit = { 303 = { owner = { is_ai = yes has_war_with = SHY } } }
-		SHY = { set_state_controller = 303 }
-		303 = {
-			create_unit = {
-				division = "name = \"羽教南美先遣军\" division_template = \"羽教禁卫军\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
-				owner = SHY
-				prioritize_location = 12997
-				count = 6
+		limit = { NOT = { has_global_flag = SHY_sa_port_landing_done } }
+		set_global_flag = SHY_sa_port_landing_done
+		SHY_ensure_templates_effect = yes
+		SHY = {
+			add_timed_idea = { idea = SHY_beachhead_supply_grace days = 120 }
+		}
+		# 493 卡里贝（12790, 10级港）
+		if = {
+			limit = { 493 = { controller = { has_war_with = SHY } } }
+			if = {
+				limit = { 493 = { controller = { is_ai = yes } } }
+				SHY = { set_state_controller = 493 }
 			}
-			create_unit = {
-				division = "name = \"伊甸南美灵装师\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
-				owner = SHY
-				prioritize_location = 12997
-				count = 4
+			493 = {
+				create_unit = {
+					division = "name = \"羽教加勒比先锋\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 12790
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+				create_unit = {
+					division = "name = \"伊甸加勒比灵装师\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 12790
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
 			}
 		}
-	}
-	if = {
-		limit = { 279 = { owner = { is_ai = yes has_war_with = SHY } } }
-		SHY = { set_state_controller = 279 }
-		279 = {
-			create_unit = {
-				division = "name = \"羽教南洋奇袭军\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
-				owner = SHY
-				prioritize_location = 15509
-				count = 6
+		# 489 苏利亚（1944, 5级港）
+		if = {
+			limit = { 489 = { controller = { has_war_with = SHY } } }
+			if = {
+				limit = { 489 = { controller = { is_ai = yes } } }
+				SHY = { set_state_controller = 489 }
 			}
-			create_unit = {
-				division = "name = \"伊甸南洋灵装师\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
-				owner = SHY
-				prioritize_location = 15509
-				count = 4
-			}
-		}
-	}
-	if = {
-		limit = { 492 = { owner = { is_ai = yes has_war_with = SHY } } }
-		SHY = { set_state_controller = 492 }
-		492 = {
-			create_unit = {
-				division = "name = \"羽教安第斯主战师\" division_template = \"羽教禁卫军\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
-				owner = SHY
-				prioritize_location = 5202
-				count = 4
-			}
-			create_unit = {
-				division = "name = \"羽教安第斯突击旅\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
-				owner = SHY
-				prioritize_location = 5202
-				count = 2
+			489 = {
+				create_unit = {
+					division = "name = \"羽教苏利亚禁卫军\" division_template = \"羽教禁卫军\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 1944
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+				create_unit = {
+					division = "name = \"伊甸苏利亚灵装师\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 1944
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
 			}
 		}
-	}
-	if = {
-		limit = { 278 = { owner = { is_ai = yes has_war_with = SHY } } }
-		SHY = { set_state_controller = 278 }
-		278 = {
-			create_unit = {
-				division = "name = \"羽教拉普拉塔先锋\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
-				owner = SHY
-				prioritize_location = 12364
-				count = 4
+		# 687 西圭亚那（12828, 5级港）
+		if = {
+			limit = { 687 = { controller = { has_war_with = SHY } } }
+			if = {
+				limit = { 687 = { controller = { is_ai = yes } } }
+				SHY = { set_state_controller = 687 }
 			}
-			create_unit = {
-				division = "name = \"伊甸拉普拉塔灵装师\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
-				owner = SHY
-				prioritize_location = 12364
-				count = 4
+			687 = {
+				create_unit = {
+					division = "name = \"羽教圭亚那先锋\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 12828
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+				create_unit = {
+					division = "name = \"羽教圭亚那禁卫军\" division_template = \"羽教禁卫军\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 12828
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
 			}
 		}
-	}
-	if = {
-		limit = { 500 = { owner = { is_ai = yes has_war_with = SHY } } }
-		SHY = { set_state_controller = 500 }
-		500 = {
-			create_unit = {
-				division = "name = \"羽教大西洋主战师\" division_template = \"羽教禁卫军\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
-				owner = SHY
-				prioritize_location = 10980
-				count = 4
+		# 303 利马（12997, 5级港）
+		if = {
+			limit = { 303 = { controller = { has_war_with = SHY } } }
+			if = {
+				limit = { 303 = { controller = { is_ai = yes } } }
+				SHY = { set_state_controller = 303 }
 			}
-			create_unit = {
-				division = "name = \"伊甸大西洋灵装师\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
-				owner = SHY
-				prioritize_location = 10980
-				count = 2
+			303 = {
+				create_unit = {
+					division = "name = \"羽教南美先遣军\" division_template = \"羽教禁卫军\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 12997
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+				create_unit = {
+					division = "name = \"伊甸南美灵装师\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 12997
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+			}
+		}
+		# 492 阿雷基帕（5202, 5级港）
+		if = {
+			limit = { 492 = { controller = { has_war_with = SHY } } }
+			if = {
+				limit = { 492 = { controller = { is_ai = yes } } }
+				SHY = { set_state_controller = 492 }
+			}
+			492 = {
+				create_unit = {
+					division = "name = \"羽教安第斯主战师\" division_template = \"羽教禁卫军\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 5202
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+				create_unit = {
+					division = "name = \"羽教安第斯突击旅\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 5202
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
+			}
+		}
+		# 279 圣地亚哥（15509, 5级港）
+		if = {
+			limit = { 279 = { controller = { has_war_with = SHY } } }
+			if = {
+				limit = { 279 = { controller = { is_ai = yes } } }
+				SHY = { set_state_controller = 279 }
+			}
+			279 = {
+				create_unit = {
+					division = "name = \"羽教南洋奇袭军\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 15509
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+				create_unit = {
+					division = "name = \"伊甸南洋灵装师\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 15509
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+			}
+		}
+		# 278 布宜诺斯艾利斯（12364, 7级港）
+		if = {
+			limit = { 278 = { controller = { has_war_with = SHY } } }
+			if = {
+				limit = { 278 = { controller = { is_ai = yes } } }
+				SHY = { set_state_controller = 278 }
+			}
+			278 = {
+				create_unit = {
+					division = "name = \"羽教拉普拉塔先锋\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 12364
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+				create_unit = {
+					division = "name = \"伊甸拉普拉塔灵装师\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 12364
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+			}
+		}
+		# 500 里约热内卢（10980, 7级港）
+		if = {
+			limit = { 500 = { controller = { has_war_with = SHY } } }
+			if = {
+				limit = { 500 = { controller = { is_ai = yes } } }
+				SHY = { set_state_controller = 500 }
+			}
+			500 = {
+				create_unit = {
+					division = "name = \"羽教大西洋主战师\" division_template = \"羽教禁卫军\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 10980
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+				create_unit = {
+					division = "name = \"伊甸大西洋灵装师\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 10980
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+			}
+		}
+		# 498 巴西东北（8179, 3级港）
+		if = {
+			limit = { 498 = { controller = { has_war_with = SHY } } }
+			if = {
+				limit = { 498 = { controller = { is_ai = yes } } }
+				SHY = { set_state_controller = 498 }
+			}
+			498 = {
+				create_unit = {
+					division = "name = \"羽教巴西东北先锋\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 8179
+					allow_spawning_on_enemy_provs = yes
+					count = 4
+				}
+				create_unit = {
+					division = "name = \"伊甸巴西东北灵装师\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 8179
+					allow_spawning_on_enemy_provs = yes
+					count = 2
+				}
 			}
 		}
 	}

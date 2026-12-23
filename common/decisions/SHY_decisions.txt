@@ -76,6 +76,53 @@ SHY_boss_category = {
 		}
 	}
 
+	# 南美九港一次性同步强登决议
+	SHY_sa_mass_port_landing = {
+		icon = flower_dec_shy_army
+		priority = 88
+		allowed = { original_tag = SHY }
+		visible = {
+			has_global_flag = SHY_has_awakened
+			NOT = { has_global_flag = SHY_sa_port_landing_done }
+			NOT = { has_global_flag = SHY_sa_port_landing_charging }
+			OR = {
+				has_global_flag = SHY_sa_port_landing_unlocked
+				SHY_at_war_with_south_america = yes
+			}
+		}
+		available = {
+			SHY_at_war_with_south_america = yes
+		}
+		fire_only_once = yes
+		ai_will_do = { base = 500 }
+		complete_effect = {
+			if = {
+				limit = {
+					any_enemy_country = {
+						SHY_is_south_america_target = yes
+						is_ai = no
+					}
+				}
+				set_global_flag = SHY_sa_port_landing_charging
+				every_enemy_country = {
+					limit = {
+						SHY_is_south_america_target = yes
+						is_ai = no
+					}
+					country_event = { id = flower_shy.203 days = 0 }
+				}
+				SHY = { country_event = { id = flower_shy.204 days = 30 } }
+				custom_effect_tooltip = SHY_sa_port_landing_30d_tt
+			}
+			else = {
+				custom_effect_tooltip = SHY_sa_mass_port_landing_tt
+				hidden_effect = {
+					SHY_establish_sa_bridgehead_effect = yes
+				}
+			}
+		}
+	}
+
 	# 平定中美洲后挥师北美（严禁与南美战争同时开战）
 	SHY_invade_north_america = {
 		icon = flower_dec_shy_army

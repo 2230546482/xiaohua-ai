@@ -816,38 +816,30 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = SHY_south_american_war_tt
 			hidden_effect = {
+				set_global_flag = SHY_sa_port_landing_unlocked
 				every_country = {
 					limit = { is_ai = no }
 					news_event = { id = flower_shy.106 days = 1 }
 				}
 				every_country = {
 					limit = {
-						is_in_south_america = yes
+						SHY_is_south_america_target = yes
 						exists = yes
-						is_subject = no
 						NOT = { tag = SHY }
+						NOT = { is_subject_of = SHY }
 						NOT = { is_in_faction_with = SHY }
+						NOT = { has_war_with = SHY }
 					}
 					SHY = {
 						declare_war_on = { target = PREV type = annex_everything }
 					}
 				}
-				if = {
+				every_country = {
 					limit = {
-						NOT = {
-							any_country = {
-								is_in_south_america = yes
-								is_ai = no
-							}
-						}
+						SHY_is_south_america_target = yes
+						is_ai = no
 					}
-					SHY_establish_sa_bridgehead_effect = yes
-				}
-				else = {
-					every_country = {
-						limit = { is_in_south_america = yes is_ai = no }
-						country_event = { id = flower_shy.203 days = 1 }
-					}
+					country_event = { id = flower_shy.203 days = 1 }
 				}
 			}
 		}
