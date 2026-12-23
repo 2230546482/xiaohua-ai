@@ -1,0 +1,75 @@
+SHY_boss_category = {
+	# 手动唤醒终局 Boss 羽教圣国
+	SHY_manual_summon_boss = {
+		icon = GFX_chongjianyidian
+		priority = 100
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			has_game_rule = {
+				rule = FLOWER_AI_SHY_BOSS_RULE
+				option = MANUAL_SUMMON
+			}
+			NOT = { has_global_flag = SHY_has_awakened }
+		}
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			SHY_awaken_oceania_effect = yes
+		}
+	}
+
+	# 决议快捷打开破咒 GUI
+	SHY_open_curse_gui_dec = {
+		icon = GFX_decision_prisoner_SHY
+		priority = 90
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			has_global_flag = SHY_has_awakened
+		}
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_country_flag = flower_shy_gui_open
+		}
+	}
+
+	# 节点Ⅳ Xeno 逆向解析（也可直接在 GUI 点击触发；MGU 减半）
+	SHY_xeno_counter_research = {
+		icon = GFX_decision_prisoner_SHY
+		priority = 80
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			has_global_flag = SHY_curse_active
+			NOT = { check_variable = { global.SHY_node_4_broken = 1 } }
+			NOT = { has_global_flag = SHY_node_4_researching }
+		}
+		available = {
+			has_war_with = SHY
+			if = {
+				limit = { tag = MGU }
+				has_political_power > 49
+			}
+			else = {
+				has_political_power > 99
+			}
+		}
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_global_flag = SHY_node_4_researching
+			if = {
+				limit = { tag = MGU }
+				add_political_power = -50
+				country_event = { id = flower_shy.210 days = 45 }
+			}
+			else = {
+				add_political_power = -100
+				country_event = { id = flower_shy.210 days = 90 }
+			}
+		}
+	}
+}

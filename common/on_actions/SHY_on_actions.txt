@@ -1,0 +1,63 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_game_rule = {
+							rule = FLOWER_AI_SHY_BOSS_RULE
+							option = STANDARD
+						}
+						has_game_rule = {
+							rule = FLOWER_AI_SHY_BOSS_RULE
+							option = NIGHTMARE
+						}
+					}
+				}
+				SHY_awaken_oceania_effect = yes
+			}
+		}
+	}
+
+	# 月度轻量检测（仅 SHY 已觉醒时执行，零无效开销）
+	on_monthly_SHY = {
+		effect = {
+			if = {
+				limit = { has_global_flag = SHY_has_awakened }
+				SHY_periodic_boss_check_effect = yes
+			}
+		}
+	}
+
+	# 击败 SHY 触发收尾超事件/新闻与棉花糖战利品
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = { tag = SHY }
+					has_global_flag = SHY_has_awakened
+					NOT = { has_global_flag = SHY_boss_defeated }
+				}
+				set_global_flag = SHY_boss_defeated
+				clr_global_flag = SHY_curse_active
+				set_global_flag = SHY_curse_shattered
+				every_country = {
+					limit = { has_dynamic_modifier = { modifier = SHY_eden_curse_enemy_dm } }
+					remove_dynamic_modifier = { modifier = SHY_eden_curse_enemy_dm }
+				}
+				every_country = {
+					limit = { is_ai = no }
+					news_event = { id = flower_shy.109 days = 1 }
+				}
+				if = {
+					limit = { FROM = { is_ai = no } }
+					FROM = { country_event = { id = flower_shy.300 days = 2 } }
+				}
+				else_if = {
+					limit = { 734 = { controller = { is_ai = no } } }
+					734 = { controller = { country_event = { id = flower_shy.300 days = 2 } } }
+				}
+			}
+		}
+	}
+}

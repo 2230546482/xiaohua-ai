@@ -86,6 +86,20 @@ scripted_gui = {
 					has_country_flag = flower_badge_hub_open
 				}
 			}
+			flower_dock_shy_btn_visible = {
+				has_global_flag = SHY_has_awakened
+			}
+			flower_dock_shy_lbl_visible = {
+				has_global_flag = SHY_has_awakened
+			}
+			flower_dock_shy_glow_visible = {
+				has_global_flag = SHY_curse_active
+				NOT = { has_global_flag = SHY_curse_shattered }
+			}
+			flower_dock_shy_alert_visible = {
+				has_global_flag = SHY_curse_active
+				NOT = { has_global_flag = SHY_curse_shattered }
+			}
 		}
 
 		effects = {
@@ -285,6 +299,21 @@ scripted_gui = {
 			}
 			flower_dock_collapse_btn_click = {
 				set_country_flag = flower_floating_dock_hidden
+			}
+			flower_dock_shy_btn_click = {
+				if = {
+					limit = { has_country_flag = flower_shy_gui_open }
+					clr_country_flag = flower_shy_gui_open
+				}
+				else = {
+					clr_country_flag = flower_anomaly_panel_open
+					set_country_flag = flower_anomaly_panel_minimized
+					clr_country_flag = flower_roguelike_gui_open
+					clr_country_flag = flower_history_gui_open
+					clr_country_flag = flower_stock_gui_open
+					clr_country_flag = flower_badge_hub_open
+					set_country_flag = flower_shy_gui_open
+				}
 			}
 		}
 	}

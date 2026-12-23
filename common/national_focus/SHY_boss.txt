@@ -1,0 +1,1044 @@
+focus_tree = {
+	id = SHY_boss_focus_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			tag = SHY
+		}
+	}
+	default = no
+
+	# ================= 模块 A：羽教帝制与内政铁幕 (9 国策) =================
+	focus = {
+		id = SHY_a01
+		icon = GFX_shy_focus_eden
+		cost = 4
+		x = 12
+		y = 0
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_political_power = 150
+			add_stability = 0.10
+			add_war_support = 0.10
+		}
+	}
+	focus = {
+		id = SHY_a02
+		icon = GFX_goal_yidian
+		cost = 5
+		prerequisite = { focus = SHY_a01 }
+		relative_position_id = SHY_a01
+		x = 0
+		y = 1
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			add_stability = 0.15
+			add_popularity = { ideology = fascism popularity = 0.15 }
+		}
+	}
+	focus = {
+		id = SHY_a03
+		icon = GFX_shy_focus_industry
+		cost = 6
+		prerequisite = { focus = SHY_a02 }
+		relative_position_id = SHY_a02
+		x = -3
+		y = 1
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			add_ideas = SHY_eden_industry_boost
+			285 = {
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			517 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = infrastructure level = 3 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = SHY_a04
+		icon = GFX_shy_focus_industry
+		cost = 6
+		prerequisite = { focus = SHY_a02 }
+		relative_position_id = SHY_a02
+		x = 3
+		y = 1
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			734 = {
+				add_extra_state_shared_building_slots = 8
+				add_building_construction = { type = arms_factory level = 6 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 15000 producer = SHY }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1500 producer = SHY }
+		}
+	}
+	focus = {
+		id = SHY_a05
+		icon = GFX_shy_focus_industry
+		cost = 6
+		prerequisite = { focus = SHY_a03 }
+		relative_position_id = SHY_a03
+		x = 0
+		y = 1
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			add_ideas = SHY_eden_coal_efficiency
+			734 = {
+				add_resource = { type = originium amount = 100 }
+				add_resource = { type = coal amount = 140 }
+			}
+			285 = {
+				add_resource = { type = coal amount = 120 }
+				add_resource = { type = steel amount = 60 }
+			}
+		}
+	}
+	focus = {
+		id = SHY_a06
+		icon = GFX_shy_focus_eden
+		cost = 6
+		prerequisite = { focus = SHY_a04 }
+		relative_position_id = SHY_a04
+		x = 0
+		y = 1
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = { name = SHY_ind_bonus bonus = 1.0 uses = 2 category = industry }
+			add_tech_bonus = { name = SHY_elec_bonus bonus = 1.0 uses = 2 category = electronics }
+		}
+	}
+	focus = {
+		id = SHY_a07
+		icon = GFX_goal_yidian
+		cost = 5
+		prerequisite = { focus = SHY_a05 }
+		prerequisite = { focus = SHY_a06 }
+		relative_position_id = SHY_a02
+		x = 0
+		y = 3
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			add_country_leader_trait = SHY_emperor
+			add_war_support = 0.20
+			add_political_power = 150
+		}
+	}
+	focus = {
+		id = SHY_a08
+		icon = GFX_shy_focus_eden
+		cost = 5
+		prerequisite = { focus = SHY_a07 }
+		relative_position_id = SHY_a07
+		x = 0
+		y = 1
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = { is_in_faction = no }
+				create_faction = "羽教同萌会"
+			}
+			add_named_threat = { threat = 5 name = SHY_threat_empire }
+		}
+	}
+	focus = {
+		id = SHY_a09
+		icon = GFX_shy_focus_army
+		cost = 6
+		prerequisite = { focus = SHY_a08 }
+		relative_position_id = SHY_a08
+		x = 0
+		y = 1
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			add_ideas = tot_economic_mobilisation
+			add_ideas = extensive_conscription
+			add_manpower = 1000000
+		}
+	}
+
+	# ================= 模块 B：羽教圣军与魔导武装 (10 国策) =================
+	focus = {
+		id = SHY_b01
+		icon = GFX_shy_focus_army
+		cost = 5
+		prerequisite = { focus = SHY_a08 }
+		relative_position_id = SHY_a08
+		x = -8
+		y = 1
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_army_org = 0.10 }
+			add_to_variable = { SHY_dm_army_attack = 0.05 }
+			army_experience = 40
+		}
+	}
+	focus = {
+		id = SHY_b02
+		icon = GFX_shy_focus_army
+		cost = 6
+		prerequisite = { focus = SHY_b01 }
+		relative_position_id = SHY_b01
+		x = -1
+		y = 1
+		ai_will_do = { factor = 70 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_army_speed = 0.10 }
+			add_to_variable = { SHY_dm_army_defence = 0.05 }
+			add_tech_bonus = { name = SHY_mech bonus = 1.0 uses = 2 category = motorized_equipment }
+		}
+	}
+	focus = {
+		id = SHY_b03
+		icon = GFX_shy_focus_army
+		cost = 8
+		prerequisite = { focus = SHY_b01 }
+		relative_position_id = SHY_b01
+		x = 1
+		y = 1
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_army_breakthrough = 0.10 }
+			add_tech_bonus = { name = SHY_armor bonus = 1.0 uses = 2 category = armor }
+			if = {
+				limit = { has_tech = magic_tank_chassis }
+				add_equipment_to_stockpile = { type = magic_tank_chassis_1 amount = 400 producer = SHY }
+			}
+		}
+	}
+	focus = {
+		id = SHY_b04
+		icon = GFX_shy_focus_army
+		cost = 6
+		prerequisite = { focus = SHY_b02 }
+		relative_position_id = SHY_b02
+		x = 0
+		y = 1
+		ai_will_do = { factor = 70 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_arty_attack = 0.15 }
+			add_to_variable = { SHY_dm_arty_defence = 0.15 }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 2000 producer = SHY }
+		}
+	}
+	focus = {
+		id = SHY_b05
+		icon = GFX_shy_focus_army
+		cost = 5
+		prerequisite = { focus = SHY_b03 }
+		relative_position_id = SHY_b03
+		x = 0
+		y = 1
+		ai_will_do = { factor = 65 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_org_loss_move = -0.20 }
+			set_technology = { bicycle_infantry = 1 }
+		}
+	}
+	focus = {
+		id = SHY_b06
+		icon = GFX_shy_focus_army
+		cost = 6
+		prerequisite = { focus = SHY_b04 }
+		prerequisite = { focus = SHY_b05 }
+		relative_position_id = SHY_b01
+		x = 0
+		y = 3
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_ideas = SHY_eden_tropical_elixir
+			add_to_variable = { SHY_dm_attrition = -0.10 }
+		}
+	}
+	focus = {
+		id = SHY_b07
+		icon = GFX_shy_focus_army
+		cost = 8
+		prerequisite = { focus = SHY_b06 }
+		relative_position_id = SHY_b06
+		x = -1
+		y = 1
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_amphib = 0.20 }
+			add_to_variable = { SHY_dm_inv_prep = -0.30 }
+			add_tech_bonus = { name = SHY_marine bonus = 1.0 uses = 2 category = marine_tech }
+			734 = {
+				create_unit = {
+					division = "name = \"羽教两栖精锐师\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.9 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = SHY
+					count = 8
+				}
+			}
+		}
+	}
+	focus = {
+		id = SHY_b08
+		icon = GFX_shy_focus_army
+		cost = 6
+		prerequisite = { focus = SHY_b06 }
+		relative_position_id = SHY_b06
+		x = 1
+		y = 1
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_sf_cap = 0.20 }
+			add_to_variable = { SHY_dm_major_breakthrough = 0.10 }
+		}
+	}
+	focus = {
+		id = SHY_b09
+		icon = GFX_shy_focus_army
+		cost = 8
+		prerequisite = { focus = SHY_b07 }
+		prerequisite = { focus = SHY_b08 }
+		relative_position_id = SHY_b06
+		x = 0
+		y = 2
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_planning_speed = 0.15 }
+			add_to_variable = { SHY_dm_max_planning = 0.15 }
+			add_to_variable = { SHY_dm_cp_gain = 0.25 }
+			add_doctrine_cost_reduction = { name = SHY_land_doc cost_reduction = 0.50 uses = 2 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = SHY_b10
+		icon = GFX_shy_focus_army
+		cost = 8
+		prerequisite = { focus = SHY_b09 }
+		relative_position_id = SHY_b09
+		x = 0
+		y = 1
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_major_attack = 0.10 }
+			add_to_variable = { SHY_dm_major_defence = 0.10 }
+			add_to_variable = { SHY_dm_xp_loss = -0.30 }
+			add_to_variable = { SHY_dm_army_morale = 0.10 }
+		}
+	}
+
+	# ================= 模块 C：无敌舰队与苍穹霸权 (10 国策) =================
+	focus = {
+		id = SHY_c01
+		icon = GFX_shy_focus_ship
+		cost = 5
+		prerequisite = { focus = SHY_a08 }
+		relative_position_id = SHY_a08
+		x = 8
+		y = 1
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_dock_output = 0.15 }
+			add_to_variable = { SHY_dm_dock_speed = 0.15 }
+			734 = {
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = { type = dockyard level = 6 instant_build = yes }
+			}
+			navy_experience = 50
+		}
+	}
+	focus = {
+		id = SHY_c02
+		icon = GFX_shy_focus_ship
+		cost = 6
+		prerequisite = { focus = SHY_c01 }
+		relative_position_id = SHY_c01
+		x = -1
+		y = 1
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			set_global_flag = SHY_dahaiyuan_unlocked
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+				create_ship = { name = "大海原号" type = ship_hull_heavy_2 equipment_variant = "海原公主级" creator = SHY }
+			}
+			hidden_effect = {
+				every_country = {
+					limit = { is_ai = no }
+					news_event = { id = flower_shy.102 days = 1 }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SHY_c03
+		icon = GFX_shy_focus_ship
+		cost = 4
+		prerequisite = { focus = SHY_c01 }
+		relative_position_id = SHY_c01
+		x = 1
+		y = 1
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			if = { limit = { has_idea = MTG_naval_treaty_adherent } remove_ideas = MTG_naval_treaty_adherent }
+			add_ideas = SHY_eden_naval_program
+		}
+	}
+	focus = {
+		id = SHY_c04
+		icon = GFX_shy_focus_ship
+		cost = 8
+		prerequisite = { focus = SHY_c02 }
+		relative_position_id = SHY_c02
+		x = 0
+		y = 1
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_cv_target = 0.15 }
+			add_to_variable = { SHY_dm_cv_sortie = 0.20 }
+			add_doctrine_cost_reduction = { name = SHY_nav_doc cost_reduction = 0.50 uses = 2 category = naval_doctrine }
+		}
+	}
+	focus = {
+		id = SHY_c05
+		icon = GFX_shy_focus_air
+		cost = 6
+		prerequisite = { focus = SHY_c03 }
+		relative_position_id = SHY_c03
+		x = 0
+		y = 1
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_airbase_speed = 0.30 }
+			add_to_variable = { SHY_dm_air_mission = 0.10 }
+			285 = { add_building_construction = { type = air_base level = 6 instant_build = yes } }
+			air_experience = 50
+		}
+	}
+	focus = {
+		id = SHY_c06
+		icon = GFX_shy_focus_air
+		cost = 8
+		prerequisite = { focus = SHY_c05 }
+		relative_position_id = SHY_c05
+		x = 0
+		y = 1
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_air_range = 0.25 }
+			add_to_variable = { SHY_dm_air_speed = 0.10 }
+			add_tech_bonus = { name = SHY_air_bonus bonus = 1.0 uses = 2 category = air_equipment }
+		}
+	}
+	focus = {
+		id = SHY_c07
+		icon = GFX_shy_focus_air
+		cost = 6
+		prerequisite = { focus = SHY_c04 }
+		relative_position_id = SHY_c04
+		x = 0
+		y = 1
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_air_cas = 0.15 }
+			add_to_variable = { SHY_dm_nav_target = 0.15 }
+		}
+	}
+	focus = {
+		id = SHY_c08
+		icon = GFX_shy_focus_ship
+		cost = 10
+		prerequisite = { focus = SHY_c07 }
+		prerequisite = { focus = SHY_c06 }
+		relative_position_id = SHY_c01
+		x = 0
+		y = 4
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			set_global_flag = SHY_jehovah_launched
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+				set_technology = { ship_hull_super_heavy = 1 }
+				create_equipment_variant = {
+					name = "耶和华级"
+					type = ship_hull_super_heavy_1
+					modules = {
+						fixed_ship_battery_slot = ship_super_heavy_battery_1
+						fixed_ship_anti_air_slot = ship_anti_air_2
+						fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+						fixed_ship_radar_slot = empty
+						fixed_ship_engine_slot = heavy_ship_engine_3
+						fixed_ship_secondaries_slot = ship_secondaries_2
+						fixed_ship_armor_slot = ship_armor_shbb
+						front_1_custom_slot = ship_super_heavy_battery_1
+						front_2_custom_slot = ship_anti_air_2
+						mid_1_custom_slot = ship_secondaries_2
+						mid_2_custom_slot = ship_secondaries_2
+						rear_1_custom_slot = ship_super_heavy_battery_1
+					}
+				}
+				create_ship = { name = "耶和华号" type = ship_hull_super_heavy_1 equipment_variant = "耶和华级" creator = SHY }
+			}
+			hidden_effect = {
+				every_country = {
+					limit = { is_ai = no }
+					news_event = { id = flower_shy.104 days = 1 }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SHY_c09
+		icon = GFX_shy_focus_air
+		cost = 8
+		prerequisite = { focus = SHY_c08 }
+		relative_position_id = SHY_c08
+		x = 0
+		y = 1
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_air_weather = -0.25 }
+			add_to_variable = { SHY_dm_air_night = -0.25 }
+			add_tech_bonus = { name = SHY_rocket bonus = 1.0 uses = 2 category = rocketry }
+		}
+	}
+	focus = {
+		id = SHY_c10
+		icon = GFX_shy_focus_ship
+		cost = 8
+		prerequisite = { focus = SHY_c09 }
+		relative_position_id = SHY_c09
+		x = 0
+		y = 1
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_navy_range = 0.50 }
+			add_to_variable = { SHY_dm_air_sup_bonus = 0.15 }
+		}
+	}
+
+	# ================= 模块 D：太平洋跳板与 1938 中美洲闪电战 (7 国策) =================
+	focus = {
+		id = SHY_d01
+		icon = GFX_shy_focus_panama
+		cost = 5
+		prerequisite = { focus = SHY_a09 }
+		relative_position_id = SHY_a09
+		x = 0
+		y = 1
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			add_political_power = 100
+			add_command_power = 50
+		}
+	}
+	focus = {
+		id = SHY_d02
+		icon = GFX_shy_focus_panama
+		cost = 5
+		prerequisite = { focus = SHY_d01 }
+		relative_position_id = SHY_d01
+		x = 0
+		y = 1
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			if = {
+				limit = { 270 = { owner = { is_ai = yes } } }
+				SHY = { transfer_state = 270 add_state_core = 270 }
+			}
+			else = {
+				add_state_claim = 270
+			}
+			if = {
+				limit = { 649 = { owner = { is_ai = yes } } }
+				SHY = { transfer_state = 649 add_state_core = 649 }
+			}
+			else = {
+				add_state_claim = 649
+			}
+			270 = {
+				add_building_construction = { type = naval_base level = 10 province = 1280 instant_build = yes }
+				add_building_construction = { type = air_base level = 10 instant_build = yes }
+				add_building_construction = { type = supply_node level = 1 province = 1280 instant_build = yes }
+			}
+			649 = {
+				add_building_construction = { type = naval_base level = 10 province = 5023 instant_build = yes }
+				add_building_construction = { type = air_base level = 10 instant_build = yes }
+				add_building_construction = { type = supply_node level = 1 province = 5023 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = SHY_d03
+		icon = GFX_shy_focus_panama
+		cost = 4
+		prerequisite = { focus = SHY_d02 }
+		relative_position_id = SHY_d02
+		x = 0
+		y = 1
+		available = {
+			date > 1938.1.1
+		}
+		bypass = {
+			OR = {
+				NOT = { country_exists = PAN }
+				PAN = { is_subject_of = SHY }
+			}
+		}
+		ai_will_do = { factor = 200 }
+		completion_reward = {
+			add_named_threat = { threat = 10 name = SHY_threat_central_america }
+			if = {
+				limit = { PAN = { exists = yes is_ai = yes } }
+				declare_war_on = { target = PAN type = annex_everything }
+				304 = {
+					create_unit = {
+						division = "name = \"羽教先遣突击师\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = SHY
+						prioritize_location = 14790
+						allow_spawning_on_enemy_provs = yes
+						count = 8
+					}
+				}
+			}
+			else_if = {
+				limit = { PAN = { exists = yes } }
+				# 若为玩家则预警 30 天，绝不偷家直接港刷
+				PAN = { country_event = { id = flower_shy.201 days = 1 } }
+				country_event = { id = flower_shy.202 days = 30 }
+			}
+			hidden_effect = {
+				every_country = {
+					limit = { is_ai = no }
+					news_event = { id = flower_shy.103 days = 1 }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SHY_d04
+		icon = GFX_shy_focus_panama
+		cost = 4
+		prerequisite = { focus = SHY_d03 }
+		relative_position_id = SHY_d03
+		x = 0
+		y = 1
+		bypass = {
+			OR = {
+				NOT = { country_exists = GUA }
+				GUA = { is_subject_of = SHY }
+			}
+		}
+		ai_will_do = { factor = 180 }
+		completion_reward = {
+			if = {
+				limit = { GUA = { exists = yes is_ai = yes } }
+				declare_war_on = { target = GUA type = annex_everything }
+				312 = {
+					create_unit = {
+						division = "name = \"羽教中美洲突击旅\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = SHY
+						prioritize_location = 8017
+						allow_spawning_on_enemy_provs = yes
+						count = 6
+					}
+				}
+			}
+			else_if = {
+				limit = { GUA = { exists = yes } }
+				GUA = { country_event = { id = flower_shy.201 days = 1 } }
+				create_wargoal = { type = annex_everything target = GUA }
+			}
+		}
+	}
+	focus = {
+		id = SHY_d05
+		icon = GFX_shy_focus_panama
+		cost = 6
+		prerequisite = { focus = SHY_d04 }
+		relative_position_id = SHY_d04
+		x = 0
+		y = 1
+		ai_will_do = { factor = 120 }
+		completion_reward = {
+			if = {
+				limit = { 304 = { is_controlled_by = SHY } }
+				304 = {
+					add_building_construction = { type = land_facility level = 1 province = 7630 instant_build = yes }
+					add_building_construction = { type = bunker level = 5 province = 7630 instant_build = yes }
+					add_building_construction = { type = air_base level = 6 instant_build = yes }
+					add_building_construction = { type = infrastructure level = 3 instant_build = yes }
+				}
+			}
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = SHY_d06
+		icon = GFX_shy_focus_industry
+		cost = 6
+		prerequisite = { focus = SHY_d05 }
+		relative_position_id = SHY_d05
+		x = 0
+		y = 1
+		ai_will_do = { factor = 120 }
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = { state = 304 state = 311 state = 312 state = 313 state = 314 state = 316 state = 317 }
+					is_owned_by = SHY
+				}
+				add_core_of = SHY
+			}
+		}
+	}
+	focus = {
+		id = SHY_d07
+		icon = GFX_shy_focus_curse
+		cost = 5
+		prerequisite = { focus = SHY_d06 }
+		relative_position_id = SHY_d06
+		x = 0
+		y = 1
+		ai_will_do = { factor = 200 }
+		completion_reward = {
+			SHY_activate_curse_system_effect = yes
+		}
+	}
+
+	# ================= 模块 E：南美统一决战与魔导同盟 (10 国策) =================
+	focus = {
+		id = SHY_e01
+		icon = GFX_shy_focus_south
+		cost = 6
+		prerequisite = { focus = SHY_d07 }
+		relative_position_id = SHY_d07
+		x = 0
+		y = 1
+		ai_will_do = { factor = 120 }
+		completion_reward = {
+			add_war_support = 0.10
+			add_command_power = 50
+			add_to_variable = { SHY_dm_amphib = 0.15 }
+		}
+	}
+	focus = {
+		id = SHY_e02
+		icon = GFX_shy_focus_south
+		cost = 5
+		prerequisite = { focus = SHY_e01 }
+		relative_position_id = SHY_e01
+		x = 0
+		y = 1
+		# 严格等待南美本土势力完成统一！
+		available = {
+			SHY_sa_unification_ready = yes
+		}
+		ai_will_do = { factor = 300 }
+		completion_reward = {
+			# 经典复活《南美战争》超事件（ID 9903，复用 230220 原图 + 主模组 EXEC COSMOFLIPS.ogg）
+			hidden_effect = {
+				every_country = {
+					limit = { is_ai = no }
+					set_variable = { adorable_heart_super_event_var = 9903 }
+					adorable_heart_fire_super_event = yes
+				}
+			}
+			# 宣战南美所有现存独立国家（若为全 AI 则西岸港口奇袭刷兵）
+			every_country = {
+				limit = {
+					is_in_south_america = yes
+					exists = yes
+					is_subject = no
+					NOT = { tag = SHY }
+					NOT = { is_in_faction_with = SHY }
+				}
+				SHY = {
+					declare_war_on = { target = PREV type = annex_everything }
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_country = {
+							is_in_south_america = yes
+							is_ai = no
+						}
+					}
+				}
+				303 = {
+					create_unit = {
+						division = "name = \"羽教南美先遣军\" division_template = \"羽教禁卫军\" start_experience_factor = 0.8 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = SHY
+						prioritize_location = 12997
+						allow_spawning_on_enemy_provs = yes
+						count = 14
+					}
+				}
+				279 = {
+					create_unit = {
+						division = "name = \"羽教南洋奇袭军\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = SHY
+						prioritize_location = 15509
+						allow_spawning_on_enemy_provs = yes
+						count = 10
+					}
+				}
+			}
+			else = {
+				# 若南美有玩家，提前触发 30 天海岸预警事件
+				every_country = {
+					limit = { is_in_south_america = yes is_ai = no }
+					country_event = { id = flower_shy.203 days = 1 }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SHY_e03
+		icon = GFX_shy_focus_industry
+		cost = 6
+		prerequisite = { focus = SHY_e02 }
+		relative_position_id = SHY_e02
+		x = -2
+		y = 1
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_attrition = -0.10 }
+			if = {
+				limit = { 304 = { is_controlled_by = SHY } }
+				304 = { add_building_construction = { type = infrastructure level = 3 instant_build = yes } }
+			}
+		}
+	}
+	focus = {
+		id = SHY_e04
+		icon = GFX_shy_focus_army
+		cost = 6
+		prerequisite = { focus = SHY_e02 }
+		relative_position_id = SHY_e02
+		x = 2
+		y = 1
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 20000 producer = SHY }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 2000 producer = SHY }
+			add_equipment_to_stockpile = { type = magic_weapons1 amount = 10000 producer = SHY }
+			add_manpower = 800000
+		}
+	}
+	focus = {
+		id = SHY_e05
+		icon = GFX_shy_focus_industry
+		cost = 6
+		prerequisite = { focus = SHY_e03 }
+		prerequisite = { focus = SHY_e04 }
+		relative_position_id = SHY_e02
+		x = 0
+		y = 2
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			every_controlled_state = {
+				limit = { is_on_continent = south_america }
+				add_resource = { type = steel amount = 2 }
+				add_resource = { type = oil amount = 2 }
+				add_resource = { type = coal amount = 4 }
+			}
+		}
+	}
+	focus = {
+		id = SHY_e06
+		icon = GFX_shy_focus_south
+		cost = 8
+		prerequisite = { focus = SHY_e05 }
+		relative_position_id = SHY_e05
+		x = 0
+		y = 1
+		available = {
+			SHY_sa_unified_by_shy = yes
+		}
+		ai_will_do = { factor = 200 }
+		completion_reward = {
+			every_state = {
+				limit = {
+					is_on_continent = south_america
+					is_owned_by = SHY
+				}
+				add_core_of = SHY
+			}
+			if = {
+				limit = { has_idea = SHY_super_eden_phase1 }
+				remove_ideas = SHY_super_eden_phase1
+				add_ideas = SHY_super_eden_phase2
+				set_variable = { global.SHY_boss_phase = 2 }
+			}
+		}
+	}
+	focus = {
+		id = SHY_e07
+		icon = GFX_shy_focus_dvl
+		cost = 4
+		prerequisite = { focus = SHY_e06 }
+		mutually_exclusive = { focus = SHY_e08 }
+		relative_position_id = SHY_e06
+		x = -2
+		y = 1
+		available = {
+			SHY_boss_dvl_ally_enabled = yes
+		}
+		ai_will_do = { factor = 300 }
+		completion_reward = {
+			SHY_join_dvl_faction_effect = yes
+		}
+	}
+	focus = {
+		id = SHY_e08
+		icon = GFX_shy_focus_south
+		cost = 4
+		prerequisite = { focus = SHY_e06 }
+		mutually_exclusive = { focus = SHY_e07 }
+		relative_position_id = SHY_e06
+		x = 2
+		y = 1
+		available = {
+			NOT = { SHY_boss_dvl_ally_enabled = yes }
+		}
+		ai_will_do = { factor = 300 }
+		completion_reward = {
+			add_ideas = SHY_eden_indep_crusade
+		}
+	}
+	focus = {
+		id = SHY_e09
+		icon = GFX_shy_focus_eden
+		cost = 6
+		prerequisite = { focus = SHY_e07 focus = SHY_e08 }
+		relative_position_id = SHY_e06
+		x = 0
+		y = 2
+		ai_will_do = { factor = 120 }
+		completion_reward = {
+			add_research_slot = 1
+			if = {
+				limit = { USA = { exists = yes NOT = { is_in_faction_with = SHY } } }
+				create_wargoal = { type = annex_everything target = USA }
+			}
+		}
+	}
+	focus = {
+		id = SHY_e10
+		icon = GFX_shy_focus_nuke
+		cost = 6
+		prerequisite = { focus = SHY_e09 }
+		relative_position_id = SHY_e09
+		x = 0
+		y = 1
+		ai_will_do = { factor = 120 }
+		completion_reward = {
+			every_country = {
+				limit = {
+					is_major = yes
+					exists = yes
+					NOT = { tag = SHY }
+					NOT = { is_in_faction_with = SHY }
+					NOT = { is_subject_of = SHY }
+				}
+				SHY = {
+					declare_war_on = { target = PREV type = annex_everything }
+				}
+			}
+		}
+	}
+
+	# ================= 模块 F：紧急二阶段·严神降临 (6 国策) =================
+	focus = {
+		id = SHY_f01
+		icon = GFX_goal_yanshen
+		cost = 2
+		x = 26
+		y = 0
+		available = {
+			has_global_flag = SHY_yanshen_unlocked
+		}
+		ai_will_do = { factor = 500 }
+		completion_reward = {
+			set_global_flag = SHY_yanshen_unlocked
+		}
+	}
+	focus = {
+		id = SHY_f02
+		icon = GFX_goal_yanshen
+		cost = 4
+		prerequisite = { focus = SHY_f01 }
+		relative_position_id = SHY_f01
+		x = -2
+		y = 1
+		ai_will_do = { factor = 250 }
+		completion_reward = {
+			set_global_flag = SHY_yanshen_envoys_unlocked
+			add_command_power = 100
+		}
+	}
+	focus = {
+		id = SHY_f03
+		icon = GFX_shy_focus_nuke
+		cost = 6
+		prerequisite = { focus = SHY_f01 }
+		relative_position_id = SHY_f01
+		x = 0
+		y = 1
+		ai_will_do = { factor = 250 }
+		completion_reward = {
+			add_tech_bonus = { name = SHY_nuke_bonus bonus = 1.0 uses = 2 category = nuclear }
+			734 = { add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = SHY_f04
+		icon = GFX_shy_focus_army
+		cost = 4
+		prerequisite = { focus = SHY_f01 }
+		relative_position_id = SHY_f01
+		x = 2
+		y = 1
+		ai_will_do = { factor = 250 }
+		completion_reward = {
+			734 = {
+				add_building_construction = { type = coastal_bunker level = 10 province = 7390 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 5 instant_build = yes }
+			}
+			285 = {
+				add_building_construction = { type = anti_air_building level = 5 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = SHY_f05
+		icon = GFX_shy_focus_nuke
+		cost = 5
+		prerequisite = { focus = SHY_f02 }
+		prerequisite = { focus = SHY_f03 }
+		relative_position_id = SHY_f01
+		x = -1
+		y = 2
+		ai_will_do = { factor = 220 }
+		completion_reward = {
+			add_to_variable = { SHY_dm_air_sup_bonus = 0.15 }
+			add_to_variable = { SHY_dm_air_mission = 0.10 }
+		}
+	}
+	focus = {
+		id = SHY_f06
+		icon = GFX_shy_focus_nuke
+		cost = 4
+		prerequisite = { focus = SHY_f03 }
+		prerequisite = { focus = SHY_f04 }
+		relative_position_id = SHY_f01
+		x = 1
+		y = 2
+		ai_will_do = { factor = 300 }
+		completion_reward = {
+			add_ideas = SHY_eden_last_stand
+		}
+	}
+}

@@ -1,0 +1,113 @@
+# 羽教圣国（SHY）终局 Boss 专属触发器
+
+SHY_boss_rule_enabled = {
+	NOT = {
+		has_game_rule = {
+			rule = FLOWER_AI_SHY_BOSS_RULE
+			option = DISABLED
+		}
+	}
+}
+
+SHY_boss_is_nightmare = {
+	has_game_rule = {
+		rule = FLOWER_AI_SHY_BOSS_RULE
+		option = NIGHTMARE
+	}
+}
+
+SHY_boss_dvl_ally_enabled = {
+	OR = {
+		has_game_rule = {
+			rule = FLOWER_AI_SHY_DVL_ALLY_RULE
+			option = JOIN_DVL
+		}
+		has_game_rule = {
+			rule = FLOWER_AI_SHY_DVL_ALLY_RULE
+			option = SUPER_SYNERGY
+		}
+	}
+}
+
+SHY_boss_super_synergy_enabled = {
+	has_game_rule = {
+		rule = FLOWER_AI_SHY_DVL_ALLY_RULE
+		option = SUPER_SYNERGY
+	}
+}
+
+# 南美大陆亡灵战是否已彻底结束
+SHY_sa_undead_war_cleared = {
+	NOT = { country_exists = ZDW }
+	NOT = { country_exists = WL1 }
+	NOT = { country_exists = QYJ }
+	NOT = { country_exists = LGZ }
+	NOT = {
+		any_country = {
+			is_in_south_america = yes
+			has_country_flag = PAU_undead_war
+		}
+	}
+}
+
+# 严格等待南美本土战事已结束（不强制全大陆单国统一，例如魔联 MGU 与军团 PAU 和平共存即可视为南美战争结束；有南美玩家时绝不使用时间兜底强行开战）
+SHY_sa_unification_ready = {
+	SHY_sa_undead_war_cleared = yes
+	OR = {
+		AND = {
+			# 渡过南美开局战前阶段，避免 1936-1939 未开战时误判
+			date > 1940.6.1
+			# 若 PAU 军团仍存在，须已完成亡灵战收尾
+			OR = {
+				NOT = { country_exists = PAU }
+				PAU = { has_country_flag = PAU_undead_defeated }
+			}
+			# 南美本土国家之间当前已无任何内部战争
+			NOT = {
+				any_country = {
+					is_in_south_america = yes
+					any_enemy_country = {
+						is_in_south_america = yes
+					}
+				}
+			}
+			# 西南部莉兰迪亚战区（PAM/PAU/PAO/LHS）已尘埃落定（无互不隶属、不同阵营的独立多方并存；但允许与 MGU/PAQ/ROP 等他区强权和平共存）
+			NOT = {
+				count_triggers = {
+					amount = 2
+					PAM = { exists = yes is_subject = no NOT = { is_in_faction_with = PAU } NOT = { is_in_faction_with = PAO } NOT = { is_in_faction_with = LHS } }
+					PAU = { exists = yes is_subject = no NOT = { is_in_faction_with = PAM } NOT = { is_in_faction_with = PAO } NOT = { is_in_faction_with = LHS } }
+					PAO = { exists = yes is_subject = no NOT = { is_in_faction_with = PAM } NOT = { is_in_faction_with = PAU } NOT = { is_in_faction_with = LHS } }
+					LHS = { exists = yes is_subject = no NOT = { is_in_faction_with = PAM } NOT = { is_in_faction_with = PAU } NOT = { is_in_faction_with = PAO } }
+				}
+			}
+		}
+		# 极端死锁兜底：仅限南美全 AI 且超过 1944.1.1
+		AND = {
+			date > 1944.1.1
+			NOT = {
+				any_country = {
+					is_in_south_america = yes
+					is_ai = no
+				}
+			}
+		}
+	}
+}
+
+# 判断 SHY 是否已控制南美 >= 85%（通过控制主要大陆核心州计数，高效低开销）
+SHY_sa_unified_by_shy = {
+	count_triggers = {
+		amount = 8
+		279 = { is_controlled_by_ROOT_or_subject = yes }
+		303 = { is_controlled_by_ROOT_or_subject = yes }
+		305 = { is_controlled_by_ROOT_or_subject = yes }
+		306 = { is_controlled_by_ROOT_or_subject = yes }
+		486 = { is_controlled_by_ROOT_or_subject = yes }
+		492 = { is_controlled_by_ROOT_or_subject = yes }
+		493 = { is_controlled_by_ROOT_or_subject = yes }
+		506 = { is_controlled_by_ROOT_or_subject = yes }
+		507 = { is_controlled_by_ROOT_or_subject = yes }
+		500 = { is_controlled_by_ROOT_or_subject = yes }
+	}
+}

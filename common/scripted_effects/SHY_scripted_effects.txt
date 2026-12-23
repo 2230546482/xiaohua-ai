@@ -1,0 +1,638 @@
+# 羽教圣国（SHY）终局 Boss 核心脚本效果
+
+SHY_init_dynamic_vars = {
+	SHY = {
+		set_variable = { SHY_dm_army_attack = 0 }
+		set_variable = { SHY_dm_army_defence = 0 }
+		set_variable = { SHY_dm_army_breakthrough = 0 }
+		set_variable = { SHY_dm_army_org = 0 }
+		set_variable = { SHY_dm_army_morale = 0 }
+		set_variable = { SHY_dm_army_speed = 0 }
+		set_variable = { SHY_dm_arty_attack = 0 }
+		set_variable = { SHY_dm_arty_defence = 0 }
+		set_variable = { SHY_dm_major_attack = 0 }
+		set_variable = { SHY_dm_major_defence = 0 }
+		set_variable = { SHY_dm_major_breakthrough = 0 }
+		set_variable = { SHY_dm_planning_speed = 0 }
+		set_variable = { SHY_dm_max_planning = 0 }
+		set_variable = { SHY_dm_cp_gain = 0 }
+		set_variable = { SHY_dm_xp_loss = 0 }
+		set_variable = { SHY_dm_org_loss_move = 0 }
+		set_variable = { SHY_dm_amphib = 0 }
+		set_variable = { SHY_dm_inv_prep = 0 }
+		set_variable = { SHY_dm_sf_cap = 0 }
+		set_variable = { SHY_dm_attrition = 0 }
+
+		set_variable = { SHY_dm_dock_output = 0 }
+		set_variable = { SHY_dm_dock_speed = 0 }
+		set_variable = { SHY_dm_airbase_speed = 0 }
+		set_variable = { SHY_dm_air_sup_bonus = 0 }
+		set_variable = { SHY_dm_air_mission = 0 }
+		set_variable = { SHY_dm_air_cas = 0 }
+		set_variable = { SHY_dm_air_range = 0 }
+		set_variable = { SHY_dm_air_speed = 0 }
+		set_variable = { SHY_dm_air_weather = 0 }
+		set_variable = { SHY_dm_air_night = 0 }
+		set_variable = { SHY_dm_cv_target = 0 }
+		set_variable = { SHY_dm_cv_sortie = 0 }
+		set_variable = { SHY_dm_nav_target = 0 }
+		set_variable = { SHY_dm_navy_range = 0 }
+	}
+	set_variable = { global.SHY_boss_phase = 1 }
+	set_variable = { global.flower_shy_curse_layers = 0 }
+	set_variable = { global.SHY_p3_alert_pct = 0 }
+	set_variable = { global.SHY_curse_enemy_def = 0 }
+	set_variable = { global.SHY_curse_enemy_ic = 0 }
+	set_variable = { global.SHY_curse_enemy_stab = 0 }
+	set_variable = { global.SHY_curse_enemy_sup = 0 }
+	set_variable = { global.SHY_curse_enemy_morale = 0 }
+	set_variable = { global.SHY_curse_self_atk = 0 }
+	set_variable = { global.SHY_curse_self_def = 0 }
+	set_variable = { global.SHY_curse_self_range = 0 }
+	set_variable = { global.SHY_curse_self_attr = 0 }
+}
+
+# 动态降临：零覆写接管大洋洲（跳过玩家 AST / NGD）
+SHY_awaken_oceania_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = SHY_has_awakened } }
+		set_global_flag = SHY_has_awakened
+		SHY_init_dynamic_vars = yes
+
+		# 接管 AI AST 全境 55 州
+		if = {
+			limit = {
+				AST = { exists = yes is_ai = yes }
+			}
+			every_state = {
+				limit = { is_owned_by = AST }
+				SHY = {
+					transfer_state = PREV
+					add_state_core = PREV
+				}
+			}
+		}
+		else = {
+			# 兜底：若 AST 不存在或为玩家，至少保证 734 为羽教圣都基地
+			if = {
+				limit = { 734 = { owner = { is_ai = yes } } }
+				SHY = {
+					transfer_state = 734
+					add_state_core = 734
+				}
+			}
+		}
+
+		# 若 NGD 为 AI，附带移交瑙鲁 725
+		if = {
+			limit = {
+				725 = {
+					is_owned_by = NGD
+					owner = { is_ai = yes }
+				}
+			}
+			SHY = {
+				transfer_state = 725
+				add_state_core = 725
+			}
+		}
+
+		SHY = {
+			set_capital = { state = 734 }
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+			}
+			set_popularities = {
+				fascism = 90
+				neutrality = 8
+				democratic = 1
+				communism = 1
+			}
+			add_ideas = SHY_super_eden_phase1
+			add_dynamic_modifier = { modifier = SHY_eden_army_dm }
+			add_dynamic_modifier = { modifier = SHY_eden_air_navy_dm }
+			add_political_power = 200
+			add_manpower = 1500000
+			add_fuel = 100000
+			add_equipment_to_stockpile = { type = convoy amount = 400 producer = SHY }
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 25000 producer = SHY }
+			add_equipment_to_stockpile = { type = support_equipment amount = 3500 producer = SHY }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 2500 producer = SHY }
+			add_equipment_to_stockpile = { type = magic_weapons1 amount = 8000 producer = SHY }
+
+			# 734 圣都、285 新南威尔士、517 维多利亚补足源石/煤炭（防 1.20 能源卡死）与工业
+			734 = {
+				add_extra_state_shared_building_slots = 12
+				add_building_construction = { type = industrial_complex level = 6 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 6 instant_build = yes }
+				add_building_construction = { type = dockyard level = 6 instant_build = yes }
+				add_building_construction = { type = air_base level = 6 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 5 instant_build = yes }
+				add_building_construction = { type = naval_base level = 10 province = 7390 instant_build = yes }
+				add_building_construction = { type = coastal_bunker level = 5 province = 7390 instant_build = yes }
+				add_resource = { type = originium amount = 120 }
+				add_resource = { type = coal amount = 160 }
+				add_resource = { type = steel amount = 60 }
+				add_resource = { type = oil amount = 50 }
+			}
+			285 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = { type = industrial_complex level = 5 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 5 instant_build = yes }
+				add_resource = { type = coal amount = 120 }
+				add_resource = { type = steel amount = 50 }
+				add_resource = { type = aluminium amount = 40 }
+			}
+			517 = {
+				add_extra_state_shared_building_slots = 8
+				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+				add_building_construction = { type = dockyard level = 4 instant_build = yes }
+				add_resource = { type = rubber amount = 40 }
+				add_resource = { type = tungsten amount = 40 }
+			}
+
+			# 创建初始精锐模板（控制精兵质量，避免后期暴兵卡顿）
+			division_template = {
+				name = "羽教禁卫军"
+				priority = 2
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+					artillery_brigade = { x = 3 y = 0 }
+					artillery_brigade = { x = 3 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+					logistics_company = { x = 0 y = 3 }
+					field_hospital = { x = 0 y = 4 }
+				}
+			}
+			division_template = {
+				name = "依甸陆战先锋"
+				priority = 2
+				regiments = {
+					marine = { x = 0 y = 0 }
+					marine = { x = 0 y = 1 }
+					marine = { x = 0 y = 2 }
+					marine = { x = 1 y = 0 }
+					marine = { x = 1 y = 1 }
+					marine = { x = 1 y = 2 }
+					marine = { x = 2 y = 0 }
+					marine = { x = 2 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+					logistics_company = { x = 0 y = 3 }
+				}
+			}
+
+			734 = {
+				create_unit = {
+					division = "name = \"羽教禁卫师\" division_template = \"羽教禁卫军\" start_experience_factor = 0.7 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = SHY
+					count = 12
+				}
+				create_unit = {
+					division = "name = \"依甸陆战旅\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = SHY
+					count = 8
+				}
+			}
+			285 = {
+				create_unit = {
+					division = "name = \"澳陆守备师\" division_template = \"羽教禁卫军\" start_experience_factor = 0.6 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					owner = SHY
+					count = 10
+				}
+			}
+
+			# 刷出开局海军舰队（MTG 预设变体，含驱逐/巡洋/战巡）
+			SHY_spawn_initial_navy_effect = yes
+
+			# 噩梦难度额外加码
+			if = {
+				limit = { SHY_boss_is_nightmare = yes }
+				add_manpower = 1500000
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 30000 producer = SHY }
+				add_equipment_to_stockpile = { type = magic_weapons1 amount = 12000 producer = SHY }
+				734 = {
+					add_extra_state_shared_building_slots = 8
+					add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+					add_building_construction = { type = dockyard level = 4 instant_build = yes }
+				}
+				285 = {
+					create_unit = {
+						division = "name = \"神罚禁卫师\" division_template = \"羽教禁卫军\" start_experience_factor = 0.9 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						owner = SHY
+						count = 12
+					}
+				}
+			}
+		}
+
+		add_named_threat = { threat = 5 name = SHY_threat_awaken }
+		# 联机安全广播 Mark 1 新闻
+		hidden_effect = {
+			every_country = {
+				limit = { is_ai = no }
+				news_event = { id = flower_shy.101 days = 1 }
+			}
+		}
+	}
+}
+
+SHY_spawn_initial_navy_effect = {
+	SHY = {
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			create_equipment_variant = {
+				name = "海原公主级"
+				type = ship_hull_heavy_2
+				modules = {
+					fixed_ship_battery_slot = ship_heavy_battery_2
+					fixed_ship_anti_air_slot = ship_anti_air_1
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = heavy_ship_engine_2
+					fixed_ship_secondaries_slot = ship_secondaries_1
+					fixed_ship_armor_slot = ship_armor_bb_1
+					front_1_custom_slot = ship_heavy_battery_2
+					mid_1_custom_slot = ship_secondaries_1
+					mid_2_custom_slot = ship_secondaries_1
+					rear_1_custom_slot = ship_heavy_battery_2
+				}
+			}
+			create_equipment_variant = {
+				name = "腓力级"
+				type = ship_hull_heavy_1
+				modules = {
+					fixed_ship_battery_slot = ship_heavy_battery_2
+					fixed_ship_anti_air_slot = ship_anti_air_1
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = heavy_ship_engine_2
+					fixed_ship_secondaries_slot = ship_secondaries_1
+					fixed_ship_armor_slot = ship_armor_bc_1
+					front_1_custom_slot = ship_heavy_battery_2
+					mid_1_custom_slot = ship_anti_air_1
+					rear_1_custom_slot = ship_heavy_battery_2
+				}
+			}
+			create_equipment_variant = {
+				name = "爱丽丝级"
+				type = ship_hull_cruiser_2
+				modules = {
+					fixed_ship_battery_slot = ship_medium_battery_2
+					fixed_ship_anti_air_slot = ship_anti_air_1
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = cruiser_ship_engine_2
+					fixed_ship_armor_slot = ship_armor_cruiser_2
+					fixed_ship_secondaries_slot = ship_secondaries_1
+					front_1_custom_slot = ship_medium_battery_2
+					mid_1_custom_slot = ship_medium_battery_2
+					rear_1_custom_slot = ship_medium_battery_2
+				}
+			}
+			create_equipment_variant = {
+				name = "安得烈级"
+				type = ship_hull_light_2
+				modules = {
+					fixed_ship_battery_slot = ship_light_battery_2
+					fixed_ship_anti_air_slot = ship_anti_air_1
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = light_ship_engine_2
+					fixed_ship_torpedo_slot = ship_torpedo_2
+					mid_1_custom_slot = ship_depth_charge_1
+					rear_1_custom_slot = ship_depth_charge_1
+				}
+			}
+			create_ship = { name = "圣国号" type = ship_hull_heavy_1 equipment_variant = "腓力级" creator = SHY }
+			create_ship = { name = "伊甸号" type = ship_hull_heavy_1 equipment_variant = "腓力级" creator = SHY }
+			create_ship = { name = "波拿文号" type = ship_hull_heavy_1 equipment_variant = "腓力级" creator = SHY }
+			create_ship = { name = "重巡一号" type = ship_hull_cruiser_2 equipment_variant = "爱丽丝级" creator = SHY }
+			create_ship = { name = "重巡二号" type = ship_hull_cruiser_2 equipment_variant = "爱丽丝级" creator = SHY }
+			create_ship = { name = "重巡三号" type = ship_hull_cruiser_2 equipment_variant = "爱丽丝级" creator = SHY }
+			create_ship = { name = "重巡四号" type = ship_hull_cruiser_2 equipment_variant = "爱丽丝级" creator = SHY }
+			create_ship = { name = "安得烈一号" type = ship_hull_light_2 equipment_variant = "安得烈级" creator = SHY }
+			create_ship = { name = "安得烈二号" type = ship_hull_light_2 equipment_variant = "安得烈级" creator = SHY }
+			create_ship = { name = "安得烈三号" type = ship_hull_light_2 equipment_variant = "安得烈级" creator = SHY }
+			create_ship = { name = "安得烈四号" type = ship_hull_light_2 equipment_variant = "安得烈级" creator = SHY }
+			create_ship = { name = "安得烈五号" type = ship_hull_light_2 equipment_variant = "安得烈级" creator = SHY }
+			create_ship = { name = "安得烈六号" type = ship_hull_light_2 equipment_variant = "安得烈级" creator = SHY }
+			create_ship = { name = "安得烈七号" type = ship_hull_light_2 equipment_variant = "安得烈级" creator = SHY }
+			create_ship = { name = "安得烈八号" type = ship_hull_light_2 equipment_variant = "安得烈级" creator = SHY }
+			create_ship = { name = "安得烈九号" type = ship_hull_light_2 equipment_variant = "安得烈级" creator = SHY }
+			create_ship = { name = "安得烈十号" type = ship_hull_light_2 equipment_variant = "安得烈级" creator = SHY }
+		}
+	}
+}
+
+# 激活 5 层伊甸魔法诅咒结界
+SHY_activate_curse_system_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = SHY_curse_active } }
+		set_global_flag = SHY_curse_active
+		set_variable = { global.SHY_node_1_broken = 0 }
+		set_variable = { global.SHY_node_2_broken = 0 }
+		set_variable = { global.SHY_node_3_broken = 0 }
+		set_variable = { global.SHY_node_4_broken = 0 }
+		set_variable = { global.SHY_node_5_broken = 0 }
+		SHY = {
+			add_dynamic_modifier = { modifier = SHY_eden_blessing_self_dm }
+		}
+		SHY_recalc_curse_effect = yes
+		every_country = {
+			limit = { is_ai = no }
+			news_event = { id = flower_shy.105 days = 1 }
+		}
+	}
+}
+
+# 实时重算五节点结界层数与动态修正（严禁 >= / <=）
+SHY_recalc_curse_effect = {
+	if = {
+		limit = {
+			has_global_flag = SHY_curse_active
+			NOT = { has_global_flag = SHY_curse_shattered }
+		}
+		# 统计仍存活层数
+		set_variable = { global.flower_shy_curse_layers = 5 }
+		if = { limit = { check_variable = { global.SHY_node_1_broken = 1 } } subtract_from_variable = { global.flower_shy_curse_layers = 1 } }
+		if = { limit = { check_variable = { global.SHY_node_2_broken = 1 } } subtract_from_variable = { global.flower_shy_curse_layers = 1 } }
+		if = { limit = { check_variable = { global.SHY_node_3_broken = 1 } } subtract_from_variable = { global.flower_shy_curse_layers = 1 } }
+		if = { limit = { check_variable = { global.SHY_node_4_broken = 1 } } subtract_from_variable = { global.flower_shy_curse_layers = 1 } }
+		if = { limit = { check_variable = { global.SHY_node_5_broken = 1 } } subtract_from_variable = { global.flower_shy_curse_layers = 1 } }
+
+		if = {
+			limit = { check_variable = { global.flower_shy_curse_layers < 0 } }
+			set_variable = { global.flower_shy_curse_layers = 0 }
+		}
+
+		# 警戒条百分比（每破 1 枚 +20%）
+		set_variable = { global.SHY_p3_alert_pct = 5 }
+		subtract_from_variable = { global.SHY_p3_alert_pct = global.flower_shy_curse_layers }
+		multiply_variable = { global.SHY_p3_alert_pct = 20 }
+
+		# 按难度档计算线性缩放（全 5 的倍数）
+		if = {
+			limit = { SHY_boss_is_nightmare = yes }
+			set_variable = { global.SHY_curse_enemy_def = global.flower_shy_curse_layers }
+			multiply_variable = { global.SHY_curse_enemy_def = -0.10 }
+			set_variable = { global.SHY_curse_enemy_ic = global.flower_shy_curse_layers }
+			multiply_variable = { global.SHY_curse_enemy_ic = -0.05 }
+			set_variable = { global.SHY_curse_enemy_stab = global.flower_shy_curse_layers }
+			multiply_variable = { global.SHY_curse_enemy_stab = -0.05 }
+			set_variable = { global.SHY_curse_enemy_sup = global.flower_shy_curse_layers }
+			multiply_variable = { global.SHY_curse_enemy_sup = 0.05 }
+			set_variable = { global.SHY_curse_enemy_morale = global.flower_shy_curse_layers }
+			multiply_variable = { global.SHY_curse_enemy_morale = -0.05 }
+
+			set_variable = { global.SHY_curse_self_atk = global.flower_shy_curse_layers }
+			multiply_variable = { global.SHY_curse_self_atk = 0.10 }
+			set_variable = { global.SHY_curse_self_def = global.flower_shy_curse_layers }
+			multiply_variable = { global.SHY_curse_self_def = 0.10 }
+		}
+		else = {
+			set_variable = { global.SHY_curse_enemy_def = global.flower_shy_curse_layers }
+			multiply_variable = { global.SHY_curse_enemy_def = -0.05 }
+			set_variable = { global.SHY_curse_enemy_ic = global.flower_shy_curse_layers }
+			multiply_variable = { global.SHY_curse_enemy_ic = -0.05 }
+			set_variable = { global.SHY_curse_enemy_stab = global.flower_shy_curse_layers }
+			multiply_variable = { global.SHY_curse_enemy_stab = -0.05 }
+			set_variable = { global.SHY_curse_enemy_sup = global.flower_shy_curse_layers }
+			multiply_variable = { global.SHY_curse_enemy_sup = 0.05 }
+			set_variable = { global.SHY_curse_enemy_morale = 0 }
+
+			set_variable = { global.SHY_curse_self_atk = global.flower_shy_curse_layers }
+			multiply_variable = { global.SHY_curse_self_atk = 0.05 }
+			set_variable = { global.SHY_curse_self_def = global.flower_shy_curse_layers }
+			multiply_variable = { global.SHY_curse_self_def = 0.05 }
+		}
+		set_variable = { global.SHY_curse_self_range = global.flower_shy_curse_layers }
+		multiply_variable = { global.SHY_curse_self_range = 0.10 }
+		set_variable = { global.SHY_curse_self_attr = global.flower_shy_curse_layers }
+		multiply_variable = { global.SHY_curse_self_attr = -0.10 }
+
+		# 若 0/5 全破：清除诅咒 + 给玩家阵营 365 天反噬 Buff + 强制触发严神降临 P3！
+		if = {
+			limit = { check_variable = { global.flower_shy_curse_layers = 0 } }
+			set_global_flag = SHY_curse_shattered
+			every_country = {
+				limit = { has_dynamic_modifier = { modifier = SHY_eden_curse_enemy_dm } }
+				remove_dynamic_modifier = { modifier = SHY_eden_curse_enemy_dm }
+			}
+			SHY = {
+				remove_dynamic_modifier = { modifier = SHY_eden_blessing_self_dm }
+			}
+			every_country = {
+				limit = {
+					has_war_with = SHY
+					NOT = { tag = SHY }
+				}
+				add_timed_idea = { idea = SHY_curse_shattered_reward days = 365 }
+			}
+			SHY_trigger_phase3_yanshen_effect = yes
+		}
+	}
+}
+
+# 周期检测各节点击破条件 & 阶段切换
+SHY_periodic_boss_check_effect = {
+	if = {
+		limit = {
+			has_global_flag = SHY_has_awakened
+			SHY = { exists = yes has_capitulated = no }
+		}
+		# 见玩家立即切 Phase 2
+		if = {
+			limit = {
+				SHY = { has_idea = SHY_super_eden_phase1 }
+				SHY = { any_enemy_country = { is_ai = no } }
+			}
+			SHY = {
+				remove_ideas = SHY_super_eden_phase1
+				add_ideas = SHY_super_eden_phase2
+			}
+			set_variable = { global.SHY_boss_phase = 2 }
+		}
+
+		# 给正在与 SHY 交战且结界未破的国家挂上敌方动态修正
+		if = {
+			limit = {
+				has_global_flag = SHY_curse_active
+				NOT = { has_global_flag = SHY_curse_shattered }
+			}
+			every_country = {
+				limit = {
+					has_war_with = SHY
+					NOT = { has_dynamic_modifier = { modifier = SHY_eden_curse_enemy_dm } }
+				}
+				add_dynamic_modifier = { modifier = SHY_eden_curse_enemy_dm }
+			}
+
+			# 节点Ⅰ：大海原号击沉，或主力舰总数 <= 8（且已过 1938）
+			if = {
+				limit = {
+					NOT = { check_variable = { global.SHY_node_1_broken = 1 } }
+					has_global_flag = SHY_dahaiyuan_unlocked
+					SHY = {
+						OR = {
+							NOT = {
+								has_navy_size = { size > 8 archetype = ship_hull_heavy }
+							}
+							NOT = {
+								has_navy_size = { size > 0 archetype = ship_hull_heavy }
+							}
+						}
+					}
+					date > 1939.1.1
+				}
+				set_variable = { global.SHY_node_1_broken = 1 }
+				SHY_recalc_curse_effect = yes
+			}
+
+			# 节点Ⅱ：734 船坞被敌军占领
+			if = {
+				limit = {
+					NOT = { check_variable = { global.SHY_node_2_broken = 1 } }
+					734 = {
+						controller = { has_war_with = SHY }
+					}
+				}
+				set_variable = { global.SHY_node_2_broken = 1 }
+				SHY_recalc_curse_effect = yes
+			}
+
+			# 节点Ⅲ：734/270/649 中任意 2 处被 SHY 敌军控制
+			if = {
+				limit = {
+					NOT = { check_variable = { global.SHY_node_3_broken = 1 } }
+					count_triggers = {
+						amount = 2
+						734 = { controller = { has_war_with = SHY } }
+						270 = { controller = { has_war_with = SHY } }
+						649 = { controller = { has_war_with = SHY } }
+					}
+				}
+				set_variable = { global.SHY_node_3_broken = 1 }
+				SHY_recalc_curse_effect = yes
+			}
+
+			# 节点Ⅴ：285/517/284 中任意 2 处被 SHY 敌军控制
+			if = {
+				limit = {
+					NOT = { check_variable = { global.SHY_node_5_broken = 1 } }
+					count_triggers = {
+						amount = 2
+						285 = { controller = { has_war_with = SHY } }
+						517 = { controller = { has_war_with = SHY } }
+						284 = { controller = { has_war_with = SHY } }
+					}
+				}
+				set_variable = { global.SHY_node_5_broken = 1 }
+				SHY_recalc_curse_effect = yes
+			}
+		}
+
+		# 本土失守 >= 35% 提前触发 P3 严神降临
+		if = {
+			limit = {
+				NOT = { has_global_flag = SHY_yanshen_unlocked }
+				SHY = {
+					surrender_progress > 0.34
+				}
+			}
+			SHY_trigger_phase3_yanshen_effect = yes
+		}
+
+		# 反孤岛瘫痪：SHY 与大陆敌人交战且缺少燃油/船时季补底
+		if = {
+			limit = {
+				SHY = { is_ai = yes }
+			}
+			SHY = {
+				if = { limit = { fuel < 20000 } add_fuel = 40000 }
+				if = { limit = { manpower < 300000 } add_manpower = 400000 }
+			}
+		}
+	}
+}
+
+# 触发 P3 严神降临二阶段（Mark 8）
+SHY_trigger_phase3_yanshen_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = SHY_yanshen_unlocked } }
+		set_global_flag = SHY_yanshen_unlocked
+		set_variable = { global.SHY_boss_phase = 3 }
+		set_variable = { global.SHY_p3_alert_pct = 100 }
+		SHY = {
+			remove_ideas = SHY_super_eden_phase1
+			remove_ideas = SHY_super_eden_phase2
+			add_ideas = SHY_super_eden_phase3
+			add_country_leader_trait = SHY_shenli
+			complete_national_focus = SHY_f01
+		}
+		every_country = {
+			limit = { is_ai = no }
+			news_event = { id = flower_shy.108 days = 1 }
+		}
+	}
+}
+
+# 加入魔导国 DVL 阵营（Mark 7）
+SHY_join_dvl_faction_effect = {
+	if = {
+		limit = {
+			DVL = {
+				exists = yes
+				has_capitulated = no
+				NOT = { has_war_with = SHY }
+			}
+		}
+		SHY = {
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+		}
+		if = {
+			limit = { DVL = { is_faction_leader = yes } }
+			DVL = { add_to_faction = SHY }
+		}
+		else_if = {
+			limit = { DVL = { is_in_faction = no } }
+			DVL = {
+				set_rule = { can_create_factions = yes }
+				create_faction = "魔导羽教同盟"
+				add_to_faction = SHY
+			}
+		}
+		if = {
+			limit = { SHY_boss_super_synergy_enabled = yes }
+			SHY = { add_ideas = SHY_DVL_dual_hegemony }
+			DVL = { add_ideas = SHY_DVL_dual_hegemony }
+		}
+		set_global_flag = SHY_joined_dvl_faction
+		every_country = {
+			limit = { is_ai = no }
+			news_event = { id = flower_shy.107 days = 1 }
+		}
+	}
+	else = {
+		SHY = { add_ideas = SHY_eden_indep_crusade }
+	}
+}

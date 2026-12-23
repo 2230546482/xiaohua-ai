@@ -1,0 +1,114 @@
+scripted_gui = {
+	flower_shy_curse_gui = {
+		context_type = player_context
+		window_name = "flower_shy_curse_gui_window"
+
+		visible = {
+			is_ai = no
+			has_country_flag = flower_shy_gui_open
+		}
+		ai_enabled = { always = no }
+
+		triggers = {
+			shy_dvl_ally_badge_visible = {
+				has_global_flag = SHY_joined_dvl_faction
+			}
+			shy_node_1_on_visible = {
+				NOT = { check_variable = { global.SHY_node_1_broken = 1 } }
+			}
+			shy_node_1_off_visible = {
+				check_variable = { global.SHY_node_1_broken = 1 }
+			}
+			shy_node_2_on_visible = {
+				NOT = { check_variable = { global.SHY_node_2_broken = 1 } }
+			}
+			shy_node_2_off_visible = {
+				check_variable = { global.SHY_node_2_broken = 1 }
+			}
+			shy_node_3_on_visible = {
+				NOT = { check_variable = { global.SHY_node_3_broken = 1 } }
+			}
+			shy_node_3_off_visible = {
+				check_variable = { global.SHY_node_3_broken = 1 }
+			}
+			shy_node_4_on_visible = {
+				NOT = { check_variable = { global.SHY_node_4_broken = 1 } }
+			}
+			shy_node_4_off_visible = {
+				check_variable = { global.SHY_node_4_broken = 1 }
+			}
+			shy_node_4_btn_click_enabled = {
+				has_global_flag = SHY_curse_active
+				NOT = { check_variable = { global.SHY_node_4_broken = 1 } }
+				NOT = { has_global_flag = SHY_node_4_researching }
+				has_war_with = SHY
+				OR = {
+					AND = { tag = MGU has_political_power > 49 }
+					AND = { NOT = { tag = MGU } has_political_power > 99 }
+				}
+			}
+			shy_node_5_on_visible = {
+				NOT = { check_variable = { global.SHY_node_5_broken = 1 } }
+			}
+			shy_node_5_off_visible = {
+				check_variable = { global.SHY_node_5_broken = 1 }
+			}
+		}
+
+		effects = {
+			shy_gui_close_btn_click = {
+				clr_country_flag = flower_shy_gui_open
+			}
+			shy_node_1_btn_click = {
+				goto_state = 734
+			}
+			shy_node_2_btn_click = {
+				goto_state = 734
+			}
+			shy_node_3_btn_click = {
+				if = {
+					limit = { has_country_flag = shy_goto_cycle_2 }
+					clr_country_flag = shy_goto_cycle_2
+					goto_state = 649
+				}
+				else_if = {
+					limit = { has_country_flag = shy_goto_cycle_1 }
+					clr_country_flag = shy_goto_cycle_1
+					set_country_flag = shy_goto_cycle_2
+					goto_state = 270
+				}
+				else = {
+					set_country_flag = shy_goto_cycle_1
+					goto_state = 734
+				}
+			}
+			shy_node_4_btn_click = {
+				set_global_flag = SHY_node_4_researching
+				if = {
+					limit = { tag = MGU }
+					add_political_power = -50
+					country_event = { id = flower_shy.210 days = 45 }
+				}
+				else = {
+					add_political_power = -100
+					country_event = { id = flower_shy.210 days = 90 }
+				}
+			}
+			shy_node_5_btn_click = {
+				goto_state = 285
+			}
+			shy_goto_capital_btn_click = {
+				goto_state = 734
+			}
+			shy_goto_sa_btn_click = {
+				goto_state = 304
+			}
+		}
+
+		properties = {
+			shy_p3_alert_progress = {
+				frame = global.SHY_p3_alert_pct
+			}
+		}
+	}
+}
