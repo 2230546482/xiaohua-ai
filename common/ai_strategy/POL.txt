@@ -1,0 +1,179 @@
+#卡西米尔银枪天马
+POL_like_cavalry = {
+	allowed = {
+		original_tag = POL
+	}
+	enable = {
+		OR = {
+			has_tech = tech_silverspear_pegasus
+			has_tech = tech_magic_silverspear_pegasus
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = silverspear_pegasus
+		value = 45
+	}
+	ai_strategy = {
+		type = template_prio
+		id = silverspear_pegasus
+		value = 180
+	}
+	ai_strategy = {
+		type = build_army
+		id = silverspear_pegasus
+		value = 140
+	}
+}
+
+#卡西米尔魔导补给
+POL_mofa_production = {
+	allowed = {
+		original_tag = POL
+	}
+	enable = {
+		has_idea = mofa
+		has_tech = magic_weapons1
+		num_of_military_factories > 18
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = magic_assault_equipment
+		value = 4
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = magic_assault_equipment
+		value = 120
+	}
+}
+
+#卡西米尔欧洲战备
+POL_europe_focus = {
+	allowed = {
+		original_tag = POL
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = area_priority
+		id = europe
+		value = 180
+	}
+	ai_strategy = {
+		type = area_priority
+		id = africa
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = asia
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = south_america
+		value = -200
+	}
+}
+
+#卡西米尔东欧与西线战备
+POL_front_focus_DVL = {
+	allowed = {
+		original_tag = POL
+	}
+	enable = {
+		has_war_with = DVL
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = DVL
+		ratio = 0.6
+		priority = 120
+		ordertype = front
+		execution_type = balanced
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = DVL
+		value = 110
+	}
+	ai_strategy = {
+		type = front_armor_score
+		id = DVL
+		value = 60
+	}
+}
+
+POL_front_focus_BAL_PRE = {
+	allowed = {
+		original_tag = POL
+	}
+	enable = {
+		OR = {
+			has_war_with = BAL
+			has_war_with = PRE
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = {
+			OR = {
+				tag = BAL
+				tag = PRE
+			}
+		}
+		ratio = 0.7
+		priority = 140
+		ordertype = front
+		execution_type = rush_weak
+		manual_attack = no
+	}
+	ai_strategy = {
+		type = front_unit_request
+		country_trigger = {
+			OR = {
+				tag = BAL
+				tag = PRE
+			}
+		}
+		value = 95
+	}
+}
+
+POL_front_focus_SOV = {
+	allowed = {
+		original_tag = POL
+	}
+	enable = {
+		has_war_with = SOV
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.6
+		priority = 110
+		ordertype = front
+		execution_type = balanced
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = SOV
+		value = 95
+	}
+}

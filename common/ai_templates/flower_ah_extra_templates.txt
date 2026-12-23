@@ -1,0 +1,267 @@
+#银枪天马突击师
+POL_BAL_silverspear_pegasus = {
+	available_for = {
+		POL BAL
+	}
+	role = silverspear_pegasus
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 35
+			OR = {
+				has_tech = tech_silverspear_pegasus
+				has_tech = tech_magic_silverspear_pegasus
+			}
+		}
+	}
+
+	silverspear_pegasus_base = {
+		upgrade_prio = {
+			base = 10
+		}
+		target_template = {
+			regiments = {
+				silverspear_pegasus = 8
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+				recon = 1
+			}
+		}
+		replace_at_match = 0.80
+		replace_with = silverspear_pegasus_mid
+		target_min_match = 0.30
+	}
+
+	silverspear_pegasus_mid = {
+		upgrade_prio = {
+			base = 25
+			modifier = {
+				factor = 0
+				NOT = { has_tech = tech_silverspear_pegasus }
+			}
+			modifier = {
+				factor = 0
+				has_tech = tech_magic_silverspear_pegasus
+			}
+		}
+		enable = {
+			has_tech = tech_silverspear_pegasus
+			NOT = { has_tech = tech_magic_silverspear_pegasus }
+		}
+		target_template = {
+			regiments = {
+				silverspear_pegasus = 8
+			}
+			regimental_support = {
+				field_guns = 2
+				anti_air_battery = 1
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+				recon = 1
+			}
+		}
+		replace_at_match = 0.80
+		replace_with = silverspear_pegasus_magic
+		target_min_match = 0.30
+	}
+
+	silverspear_pegasus_magic = {
+		upgrade_prio = {
+			base = 40
+			modifier = {
+				factor = 0
+				NOT = { has_tech = tech_magic_silverspear_pegasus }
+			}
+		}
+		enable = {
+			has_tech = tech_magic_silverspear_pegasus
+		}
+		target_template = {
+			regiments = {
+				magic_silverspear_pegasus = 10
+			}
+			regimental_support = {
+				fire_support = 2
+				anti_air_battery = 1
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+				field_hospital = 1
+			}
+		}
+	}
+}
+
+#赛马娘机动突击师
+flower_umamusume_cav_group = {
+	available_for = {
+		PER AFG MON
+	}
+	role = flower_umamusume_cav
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 35
+			OR = {
+				has_tech = TAM_umamusume_technology
+				has_tech = TAM_umamusume_tech_0
+			}
+		}
+	}
+
+	flower_umamusume_cav_base = {
+		upgrade_prio = {
+			base = 10
+		}
+		target_template = {
+			regiments = {
+				umamusume = 9
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+			}
+		}
+		replace_at_match = 0.80
+		replace_with = flower_umamusume_cav_mid
+		target_min_match = 0.30
+	}
+
+	flower_umamusume_cav_mid = {
+		upgrade_prio = {
+			base = 25
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+		}
+		enable = {
+			num_of_military_factories > 14
+			OR = {
+				has_tech = TAM_umamusume_technology
+				has_tech = TAM_umamusume_tech_0
+			}
+		}
+		target_template = {
+			regiments = {
+				umamusume = 12
+			}
+			regimental_support = {
+				field_guns = 2
+				anti_air_battery = 1
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				logistics_company = 1
+			}
+		}
+	}
+}
+
+#平安京蛇神亲卫
+flower_onm_snake_group = {
+	available_for = {
+		ONM
+	}
+	role = flower_onm_snake
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 30
+			has_tech = onm_unlock_unit_snake
+		}
+	}
+
+	flower_onm_snake_base = {
+		upgrade_prio = {
+			base = 10
+		}
+		target_template = {
+			regiments = {
+				onm_snake_unit = 9
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+			}
+		}
+		replace_at_match = 0.80
+		replace_with = flower_onm_snake_mid
+		target_min_match = 0.30
+	}
+
+	flower_onm_snake_mid = {
+		upgrade_prio = {
+			base = 25
+			modifier = {
+				factor = 0
+				num_of_military_factories < 15
+			}
+		}
+		enable = {
+			num_of_military_factories > 14
+			has_tech = onm_unlock_unit_snake
+		}
+		target_template = {
+			regiments = {
+				onm_snake_unit = 12
+			}
+			regimental_support = {
+				field_guns = 2
+				anti_air_battery = 1
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				recon = 1
+				logistics_company = 1
+			}
+		}
+	}
+}
+
+#空降装甲师
+flower_airborne_tank_group = {
+	available_for = {
+		PRC
+	}
+	role = flower_airborne_tank
+	upgrade_prio = {
+		base = 0
+		modifier = {
+			add = 25
+			has_tech = Airborne_tanks_tech
+			num_of_military_factories > 20
+		}
+	}
+
+	flower_airborne_tank_base = {
+		upgrade_prio = {
+			base = 10
+		}
+		target_template = {
+			regiments = {
+				Airborne_tanks = 6
+				paratrooper = 4
+			}
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				recon = 1
+			}
+		}
+	}
+}

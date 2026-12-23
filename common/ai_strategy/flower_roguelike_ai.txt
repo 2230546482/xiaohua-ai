@@ -429,6 +429,56 @@ flower_roguelike_norm_tam = {
 	}
 }
 
+#YSS战后基盘归一化与空军流补偿
+flower_roguelike_norm_yss = {
+	allowed = { original_tag = YSS }
+	enable = {
+		has_country_flag = YSS_win_war
+		OR = {
+			has_country_flag = flower_roguelike_slayer_ai
+			has_country_flag = flower_roguelike_corp_ai
+			has_country_flag = flower_roguelike_arty_ai
+			has_country_flag = flower_roguelike_tank_ai
+			has_country_flag = flower_roguelike_wave_ai
+			has_country_flag = flower_roguelike_nightingale_ai
+			has_country_flag = flower_roguelike_guerrilla_ai
+			has_country_flag = flower_roguelike_undead_ai
+			has_country_flag = flower_roguelike_magic_ai
+			has_country_flag = flower_roguelike_steampunk_ai
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = YSS_red_army
+		value = -25
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = YSS_guards
+		value = -15
+	}
+}
+flower_roguelike_norm_yss_air = {
+	allowed = { original_tag = YSS }
+	enable = {
+		has_country_flag = YSS_win_war
+		has_country_flag = flower_roguelike_air_ai
+		OR = {
+			has_tech = magic_weapons1
+			has_tech = Siege_helicopter_0
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = flower_air_heli_assault
+		value = 15
+	}
+}
+
 #LIB系殖民地与XYK超高原生权重归一化（700/800压至60）
 flower_roguelike_norm_lib = {
 	allowed = {
