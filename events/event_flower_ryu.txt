@@ -1,0 +1,181 @@
+add_namespace = flower_ryu
+
+# ============ 塔菲维利亚全球新闻（联机安全：major = no，由 every_country is_ai = no 广播） ============
+
+# 塔菲维利亚觉醒
+news_event = {
+	id = flower_ryu.101
+	title = flower_ryu.101.t
+	desc = flower_ryu.101.d
+	picture = GFX_news_ryu_doomsday
+	is_triggered_only = yes
+	option = { name = flower_ryu.101.a }
+}
+
+# 毁灭之日爆发，对樱花帝国与中国诸邦宣战（联动超事件 9904）
+news_event = {
+	id = flower_ryu.102
+	title = flower_ryu.102.t
+	desc = flower_ryu.102.d
+	picture = GFX_news_ryu_doomsday
+	major = no
+	is_triggered_only = yes
+	option = {
+		name = flower_ryu.102.a
+		set_variable = { adorable_heart_super_event_var = 9904 }
+		adorable_heart_fire_super_event = yes
+	}
+}
+
+# 东亚平定
+news_event = {
+	id = flower_ryu.103
+	title = flower_ryu.103.t
+	desc = flower_ryu.103.d
+	picture = GFX_news_ryu_doomsday
+	is_triggered_only = yes
+	option = { name = flower_ryu.103.a }
+}
+
+# 加入魔导国阵营
+news_event = {
+	id = flower_ryu.104
+	title = flower_ryu.104.t
+	desc = flower_ryu.104.d
+	picture = GFX_news_ryu_doomsday
+	is_triggered_only = yes
+	option = { name = flower_ryu.104.a }
+}
+
+# P3 终焉暴走
+news_event = {
+	id = flower_ryu.105
+	title = flower_ryu.105.t
+	desc = flower_ryu.105.d
+	picture = GFX_news_ryu_doomsday
+	is_triggered_only = yes
+	option = { name = flower_ryu.105.a }
+}
+
+# 黑魔法裂隙在樱花本土撕开
+news_event = {
+	id = flower_ryu.106
+	title = flower_ryu.106.t
+	desc = flower_ryu.106.d
+	picture = GFX_news_ryu_doomsday
+	is_triggered_only = yes
+	option = { name = flower_ryu.106.a }
+}
+
+# 塔菲维利亚战败
+news_event = {
+	id = flower_ryu.109
+	title = flower_ryu.109.t
+	desc = flower_ryu.109.d
+	picture = GFX_news_ryu_doomsday
+	is_triggered_only = yes
+	option = { name = flower_ryu.109.a }
+}
+
+# ============ 玩家 30 天裂隙抢滩预警与执行 ============
+
+# 樱花帝国玩家预警
+country_event = {
+	id = flower_ryu.201
+	title = flower_ryu.201.t
+	desc = flower_ryu.201.d
+	picture = GFX_news_ryu_doomsday
+	is_triggered_only = yes
+	option = {
+		name = flower_ryu.201.a
+		add_war_support = 0.10
+	}
+}
+
+# 樱花帝国裂隙 30 天后执行
+country_event = {
+	id = flower_ryu.202
+	title = flower_ryu.202.t
+	desc = flower_ryu.202.d
+	hidden = yes
+	is_triggered_only = yes
+	option = {
+		if = {
+			limit = { has_war_with = JAP }
+			RYU_execute_japan_portal_effect = yes
+		}
+	}
+}
+
+# 华南华东玩家预警
+country_event = {
+	id = flower_ryu.203
+	title = flower_ryu.203.t
+	desc = flower_ryu.203.d
+	picture = GFX_news_ryu_doomsday
+	is_triggered_only = yes
+	option = {
+		name = flower_ryu.203.a
+		add_war_support = 0.10
+	}
+}
+
+# 华南华东裂隙 30 天后执行
+country_event = {
+	id = flower_ryu.204
+	title = flower_ryu.204.t
+	desc = flower_ryu.204.d
+	hidden = yes
+	is_triggered_only = yes
+	option = {
+		if = {
+			limit = {
+				any_enemy_country = {
+					is_chinese_country_tag = yes
+					NOT = { tag = RYU }
+				}
+			}
+			RYU_execute_china_portal_effect = yes
+		}
+	}
+}
+
+# 艾恩葛朗特玩家预警
+country_event = {
+	id = flower_ryu.205
+	title = flower_ryu.205.t
+	desc = flower_ryu.205.d
+	picture = GFX_news_ryu_doomsday
+	is_triggered_only = yes
+	option = {
+		name = flower_ryu.205.a
+		add_war_support = 0.10
+	}
+}
+
+# 艾恩葛朗特裂隙 30 天后执行
+country_event = {
+	id = flower_ryu.206
+	title = flower_ryu.206.t
+	desc = flower_ryu.206.d
+	hidden = yes
+	is_triggered_only = yes
+	option = {
+		if = {
+			limit = { has_war_with = RAJ }
+			RYU_execute_india_portal_effect = yes
+		}
+	}
+}
+
+# 由被选中的中华统一战线盟主执行（确保 ROOT/FROM 均为该中国盟主，而非 RYU）
+country_event = {
+	id = flower_ryu.301
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		RYU_form_cuf_as_leader_effect = yes
+	}
+	option = {
+	}
+}

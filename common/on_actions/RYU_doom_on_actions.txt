@@ -1,0 +1,111 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = FLOWER_AI_RYU_DOOM_RULE
+						option = ENABLED
+					}
+				}
+				RYU = { RYU_awaken_taffyveria_effect = yes }
+			}
+			DVL = { flower_ai_grant_dvl_apocalypse_europe_cores = yes }
+		}
+	}
+
+	# 日度轻量守卫：防止主模组开局 50 天事件 ryu.1 覆写塔菲维利亚国策树与稳定度
+	on_daily_RYU = {
+		effect = {
+			if = {
+				limit = { has_global_flag = RYU_taffyveria_active }
+				RYU_guard_focus_tree_effect = yes
+			}
+		}
+	}
+
+	# 月度轻量守护 RYU（仅觉醒后执行）
+	on_monthly_RYU = {
+		effect = {
+			if = {
+				limit = { has_global_flag = RYU_taffyveria_active }
+				RYU_periodic_boss_check_effect = yes
+			}
+		}
+	}
+
+	# 兜底检测最高难度下魔导国全欧洲核心
+	on_monthly_DVL = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = red_apocalypse_ai
+					NOT = { has_global_flag = DVL_apocalypse_europe_cores_granted }
+				}
+				flower_ai_grant_dvl_apocalypse_europe_cores = yes
+			}
+		}
+	}
+
+	# 塔菲维利亚首次参战/宣战触发毁灭之日新闻与超事件 9904（仅触发一次；排除早期打 ONM）
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = RYU_taffyveria_active
+					NOT = { has_global_flag = RYU_super_event_9904_fired }
+					NOT = { ROOT = { tag = ONM } }
+					NOT = { FROM = { tag = ONM } }
+					OR = {
+						ROOT = { tag = RYU }
+						FROM = { tag = RYU }
+					}
+				}
+				set_global_flag = RYU_super_event_9904_fired
+				hidden_effect = {
+					every_country = {
+						limit = { is_ai = no }
+						news_event = { id = flower_ryu.102 days = 1 }
+					}
+				}
+			}
+			# 塔菲维利亚与中国势力开战时自动触发中华统一战线（屏蔽 48/47 号超事件，避免与 9904 毁灭之日重叠）
+			if = {
+				limit = {
+					has_global_flag = RYU_taffyveria_active
+					OR = {
+						AND = {
+							ROOT = { tag = RYU }
+							FROM = { is_chinese_country = yes NOT = { tag = RYU } }
+						}
+						AND = {
+							FROM = { tag = RYU }
+							ROOT = { is_chinese_country = yes NOT = { tag = RYU } }
+						}
+					}
+				}
+				RYU_trigger_chinese_united_front_effect = yes
+			}
+		}
+	}
+
+	# 塔菲维利亚战败广播
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = { tag = RYU }
+					has_global_flag = RYU_taffyveria_active
+					NOT = { has_global_flag = RYU_doom_defeated }
+				}
+				set_global_flag = RYU_doom_defeated
+				hidden_effect = {
+					every_country = {
+						limit = { is_ai = no }
+						news_event = { id = flower_ryu.109 days = 1 }
+					}
+				}
+			}
+		}
+	}
+}

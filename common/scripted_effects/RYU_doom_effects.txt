@@ -1,0 +1,1084 @@
+# 塔菲维利亚（RYU）终局 Boss 核心脚本效果 & 最高难度 DVL 全欧洲核心
+
+# 模板自愈：防止 AI 改名/删编制或老存档缺科技导致 create_unit 报 Malformed token
+RYU_ensure_templates_effect = {
+	RYU = {
+		set_technology = {
+			marines = 1
+			tech_logistics_company = 1
+			interwar_artillery = 1
+			magic_weapons0 = 1
+			magic_weapons1 = 1
+			magic_artillery1 = 1
+			popup = no
+		}
+		if = {
+			limit = { NOT = { has_template = "雏草毁灭铁卫" } }
+			division_template = {
+				name = "雏草毁灭铁卫"
+				priority = 2
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+					artillery_brigade = { x = 3 y = 0 }
+					artillery_brigade = { x = 3 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+					logistics_company = { x = 0 y = 3 }
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_template = "黑魔法陆战先锋" } }
+			division_template = {
+				name = "黑魔法陆战先锋"
+				priority = 2
+				regiments = {
+					marine = { x = 0 y = 0 }
+					marine = { x = 0 y = 1 }
+					marine = { x = 0 y = 2 }
+					marine = { x = 1 y = 0 }
+					marine = { x = 1 y = 1 }
+					marine = { x = 1 y = 2 }
+					marine = { x = 2 y = 0 }
+					marine = { x = 2 y = 1 }
+					artillery_brigade = { x = 3 y = 0 }
+					artillery_brigade = { x = 3 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+					logistics_company = { x = 0 y = 3 }
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_template = "翡翠灵装突击师" } }
+			division_template = {
+				name = "翡翠灵装突击师"
+				priority = 2
+				regiments = {
+					magic_assault = { x = 0 y = 0 }
+					magic_assault = { x = 0 y = 1 }
+					magic_assault = { x = 0 y = 2 }
+					magic_assault = { x = 1 y = 0 }
+					magic_assault = { x = 1 y = 1 }
+					magic_assault = { x = 1 y = 2 }
+					magic_assault = { x = 2 y = 0 }
+					magic_assault = { x = 2 y = 1 }
+					magic_artillery = { x = 3 y = 0 }
+					magic_artillery = { x = 3 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+					logistics_company = { x = 0 y = 3 }
+				}
+			}
+		}
+	}
+}
+
+# 最高难度（APOCALYPSE / red_apocalypse_ai）下赋予魔导国 DVL 全欧洲核心
+flower_ai_grant_dvl_apocalypse_europe_cores = {
+	if = {
+		limit = {
+			has_global_flag = red_apocalypse_ai
+			NOT = { has_global_flag = DVL_apocalypse_europe_cores_granted }
+			DVL = {
+				exists = yes
+				is_ai = yes
+			}
+		}
+		set_global_flag = DVL_apocalypse_europe_cores_granted
+		custom_effect_tooltip = RYU_dvl_europe_cores_tt
+		hidden_effect = {
+			every_state = {
+				limit = {
+					is_on_continent = europe
+				}
+				add_core_of = DVL
+			}
+		}
+	}
+}
+
+# 动态觉醒塔菲维利亚（零覆写：不碰 history/countries/RYU 和 common/characters/RYU）
+RYU_awaken_taffyveria_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = RYU_taffyveria_active } }
+		set_global_flag = RYU_taffyveria_active
+		set_variable = { global.RYU_doom_phase = 1 }
+		custom_effect_tooltip = RYU_awaken_effect_tt
+		hidden_effect = {
+			# 摆脱圣杯宗主与阵营
+			if = {
+				limit = { RYU = { is_subject = yes } }
+				RYU = {
+					overlord = {
+						set_autonomy = {
+							target = RYU
+							autonomy_state = autonomy_free
+						}
+					}
+				}
+			}
+			RYU = {
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				set_cosmetic_tag = RYU_TAFFYVERIA
+				set_party_name = {
+					ideology = fascism
+					name = RYU_TAFFYVERIA_fascism_party
+					long_name = RYU_TAFFYVERIA_fascism_party_long
+				}
+				set_politics = {
+					ruling_party = fascism
+					elections_allowed = no
+				}
+				set_popularities = {
+					fascism = 90
+					neutrality = 6
+					democratic = 2
+					communism = 2
+				}
+				set_capital = { state = 326 }
+
+				# 补齐编制与 MTG 舰艇前置科技，确保 create_ship 变体合法
+				set_technology = {
+					marines = 1
+					tech_logistics_company = 1
+					interwar_artillery = 1
+					magic_weapons0 = 1
+					magic_weapons1 = 1
+					magic_artillery1 = 1
+					popup = no
+				}
+				if = {
+					limit = { has_dlc = "Man the Guns" }
+					set_technology = {
+						basic_naval_mines = 1
+						basic_torpedo = 1
+						basic_battery = 1
+						basic_light_battery = 1
+						basic_heavy_battery = 1
+						basic_depth_charges = 1
+						basic_cruiser_armor_scheme = 1
+						early_ship_hull_light = 1
+						basic_ship_hull_light = 1
+						early_ship_hull_cruiser = 1
+						basic_ship_hull_cruiser = 1
+						early_ship_hull_heavy = 1
+						basic_ship_hull_heavy = 1
+						mtg_transport = 1
+						popup = no
+					}
+				}
+
+				# 运行期动态改造既有角色 RYU_taffy（绝不运行期 recruit_character）
+				every_character = {
+					limit = { is_character = RYU_taffy }
+					set_character_name = RYU_taffy_doom_name
+					set_portraits = {
+						civilian = {
+							large = "GFX_portrait_RYU_taffy_doom"
+							small = "GFX_portrait_RYU_taffy_doom_small"
+						}
+						army = {
+							large = "GFX_portrait_RYU_taffy_doom"
+							small = "GFX_portrait_RYU_taffy_doom_small"
+						}
+					}
+					add_country_leader_role = {
+						country_leader = {
+							ideology = occultism
+							expire = "1990.1.1.1"
+							traits = { RYU_doctor_doom_taffy }
+						}
+						promote_leader = yes
+					}
+					add_field_marshal_role = {
+						traits = { offensive_doctrine brilliant_strategist fortress_buster trickster }
+						skill = 6
+						attack_skill = 6
+						defense_skill = 4
+						planning_skill = 5
+						logistics_skill = 5
+					}
+				}
+				promote_character = {
+					character = RYU_taffy
+					ideology = occultism
+				}
+
+				load_focus_tree = RYU_doom_boss_tree
+				set_major = yes
+				remove_ideas = RYU_guangyong
+				remove_ideas = RYU_zmdbk
+				remove_ideas = RYU_why
+				add_ideas = RYU_doom_phase1
+
+				# 若为 AI，自动同步当前全局难度精神（含「直至最后……」）
+				if = {
+					limit = { is_ai = yes }
+					if = {
+						limit = { has_global_flag = red_apocalypse_ai NOT = { has_idea = red_apocalypse_ai } }
+						add_ideas = red_apocalypse_ai
+					}
+					else_if = {
+						limit = { has_global_flag = red_most_hard NOT = { has_idea = red_most_hard_ai } }
+						add_ideas = red_most_hard_ai
+					}
+					else_if = {
+						limit = { has_global_flag = red_hard NOT = { has_idea = red_hard_ai } }
+						add_ideas = red_hard_ai
+					}
+					else_if = {
+						limit = { has_global_flag = red_normal_hard NOT = { has_idea = red_normal_hard_ai } }
+						add_ideas = red_normal_hard_ai
+					}
+				}
+
+				# 赋予全亚洲核心
+				every_state = {
+					limit = {
+						is_on_continent = asia
+					}
+					add_core_of = RYU
+				}
+
+				add_political_power = 250
+				add_manpower = 1500000
+				add_fuel = 120000
+				add_equipment_to_stockpile = { type = convoy amount = 450 producer = RYU }
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 30000 producer = RYU }
+				add_equipment_to_stockpile = { type = support_equipment amount = 4000 producer = RYU }
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 3000 producer = RYU }
+				add_equipment_to_stockpile = { type = magic_assault_equipment_0 amount = 15000 producer = RYU }
+				add_equipment_to_stockpile = { type = magic_artillery_equipment_1 amount = 2500 producer = RYU }
+
+				# 四岛魔导基地强化（含 1.20 能源煤炭与源石）
+				326 = {
+					add_extra_state_shared_building_slots = 12
+					add_building_construction = { type = industrial_complex level = 6 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 6 instant_build = yes }
+					add_building_construction = { type = dockyard level = 6 instant_build = yes }
+					add_building_construction = { type = air_base level = 6 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 5 instant_build = yes }
+					add_building_construction = { type = naval_base level = 10 province = 10062 instant_build = yes }
+					add_building_construction = { type = coastal_bunker level = 5 province = 10062 instant_build = yes }
+					add_resource = { type = originium amount = 140 }
+					add_resource = { type = coal amount = 180 }
+					add_resource = { type = steel amount = 80 }
+					add_resource = { type = oil amount = 60 }
+					add_resource = { type = aluminium amount = 60 }
+					add_resource = { type = tungsten amount = 50 }
+					add_resource = { type = chromium amount = 40 }
+				}
+				524 = {
+					add_extra_state_shared_building_slots = 10
+					add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 6 instant_build = yes }
+					add_building_construction = { type = dockyard level = 4 instant_build = yes }
+					add_building_construction = { type = air_base level = 4 instant_build = yes }
+					add_building_construction = { type = coastal_bunker level = 4 province = 7186 instant_build = yes }
+					add_resource = { type = coal amount = 120 }
+					add_resource = { type = steel amount = 60 }
+					add_resource = { type = oil amount = 40 }
+				}
+				526 = {
+					add_extra_state_shared_building_slots = 8
+					add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+					add_building_construction = { type = dockyard level = 4 instant_build = yes }
+					add_building_construction = { type = air_base level = 4 instant_build = yes }
+					add_building_construction = { type = naval_base level = 10 province = 11932 instant_build = yes }
+					add_building_construction = { type = coastal_bunker level = 5 province = 11932 instant_build = yes }
+					add_resource = { type = originium amount = 80 }
+					add_resource = { type = coal amount = 80 }
+				}
+				729 = {
+					add_extra_state_shared_building_slots = 6
+					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+					add_building_construction = { type = coastal_bunker level = 4 province = 4189 instant_build = yes }
+				}
+
+				# 确保精锐编制就位（自愈保护）
+				RYU_ensure_templates_effect = yes
+
+				# 刷出初始四岛守备军团
+				326 = {
+					create_unit = {
+						division = "name = \"毁灭铁卫师\" division_template = \"雏草毁灭铁卫\" start_experience_factor = 0.7 start_equipment_factor = 1.0"
+						owner = RYU
+						count = 8
+					}
+					create_unit = {
+						division = "name = \"翡翠灵装师\" division_template = \"翡翠灵装突击师\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+						owner = RYU
+						count = 4
+					}
+				}
+				524 = {
+					create_unit = {
+						division = "name = \"黑魔陆战师\" division_template = \"黑魔法陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+						owner = RYU
+						count = 6
+					}
+				}
+				526 = {
+					create_unit = {
+						division = "name = \"琉球裂隙旅\" division_template = \"黑魔法陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+						owner = RYU
+						count = 4
+					}
+				}
+
+				# 同步初始舰队与六名毁灭博士麾下将领/海将
+				RYU_spawn_initial_doom_navy_effect = yes
+				RYU_recruit_doom_generals_effect = yes
+			}
+
+			add_named_threat = { threat = 5 name = RYU_threat_awaken }
+			every_country = {
+				limit = { is_ai = no }
+				news_event = { id = flower_ryu.101 days = 1 }
+			}
+		}
+	}
+}
+
+RYU_spawn_initial_doom_navy_effect = {
+	RYU = {
+		if = {
+			limit = { has_dlc = "Man the Guns" }
+			create_equipment_variant = {
+				name = "维利亚级"
+				type = ship_hull_heavy_2
+				modules = {
+					fixed_ship_battery_slot = ship_heavy_battery_2
+					fixed_ship_anti_air_slot = ship_anti_air_1
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = heavy_ship_engine_2
+					fixed_ship_secondaries_slot = ship_secondaries_1
+					fixed_ship_armor_slot = ship_armor_bb_1
+					front_1_custom_slot = ship_heavy_battery_2
+					mid_1_custom_slot = ship_secondaries_1
+					mid_2_custom_slot = ship_secondaries_1
+					rear_1_custom_slot = ship_heavy_battery_2
+				}
+			}
+			create_equipment_variant = {
+				name = "绯翠级"
+				type = ship_hull_cruiser_2
+				modules = {
+					fixed_ship_battery_slot = ship_medium_battery_2
+					fixed_ship_anti_air_slot = ship_anti_air_1
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = cruiser_ship_engine_2
+					fixed_ship_armor_slot = ship_armor_cruiser_2
+					fixed_ship_secondaries_slot = ship_secondaries_1
+					front_1_custom_slot = ship_medium_battery_2
+					mid_1_custom_slot = ship_medium_battery_2
+					rear_1_custom_slot = ship_medium_battery_2
+				}
+			}
+			create_equipment_variant = {
+				name = "雏草级"
+				type = ship_hull_light_2
+				modules = {
+					fixed_ship_battery_slot = ship_light_battery_2
+					fixed_ship_anti_air_slot = ship_anti_air_1
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = light_ship_engine_2
+					fixed_ship_torpedo_slot = ship_torpedo_1
+					mid_1_custom_slot = ship_torpedo_1
+					rear_1_custom_slot = ship_depth_charge_1
+				}
+			}
+			create_ship = { name = "塔菲维利亚号" type = ship_hull_heavy_2 equipment_variant = "维利亚级" creator = RYU }
+			create_ship = { name = "毁灭之冕号" type = ship_hull_heavy_2 equipment_variant = "维利亚级" creator = RYU }
+			create_ship = { name = "翡翠裂隙号" type = ship_hull_cruiser_2 equipment_variant = "绯翠级" creator = RYU }
+			create_ship = { name = "黑曜星辉号" type = ship_hull_cruiser_2 equipment_variant = "绯翠级" creator = RYU }
+			create_ship = { name = "维利亚护卫1号" type = ship_hull_light_2 equipment_variant = "雏草级" creator = RYU }
+			create_ship = { name = "维利亚护卫2号" type = ship_hull_light_2 equipment_variant = "雏草级" creator = RYU }
+			create_ship = { name = "维利亚护卫3号" type = ship_hull_light_2 equipment_variant = "雏草级" creator = RYU }
+			create_ship = { name = "维利亚护卫4号" type = ship_hull_light_2 equipment_variant = "雏草级" creator = RYU }
+			create_ship = { name = "维利亚护卫5号" type = ship_hull_light_2 equipment_variant = "雏草级" creator = RYU }
+			create_ship = { name = "维利亚护卫6号" type = ship_hull_light_2 equipment_variant = "雏草级" creator = RYU }
+		}
+	}
+}
+
+# 招募漫威原著毁灭博士麾下六名将领与海将（零覆写：运行期动态创建）
+RYU_recruit_doom_generals_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = RYU_doom_generals_recruited } }
+		set_global_flag = RYU_doom_generals_recruited
+		RYU = {
+			create_corps_commander = {
+				name = "佐拉·武科维奇"
+				gfx = "GFX_portrait_RYU_doom_victorious"
+				traits = { RYU_victorious_herald_trait brilliant_strategist fortress_buster }
+				skill = 5
+				attack_skill = 6
+				defense_skill = 4
+				planning_skill = 4
+				logistics_skill = 4
+			}
+			create_corps_commander = {
+				name = "摩根勒菲"
+				gfx = "GFX_portrait_RYU_doom_morgan"
+				traits = { RYU_morgan_sorceress_trait trickster organizer }
+				skill = 5
+				attack_skill = 5
+				defense_skill = 5
+				planning_skill = 5
+				logistics_skill = 4
+			}
+			create_corps_commander = {
+				name = "露西娅·冯·巴达斯"
+				gfx = "GFX_portrait_RYU_doom_lucia"
+				traits = { RYU_lucia_cyborg_trait panzer_leader harsh_leader }
+				skill = 5
+				attack_skill = 5
+				defense_skill = 5
+				planning_skill = 4
+				logistics_skill = 4
+			}
+			create_corps_commander = {
+				name = "瓦莱丽娅·冯·杜姆"
+				gfx = "GFX_portrait_RYU_doom_valeria"
+				traits = { RYU_valeria_prodigy_trait brilliant_strategist organizer }
+				skill = 5
+				attack_skill = 4
+				defense_skill = 4
+				planning_skill = 6
+				logistics_skill = 6
+			}
+			create_corps_commander = {
+				name = "毁灭机械女仆·零号"
+				gfx = "GFX_portrait_RYU_doom_doombot"
+				traits = { RYU_doombot_legion_trait commando naval_invader }
+				skill = 4
+				attack_skill = 5
+				defense_skill = 4
+				planning_skill = 4
+				logistics_skill = 5
+			}
+			create_navy_leader = {
+				name = "毁灭机兵·C-53"
+				gfx = "GFX_portrait_RYU_doom_admiral"
+				traits = { RYU_doom_fleet_admiral_trait superior_tactician ironside }
+				skill = 5
+				attack_skill = 5
+				defense_skill = 5
+				maneuvering_skill = 5
+				coordination_skill = 5
+			}
+		}
+	}
+}
+
+# 提前突袭 AI 平安京（ONM）并在 327 投送黑魔法陆战先锋
+RYU_invade_onm_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = RYU_invaded_onm }
+			ONM = {
+				exists = yes
+				is_ai = yes
+				NOT = { is_subject_of = RYU }
+				NOT = { is_in_faction_with = RYU }
+			}
+		}
+		set_global_flag = RYU_invaded_onm
+		RYU = {
+			declare_war_on = {
+				target = ONM
+				type = annex_everything
+			}
+		}
+		RYU_ensure_templates_effect = yes
+		327 = {
+			create_unit = {
+				division = "name = \"黑魔陆战师\" division_template = \"黑魔法陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+				owner = RYU
+				prioritize_location = 10265
+				allow_spawning_on_enemy_provs = yes
+				count = 4
+			}
+		}
+	}
+}
+
+# 召唤 4 个精锐翡翠灵装突击师（火星兵增援）
+RYU_spawn_lingzhuang_mars_4_effect = {
+	RYU = {
+		add_manpower = 40000
+		add_equipment_to_stockpile = { type = magic_assault_equipment_0 amount = 4000 producer = RYU }
+		add_equipment_to_stockpile = { type = magic_artillery_equipment_1 amount = 800 producer = RYU }
+		RYU_ensure_templates_effect = yes
+		if = {
+			limit = { 326 = { is_controlled_by = RYU } }
+			326 = {
+				create_unit = {
+					division = "name = \"翡翠灵装师\" division_template = \"翡翠灵装突击师\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+					owner = RYU
+					count = 4
+				}
+			}
+		}
+		else = {
+			capital_scope = {
+				create_unit = {
+					division = "name = \"翡翠灵装师\" division_template = \"翡翠灵装突击师\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+					owner = RYU
+					count = 4
+				}
+			}
+		}
+	}
+}
+
+# 在被选中的中国盟主作用域内先行落旗并派发 flower_ryu.301，防止同 tick 多次 on_declare_war 竞态
+RYU_dispatch_cuf_leader_effect = {
+	set_global_flag = CHINA_united_font_has_built
+	set_global_flag = CHI_war_again
+	country_event = { id = flower_ryu.301 }
+}
+
+# 由 flower_ryu.301 在中国盟主 ROOT 作用域执行：组建统一战线并屏蔽 48/47 号超事件
+RYU_form_cuf_as_leader_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = RYU_cuf_formed_done }
+		}
+		set_global_flag = RYU_cuf_formed_done
+		set_global_flag = CHINA_united_font_has_built
+		set_global_flag = CHI_war_again
+		set_country_flag = CHINA_united_font_leader
+		set_country_flag = unit_font_participant
+		mark_focus_tree_layout_dirty = yes
+		if = {
+			limit = { is_faction_leader = yes }
+			set_country_flag = has_faction_before
+			dismantle_faction = yes
+		}
+		create_faction_from_template = faction_template_chinese_united_front
+		add_to_faction = ROOT
+		every_other_country = {
+			limit = {
+				is_subject = no
+				is_chinese_country = yes
+				NOT = { tag = RYU }
+				NOT = { tag = SHH }
+				NOT = { original_tag = GXC }
+			}
+			country_event = { id = china_generic.001 }
+		}
+		hidden_effect = {
+			every_other_country = {
+				limit = {
+					NOT = { has_country_flag = unit_font_participant }
+					is_subject_of = ROOT
+				}
+				set_country_flag = unit_font_participant
+				mark_focus_tree_layout_dirty = yes
+			}
+			every_other_country = {
+				limit = {
+					is_chinese_country = yes
+					is_subject = no
+					is_in_faction = no
+					NOT = { tag = RYU }
+					NOT = { tag = SHH }
+					NOT = { original_tag = GXC }
+				}
+				ROOT = {
+					activate_targeted_decision = {
+						target = PREV
+						decision = chinese_united_font_invite_FROM
+					}
+				}
+			}
+		}
+	}
+}
+
+# 塔菲维利亚与中国势力开战时自动触发中华统一战线（屏蔽 48/47 号超事件）
+RYU_trigger_chinese_united_front_effect = {
+	if = {
+		limit = { has_global_flag = RYU_taffyveria_active }
+		set_global_flag = CHI_war_again
+		if = {
+			limit = {
+				NOT = { has_global_flag = CHI_REUNIT }
+				NOT = { has_global_flag = CHINA_united_font_has_built }
+				NOT = { has_global_flag = dismate_Build_chinese_united_font }
+			}
+			# 1. 优先北京（608）控制者
+			if = {
+				limit = {
+					NOT = { has_global_flag = CHINA_united_font_has_built }
+					608 = {
+						controller = {
+							is_chinese_country = yes
+							NOT = { tag = RYU }
+							NOT = { tag = SHH }
+							NOT = { original_tag = GXC }
+							is_subject = no
+							OR = { is_faction_leader = yes is_in_faction = no }
+							has_country_flag = Participate_in_the_competition_for_China_reunification
+						}
+					}
+				}
+				608 = {
+					controller = {
+						RYU_dispatch_cuf_leader_effect = yes
+					}
+				}
+			}
+			# 2. 人类玩家
+			if = {
+				limit = { NOT = { has_global_flag = CHINA_united_font_has_built } }
+				random_country = {
+					limit = {
+						is_ai = no
+						is_chinese_country = yes
+						NOT = { tag = RYU }
+						NOT = { tag = SHH }
+						NOT = { original_tag = GXC }
+						is_subject = no
+						OR = { is_faction_leader = yes is_in_faction = no }
+						has_country_flag = Participate_in_the_competition_for_China_reunification
+					}
+					RYU_dispatch_cuf_leader_effect = yes
+				}
+			}
+			# 3. 依次 CHI / ROC / PRC
+			if = {
+				limit = {
+					NOT = { has_global_flag = CHINA_united_font_has_built }
+					CHI = {
+						exists = yes
+						is_chinese_country = yes
+						NOT = { tag = RYU }
+						NOT = { tag = SHH }
+						NOT = { original_tag = GXC }
+						is_subject = no
+						OR = { is_faction_leader = yes is_in_faction = no }
+						has_country_flag = Participate_in_the_competition_for_China_reunification
+					}
+				}
+				CHI = { RYU_dispatch_cuf_leader_effect = yes }
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = CHINA_united_font_has_built }
+					ROC = {
+						exists = yes
+						is_chinese_country = yes
+						NOT = { tag = RYU }
+						NOT = { tag = SHH }
+						NOT = { original_tag = GXC }
+						is_subject = no
+						OR = { is_faction_leader = yes is_in_faction = no }
+						has_country_flag = Participate_in_the_competition_for_China_reunification
+					}
+				}
+				ROC = { RYU_dispatch_cuf_leader_effect = yes }
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = CHINA_united_font_has_built }
+					PRC = {
+						exists = yes
+						is_chinese_country = yes
+						NOT = { tag = RYU }
+						NOT = { tag = SHH }
+						NOT = { original_tag = GXC }
+						is_subject = no
+						OR = { is_faction_leader = yes is_in_faction = no }
+						has_country_flag = Participate_in_the_competition_for_China_reunification
+					}
+				}
+				PRC = { RYU_dispatch_cuf_leader_effect = yes }
+			}
+			# 4. 其余参与统一竞争的中国势力
+			if = {
+				limit = { NOT = { has_global_flag = CHINA_united_font_has_built } }
+				random_country = {
+					limit = {
+						is_chinese_country = yes
+						NOT = { tag = RYU }
+						NOT = { tag = SHH }
+						NOT = { original_tag = GXC }
+						is_subject = no
+						OR = { is_faction_leader = yes is_in_faction = no }
+						has_country_flag = Participate_in_the_competition_for_China_reunification
+					}
+					RYU_dispatch_cuf_leader_effect = yes
+				}
+			}
+			# 5. 兜底任意符合条件的独立中国势力
+			if = {
+				limit = { NOT = { has_global_flag = CHINA_united_font_has_built } }
+				random_country = {
+					limit = {
+						is_chinese_country = yes
+						NOT = { tag = RYU }
+						NOT = { tag = SHH }
+						NOT = { original_tag = GXC }
+						is_subject = no
+						OR = { is_faction_leader = yes is_in_faction = no }
+					}
+					RYU_dispatch_cuf_leader_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# 对樱花帝国与中国诸邦全面宣战（严格排除 RYU 自身）
+RYU_declare_east_asia_war_effect = {
+	custom_effect_tooltip = RYU_declare_east_asia_war_tt
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_global_flag = RYU_super_event_9904_fired } }
+			set_global_flag = RYU_super_event_9904_fired
+			every_country = {
+				limit = { is_ai = no }
+				news_event = { id = flower_ryu.102 days = 1 }
+			}
+		}
+		if = {
+			limit = {
+				JAP = {
+					exists = yes
+					NOT = { is_subject_of = RYU }
+					NOT = { has_war_with = RYU }
+				}
+			}
+			RYU = {
+				declare_war_on = {
+					target = JAP
+					type = annex_everything
+				}
+			}
+		}
+		every_country = {
+			limit = {
+				is_chinese_country_tag = yes
+				NOT = { tag = RYU }
+				exists = yes
+				NOT = { is_subject_of = RYU }
+				NOT = { has_war_with = RYU }
+			}
+			RYU = {
+				declare_war_on = {
+					target = PREV
+					type = annex_everything
+				}
+			}
+		}
+		RYU_trigger_chinese_united_front_effect = yes
+	}
+}
+
+# 黑魔法裂隙强登樱花本土（528 长崎 / 531 关西）
+RYU_execute_japan_portal_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = RYU_japan_portal_opened } }
+		set_global_flag = RYU_japan_portal_opened
+		RYU = {
+			add_timed_idea = { idea = RYU_portal_supply_grace days = 90 }
+		}
+		RYU_ensure_templates_effect = yes
+		528 = {
+			create_unit = {
+				division = "name = \"黑魔樱花突击师\" division_template = \"黑魔法陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+				owner = RYU
+				prioritize_location = 9950
+				allow_spawning_on_enemy_provs = yes
+				count = 6
+			}
+		}
+		531 = {
+			create_unit = {
+				division = "name = \"维利亚强袭旅\" division_template = \"黑魔法陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+				owner = RYU
+				prioritize_location = 1136
+				allow_spawning_on_enemy_provs = yes
+				count = 4
+			}
+		}
+		hidden_effect = {
+			every_country = {
+				limit = { is_ai = no }
+				news_event = { id = flower_ryu.106 days = 1 }
+			}
+		}
+	}
+}
+
+# 黑魔法裂隙抢滩华东华南（592 广州 / 743 上海）
+RYU_execute_china_portal_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = RYU_china_portal_opened } }
+		set_global_flag = RYU_china_portal_opened
+		RYU = {
+			add_timed_idea = { idea = RYU_portal_supply_grace days = 90 }
+		}
+		RYU_ensure_templates_effect = yes
+		592 = {
+			create_unit = {
+				division = "name = \"珠江裂隙铁卫\" division_template = \"雏草毁灭铁卫\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+				owner = RYU
+				prioritize_location = 1047
+				allow_spawning_on_enemy_provs = yes
+				count = 5
+			}
+		}
+		743 = {
+			create_unit = {
+				division = "name = \"沪海黑魔先锋\" division_template = \"黑魔法陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+				owner = RYU
+				prioritize_location = 7014
+				allow_spawning_on_enemy_provs = yes
+				count = 5
+			}
+		}
+	}
+}
+
+# 黑魔法裂隙奇袭加尔各答（431）
+RYU_execute_india_portal_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = RYU_india_portal_opened } }
+		set_global_flag = RYU_india_portal_opened
+		RYU = {
+			add_timed_idea = { idea = RYU_portal_supply_grace days = 90 }
+		}
+		RYU_ensure_templates_effect = yes
+		431 = {
+			create_unit = {
+				division = "name = \"孟加拉裂隙师\" division_template = \"黑魔法陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+				owner = RYU
+				prioritize_location = 1159
+				allow_spawning_on_enemy_provs = yes
+				count = 6
+			}
+		}
+	}
+}
+
+# 加入魔导国 DVL 阵营
+RYU_join_dvl_faction_effect = {
+	if = {
+		limit = {
+			DVL = {
+				exists = yes
+				has_capitulated = no
+				NOT = { has_war_with = RYU }
+			}
+		}
+		RYU = {
+			if = {
+				limit = { is_in_faction = yes }
+				leave_faction = yes
+			}
+		}
+		if = {
+			limit = { DVL = { is_faction_leader = yes } }
+			DVL = { add_to_faction = RYU }
+		}
+		else_if = {
+			limit = { DVL = { is_in_faction = no } }
+			DVL = {
+				set_rule = { can_create_factions = yes }
+				create_faction = RYU_DVL_DOOM_FACTION
+				add_to_faction = RYU
+			}
+		}
+		RYU = { add_ideas = RYU_doom_dvl_pact }
+		DVL = { add_ideas = RYU_doom_dvl_pact }
+		set_global_flag = RYU_joined_dvl_faction
+		hidden_effect = {
+			every_country = {
+				limit = { is_ai = no }
+				news_event = { id = flower_ryu.104 days = 1 }
+			}
+		}
+	}
+	else = {
+		RYU = { add_ideas = RYU_doom_lone_emperor }
+	}
+}
+
+# 触发 P3 终焉暴走
+RYU_trigger_phase3_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = RYU_phase3_triggered } }
+		custom_effect_tooltip = RYU_trigger_p3_tt
+		show_ideas_tooltip = RYU_doom_phase3
+		hidden_effect = {
+			set_global_flag = RYU_phase3_triggered
+			set_variable = { global.RYU_doom_phase = 3 }
+			RYU = {
+				remove_ideas = RYU_doom_phase1
+				remove_ideas = RYU_doom_phase2
+				add_ideas = RYU_doom_phase3
+				add_manpower = 150000
+				add_equipment_to_stockpile = { type = magic_assault_equipment_0 amount = 12000 producer = RYU }
+				add_equipment_to_stockpile = { type = magic_artillery_equipment_1 amount = 2400 producer = RYU }
+				RYU_ensure_templates_effect = yes
+				capital_scope = {
+					create_unit = {
+						division = "name = \"终焉翡翠灵装师\" division_template = \"翡翠灵装突击师\" start_experience_factor = 0.9 start_equipment_factor = 1.0"
+						owner = RYU
+						count = 12
+					}
+				}
+			}
+			every_country = {
+				limit = { is_ai = no }
+				news_event = { id = flower_ryu.105 days = 1 }
+			}
+		}
+	}
+}
+
+# 日度/月度守卫：防止主模组开局 50 天事件 ryu.1 覆写塔菲维利亚国策树与稳定度
+RYU_guard_focus_tree_effect = {
+	if = {
+		limit = { has_global_flag = RYU_taffyveria_active }
+		RYU = {
+			if = {
+				limit = { NOT = { has_focus_tree = RYU_doom_boss_tree } }
+				load_focus_tree = {
+					tree = RYU_doom_boss_tree
+					keep_completed = yes
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = RYU_booooooom
+					NOT = { has_country_flag = RYU_ryu1_refunded }
+				}
+				set_country_flag = RYU_ryu1_refunded
+				add_political_power = 400
+				add_stability = 0.40
+				add_war_support = 0.40
+				add_popularity = { ideology = fascism popularity = 0.10 }
+				remove_ideas = RYU_guangyong
+				remove_ideas = RYU_zmdbk
+				remove_ideas = RYU_why
+			}
+			# 统战豁免自愈：防止老存档或异常事件将 RYU 拉入中华统一战线
+			if = {
+				limit = { has_country_flag = unit_font_participant }
+				clr_country_flag = unit_font_participant
+				mark_focus_tree_layout_dirty = yes
+			}
+			if = {
+				limit = { has_country_flag = CHINA_united_font_leader }
+				clr_country_flag = CHINA_united_font_leader
+			}
+			if = {
+				limit = {
+					is_in_faction = yes
+					faction_leader = {
+						is_chinese_country = yes
+						NOT = { tag = RYU }
+					}
+				}
+				leave_faction = yes
+			}
+		}
+	}
+}
+
+# 月度轻量守护与阶段切换
+RYU_periodic_boss_check_effect = {
+	if = {
+		limit = { has_global_flag = RYU_taffyveria_active }
+		RYU_guard_focus_tree_effect = yes
+		# 防止主模组 event_JAP.txt 篡改国名或和平移交琉球(526)
+		RYU = {
+			if = {
+				limit = { NOT = { has_cosmetic_tag = RYU_TAFFYVERIA } }
+				set_cosmetic_tag = RYU_TAFFYVERIA
+			}
+			if = {
+				limit = { is_major = no }
+				set_major = yes
+			}
+		}
+		if = {
+			limit = {
+				526 = {
+					is_owned_by = JAP
+					owner = { is_ai = yes }
+				}
+				NOT = { RYU = { has_war_with = JAP } }
+			}
+			RYU = {
+				transfer_state = 526
+				add_state_core = 526
+			}
+		}
+
+		# 遇人类玩家或东亚统一时切 P2
+		if = {
+			limit = {
+				RYU = { has_idea = RYU_doom_phase1 }
+				OR = {
+					RYU = { any_enemy_country = { is_ai = no } }
+					RYU_east_asia_conquered_trigger = yes
+				}
+			}
+			RYU = {
+				remove_ideas = RYU_doom_phase1
+				add_ideas = RYU_doom_phase2
+			}
+			set_variable = { global.RYU_doom_phase = 2 }
+		}
+
+		# 本土失守超过 34% 自动进入 P3
+		if = {
+			limit = {
+				NOT = { has_global_flag = RYU_phase3_triggered }
+				RYU = { surrender_progress > 0.34 }
+			}
+			RYU_trigger_phase3_effect = yes
+		}
+
+		# AI 燃油人力保底防瘫痪
+		if = {
+			limit = { RYU = { is_ai = yes } }
+			RYU = {
+				if = { limit = { has_fuel < 20000 } add_fuel = 40000 }
+				if = { limit = { has_manpower < 300000 } add_manpower = 400000 }
+				if = { limit = { has_equipment = { convoy < 80 } } add_equipment_to_stockpile = { type = convoy amount = 120 producer = RYU } }
+			}
+		}
+	}
+}

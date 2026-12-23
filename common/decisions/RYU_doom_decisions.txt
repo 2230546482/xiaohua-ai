@@ -1,0 +1,460 @@
+RYU_doom_category = {
+	# 玩家手动唤醒塔菲维利亚
+	RYU_manual_summon_boss = {
+		icon = flower_dec_ryu_throne
+		priority = 100
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			has_game_rule = {
+				rule = FLOWER_AI_RYU_DOOM_RULE
+				option = MANUAL_SUMMON
+			}
+			NOT = { has_global_flag = RYU_taffyveria_active }
+		}
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			RYU_awaken_taffyveria_effect = yes
+		}
+	}
+
+	# 黑魔法裂隙直登樱花本土（528 长崎 / 531 关西）
+	RYU_black_magic_portal_japan = {
+		icon = flower_dec_ryu_portal
+		priority = 95
+		allowed = { original_tag = RYU }
+		visible = {
+			has_global_flag = RYU_taffyveria_active
+			has_global_flag = RYU_portal_japan_unlocked
+			NOT = { has_global_flag = RYU_japan_portal_opened }
+			NOT = { has_global_flag = RYU_japan_portal_charging }
+		}
+		available = {
+			has_war_with = JAP
+		}
+		fire_only_once = yes
+		ai_will_do = { base = 500 }
+		complete_effect = {
+			if = {
+				limit = { JAP = { is_ai = no } }
+				set_global_flag = RYU_japan_portal_charging
+				JAP = { country_event = { id = flower_ryu.201 days = 0 } }
+				RYU = { country_event = { id = flower_ryu.202 days = 30 } }
+				custom_effect_tooltip = RYU_portal_30day_warning_tt
+			}
+			else = {
+				RYU_execute_japan_portal_effect = yes
+			}
+		}
+	}
+
+	# 黑魔法裂隙直登华南/华东（592 广州 / 743 上海）
+	RYU_black_magic_portal_china = {
+		icon = flower_dec_ryu_portal
+		priority = 90
+		allowed = { original_tag = RYU }
+		visible = {
+			has_global_flag = RYU_taffyveria_active
+			has_global_flag = RYU_portal_china_unlocked
+			NOT = { has_global_flag = RYU_china_portal_opened }
+			NOT = { has_global_flag = RYU_china_portal_charging }
+		}
+		available = {
+			any_enemy_country = {
+				is_chinese_country_tag = yes
+				NOT = { tag = RYU }
+			}
+		}
+		fire_only_once = yes
+		ai_will_do = { base = 500 }
+		complete_effect = {
+			if = {
+				limit = {
+					OR = {
+						592 = { controller = { is_ai = no has_war_with = RYU } }
+						743 = { controller = { is_ai = no has_war_with = RYU } }
+					}
+				}
+				set_global_flag = RYU_china_portal_charging
+				every_country = {
+					limit = {
+						is_ai = no
+						has_war_with = RYU
+						OR = {
+							controls_state = 592
+							controls_state = 743
+						}
+					}
+					country_event = { id = flower_ryu.203 days = 0 }
+				}
+				RYU = { country_event = { id = flower_ryu.204 days = 30 } }
+				custom_effect_tooltip = RYU_portal_30day_warning_tt
+			}
+			else = {
+				RYU_execute_china_portal_effect = yes
+			}
+		}
+	}
+
+	# 黑魔法裂隙直登加尔各答（431）
+	RYU_black_magic_portal_india = {
+		icon = flower_dec_ryu_portal
+		priority = 85
+		allowed = { original_tag = RYU }
+		visible = {
+			has_global_flag = RYU_taffyveria_active
+			has_global_flag = RYU_portal_india_unlocked
+			NOT = { has_global_flag = RYU_india_portal_opened }
+			NOT = { has_global_flag = RYU_india_portal_charging }
+		}
+		available = {
+			has_war_with = RAJ
+		}
+		fire_only_once = yes
+		ai_will_do = { base = 500 }
+		complete_effect = {
+			if = {
+				limit = { RAJ = { is_ai = no } }
+				set_global_flag = RYU_india_portal_charging
+				RAJ = { country_event = { id = flower_ryu.205 days = 0 } }
+				RYU = { country_event = { id = flower_ryu.206 days = 30 } }
+				custom_effect_tooltip = RYU_portal_30day_warning_tt
+			}
+			else = {
+				RYU_execute_india_portal_effect = yes
+			}
+		}
+	}
+
+	# 提前奇袭 AI 平安京（ONM）
+	RYU_early_strike_onm = {
+		icon = flower_dec_ryu_portal
+		priority = 84
+		allowed = { original_tag = RYU }
+		visible = {
+			has_global_flag = RYU_taffyveria_active
+			NOT = { has_global_flag = RYU_invaded_onm }
+			ONM = {
+				exists = yes
+				is_ai = yes
+			}
+		}
+		available = {
+			date > 1936.6.1
+			NOT = { has_war_with = ONM }
+			NOT = {
+				any_country = {
+					is_ai = no
+					is_in_faction_with = ONM
+				}
+			}
+		}
+		fire_only_once = yes
+		ai_will_do = { base = 200 }
+		complete_effect = {
+			custom_effect_tooltip = RYU_early_strike_onm_tt
+			hidden_effect = {
+				RYU_invade_onm_effect = yes
+			}
+		}
+	}
+
+	# 秘法灵装军团：战时可重复召唤 4 个精锐翡翠灵装突击师（火星兵）
+	RYU_summon_lingzhuang_legion = {
+		icon = flower_dec_ryu_bots
+		priority = 82
+		allowed = { original_tag = RYU }
+		visible = {
+			has_global_flag = RYU_taffyveria_active
+		}
+		available = {
+			has_war = yes
+		}
+		cost = 50
+		days_remove = 14
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 180
+				has_war = yes
+				num_divisions < 180
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = RYU_summon_lingzhuang_legion_tt
+			hidden_effect = {
+				RYU_spawn_lingzhuang_mars_4_effect = yes
+			}
+		}
+	}
+
+	# 黑魔法维度工坊：可重复建造地图外工厂（上限 10 次）
+	RYU_craft_offmap_factories = {
+		icon = flower_dec_ryu_citadel
+		priority = 80
+		allowed = { original_tag = RYU }
+		visible = {
+			has_global_flag = RYU_taffyveria_active
+			NOT = { check_variable = { RYU_offmap_factory_uses > 9 } }
+		}
+		cost = 50
+		days_remove = 30
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = { base = 120 }
+		remove_effect = {
+			add_to_variable = { RYU_offmap_factory_uses = 1 }
+			add_offsite_building = { type = industrial_complex level = 3 }
+			add_offsite_building = { type = arms_factory level = 3 }
+			add_offsite_building = { type = dockyard level = 2 }
+		}
+	}
+
+	# 迁出民用工厂至维度空间（腾出岛上建筑槽）
+	RYU_relocate_civ_offmap = {
+		icon = flower_dec_ryu_citadel
+		priority = 79
+		allowed = { original_tag = RYU }
+		visible = {
+			has_global_flag = RYU_taffyveria_active
+		}
+		available = {
+			any_owned_state = {
+				is_controlled_by = RYU
+				industrial_complex > 1
+			}
+		}
+		cost = 15
+		days_re_enable = 0
+		fire_only_once = no
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 80
+				any_owned_state = {
+					is_core_of = RYU
+					industrial_complex > 1
+					free_building_slots = {
+						building = industrial_complex
+						size < 2
+						include_locked = no
+					}
+				}
+			}
+		}
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { industrial_complex > 1 }
+				remove_building = { type = industrial_complex level = 2 }
+			}
+			add_offsite_building = { type = industrial_complex level = 2 }
+		}
+	}
+
+	# 迁出军用工厂至维度空间
+	RYU_relocate_mil_offmap = {
+		icon = flower_dec_ryu_citadel
+		priority = 78
+		allowed = { original_tag = RYU }
+		visible = {
+			has_global_flag = RYU_taffyveria_active
+		}
+		available = {
+			any_owned_state = {
+				is_controlled_by = RYU
+				arms_factory > 1
+			}
+		}
+		cost = 15
+		days_re_enable = 0
+		fire_only_once = no
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 80
+				any_owned_state = {
+					is_core_of = RYU
+					arms_factory > 1
+					free_building_slots = {
+						building = arms_factory
+						size < 2
+						include_locked = no
+					}
+				}
+			}
+		}
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { arms_factory > 1 }
+				remove_building = { type = arms_factory level = 2 }
+			}
+			add_offsite_building = { type = arms_factory level = 2 }
+		}
+	}
+
+	# 迁出船坞至维度空间
+	RYU_relocate_dock_offmap = {
+		icon = flower_dec_ryu_fleet
+		priority = 77
+		allowed = { original_tag = RYU }
+		visible = {
+			has_global_flag = RYU_taffyveria_active
+		}
+		available = {
+			any_owned_state = {
+				is_controlled_by = RYU
+				dockyard > 1
+			}
+		}
+		cost = 15
+		days_re_enable = 0
+		fire_only_once = no
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 80
+				any_owned_state = {
+					is_core_of = RYU
+					dockyard > 1
+					free_building_slots = {
+						building = dockyard
+						size < 2
+						include_locked = no
+					}
+				}
+			}
+		}
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { dockyard > 1 }
+				remove_building = { type = dockyard level = 2 }
+			}
+			add_offsite_building = { type = dockyard level = 2 }
+		}
+	}
+
+	# ================= 调试测试决议（仅 is_debug = yes 对玩家可见） =================
+	RYU_debug_awaken_taffyveria = {
+		icon = flower_dec_ryu_throne
+		priority = 50
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			is_debug = yes
+		}
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			RYU_awaken_taffyveria_effect = yes
+		}
+	}
+
+	RYU_debug_fire_super_event_9904 = {
+		icon = flower_dec_ryu_portal
+		priority = 49
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			is_debug = yes
+		}
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_variable = { adorable_heart_super_event_var = 9904 }
+			adorable_heart_fire_super_event = yes
+		}
+	}
+
+	RYU_debug_declare_east_asia_war = {
+		icon = flower_dec_ryu_asia
+		priority = 48
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			is_debug = yes
+		}
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			if = {
+				limit = { NOT = { has_global_flag = RYU_taffyveria_active } }
+				RYU_awaken_taffyveria_effect = yes
+			}
+			clr_global_flag = RYU_super_event_9904_fired
+			RYU_declare_east_asia_war_effect = yes
+		}
+	}
+
+	RYU_debug_test_japan_portal = {
+		icon = flower_dec_ryu_portal
+		priority = 47
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			is_debug = yes
+		}
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			clr_global_flag = RYU_japan_portal_opened
+			RYU_execute_japan_portal_effect = yes
+		}
+	}
+
+	RYU_debug_grant_dvl_europe_cores = {
+		icon = flower_dec_ryu_dvl
+		priority = 46
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			is_debug = yes
+		}
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_global_flag = red_apocalypse_ai
+			clr_global_flag = DVL_apocalypse_europe_cores_granted
+			flower_ai_grant_dvl_apocalypse_europe_cores = yes
+		}
+	}
+
+	RYU_debug_play_multiverse_cutscene = {
+		icon = flower_dec_ryu_portal
+		priority = 45
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			is_debug = yes
+		}
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			flower_mv_play_cutscene = yes
+		}
+	}
+
+	RYU_debug_open_multiverse_vote = {
+		icon = flower_dec_ryu_throne
+		priority = 44
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			is_debug = yes
+		}
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			flower_mv_open_vote_ui = yes
+		}
+	}
+}

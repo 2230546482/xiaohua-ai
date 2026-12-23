@@ -1,4 +1,4 @@
-# 羽教圣国（SHY）AI 战略权重：高海空两栖 + 控制师数防卡顿
+# 羽教圣国（SHY）AI 战略权重：高海空两栖 + 强登录倾向 + 控制师数防卡顿
 
 SHY_boss_build_strategy = {
 	allowed = { original_tag = SHY }
@@ -14,9 +14,9 @@ SHY_boss_build_strategy = {
 	ai_strategy = { type = build_army id = infantry value = 80 }
 	ai_strategy = { type = build_army id = marines value = 40 }
 	ai_strategy = { type = build_army id = special_armor value = 40 }
-	ai_strategy = { type = naval_invasion_focus value = 100 }
-	ai_strategy = { type = invasion_unit_request tag = PAN value = 12 }
-	ai_strategy = { type = invasion_unit_request tag = GUA value = 10 }
+	ai_strategy = { type = naval_invasion_focus value = 400 }
+	ai_strategy = { type = invasion_unit_request tag = PAN value = 24 }
+	ai_strategy = { type = invasion_unit_request tag = GUA value = 20 }
 	ai_strategy = { type = unit_ratio id = capital_ship value = 25 }
 	ai_strategy = { type = unit_ratio id = carrier value = 20 }
 	ai_strategy = { type = unit_ratio id = screen_ship value = 55 }
@@ -24,6 +24,219 @@ SHY_boss_build_strategy = {
 	ai_strategy = { type = equipment_production_factor id = naval_bomber value = 35 }
 	ai_strategy = { type = equipment_production_factor id = cas value = 20 }
 	ai_strategy = { type = research_tech id = magic_weapons1 value = 500 }
+}
+
+# MTG 顶级 Meta 造船倾向、舰载机配比与海军科技冲刺
+SHY_boss_meta_navy_strategy = {
+	allowed = { original_tag = SHY }
+	enable = {
+		has_global_flag = SHY_has_awakened
+		has_dlc = "Man the Guns"
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = role_ratio id = naval_cruiser_light value = 450 }
+	ai_strategy = { type = role_ratio id = naval_screen value = 350 }
+	ai_strategy = { type = role_ratio id = naval_carrier value = 300 }
+	ai_strategy = { type = role_ratio id = naval_capital_bb value = 250 }
+	ai_strategy = { type = role_ratio id = naval_submarine value = -200 }
+	ai_strategy = { type = role_ratio id = naval_cruiser_heavy value = -200 }
+	ai_strategy = { type = role_ratio id = naval_mine_sweeper value = -100 }
+	ai_strategy = { type = role_ratio id = naval_mine_layer value = -100 }
+
+	ai_strategy = { type = unit_ratio id = carrier value = 25 }
+	ai_strategy = { type = unit_ratio id = capital_ship value = 25 }
+	ai_strategy = { type = unit_ratio id = screen_ship value = 50 }
+	ai_strategy = { type = unit_ratio id = submarine value = -100 }
+	ai_strategy = { type = unit_ratio id = cv_naval_bomber value = 30 }
+	ai_strategy = { type = unit_ratio id = cv_fighter value = 15 }
+
+	ai_strategy = { type = equipment_production_factor id = cv_naval_bomber value = 60 }
+	ai_strategy = { type = equipment_production_factor id = cv_fighter value = 30 }
+
+	ai_strategy = { type = research_weight_factor id = improved_ship_hull_cruiser value = 180 }
+	ai_strategy = { type = research_weight_factor id = advanced_ship_hull_cruiser value = 180 }
+	ai_strategy = { type = research_weight_factor id = improved_ship_hull_carrier value = 180 }
+	ai_strategy = { type = research_weight_factor id = advanced_ship_hull_carrier value = 180 }
+	ai_strategy = { type = research_weight_factor id = improved_ship_hull_heavy value = 180 }
+	ai_strategy = { type = research_weight_factor id = improved_ship_hull_light value = 180 }
+	ai_strategy = { type = research_weight_factor id = improved_light_battery value = 180 }
+	ai_strategy = { type = research_weight_factor id = basic_dp_light_battery value = 180 }
+
+	ai_strategy = { type = research_tech id = improved_ship_hull_cruiser value = 120 }
+	ai_strategy = { type = research_tech id = advanced_ship_hull_cruiser value = 120 }
+	ai_strategy = { type = research_tech id = improved_ship_hull_carrier value = 120 }
+	ai_strategy = { type = research_tech id = advanced_ship_hull_carrier value = 120 }
+	ai_strategy = { type = research_tech id = improved_ship_hull_heavy value = 120 }
+	ai_strategy = { type = research_tech id = improved_ship_hull_light value = 120 }
+	ai_strategy = { type = research_tech id = improved_light_battery value = 120 }
+	ai_strategy = { type = research_tech id = basic_dp_light_battery value = 120 }
+}
+
+# 运输船保底：保障跨洋登陆与补给不断链
+SHY_boss_convoy_floor = {
+	allowed = { original_tag = SHY }
+	enable = {
+		has_global_flag = SHY_has_awakened
+		has_equipment = { convoy < 350 }
+	}
+	abort = {
+		has_equipment = { convoy > 450 }
+	}
+
+	ai_strategy = { type = equipment_production_min_factories id = convoy value = 4 }
+}
+
+# 中美洲战时强登陆倾向
+SHY_boss_invade_central_america = {
+	allowed = { original_tag = SHY }
+	enable = {
+		has_global_flag = SHY_has_awakened
+		OR = {
+			has_war_with = PAN
+			has_war_with = GUA
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = naval_invasion_focus value = 500 }
+	ai_strategy = { type = invade id = "PAN" value = 400 }
+	ai_strategy = { type = invade id = "GUA" value = 350 }
+	ai_strategy = { type = invasion_unit_request state = 304 value = 250 }
+	ai_strategy = { type = invasion_unit_request state = 312 value = 200 }
+	ai_strategy = { type = invasion_unit_request tag = PAN value = 24 }
+	ai_strategy = { type = invasion_unit_request tag = GUA value = 20 }
+	ai_strategy = {
+		type = front_control
+		tag = PAN
+		ratio = 0.1
+		priority = 150
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = GUA
+		ratio = 0.1
+		priority = 150
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+}
+
+# 夏连特拉内战期强登陆倾向
+SHY_boss_invade_mal = {
+	allowed = { original_tag = SHY }
+	enable = {
+		has_global_flag = SHY_has_awakened
+		OR = {
+			has_war_with = MAL
+			has_war_with = MA1
+			has_war_with = MA2
+			has_war_with = MA3
+			has_war_with = MA8
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = naval_invasion_focus value = 500 }
+	ai_strategy = { type = invade id = "MAL" value = 400 }
+	ai_strategy = { type = invade id = "MA1" value = 250 }
+	ai_strategy = { type = invade id = "MA2" value = 250 }
+	ai_strategy = { type = invade id = "MA3" value = 250 }
+	ai_strategy = { type = invade id = "MA8" value = 250 }
+	ai_strategy = { type = invasion_unit_request state = 336 value = 250 }
+	ai_strategy = { type = invasion_unit_request state = 335 value = 200 }
+	ai_strategy = { type = invasion_unit_request tag = MAL value = 24 }
+	ai_strategy = {
+		type = front_control
+		tag = MAL
+		ratio = 0.1
+		priority = 150
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+}
+
+# 南美战时强登陆倾向
+SHY_boss_invade_south_america = {
+	allowed = { original_tag = SHY }
+	enable = {
+		has_global_flag = SHY_has_awakened
+		OR = {
+			has_war_with = PAM
+			has_war_with = PAU
+			has_war_with = CHL
+			has_war_with = PAO
+			has_war_with = LHS
+			has_war_with = PAQ
+			has_war_with = ROP
+			has_war_with = MGU
+			has_war_with = SAJ
+			has_war_with = ELG
+			has_war_with = PAS
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = naval_invasion_focus value = 500 }
+	ai_strategy = { type = invade id = "PAM" value = 400 }
+	ai_strategy = { type = invade id = "PAU" value = 400 }
+	ai_strategy = { type = invade id = "CHL" value = 400 }
+	ai_strategy = { type = invade id = "PAO" value = 400 }
+	ai_strategy = { type = invade id = "LHS" value = 400 }
+	ai_strategy = { type = invade id = "PAQ" value = 400 }
+	ai_strategy = { type = invade id = "ROP" value = 400 }
+	ai_strategy = { type = invade id = "MGU" value = 400 }
+	ai_strategy = { type = invade id = "SAJ" value = 400 }
+	ai_strategy = { type = invade id = "ELG" value = 400 }
+	ai_strategy = { type = invade id = "PAS" value = 400 }
+	ai_strategy = { type = invasion_unit_request state = 303 value = 250 }
+	ai_strategy = { type = invasion_unit_request state = 279 value = 250 }
+	ai_strategy = { type = invasion_unit_request state = 487 value = 150 }
+	ai_strategy = { type = invasion_unit_request tag = PAM value = 20 }
+	ai_strategy = { type = invasion_unit_request tag = PAU value = 20 }
+	ai_strategy = { type = invasion_unit_request tag = CHL value = 20 }
+	ai_strategy = { type = invasion_unit_request tag = PAO value = 20 }
+	ai_strategy = { type = invasion_unit_request tag = LHS value = 20 }
+	ai_strategy = { type = invasion_unit_request tag = PAQ value = 20 }
+	ai_strategy = { type = invasion_unit_request tag = ROP value = 20 }
+	ai_strategy = { type = invasion_unit_request tag = MGU value = 20 }
+	ai_strategy = { type = invasion_unit_request tag = SAJ value = 20 }
+	ai_strategy = { type = invasion_unit_request tag = ELG value = 20 }
+	ai_strategy = { type = invasion_unit_request tag = PAS value = 20 }
+	ai_strategy = { type = front_control tag = PAM ratio = 0.1 priority = 150 ordertype = front execution_type = rush execute_order = yes }
+	ai_strategy = { type = front_control tag = PAU ratio = 0.1 priority = 150 ordertype = front execution_type = rush execute_order = yes }
+	ai_strategy = { type = front_control tag = LHS ratio = 0.1 priority = 150 ordertype = front execution_type = rush execute_order = yes }
+	ai_strategy = { type = front_control tag = MGU ratio = 0.1 priority = 150 ordertype = front execution_type = rush execute_order = yes }
+}
+
+# 对主要强权跨洋登陆倾向
+SHY_boss_invade_majors = {
+	allowed = { original_tag = SHY }
+	enable = {
+		has_global_flag = SHY_has_awakened
+		OR = {
+			has_war_with = USA
+			has_war_with = NPT
+			has_war_with = ENG
+			has_war_with = JAP
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = naval_invasion_focus value = 500 }
+	ai_strategy = { type = invade id = "USA" value = 350 }
+	ai_strategy = { type = invade id = "NPT" value = 350 }
+	ai_strategy = { type = invade id = "ENG" value = 350 }
+	ai_strategy = { type = invade id = "JAP" value = 350 }
+	ai_strategy = { type = invasion_unit_request tag = USA value = 24 }
+	ai_strategy = { type = invasion_unit_request tag = NPT value = 24 }
+	ai_strategy = { type = invasion_unit_request tag = ENG value = 24 }
+	ai_strategy = { type = invasion_unit_request tag = JAP value = 24 }
 }
 
 SHY_boss_cap_divisions = {

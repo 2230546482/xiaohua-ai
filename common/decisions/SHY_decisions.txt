@@ -19,6 +19,94 @@ SHY_boss_category = {
 		}
 	}
 
+	# 内战期趁乱突袭 AI 夏连特拉（MAL），隔离圣杯王国 ENG
+	SHY_intervene_mal_civil_war = {
+		icon = flower_dec_shy_army
+		priority = 87
+		allowed = { original_tag = SHY }
+		visible = {
+			has_global_flag = SHY_has_awakened
+			has_global_flag = MAL_CZYQM
+			NOT = { has_global_flag = SHY_invaded_mal_cw }
+			MAL = {
+				exists = yes
+				is_ai = yes
+			}
+		}
+		available = {
+			NOT = { has_war_with = MAL }
+			NOT = {
+				any_country = {
+					is_ai = no
+					OR = {
+						tag = MAL
+						tag = MA1
+						tag = MA2
+						tag = MA3
+						tag = MA4
+						tag = MA5
+						tag = MA6
+						tag = MA7
+						tag = MA8
+						tag = MA9
+					}
+				}
+			}
+			any_country = {
+				OR = {
+					tag = MA1
+					tag = MA2
+					tag = MA3
+					tag = MA4
+					tag = MA5
+					tag = MA6
+					tag = MA7
+					tag = MA8
+				}
+				has_war_with = MAL
+			}
+		}
+		fire_only_once = yes
+		ai_will_do = { base = 250 }
+		complete_effect = {
+			custom_effect_tooltip = SHY_intervene_mal_civil_war_tt
+			hidden_effect = {
+				SHY_invade_mal_civil_war_effect = yes
+			}
+		}
+	}
+
+	# 源翠灵装圣卫：战时可重复召唤 4 个精锐伊甸灵装圣卫（火星兵）
+	SHY_summon_xeno_legion = {
+		icon = flower_dec_shy_army
+		priority = 85
+		allowed = { original_tag = SHY }
+		visible = {
+			has_global_flag = SHY_has_awakened
+		}
+		available = {
+			has_war = yes
+		}
+		cost = 50
+		days_remove = 14
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 180
+				has_war = yes
+				num_divisions < 200
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = SHY_summon_xeno_legion_tt
+			hidden_effect = {
+				SHY_spawn_xeno_mars_4_effect = yes
+			}
+		}
+	}
+
 	# 决议快捷打开破咒 GUI
 	SHY_open_curse_gui_dec = {
 		icon = GFX_decision_prisoner_SHY

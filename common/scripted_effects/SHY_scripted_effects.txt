@@ -52,6 +52,98 @@ SHY_init_dynamic_vars = {
 	set_variable = { global.SHY_curse_self_attr = 0 }
 }
 
+# 模板自愈：防止 AI 改名/删编制或老存档缺科技导致 create_unit 报 Malformed token
+SHY_ensure_templates_effect = {
+	SHY = {
+		set_technology = {
+			marines = 1
+			tech_logistics_company = 1
+			tech_field_hospital = 1
+			interwar_artillery = 1
+			magic_weapons0 = 1
+			magic_weapons1 = 1
+			magic_artillery1 = 1
+			popup = no
+		}
+		if = {
+			limit = { NOT = { has_template = "羽教禁卫军" } }
+			division_template = {
+				name = "羽教禁卫军"
+				priority = 2
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+					artillery_brigade = { x = 3 y = 0 }
+					artillery_brigade = { x = 3 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+					logistics_company = { x = 0 y = 3 }
+					field_hospital = { x = 0 y = 4 }
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_template = "依甸陆战先锋" } }
+			division_template = {
+				name = "依甸陆战先锋"
+				priority = 2
+				regiments = {
+					marine = { x = 0 y = 0 }
+					marine = { x = 0 y = 1 }
+					marine = { x = 0 y = 2 }
+					marine = { x = 1 y = 0 }
+					marine = { x = 1 y = 1 }
+					marine = { x = 1 y = 2 }
+					marine = { x = 2 y = 0 }
+					marine = { x = 2 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+					logistics_company = { x = 0 y = 3 }
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_template = "伊甸灵装圣卫" } }
+			division_template = {
+				name = "伊甸灵装圣卫"
+				priority = 2
+				regiments = {
+					magic_assault = { x = 0 y = 0 }
+					magic_assault = { x = 0 y = 1 }
+					magic_assault = { x = 0 y = 2 }
+					magic_assault = { x = 1 y = 0 }
+					magic_assault = { x = 1 y = 1 }
+					magic_assault = { x = 1 y = 2 }
+					magic_assault = { x = 2 y = 0 }
+					magic_assault = { x = 2 y = 1 }
+					magic_artillery = { x = 3 y = 0 }
+					magic_artillery = { x = 3 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+					logistics_company = { x = 0 y = 3 }
+					field_hospital = { x = 0 y = 4 }
+				}
+			}
+		}
+	}
+}
+
 # 动态降临：零覆写接管大洋洲（跳过玩家 AST / NGD）
 SHY_awaken_oceania_effect = {
 	if = {
@@ -112,14 +204,45 @@ SHY_awaken_oceania_effect = {
 			add_ideas = SHY_super_eden_phase1
 			add_dynamic_modifier = { modifier = SHY_eden_army_dm }
 			add_dynamic_modifier = { modifier = SHY_eden_air_navy_dm }
+			# 若为 AI，自动同步当前全局难度精神（含「直至最后……」）
+			if = {
+				limit = { is_ai = yes }
+				if = {
+					limit = { has_global_flag = red_apocalypse_ai NOT = { has_idea = red_apocalypse_ai } }
+					add_ideas = red_apocalypse_ai
+				}
+				else_if = {
+					limit = { has_global_flag = red_most_hard NOT = { has_idea = red_most_hard_ai } }
+					add_ideas = red_most_hard_ai
+				}
+				else_if = {
+					limit = { has_global_flag = red_hard NOT = { has_idea = red_hard_ai } }
+					add_ideas = red_hard_ai
+				}
+				else_if = {
+					limit = { has_global_flag = red_normal_hard NOT = { has_idea = red_normal_hard_ai } }
+					add_ideas = red_normal_hard_ai
+				}
+			}
 			add_political_power = 200
 			add_manpower = 1500000
 			add_fuel = 100000
+			set_technology = {
+				marines = 1
+				tech_logistics_company = 1
+				tech_field_hospital = 1
+				interwar_artillery = 1
+				magic_weapons0 = 1
+				magic_weapons1 = 1
+				magic_artillery1 = 1
+				popup = no
+			}
 			add_equipment_to_stockpile = { type = convoy amount = 400 producer = SHY }
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 25000 producer = SHY }
 			add_equipment_to_stockpile = { type = support_equipment amount = 3500 producer = SHY }
 			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 2500 producer = SHY }
-			add_equipment_to_stockpile = { type = magic_weapons1 amount = 8000 producer = SHY }
+			add_equipment_to_stockpile = { type = magic_assault_equipment_0 amount = 14000 producer = SHY }
+			add_equipment_to_stockpile = { type = magic_artillery_equipment_1 amount = 2500 producer = SHY }
 
 			# 734 圣都、285 新南威尔士、517 维多利亚补足源石/煤炭（防 1.20 能源卡死）与工业
 			734 = {
@@ -152,69 +275,56 @@ SHY_awaken_oceania_effect = {
 				add_resource = { type = tungsten amount = 40 }
 			}
 
-			# 创建初始精锐模板（控制精兵质量，避免后期暴兵卡顿）
-			division_template = {
-				name = "羽教禁卫军"
-				priority = 2
-				regiments = {
-					infantry = { x = 0 y = 0 }
-					infantry = { x = 0 y = 1 }
-					infantry = { x = 0 y = 2 }
-					infantry = { x = 1 y = 0 }
-					infantry = { x = 1 y = 1 }
-					infantry = { x = 1 y = 2 }
-					infantry = { x = 2 y = 0 }
-					infantry = { x = 2 y = 1 }
-					infantry = { x = 2 y = 2 }
-					artillery_brigade = { x = 3 y = 0 }
-					artillery_brigade = { x = 3 y = 1 }
-				}
-				support = {
-					engineer = { x = 0 y = 0 }
-					artillery = { x = 0 y = 1 }
-					recon = { x = 0 y = 2 }
-					logistics_company = { x = 0 y = 3 }
-					field_hospital = { x = 0 y = 4 }
-				}
-			}
-			division_template = {
-				name = "依甸陆战先锋"
-				priority = 2
-				regiments = {
-					marine = { x = 0 y = 0 }
-					marine = { x = 0 y = 1 }
-					marine = { x = 0 y = 2 }
-					marine = { x = 1 y = 0 }
-					marine = { x = 1 y = 1 }
-					marine = { x = 1 y = 2 }
-					marine = { x = 2 y = 0 }
-					marine = { x = 2 y = 1 }
-				}
-				support = {
-					engineer = { x = 0 y = 0 }
-					artillery = { x = 0 y = 1 }
-					recon = { x = 0 y = 2 }
-					logistics_company = { x = 0 y = 3 }
-				}
-			}
+			# 创建初始精锐模板（通过自愈函数确保科技与模板就位）
+			SHY_ensure_templates_effect = yes
 
 			734 = {
 				create_unit = {
-					division = "name = \"羽教禁卫师\" division_template = \"羽教禁卫军\" start_experience_factor = 0.7 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "name = \"羽教禁卫师\" division_template = \"羽教禁卫军\" start_experience_factor = 0.7 start_equipment_factor = 1.0"
 					owner = SHY
 					count = 12
 				}
 				create_unit = {
-					division = "name = \"依甸陆战旅\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "name = \"依甸陆战旅\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
 					owner = SHY
 					count = 8
+				}
+				create_unit = {
+					division = "name = \"伊甸灵装圣卫\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+					owner = SHY
+					count = 4
 				}
 			}
 			285 = {
 				create_unit = {
-					division = "name = \"澳陆守备师\" division_template = \"羽教禁卫军\" start_experience_factor = 0.6 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+					division = "name = \"澳陆守备师\" division_template = \"羽教禁卫军\" start_experience_factor = 0.6 start_equipment_factor = 1.0"
 					owner = SHY
 					count = 10
+				}
+			}
+
+			# 解锁 1936 基础 MTG 海军船体与武器科技（萌心版中炮已并入轻/重炮科技）
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+				set_technology = {
+					early_ship_hull_light = 1
+					basic_ship_hull_light = 1
+					early_ship_hull_cruiser = 1
+					basic_ship_hull_cruiser = 1
+					early_ship_hull_heavy = 1
+					basic_ship_hull_heavy = 1
+					early_ship_hull_carrier = 1
+					basic_ship_hull_carrier = 1
+					basic_battery = 1
+					basic_light_battery = 1
+					basic_heavy_battery = 1
+					basic_torpedo = 1
+					basic_depth_charges = 1
+					basic_cruiser_armor_scheme = 1
+					basic_heavy_armor_scheme = 1
+					basic_naval_mines = 1
+					mtg_transport = 1
+					popup = no
 				}
 			}
 
@@ -226,7 +336,7 @@ SHY_awaken_oceania_effect = {
 				limit = { SHY_boss_is_nightmare = yes }
 				add_manpower = 1500000
 				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 30000 producer = SHY }
-				add_equipment_to_stockpile = { type = magic_weapons1 amount = 12000 producer = SHY }
+				add_equipment_to_stockpile = { type = magic_assault_equipment_0 amount = 12000 producer = SHY }
 				734 = {
 					add_extra_state_shared_building_slots = 8
 					add_building_construction = { type = arms_factory level = 4 instant_build = yes }
@@ -234,7 +344,7 @@ SHY_awaken_oceania_effect = {
 				}
 				285 = {
 					create_unit = {
-						division = "name = \"神罚禁卫师\" division_template = \"羽教禁卫军\" start_experience_factor = 0.9 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+						division = "name = \"神罚禁卫师\" division_template = \"羽教禁卫军\" start_experience_factor = 0.9 start_equipment_factor = 1.0"
 						owner = SHY
 						count = 12
 					}
@@ -470,6 +580,27 @@ SHY_periodic_boss_check_effect = {
 			set_variable = { global.SHY_boss_phase = 2 }
 		}
 
+		# 老存档自愈：巴拿马战争进行中且此前因模板缺失未刷出登陆兵时自动补刷 8 师
+		if = {
+			limit = {
+				NOT = { has_global_flag = SHY_panama_spawn_done }
+				SHY = { has_war_with = PAN }
+				PAN = { is_ai = yes }
+				304 = { is_controlled_by = PAN }
+			}
+			set_global_flag = SHY_panama_spawn_done
+			SHY_ensure_templates_effect = yes
+			304 = {
+				create_unit = {
+					division = "name = \"羽教先遣突击师\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+					owner = SHY
+					prioritize_location = 14790
+					allow_spawning_on_enemy_provs = yes
+					count = 8
+				}
+			}
+		}
+
 		# 给正在与 SHY 交战且结界未破的国家挂上敌方动态修正
 		if = {
 			limit = {
@@ -565,8 +696,8 @@ SHY_periodic_boss_check_effect = {
 				SHY = { is_ai = yes }
 			}
 			SHY = {
-				if = { limit = { fuel < 20000 } add_fuel = 40000 }
-				if = { limit = { manpower < 300000 } add_manpower = 400000 }
+				if = { limit = { has_fuel < 20000 } add_fuel = 40000 }
+				if = { limit = { has_manpower < 300000 } add_manpower = 400000 }
 			}
 		}
 	}
@@ -584,7 +715,18 @@ SHY_trigger_phase3_yanshen_effect = {
 			remove_ideas = SHY_super_eden_phase2
 			add_ideas = SHY_super_eden_phase3
 			add_country_leader_trait = SHY_shenli
-			complete_national_focus = SHY_f01
+			add_manpower = 150000
+			add_equipment_to_stockpile = { type = magic_assault_equipment_0 amount = 12000 producer = SHY }
+			add_equipment_to_stockpile = { type = magic_artillery_equipment_1 amount = 2400 producer = SHY }
+			SHY_ensure_templates_effect = yes
+			capital_scope = {
+				create_unit = {
+					division = "name = \"严神灵装禁卫\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.9 start_equipment_factor = 1.0"
+					owner = SHY
+					count = 12
+				}
+			}
+			complete_national_focus = SHY_yanshen_awakens
 		}
 		every_country = {
 			limit = { is_ai = no }
@@ -634,5 +776,144 @@ SHY_join_dvl_faction_effect = {
 	}
 	else = {
 		SHY = { add_ideas = SHY_eden_indep_crusade }
+	}
+}
+
+# 内战期突袭 AI 夏连特拉（MAL）与各派系（开战前彻底解除 ENG 宗主/阵营/保障）
+SHY_invade_mal_civil_war_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = SHY_invaded_mal_cw }
+			has_global_flag = MAL_CZYQM
+			MAL = {
+				exists = yes
+				is_ai = yes
+			}
+		}
+		set_global_flag = SHY_invaded_mal_cw
+		if = {
+			limit = { MAL = { is_subject = yes } }
+			MAL = {
+				overlord = {
+					set_autonomy = {
+						target = MAL
+						autonomy_state = autonomy_free
+					}
+				}
+			}
+		}
+		if = {
+			limit = { MAL = { is_in_faction = yes } }
+			MAL = { leave_faction = yes }
+		}
+		every_country = {
+			limit = { has_guaranteed = MAL }
+			diplomatic_relation = {
+				country = MAL
+				relation = guarantee
+				active = no
+			}
+		}
+		MAL = {
+			set_country_flag = cannot_call_ally
+		}
+		if = {
+			limit = {
+				MA9 = {
+					exists = yes
+					is_subject_of = ENG
+				}
+			}
+			ENG = {
+				set_autonomy = {
+					target = MA9
+					autonomy_state = autonomy_free
+				}
+			}
+			MA9 = {
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+			}
+		}
+		SHY = {
+			declare_war_on = {
+				target = MAL
+				type = annex_everything
+			}
+		}
+		every_country = {
+			limit = {
+				OR = {
+					tag = MA1
+					tag = MA2
+					tag = MA3
+					tag = MA4
+					tag = MA5
+					tag = MA6
+					tag = MA7
+					tag = MA8
+					tag = MA9
+				}
+				exists = yes
+				is_ai = yes
+				NOT = { is_subject_of = SHY }
+				NOT = { has_war_with = SHY }
+			}
+			SHY = {
+				declare_war_on = {
+					target = PREV
+					type = annex_everything
+				}
+			}
+		}
+		SHY_ensure_templates_effect = yes
+		336 = {
+			create_unit = {
+				division = "name = \"依甸陆战旅\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+				owner = SHY
+				prioritize_location = 12299
+				allow_spawning_on_enemy_provs = yes
+				count = 4
+			}
+		}
+		335 = {
+			create_unit = {
+				division = "name = \"依甸陆战旅\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+				owner = SHY
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+			}
+		}
+	}
+}
+
+# 召唤 4 个精锐伊甸灵装圣卫（火星兵增援）
+SHY_spawn_xeno_mars_4_effect = {
+	SHY = {
+		add_manpower = 40000
+		add_equipment_to_stockpile = { type = magic_assault_equipment_0 amount = 4000 producer = SHY }
+		add_equipment_to_stockpile = { type = magic_artillery_equipment_1 amount = 800 producer = SHY }
+		SHY_ensure_templates_effect = yes
+		if = {
+			limit = { 734 = { is_controlled_by = SHY } }
+			734 = {
+				create_unit = {
+					division = "name = \"伊甸灵装圣卫\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+					owner = SHY
+					count = 4
+				}
+			}
+		}
+		else = {
+			capital_scope = {
+				create_unit = {
+					division = "name = \"伊甸灵装圣卫\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+					owner = SHY
+					count = 4
+				}
+			}
+		}
 	}
 }

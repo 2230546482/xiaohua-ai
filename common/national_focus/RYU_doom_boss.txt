@@ -1,0 +1,353 @@
+focus_tree = {
+	id = RYU_doom_boss_tree
+	country = {
+		factor = 0
+	}
+	default = no
+
+	# ================= 阶段一：塔菲维利亚立国与备战（5 国策） =================
+	focus = {
+		id = RYU_doom_throne
+		icon = GFX_ryu_doom_throne
+		cost = 5
+		x = 10
+		y = 0
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_political_power = 200
+			add_stability = 0.15
+			add_war_support = 0.15
+		}
+	}
+
+	focus = {
+		id = RYU_four_island_citadel
+		icon = GFX_ryu_doom_citadel
+		cost = 6
+		prerequisite = { focus = RYU_doom_throne }
+		relative_position_id = RYU_doom_throne
+		x = -3
+		y = 1
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			add_ideas = RYU_doom_arcanum_industry
+			326 = {
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			524 = {
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = RYU_doombots_legion
+		icon = GFX_ryu_doom_bots
+		cost = 6
+		prerequisite = { focus = RYU_doom_throne }
+		relative_position_id = RYU_doom_throne
+		x = 0
+		y = 1
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			add_ideas = RYU_doombots_idea
+			add_ideas = RYU_doom_arcane_lingzhuang
+			add_manpower = 400000
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 15000 producer = RYU }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1500 producer = RYU }
+			add_equipment_to_stockpile = { type = magic_assault_equipment_0 amount = 6000 producer = RYU }
+			add_equipment_to_stockpile = { type = magic_artillery_equipment_1 amount = 1500 producer = RYU }
+			custom_effect_tooltip = RYU_spawn_6_lingzhuang_tt
+			hidden_effect = {
+				RYU_ensure_templates_effect = yes
+				capital_scope = {
+					create_unit = {
+						division = "name = \"翡翠灵装师\" division_template = \"翡翠灵装突击师\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+						owner = RYU
+						count = 6
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = RYU_black_magic_armada
+		icon = GFX_ryu_doom_fleet
+		cost = 6
+		prerequisite = { focus = RYU_doom_throne }
+		relative_position_id = RYU_doom_throne
+		x = 3
+		y = 1
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			navy_experience = 75
+			526 = {
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = { type = dockyard level = 6 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = convoy amount = 250 producer = RYU }
+		}
+	}
+
+	focus = {
+		id = RYU_claim_all_asia
+		icon = GFX_ryu_doom_asia
+		cost = 6
+		prerequisite = { focus = RYU_four_island_citadel }
+		prerequisite = { focus = RYU_doombots_legion }
+		prerequisite = { focus = RYU_black_magic_armada }
+		relative_position_id = RYU_doombots_legion
+		x = 0
+		y = 1
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			custom_effect_tooltip = RYU_claim_all_asia_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						is_on_continent = asia
+					}
+					add_core_of = RYU
+				}
+			}
+			add_research_slot = 1
+			add_war_support = 0.10
+		}
+	}
+
+	# ================= 阶段二：二战爆发与东亚征服（4 国策） =================
+	focus = {
+		id = RYU_doomsday_begins
+		icon = GFX_ryu_doom_portal
+		cost = 5
+		prerequisite = { focus = RYU_claim_all_asia }
+		relative_position_id = RYU_claim_all_asia
+		x = 0
+		y = 1
+		available = {
+			RYU_ww2_started_trigger = yes
+		}
+		ai_will_do = { factor = 200 }
+		completion_reward = {
+			RYU_declare_east_asia_war_effect = yes
+		}
+	}
+
+	focus = {
+		id = RYU_crimson_portal_japan
+		icon = GFX_ryu_doom_portal
+		cost = 4
+		prerequisite = { focus = RYU_doomsday_begins }
+		relative_position_id = RYU_doomsday_begins
+		x = -2
+		y = 1
+		ai_will_do = { factor = 120 }
+		completion_reward = {
+			set_global_flag = RYU_portal_japan_unlocked
+			custom_effect_tooltip = RYU_unlock_japan_portal_tt
+		}
+	}
+
+	focus = {
+		id = RYU_crimson_portal_china
+		icon = GFX_ryu_doom_portal
+		cost = 4
+		prerequisite = { focus = RYU_doomsday_begins }
+		relative_position_id = RYU_doomsday_begins
+		x = 2
+		y = 1
+		ai_will_do = { factor = 120 }
+		completion_reward = {
+			set_global_flag = RYU_portal_china_unlocked
+			custom_effect_tooltip = RYU_unlock_china_portal_tt
+		}
+	}
+
+	focus = {
+		id = RYU_east_asia_conquered
+		icon = GFX_ryu_doom_asia
+		cost = 5
+		prerequisite = { focus = RYU_crimson_portal_japan }
+		prerequisite = { focus = RYU_crimson_portal_china }
+		relative_position_id = RYU_doomsday_begins
+		x = 0
+		y = 2
+		available = {
+			RYU_east_asia_conquered_trigger = yes
+		}
+		ai_will_do = { factor = 150 }
+		completion_reward = {
+			add_stability = 0.15
+			add_political_power = 200
+			custom_effect_tooltip = RYU_upgrade_p2_tt
+			show_ideas_tooltip = RYU_doom_phase2
+			hidden_effect = {
+				if = {
+					limit = { has_idea = RYU_doom_phase1 }
+					remove_ideas = RYU_doom_phase1
+					add_ideas = RYU_doom_phase2
+					set_variable = { global.RYU_doom_phase = 2 }
+				}
+				every_country = {
+					limit = { is_ai = no }
+					news_event = { id = flower_ryu.103 days = 1 }
+				}
+			}
+		}
+	}
+
+	# ================= 阶段三：魔导同盟与欧亚决战（5 国策） =================
+	focus = {
+		id = RYU_join_dvl_pact
+		icon = GFX_ryu_doom_dvl
+		cost = 5
+		prerequisite = { focus = RYU_east_asia_conquered }
+		mutually_exclusive = { focus = RYU_doom_supreme_alone }
+		relative_position_id = RYU_east_asia_conquered
+		x = -2
+		y = 1
+		available = {
+			RYU_rule_join_dvl_enabled = yes
+		}
+		ai_will_do = { factor = 150 }
+		completion_reward = {
+			RYU_join_dvl_faction_effect = yes
+		}
+	}
+
+	focus = {
+		id = RYU_doom_supreme_alone
+		icon = GFX_ryu_doom_throne
+		cost = 5
+		prerequisite = { focus = RYU_east_asia_conquered }
+		mutually_exclusive = { focus = RYU_join_dvl_pact }
+		relative_position_id = RYU_east_asia_conquered
+		x = 2
+		y = 1
+		available = {
+			NOT = { RYU_rule_join_dvl_enabled = yes }
+		}
+		ai_will_do = { factor = 150 }
+		completion_reward = {
+			add_ideas = RYU_doom_lone_emperor
+			if = {
+				limit = { is_in_faction = no }
+				set_rule = { can_create_factions = yes }
+				create_faction = RYU_DOOM_LONE_FACTION
+			}
+		}
+	}
+
+	focus = {
+		id = RYU_invade_india
+		icon = GFX_ryu_doom_asia
+		cost = 6
+		prerequisite = { focus = RYU_join_dvl_pact focus = RYU_doom_supreme_alone }
+		relative_position_id = RYU_east_asia_conquered
+		x = -2
+		y = 2
+		available = {
+			RAJ = {
+				exists = yes
+				NOT = { is_subject_of = RYU }
+				NOT = { is_in_faction_with = RYU }
+			}
+		}
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			set_global_flag = RYU_portal_india_unlocked
+			declare_war_on = {
+				target = RAJ
+				type = annex_everything
+			}
+			custom_effect_tooltip = RYU_unlock_india_portal_tt
+		}
+	}
+
+	focus = {
+		id = RYU_invade_soviet
+		icon = GFX_ryu_doom_bots
+		cost = 6
+		prerequisite = { focus = RYU_join_dvl_pact focus = RYU_doom_supreme_alone }
+		relative_position_id = RYU_east_asia_conquered
+		x = 2
+		y = 2
+		available = {
+			SOV = {
+				exists = yes
+				NOT = { is_subject_of = RYU }
+				NOT = { is_in_faction_with = RYU }
+			}
+		}
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_ideas = RYU_doom_winter_magic
+			declare_war_on = {
+				target = SOV
+				type = annex_everything
+			}
+		}
+	}
+
+	focus = {
+		id = RYU_asian_god_emperor
+		icon = GFX_ryu_doom_throne
+		cost = 7
+		prerequisite = { focus = RYU_invade_india focus = RYU_invade_soviet }
+		relative_position_id = RYU_east_asia_conquered
+		x = 0
+		y = 3
+		ai_will_do = { factor = 120 }
+		completion_reward = {
+			add_political_power = 300
+			add_stability = 0.20
+			add_war_support = 0.20
+			add_manpower = 1000000
+		}
+	}
+
+	# ================= 侧翼：秘法反应堆 & P3 终焉底牌（2 国策） =================
+	focus = {
+		id = RYU_arcane_super_reactor
+		icon = GFX_ryu_doom_citadel
+		cost = 6
+		prerequisite = { focus = RYU_four_island_citadel }
+		relative_position_id = RYU_four_island_citadel
+		x = -3
+		y = 1
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_tech_bonus = { name = RYU_arcane_ind bonus = 1.0 uses = 2 category = industry }
+			add_tech_bonus = { name = RYU_arcane_elec bonus = 1.0 uses = 2 category = electronics }
+			326 = {
+				add_resource = { type = originium amount = 100 }
+				add_resource = { type = coal amount = 160 }
+			}
+		}
+	}
+
+	focus = {
+		id = RYU_subscribe_taffy_overdrive
+		icon = GFX_ryu_doom_p3
+		cost = 3
+		prerequisite = { focus = RYU_black_magic_armada }
+		relative_position_id = RYU_black_magic_armada
+		x = 3
+		y = 1
+		available = {
+			OR = {
+				surrender_progress > 0.34
+				has_global_flag = RYU_phase3_triggered
+			}
+		}
+		ai_will_do = { factor = 300 }
+		completion_reward = {
+			RYU_trigger_phase3_effect = yes
+		}
+	}
+}

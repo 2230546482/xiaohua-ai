@@ -1,0 +1,71 @@
+# 塔菲维利亚（RYU）终局 Boss 触发器
+
+# 魔导国开战 / 二战爆发（含 1940.1.1 兜底）
+RYU_ww2_started_trigger = {
+	OR = {
+		has_global_flag = second_weltkrieg_has_started
+		DVL = {
+			has_war = yes
+			any_enemy_country = {
+				is_major = yes
+			}
+		}
+		date > 1940.1.1
+	}
+}
+
+# 樱花帝国与中国主力已平定（允许进入结盟魔导国与南西/北方进军阶段）
+RYU_east_asia_conquered_trigger = {
+	OR = {
+		JAP = { exists = no }
+		JAP = { has_capitulated = yes }
+		JAP = { is_subject_of = RYU }
+		JAP = { is_subject_of = DVL }
+	}
+	608 = {
+		controller = {
+			OR = {
+				tag = RYU
+				is_subject_of = RYU
+				is_in_faction_with = RYU
+			}
+		}
+	}
+	613 = {
+		controller = {
+			OR = {
+				tag = RYU
+				is_subject_of = RYU
+				is_in_faction_with = RYU
+			}
+		}
+	}
+	592 = {
+		controller = {
+			OR = {
+				tag = RYU
+				is_subject_of = RYU
+				is_in_faction_with = RYU
+			}
+		}
+	}
+	605 = {
+		controller = {
+			OR = {
+				tag = RYU
+				is_subject_of = RYU
+				is_in_faction_with = RYU
+			}
+		}
+	}
+}
+
+# 规则是否允许塔菲维利亚加入魔导国 DVL
+RYU_rule_join_dvl_enabled = {
+	NOT = {
+		has_game_rule = {
+			rule = FLOWER_AI_RYU_DVL_ALLY_RULE
+			option = INDEPENDENT
+		}
+	}
+}

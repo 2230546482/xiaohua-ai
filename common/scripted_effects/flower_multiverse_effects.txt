@@ -1,0 +1,379 @@
+#多元宇宙碰撞（畸变10）过场与三巨头多选投票脚本
+flower_mv_play_cutscene = {
+	if = {
+		limit = { is_ai = no }
+		if = {
+			limit = { has_country_flag = flower_roguelike_gui_open }
+			set_country_flag = flower_mv_resume_draft
+			clr_country_flag = flower_roguelike_gui_open
+		}
+		clr_country_flag = flower_anomaly_panel_open
+		set_country_flag = flower_anomaly_panel_minimized
+		clr_country_flag = flower_history_gui_open
+		clr_country_flag = flower_stock_gui_open
+		clr_country_flag = flower_badge_hub_open
+		clr_country_flag = flower_anom6_cutscene_open
+		clr_country_flag = flower_anom6_trio_ui_open
+		if = { limit = { has_country_flag = flower_mc_gui_open } flower_mc_clear_grid = yes clr_country_flag = flower_mc_gui_open }
+		clr_country_flag = flower_mv_vote_ui_open
+		if = {
+			limit = { check_variable = { flower_mv_cutscene_bank = 1 } }
+			set_variable = { flower_mv_cutscene_bank = 2 }
+		}
+		else = {
+			set_variable = { flower_mv_cutscene_bank = 1 }
+		}
+		set_country_flag = flower_mv_cutscene_played
+		set_country_flag = flower_mv_cutscene_open
+		flower_mv_recruit_heroes_effect = yes
+		scoped_play_song = "flower_multiverse_xmen_bgm"
+		hidden_effect = { scoped_sound_effect = "flower_sfx_multiverse_open" }
+	}
+}
+
+flower_mv_recalc_vote_ready = {
+	set_variable = { global.flower_mv_total = 0 }
+	set_variable = { global.flower_mv_ready = 0 }
+	set_variable = { global.flower_mv_vote_shy = 0 }
+	set_variable = { global.flower_mv_vote_dlk = 0 }
+	set_variable = { global.flower_mv_vote_ryu = 0 }
+	every_country = {
+		limit = { is_ai = no }
+		add_to_variable = { global.flower_mv_total = 1 }
+		if = {
+			limit = { has_country_flag = flower_mv_player_ready }
+			add_to_variable = { global.flower_mv_ready = 1 }
+		}
+		if = {
+			limit = { has_country_flag = flower_mv_voted_shy }
+			add_to_variable = { global.flower_mv_vote_shy = 1 }
+		}
+		if = {
+			limit = { has_country_flag = flower_mv_voted_dlk }
+			add_to_variable = { global.flower_mv_vote_dlk = 1 }
+		}
+		if = {
+			limit = { has_country_flag = flower_mv_voted_ryu }
+			add_to_variable = { global.flower_mv_vote_ryu = 1 }
+		}
+	}
+}
+
+flower_mv_open_vote_ui = {
+	if = {
+		limit = { is_ai = no }
+		clr_country_flag = flower_mv_cutscene_open
+		clr_country_flag = flower_anom6_cutscene_open
+		clr_country_flag = flower_anom6_trio_ui_open
+		clr_country_flag = flower_anomaly_panel_open
+		set_country_flag = flower_anomaly_panel_minimized
+		clr_country_flag = flower_history_gui_open
+		clr_country_flag = flower_stock_gui_open
+		clr_country_flag = flower_badge_hub_open
+		if = { limit = { has_country_flag = flower_mc_gui_open } flower_mc_clear_grid = yes clr_country_flag = flower_mc_gui_open }
+		if = {
+			limit = { check_variable = { flower_mv_thunder_bank = 1 } }
+			set_variable = { flower_mv_thunder_bank = 2 }
+		}
+		else = {
+			set_variable = { flower_mv_thunder_bank = 1 }
+		}
+		set_country_flag = flower_mv_vote_ui_open
+		flower_mv_recalc_vote_ready = yes
+	}
+}
+
+flower_mv_toggle_shy = {
+	if = {
+		limit = { NOT = { has_global_flag = flower_mv_vote_settled } }
+		clr_country_flag = flower_mv_player_ready
+		if = {
+			limit = { has_country_flag = flower_mv_voted_shy }
+			clr_country_flag = flower_mv_voted_shy
+		}
+		else = {
+			set_country_flag = flower_mv_voted_shy
+		}
+		flower_mv_recalc_vote_ready = yes
+	}
+}
+
+flower_mv_toggle_dlk = {
+	if = {
+		limit = { NOT = { has_global_flag = flower_mv_vote_settled } }
+		clr_country_flag = flower_mv_player_ready
+		if = {
+			limit = { has_country_flag = flower_mv_voted_dlk }
+			clr_country_flag = flower_mv_voted_dlk
+		}
+		else = {
+			set_country_flag = flower_mv_voted_dlk
+		}
+		flower_mv_recalc_vote_ready = yes
+	}
+}
+
+flower_mv_toggle_ryu = {
+	if = {
+		limit = { NOT = { has_global_flag = flower_mv_vote_settled } }
+		clr_country_flag = flower_mv_player_ready
+		if = {
+			limit = { has_country_flag = flower_mv_voted_ryu }
+			clr_country_flag = flower_mv_voted_ryu
+		}
+		else = {
+			set_country_flag = flower_mv_voted_ryu
+		}
+		flower_mv_recalc_vote_ready = yes
+	}
+}
+
+flower_mv_confirm_and_try_settle = {
+	if = {
+		limit = { NOT = { has_global_flag = flower_mv_vote_settled } }
+		if = {
+			limit = { has_country_flag = flower_mv_player_ready }
+			clr_country_flag = flower_mv_player_ready
+		}
+		else = {
+			set_country_flag = flower_mv_player_ready
+		}
+		flower_mv_recalc_vote_ready = yes
+		if = {
+			limit = {
+				check_variable = { global.flower_mv_total > 0 }
+				NOT = { check_variable = { global.flower_mv_ready < global.flower_mv_total } }
+			}
+			set_global_flag = flower_mv_vote_settled
+			every_country = {
+				limit = { is_ai = no }
+				flower_mv_recruit_heroes_effect = yes
+				hidden_effect = { scoped_sound_effect = "flower_sfx_multiverse_confirm" }
+			}
+			if = {
+				limit = { check_variable = { global.flower_mv_vote_shy > 0 } }
+				set_global_flag = flower_mv_shy_selected
+				SHY_awaken_oceania_effect = yes
+			}
+			if = {
+				limit = { check_variable = { global.flower_mv_vote_dlk > 0 } }
+				set_global_flag = flower_mv_dlk_selected
+			}
+			if = {
+				limit = { check_variable = { global.flower_mv_vote_ryu > 0 } }
+				set_global_flag = flower_mv_ryu_selected
+				RYU_awaken_taffyveria_effect = yes
+			}
+		}
+	}
+	else = {
+		flower_mv_close_ui = yes
+	}
+}
+
+flower_mv_close_ui = {
+	clr_country_flag = flower_mv_vote_ui_open
+	clr_country_flag = flower_mv_cutscene_open
+	if = {
+		limit = {
+			has_country_flag = flower_mv_resume_draft
+			check_variable = { flower_draft_gui_mode > 0 }
+		}
+		clr_country_flag = flower_mv_resume_draft
+		set_country_flag = flower_roguelike_gui_open
+	}
+	else = {
+		clr_country_flag = flower_mv_resume_draft
+	}
+}
+
+#选择畸变10【多元宇宙碰撞】白送 18 位跨界将领（低数值，每名玩家仅领一次）
+flower_mv_recruit_heroes_effect = {
+	if = {
+		limit = {
+			is_ai = no
+			NOT = { has_country_flag = flower_mv_heroes_recruited }
+		}
+		set_country_flag = flower_mv_heroes_recruited
+		create_corps_commander = {
+			name = "灭霸"
+			gfx = "GFX_flower_mv_00_thanos"
+			traits = { flower_mv_thanos_trait }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		create_corps_commander = {
+			name = "奇异大专"
+			gfx = "GFX_flower_mv_03_strange_dazhuan"
+			traits = { flower_mv_strange_dazhuan_trait }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 1
+		}
+		create_corps_commander = {
+			name = "钢卫国"
+			gfx = "GFX_flower_mv_04_gang_weiguo"
+			traits = { flower_mv_gang_weiguo_trait }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		create_corps_commander = {
+			name = "钢铁侠"
+			gfx = "GFX_flower_mv_06_iron_man"
+			traits = { flower_mv_iron_man_trait }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		create_corps_commander = {
+			name = "史蒂夫·罗杰斯"
+			gfx = "GFX_flower_mv_07_steve"
+			traits = { flower_mv_steve_trait }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		create_corps_commander = {
+			name = "雷神索尔"
+			gfx = "GFX_flower_mv_08_thor"
+			traits = { flower_mv_thor_trait }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+		}
+		create_corps_commander = {
+			name = "绿巨人"
+			gfx = "GFX_flower_mv_09_hulk"
+			traits = { flower_mv_hulk_trait }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
+		create_corps_commander = {
+			name = "奇异博士"
+			gfx = "GFX_flower_mv_10_doctor_strange"
+			traits = { flower_mv_doctor_strange_trait }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		create_corps_commander = {
+			name = "蜘蛛侠"
+			gfx = "GFX_flower_mv_11_spider_man"
+			traits = { flower_mv_spider_man_trait }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		create_corps_commander = {
+			name = "绯红女巫"
+			gfx = "GFX_flower_mv_12_scarlet_witch"
+			traits = { flower_mv_scarlet_witch_trait }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		create_corps_commander = {
+			name = "蚁人"
+			gfx = "GFX_flower_mv_13_ant_man"
+			traits = { flower_mv_ant_man_trait }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+		}
+		create_corps_commander = {
+			name = "X教授"
+			gfx = "GFX_flower_mv_14_professor_x"
+			traits = { flower_mv_professor_x_trait }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+		create_corps_commander = {
+			name = "万磁王"
+			gfx = "GFX_flower_mv_15_magneto"
+			traits = { flower_mv_magneto_trait }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+		}
+		create_corps_commander = {
+			name = "镭射眼"
+			gfx = "GFX_flower_mv_16_cyclops"
+			traits = { flower_mv_cyclops_trait }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 1
+		}
+		create_corps_commander = {
+			name = "牌皇"
+			gfx = "GFX_flower_mv_17_gambit"
+			traits = { flower_mv_gambit_trait }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		create_corps_commander = {
+			name = "神奇先生"
+			gfx = "GFX_flower_mv_18_mister_fantastic"
+			traits = { flower_mv_mister_fantastic_trait }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		create_corps_commander = {
+			name = "美队·山姆"
+			gfx = "GFX_flower_mv_19_sam_wilson"
+			traits = { flower_mv_sam_wilson_trait }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		create_corps_commander = {
+			name = "尚气"
+			gfx = "GFX_flower_mv_20_shang_chi"
+			traits = { flower_mv_shang_chi_trait }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+}
