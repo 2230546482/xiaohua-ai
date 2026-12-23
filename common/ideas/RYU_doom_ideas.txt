@@ -6,11 +6,21 @@ ideas = {
 			allowed = { always = no }
 			picture = ryu_idea_phase1
 			modifier = {
-				industrial_capacity_factory = 0.25
+				industrial_capacity_factory = 0.40
+				industrial_capacity_dockyard = 0.35
+				consumer_goods_factor = -0.15
 				production_factory_efficiency_gain_factor = 0.20
-				production_speed_buildings_factor = 0.15
-				research_speed_factor = 0.15
+				production_factory_max_efficiency_factor = 0.15
+				production_speed_buildings_factor = 0.25
+				research_speed_factor = 0.20
 				local_resources_factor = 0.35
+				army_attack_factor = 0.15
+				army_defence_factor = 0.15
+				breakthrough_factor = 0.15
+				army_org_factor = 0.15
+				army_morale_factor = 0.15
+				land_reinforce_rate = 0.05
+				training_time_army_factor = -0.20
 				special_forces_cap = 0.60
 				special_forces_min = 128
 				supply_consumption_factor = -0.20
@@ -22,6 +32,19 @@ ideas = {
 					is_ai = no
 				}
 			}
+			on_remove = {
+				if = {
+					limit = {
+						NOT = { has_global_flag = RYU_phase3_triggered }
+						NOT = { has_idea = RYU_doom_phase2 }
+						NOT = { has_idea = RYU_doom_phase3 }
+						exists = yes
+					}
+					add_ideas = RYU_doom_phase2
+					set_variable = { global.RYU_doom_phase = 2 }
+				}
+			}
+			targeted_modifier = { tag = ONM attack_bonus_against = 0.50 defense_bonus_against = 0.50 breakthrough_bonus_against = 0.50 }
 			targeted_modifier = { tag = JAP attack_bonus_against = 0.50 defense_bonus_against = 0.50 breakthrough_bonus_against = 0.50 }
 			targeted_modifier = { tag = CHI attack_bonus_against = 0.50 defense_bonus_against = 0.50 breakthrough_bonus_against = 0.50 }
 			targeted_modifier = { tag = ROC attack_bonus_against = 0.50 defense_bonus_against = 0.50 breakthrough_bonus_against = 0.50 }
@@ -184,9 +207,11 @@ ideas = {
 			allowed = { always = no }
 			picture = ryu_idea_doombots
 			modifier = {
-				out_of_supply_factor = -0.60
-				no_supply_grace = 120
+				out_of_supply_factor = -0.80
+				no_supply_grace = 720
 				org_loss_when_moving = -0.30
+				army_defence_factor = 0.20
+				dig_in_speed_factor = 0.40
 			}
 		}
 
@@ -201,6 +226,22 @@ ideas = {
 				modifier_army_sub_unit_category_magic_max_org_factor = 0.20
 				modifier_army_sub_unit_category_magic_speed_factor = 0.15
 				modifier_army_sub_unit_category_magic_org_recovery_cap_factor = 0.20
+			}
+		}
+
+		# 翡翠黑魔舰队与空天压制
+		RYU_doom_armada_idea = {
+			removal_cost = -1
+			allowed = { always = no }
+			picture = ryu_idea_phase1
+			modifier = {
+				industrial_capacity_dockyard = 0.20
+				naval_hit_chance = 0.15
+				navy_anti_air_attack_factor = 0.15
+				navy_max_range_factor = 0.25
+				amphibious_invasion = 0.20
+				air_superiority_efficiency = 0.15
+				air_nav_efficiency = 0.15
 			}
 		}
 	}

@@ -59,8 +59,8 @@ focus_tree = {
 			add_manpower = 400000
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 15000 producer = RYU }
 			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1500 producer = RYU }
-			add_equipment_to_stockpile = { type = magic_assault_equipment_0 amount = 6000 producer = RYU }
-			add_equipment_to_stockpile = { type = magic_artillery_equipment_1 amount = 1500 producer = RYU }
+			add_equipment_to_stockpile = { type = magic_assault_equipment_0 amount = 12000 producer = RYU }
+			add_equipment_to_stockpile = { type = magic_artillery_equipment_1 amount = 3000 producer = RYU }
 			custom_effect_tooltip = RYU_spawn_6_lingzhuang_tt
 			hidden_effect = {
 				RYU_ensure_templates_effect = yes
@@ -68,7 +68,7 @@ focus_tree = {
 					create_unit = {
 						division = "name = \"翡翠灵装师\" division_template = \"翡翠灵装突击师\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
 						owner = RYU
-						count = 6
+						count = 12
 					}
 				}
 			}
@@ -85,6 +85,7 @@ focus_tree = {
 		y = 1
 		ai_will_do = { factor = 85 }
 		completion_reward = {
+			add_ideas = RYU_doom_armada_idea
 			navy_experience = 75
 			526 = {
 				add_extra_state_shared_building_slots = 6
@@ -134,7 +135,7 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 200 }
 		completion_reward = {
-			RYU_declare_east_asia_war_effect = yes
+			RYU_declare_japan_war_effect = yes
 		}
 	}
 
@@ -149,7 +150,24 @@ focus_tree = {
 		ai_will_do = { factor = 120 }
 		completion_reward = {
 			set_global_flag = RYU_portal_japan_unlocked
+			add_timed_idea = { idea = RYU_portal_supply_grace days = 90 }
 			custom_effect_tooltip = RYU_unlock_japan_portal_tt
+			custom_effect_tooltip = RYU_spawn_8_japan_tt
+			hidden_effect = {
+				RYU_ensure_templates_effect = yes
+				capital_scope = {
+					create_unit = {
+						division = "name = \"征樱灵装师\" division_template = \"翡翠灵装突击师\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+						owner = RYU
+						count = 4
+					}
+					create_unit = {
+						division = "name = \"征樱陆战师\" division_template = \"黑魔法陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+						owner = RYU
+						count = 4
+					}
+				}
+			}
 		}
 	}
 
@@ -161,10 +179,35 @@ focus_tree = {
 		relative_position_id = RYU_doomsday_begins
 		x = 2
 		y = 1
+		available = {
+			OR = {
+				RYU_japan_defeated_trigger = yes
+				any_enemy_country = {
+					is_chinese_country_tag = yes
+					NOT = { tag = RYU }
+				}
+			}
+		}
 		ai_will_do = { factor = 120 }
 		completion_reward = {
-			set_global_flag = RYU_portal_china_unlocked
+			RYU_declare_china_war_effect = yes
 			custom_effect_tooltip = RYU_unlock_china_portal_tt
+			custom_effect_tooltip = RYU_spawn_10_china_tt
+			hidden_effect = {
+				RYU_ensure_templates_effect = yes
+				capital_scope = {
+					create_unit = {
+						division = "name = \"入华铁卫师\" division_template = \"雏草毁灭铁卫\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+						owner = RYU
+						count = 6
+					}
+					create_unit = {
+						division = "name = \"入华灵装师\" division_template = \"翡翠灵装突击师\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+						owner = RYU
+						count = 4
+					}
+				}
+			}
 		}
 	}
 

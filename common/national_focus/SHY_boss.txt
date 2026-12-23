@@ -621,33 +621,65 @@ focus_tree = {
 			date > 1938.1.1
 		}
 		bypass = {
-			OR = {
-				NOT = { country_exists = PAN }
-				PAN = { is_subject_of = SHY }
+			304 = {
+				owner = {
+					OR = {
+						tag = SHY
+						is_subject_of = SHY
+						is_in_faction_with = SHY
+					}
+				}
 			}
 		}
 		ai_will_do = { factor = 200 }
 		completion_reward = {
 			add_named_threat = { threat = 10 name = SHY_threat_central_america }
 			if = {
-				limit = { PAN = { exists = yes is_ai = yes } }
-				declare_war_on = { target = PAN type = annex_everything }
-				set_global_flag = SHY_panama_spawn_done
-				SHY_ensure_templates_effect = yes
-				304 = {
-					create_unit = {
-						division = "name = \"羽教先遣突击师\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
-						owner = SHY
-						prioritize_location = 14790
-						allow_spawning_on_enemy_provs = yes
-						count = 8
+				limit = {
+					304 = {
+						owner = {
+							is_ai = yes
+							NOT = { tag = SHY }
+							NOT = { is_subject_of = SHY }
+						}
 					}
 				}
+				304 = {
+					owner = {
+						if = {
+							limit = { NOT = { has_war_with = SHY } }
+							SHY = { declare_war_on = { target = PREV type = annex_everything } }
+						}
+					}
+				}
+				if = {
+					limit = {
+						PAN = {
+							exists = yes
+							is_ai = yes
+							NOT = { is_subject_of = SHY }
+							NOT = { has_war_with = SHY }
+						}
+					}
+					declare_war_on = { target = PAN type = annex_everything }
+				}
+				SHY_establish_panama_bridgehead_effect = yes
 			}
 			else_if = {
-				limit = { PAN = { exists = yes } }
-				# 若为玩家则预警 30 天，绝不偷家直接港刷
-				PAN = { country_event = { id = flower_shy.201 days = 1 } }
+				limit = {
+					304 = {
+						owner = {
+							is_ai = no
+							NOT = { tag = SHY }
+						}
+					}
+				}
+				# 若为玩家则预警 30 天，绝不偷家直接抢控
+				304 = {
+					owner = {
+						country_event = { id = flower_shy.201 days = 1 }
+					}
+				}
 				country_event = { id = flower_shy.202 days = 30 }
 			}
 			hidden_effect = {
@@ -676,17 +708,11 @@ focus_tree = {
 		completion_reward = {
 			if = {
 				limit = { GUA = { exists = yes is_ai = yes } }
-				declare_war_on = { target = GUA type = annex_everything }
-				SHY_ensure_templates_effect = yes
-				312 = {
-					create_unit = {
-						division = "name = \"羽教中美洲突击旅\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
-						owner = SHY
-						prioritize_location = 8017
-						allow_spawning_on_enemy_provs = yes
-						count = 6
-					}
+				if = {
+					limit = { NOT = { has_war_with = GUA } }
+					declare_war_on = { target = GUA type = annex_everything }
 				}
+				SHY_establish_gua_bridgehead_effect = yes
 			}
 			else_if = {
 				limit = { GUA = { exists = yes } }
@@ -781,9 +807,10 @@ focus_tree = {
 		relative_position_id = SHY_gaze_upon_south_america
 		x = 0
 		y = 1
-		# 严格等待南美本土势力完成统一！
+		# 等待南美统一或 1941 年后无条件宣战；且严禁与北美同时开战
 		available = {
 			SHY_sa_unification_ready = yes
+			NOT = { SHY_at_war_with_north_america = yes }
 		}
 		ai_will_do = { factor = 300 }
 		completion_reward = {
@@ -814,25 +841,7 @@ focus_tree = {
 							}
 						}
 					}
-					SHY_ensure_templates_effect = yes
-					303 = {
-						create_unit = {
-							division = "name = \"羽教南美先遣军\" division_template = \"羽教禁卫军\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
-							owner = SHY
-							prioritize_location = 12997
-							allow_spawning_on_enemy_provs = yes
-							count = 14
-						}
-					}
-					279 = {
-						create_unit = {
-							division = "name = \"羽教南洋奇袭军\" division_template = \"依甸陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
-							owner = SHY
-							prioritize_location = 15509
-							allow_spawning_on_enemy_provs = yes
-							count = 10
-						}
-					}
+					SHY_establish_sa_bridgehead_effect = yes
 				}
 				else = {
 					every_country = {

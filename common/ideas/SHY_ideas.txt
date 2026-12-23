@@ -7,6 +7,7 @@ ideas = {
 			picture = shy_idea_phase1
 			modifier = {
 				industrial_capacity_factory = 0.25
+				industrial_capacity_dockyard = 0.35
 				production_factory_efficiency_gain_factor = 0.20
 				production_speed_buildings_factor = 0.15
 				research_speed_factor = 0.15
@@ -20,6 +21,18 @@ ideas = {
 			cancel = {
 				any_enemy_country = {
 					is_ai = no
+				}
+			}
+			on_remove = {
+				if = {
+					limit = {
+						NOT = { has_global_flag = SHY_yanshen_unlocked }
+						NOT = { has_idea = SHY_super_eden_phase2 }
+						NOT = { has_idea = SHY_super_eden_phase3 }
+						exists = yes
+					}
+					add_ideas = SHY_super_eden_phase2
+					set_variable = { global.SHY_boss_phase = 2 }
 				}
 			}
 			targeted_modifier = { tag = PAN attack_bonus_against = 2.0 defense_bonus_against = 2.0 breakthrough_bonus_against = 2.0 }
@@ -263,6 +276,22 @@ ideas = {
 				modifier_army_sub_unit_category_magic_max_org_factor = 0.20
 				modifier_army_sub_unit_category_magic_speed_factor = 0.15
 				modifier_army_sub_unit_category_magic_org_recovery_cap_factor = 0.20
+			}
+		}
+
+		# 跨洋滩头紧急补给与固守（中美洲抢滩 120 日）
+		SHY_beachhead_supply_grace = {
+			removal_cost = -1
+			allowed = { always = no }
+			picture = shy_idea_army_dm
+			modifier = {
+				no_supply_grace = 720
+				out_of_supply_factor = -0.80
+				army_defence_factor = 0.25
+				army_attack_factor = 0.20
+				army_org_factor = 0.20
+				dig_in_speed_factor = 0.50
+				org_loss_when_moving = -0.25
 			}
 		}
 	}

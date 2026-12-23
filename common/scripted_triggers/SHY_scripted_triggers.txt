@@ -50,47 +50,85 @@ SHY_sa_undead_war_cleared = {
 	}
 }
 
-# 严格等待南美本土战事已结束（不强制全大陆单国统一，例如魔联 MGU 与军团 PAU 和平共存即可视为南美战争结束；有南美玩家时绝不使用时间兜底强行开战）
+# 严格等待南美本土战事已结束；若已过 1941.1.1 则允许无条件宣战南美
 SHY_sa_unification_ready = {
-	SHY_sa_undead_war_cleared = yes
 	OR = {
+		date > 1941.1.1
 		AND = {
-			# 渡过南美开局战前阶段，避免 1936-1939 未开战时误判
-			date > 1940.6.1
-			# 若 PAU 军团仍存在，须已完成亡灵战收尾
+			SHY_sa_undead_war_cleared = yes
 			OR = {
-				NOT = { country_exists = PAU }
-				PAU = { has_country_flag = PAU_undead_defeated }
-			}
-			# 南美本土国家之间当前已无任何内部战争
-			NOT = {
-				any_country = {
-					is_in_south_america = yes
-					any_enemy_country = {
-						is_in_south_america = yes
+				AND = {
+					# 渡过南美开局战前阶段，避免 1936-1939 未开战时误判
+					date > 1940.6.1
+					# 若 PAU 军团仍存在，须已完成亡灵战收尾
+					OR = {
+						NOT = { country_exists = PAU }
+						PAU = { has_country_flag = PAU_undead_defeated }
+					}
+					# 南美本土国家之间当前已无任何内部战争
+					NOT = {
+						any_country = {
+							is_in_south_america = yes
+							any_enemy_country = {
+								is_in_south_america = yes
+							}
+						}
+					}
+					# 西南部莉兰迪亚战区（PAM/PAU/PAO/LHS）已尘埃落定（无互不隶属、不同阵营的独立多方并存；但允许与 MGU/PAQ/ROP 等他区强权和平共存）
+					NOT = {
+						count_triggers = {
+							amount = 2
+							PAM = { exists = yes is_subject = no NOT = { is_in_faction_with = PAU } NOT = { is_in_faction_with = PAO } NOT = { is_in_faction_with = LHS } }
+							PAU = { exists = yes is_subject = no NOT = { is_in_faction_with = PAM } NOT = { is_in_faction_with = PAO } NOT = { is_in_faction_with = LHS } }
+							PAO = { exists = yes is_subject = no NOT = { is_in_faction_with = PAM } NOT = { is_in_faction_with = PAU } NOT = { is_in_faction_with = LHS } }
+							LHS = { exists = yes is_subject = no NOT = { is_in_faction_with = PAM } NOT = { is_in_faction_with = PAU } NOT = { is_in_faction_with = PAO } }
+						}
+					}
+				}
+				# 极端死锁兜底：仅限南美全 AI 且超过 1944.1.1
+				AND = {
+					date > 1944.1.1
+					NOT = {
+						any_country = {
+							is_in_south_america = yes
+							is_ai = no
+						}
 					}
 				}
 			}
-			# 西南部莉兰迪亚战区（PAM/PAU/PAO/LHS）已尘埃落定（无互不隶属、不同阵营的独立多方并存；但允许与 MGU/PAQ/ROP 等他区强权和平共存）
-			NOT = {
-				count_triggers = {
-					amount = 2
-					PAM = { exists = yes is_subject = no NOT = { is_in_faction_with = PAU } NOT = { is_in_faction_with = PAO } NOT = { is_in_faction_with = LHS } }
-					PAU = { exists = yes is_subject = no NOT = { is_in_faction_with = PAM } NOT = { is_in_faction_with = PAO } NOT = { is_in_faction_with = LHS } }
-					PAO = { exists = yes is_subject = no NOT = { is_in_faction_with = PAM } NOT = { is_in_faction_with = PAU } NOT = { is_in_faction_with = LHS } }
-					LHS = { exists = yes is_subject = no NOT = { is_in_faction_with = PAM } NOT = { is_in_faction_with = PAU } NOT = { is_in_faction_with = PAO } }
-				}
-			}
 		}
-		# 极端死锁兜底：仅限南美全 AI 且超过 1944.1.1
-		AND = {
-			date > 1944.1.1
-			NOT = {
-				any_country = {
-					is_in_south_america = yes
-					is_ai = no
-				}
-			}
+	}
+}
+
+# 中美洲是否已平定（PAN/GUA 不存在或已附庸，且控制 304 与 277）
+SHY_central_america_conquered = {
+	OR = {
+		NOT = { country_exists = PAN }
+		PAN = { is_subject_of = SHY }
+	}
+	OR = {
+		NOT = { country_exists = GUA }
+		GUA = { is_subject_of = SHY }
+	}
+	304 = { is_controlled_by_ROOT_or_subject = yes }
+	277 = { is_controlled_by_ROOT_or_subject = yes }
+}
+
+SHY_at_war_with_south_america = {
+	any_enemy_country = {
+		is_in_south_america = yes
+	}
+}
+
+SHY_at_war_with_north_america = {
+	any_enemy_country = {
+		OR = {
+			tag = USA
+			tag = NPT
+			tag = CAN
+			tag = NGD
+			tag = FRG
+			tag = CUB
 		}
 	}
 }

@@ -76,6 +76,44 @@ SHY_boss_category = {
 		}
 	}
 
+	# 平定中美洲后挥师北美（严禁与南美战争同时开战）
+	SHY_invade_north_america = {
+		icon = flower_dec_shy_army
+		priority = 86
+		allowed = { original_tag = SHY }
+		visible = {
+			has_global_flag = SHY_has_awakened
+			NOT = { has_global_flag = SHY_invaded_north_america }
+			SHY_central_america_conquered = yes
+		}
+		available = {
+			SHY_central_america_conquered = yes
+			NOT = { SHY_at_war_with_south_america = yes }
+			any_country = {
+				OR = {
+					tag = USA
+					tag = NPT
+					tag = CAN
+					tag = NGD
+					tag = FRG
+					tag = CUB
+				}
+				exists = yes
+				is_subject = no
+				NOT = { is_in_faction_with = SHY }
+				NOT = { has_war_with = SHY }
+			}
+		}
+		fire_only_once = yes
+		ai_will_do = { base = 220 }
+		complete_effect = {
+			custom_effect_tooltip = SHY_invade_north_america_tt
+			hidden_effect = {
+				SHY_declare_north_america_war_effect = yes
+			}
+		}
+	}
+
 	# 源翠灵装圣卫：战时可重复召唤 4 个精锐伊甸灵装圣卫（火星兵）
 	SHY_summon_xeno_legion = {
 		icon = flower_dec_shy_army
