@@ -8,16 +8,19 @@ flower_mc_ops_cat = {
 		cost = 0
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			flower_mc_init_country = yes
-			clr_country_flag = flower_anomaly_panel_open
-			set_country_flag = flower_anomaly_panel_minimized
-			clr_country_flag = flower_roguelike_gui_open
-			clr_country_flag = flower_history_gui_open
-			clr_country_flag = flower_stock_gui_open
-			clr_country_flag = flower_badge_hub_open
-			set_country_flag = flower_mc_gui_open
-			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_click" } }
-			flower_mc_sync_ui = yes
+			custom_effect_tooltip = flower_mc_open_panel_tt
+			hidden_effect = {
+				flower_mc_init_country = yes
+				clr_country_flag = flower_anomaly_panel_open
+				set_country_flag = flower_anomaly_panel_minimized
+				clr_country_flag = flower_roguelike_gui_open
+				clr_country_flag = flower_history_gui_open
+				clr_country_flag = flower_stock_gui_open
+				clr_country_flag = flower_badge_hub_open
+				set_country_flag = flower_mc_gui_open
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_click" }
+				flower_mc_sync_ui = yes
+			}
 		}
 	}
 
@@ -25,7 +28,7 @@ flower_mc_ops_cat = {
 	flower_mc_creeper_defuse_mission = {
 		icon = flower_dec_mc_tnt
 		allowed = { always = no }
-		available = { NOT = { has_country_flag = flower_mc_creeper_active } }
+		available = { custom_trigger_tooltip = { tooltip = flower_mc_creeper_cleared_tt NOT = { has_country_flag = flower_mc_creeper_active } } }
 		days_mission_timeout = 30
 		is_good = no
 		fire_only_once = no
@@ -48,16 +51,18 @@ flower_mc_ops_cat = {
 	flower_mc_scare_creeper_dec = {
 		icon = flower_dec_mc_torch
 		visible = { has_country_flag = flower_mc_creeper_active }
-		available = { has_country_flag = flower_mc_creeper_active }
+		available = { custom_trigger_tooltip = { tooltip = flower_mc_creeper_active_tt has_country_flag = flower_mc_creeper_active } }
 		cost = 10
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			clr_country_flag = flower_mc_creeper_active
-			add_to_variable = { flower_mc_inv^40 = 4 }
-			add_to_variable = { flower_mc_xp_lv = 2 }
 			custom_effect_tooltip = flower_mc_scare_creeper_tt
-			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_cat_hiss" } }
-			flower_mc_sync_ui = yes
+			hidden_effect = {
+				clr_country_flag = flower_mc_creeper_active
+				add_to_variable = { flower_mc_inv^40 = 4 }
+				add_to_variable = { flower_mc_xp_lv = 2 }
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_cat_hiss" }
+				flower_mc_sync_ui = yes
+			}
 		}
 	}
 
@@ -79,16 +84,18 @@ flower_mc_ops_cat = {
 	flower_mc_shear_sheep_dec = {
 		icon = flower_dec_mc_craft
 		visible = { has_global_flag = flower_anomaly_13_active check_variable = { flower_mc_inv^174 > 0 } }
-		available = { check_variable = { flower_mc_inv^174 > 0 } }
+		available = { custom_trigger_tooltip = { tooltip = flower_mc_need_shears_tt check_variable = { flower_mc_inv^174 > 0 } } }
 		cost = 5
 		days_re_enable = 45
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			add_to_variable = { flower_mc_inv^46 = 6 }
-			add_to_variable = { flower_mc_inv^29 = 2 }
 			custom_effect_tooltip = flower_mc_shear_sheep_tt
-			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_shear" } }
-			flower_mc_sync_ui = yes
+			hidden_effect = {
+				add_to_variable = { flower_mc_inv^46 = 6 }
+				add_to_variable = { flower_mc_inv^29 = 2 }
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_shear" }
+				flower_mc_sync_ui = yes
+			}
 		}
 	}
 
@@ -96,18 +103,20 @@ flower_mc_ops_cat = {
 	flower_mc_fishing_dec = {
 		icon = flower_dec_mc_mine
 		visible = { has_global_flag = flower_anomaly_13_active check_variable = { flower_mc_inv^175 > 0 } }
-		available = { check_variable = { flower_mc_inv^175 > 0 } }
+		available = { custom_trigger_tooltip = { tooltip = flower_mc_need_rod_tt check_variable = { flower_mc_inv^175 > 0 } } }
 		cost = 10
 		days_re_enable = 45
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			add_to_variable = { flower_mc_inv^29 = 4 }
-			add_to_variable = { flower_mc_inv^67 = 1 }
-			add_to_variable = { flower_mc_inv^34 = 1 }
-			add_to_variable = { flower_mc_xp_lv = 3 }
 			custom_effect_tooltip = flower_mc_fishing_tt
-			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_xp" } }
-			flower_mc_sync_ui = yes
+			hidden_effect = {
+				add_to_variable = { flower_mc_inv^29 = 4 }
+				add_to_variable = { flower_mc_inv^67 = 1 }
+				add_to_variable = { flower_mc_inv^34 = 1 }
+				add_to_variable = { flower_mc_xp_lv = 3 }
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_xp" }
+				flower_mc_sync_ui = yes
+			}
 		}
 	}
 
@@ -117,31 +126,33 @@ flower_mc_ops_cat = {
 		visible = { has_global_flag = flower_anomaly_13_active }
 		available = {
 			custom_trigger_tooltip = { tooltip = flower_mc_need_torch_4_tt check_variable = { flower_mc_inv^95 > 3 } }
-			any_controlled_state = { NOT = { has_state_flag = flower_mc_state_lit } }
+			custom_trigger_tooltip = { tooltip = flower_mc_need_unlit_state_tt any_controlled_state = { NOT = { has_state_flag = flower_mc_state_lit } } }
 		}
 		cost = 10
 		days_re_enable = 45
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			subtract_from_variable = { flower_mc_inv^95 = 4 }
 			custom_effect_tooltip = flower_mc_place_torch_tt
-			if = {
-				limit = { any_controlled_state = { NOT = { has_state_flag = flower_mc_state_lit } any_neighbor_state = { controller = { has_war_with = ROOT } } } }
-				random_controlled_state = {
-					limit = { NOT = { has_state_flag = flower_mc_state_lit } any_neighbor_state = { controller = { has_war_with = ROOT } } }
-					set_state_flag = { flag = flower_mc_state_lit days = 180 value = 1 }
-					if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_state_lit_mod } } } add_dynamic_modifier = { modifier = flower_mc_state_lit_mod } }
+			hidden_effect = {
+				subtract_from_variable = { flower_mc_inv^95 = 4 }
+				if = {
+					limit = { any_controlled_state = { NOT = { has_state_flag = flower_mc_state_lit } any_neighbor_state = { controller = { has_war_with = ROOT } } } }
+					random_controlled_state = {
+						limit = { NOT = { has_state_flag = flower_mc_state_lit } any_neighbor_state = { controller = { has_war_with = ROOT } } }
+						set_state_flag = { flag = flower_mc_state_lit days = 180 value = 1 }
+						if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_state_lit_mod } } } add_dynamic_modifier = { modifier = flower_mc_state_lit_mod } }
+					}
 				}
-			}
-			else = {
-				random_controlled_state = {
-					limit = { NOT = { has_state_flag = flower_mc_state_lit } }
-					set_state_flag = { flag = flower_mc_state_lit days = 180 value = 1 }
-					if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_state_lit_mod } } } add_dynamic_modifier = { modifier = flower_mc_state_lit_mod } }
+				else = {
+					random_controlled_state = {
+						limit = { NOT = { has_state_flag = flower_mc_state_lit } }
+						set_state_flag = { flag = flower_mc_state_lit days = 180 value = 1 }
+						if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_state_lit_mod } } } add_dynamic_modifier = { modifier = flower_mc_state_lit_mod } }
+					}
 				}
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_ignite" }
+				flower_mc_sync_ui = yes
 			}
-			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_ignite" } }
-			flower_mc_sync_ui = yes
 		}
 	}
 
@@ -149,7 +160,7 @@ flower_mc_ops_cat = {
 	flower_mc_bucket_fill_dec = {
 		icon = flower_dec_mc_craft
 		visible = { has_global_flag = flower_anomaly_13_active check_variable = { flower_mc_inv^78 > 0 } }
-		available = { check_variable = { flower_mc_inv^78 > 0 } }
+		available = { custom_trigger_tooltip = { tooltip = flower_mc_need_bucket_tt check_variable = { flower_mc_inv^78 > 0 } } }
 		cost = 10
 		days_re_enable = 45
 		ai_will_do = { base = 0 }
@@ -166,19 +177,21 @@ flower_mc_ops_cat = {
 		available = {
 			has_war = yes
 			custom_trigger_tooltip = { tooltip = flower_mc_need_tnt_2_tt OR = { AND = { check_variable = { flower_mc_inv^140 > 1 } flower_mc_has_igniter = yes } check_variable = { flower_mc_inv^128 > 0 } check_variable = { flower_mc_inv^147 > 0 } } }
-			any_enemy_country = { any_controlled_state = { NOT = { has_state_flag = flower_mc_state_blast_cd } NOT = { has_state_flag = flower_anom2_weiquan_active } NOT = { has_state_flag = flower_anom2_lanwei_trap } any_neighbor_state = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } } }
+			custom_trigger_tooltip = { tooltip = flower_mc_need_enemy_front_state_tt any_enemy_country = { any_controlled_state = { NOT = { has_state_flag = flower_mc_state_blast_cd } NOT = { has_state_flag = flower_anom2_weiquan_active } NOT = { has_state_flag = flower_anom2_lanwei_trap } any_neighbor_state = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } } } }
 		}
 		cost = 20
 		days_re_enable = 90
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			if = { limit = { check_variable = { flower_mc_inv^147 > 0 } } subtract_from_variable = { flower_mc_inv^147 = 1 } set_temp_variable = { t_dmg_inf = 3 } }
-			else_if = { limit = { check_variable = { flower_mc_inv^128 > 0 } } subtract_from_variable = { flower_mc_inv^128 = 1 } set_temp_variable = { t_dmg_inf = 2 } }
-			else = { subtract_from_variable = { flower_mc_inv^140 = 2 } if = { limit = { check_variable = { flower_mc_inv^117 < 1 } check_variable = { flower_mc_inv^160 > 0 } } subtract_from_variable = { flower_mc_inv^160 = 1 } } set_temp_variable = { t_dmg_inf = 2 } }
-			flower_mc_blast_enemy_front_state = yes
 			custom_effect_tooltip = flower_mc_tnt_breach_tt
-			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_tnt" } }
-			flower_mc_sync_ui = yes
+			hidden_effect = {
+				if = { limit = { check_variable = { flower_mc_inv^147 > 0 } } subtract_from_variable = { flower_mc_inv^147 = 1 } set_temp_variable = { t_dmg_inf = 3 } }
+				else_if = { limit = { check_variable = { flower_mc_inv^128 > 0 } } subtract_from_variable = { flower_mc_inv^128 = 1 } set_temp_variable = { t_dmg_inf = 2 } }
+				else = { subtract_from_variable = { flower_mc_inv^140 = 2 } if = { limit = { check_variable = { flower_mc_inv^117 < 1 } check_variable = { flower_mc_inv^160 > 0 } } subtract_from_variable = { flower_mc_inv^160 = 1 } } set_temp_variable = { t_dmg_inf = 2 } }
+				flower_mc_blast_enemy_front_state = yes
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_tnt" }
+				flower_mc_sync_ui = yes
+			}
 		}
 	}
 
@@ -191,15 +204,18 @@ flower_mc_ops_cat = {
 		days_re_enable = 90
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			subtract_from_variable = { flower_mc_inv^123 = 16 }
-			subtract_from_variable = { flower_mc_inv^124 = 6 }
-			random_owned_controlled_state = {
-				limit = { free_building_slots = { building = infrastructure size > 0 include_locked = no } }
-				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			custom_effect_tooltip = flower_mc_rail_express_tt
+			hidden_effect = {
+				subtract_from_variable = { flower_mc_inv^123 = 16 }
+				subtract_from_variable = { flower_mc_inv^124 = 6 }
+				random_owned_controlled_state = {
+					limit = { free_building_slots = { building = infrastructure size > 0 include_locked = no } }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_anvil" }
+				flower_mc_sync_ui = yes
 			}
 			add_timed_idea = { idea = flower_mc_nether_iceway_idea days = 60 }
-			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_anvil" } }
-			flower_mc_sync_ui = yes
 		}
 	}
 
@@ -250,9 +266,11 @@ flower_mc_ops_cat = {
 		days_re_enable = 150
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			subtract_from_variable = { flower_mc_inv^143 = 1 }
+			hidden_effect = {
+				subtract_from_variable = { flower_mc_inv^143 = 1 }
+				flower_mc_sync_ui = yes
+			}
 			country_event = { id = FLWMC.5 }
-			flower_mc_sync_ui = yes
 		}
 	}
 
@@ -265,16 +283,18 @@ flower_mc_ops_cat = {
 		fire_only_once = yes
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			subtract_from_variable = { flower_mc_inv^27 = 10 }
-			if = { limit = { check_variable = { flower_mc_inv^117 < 1 } check_variable = { flower_mc_inv^160 > 0 } } subtract_from_variable = { flower_mc_inv^160 = 1 } }
-			set_country_flag = flower_mc_nether_unlocked
-			add_to_variable = { flower_mc_inv^47 = 12 }
-			add_to_variable = { flower_mc_inv^48 = 6 }
-			add_to_variable = { flower_mc_inv^49 = 4 }
-			add_to_variable = { flower_mc_inv^52 = 3 }
 			custom_effect_tooltip = flower_mc_open_nether_tt
-			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_portal" } }
-			flower_mc_sync_ui = yes
+			hidden_effect = {
+				subtract_from_variable = { flower_mc_inv^27 = 10 }
+				if = { limit = { check_variable = { flower_mc_inv^117 < 1 } check_variable = { flower_mc_inv^160 > 0 } } subtract_from_variable = { flower_mc_inv^160 = 1 } }
+				set_country_flag = flower_mc_nether_unlocked
+				add_to_variable = { flower_mc_inv^47 = 12 }
+				add_to_variable = { flower_mc_inv^48 = 6 }
+				add_to_variable = { flower_mc_inv^49 = 4 }
+				add_to_variable = { flower_mc_inv^52 = 3 }
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_portal" }
+				flower_mc_sync_ui = yes
+			}
 		}
 	}
 
@@ -282,7 +302,7 @@ flower_mc_ops_cat = {
 	flower_mc_nether_expedition_dec = {
 		icon = flower_dec_mc_nether
 		visible = { has_global_flag = flower_anomaly_13_active has_country_flag = flower_mc_nether_unlocked }
-		available = { has_country_flag = flower_mc_nether_unlocked }
+		available = { custom_trigger_tooltip = { tooltip = flower_mc_nether_unlocked_tt has_country_flag = flower_mc_nether_unlocked } }
 		cost = 20
 		days_re_enable = 75
 		ai_will_do = { base = 0 }
@@ -296,25 +316,27 @@ flower_mc_ops_cat = {
 		available = {
 			has_war = yes
 			custom_trigger_tooltip = { tooltip = flower_mc_need_bed_tt check_variable = { flower_mc_inv^94 > 0 } }
-			any_enemy_country = { any_controlled_state = { NOT = { has_state_flag = flower_mc_state_blast_cd } NOT = { has_state_flag = flower_anom2_weiquan_active } NOT = { has_state_flag = flower_anom2_lanwei_trap } any_neighbor_state = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } } }
+			custom_trigger_tooltip = { tooltip = flower_mc_need_enemy_front_state_tt any_enemy_country = { any_controlled_state = { NOT = { has_state_flag = flower_mc_state_blast_cd } NOT = { has_state_flag = flower_anom2_weiquan_active } NOT = { has_state_flag = flower_anom2_lanwei_trap } any_neighbor_state = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } } } }
 		}
 		cost = 25
 		days_re_enable = 120
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			subtract_from_variable = { flower_mc_inv^94 = 1 }
-			set_temp_variable = { t_dmg_inf = 3 }
-			flower_mc_blast_enemy_front_state = yes
 			custom_effect_tooltip = flower_mc_nether_bed_bomb_tt
-			if = {
-				limit = { is_ai = no }
-				hidden_effect = { scoped_sound_effect = "flower_sfx_mc_tnt" }
-				set_temp_variable = { temp_alert_id = 946 }
-				set_temp_variable = { temp_tag = THIS.id }
-				set_temp_variable = { temp_tag2 = THIS.id }
-				flower_ai_push_bottom_right_alert = yes
+			hidden_effect = {
+				subtract_from_variable = { flower_mc_inv^94 = 1 }
+				set_temp_variable = { t_dmg_inf = 3 }
+				flower_mc_blast_enemy_front_state = yes
+				if = {
+					limit = { is_ai = no }
+					scoped_sound_effect = "flower_sfx_mc_tnt"
+					set_temp_variable = { temp_alert_id = 946 }
+					set_temp_variable = { temp_tag = THIS.id }
+					set_temp_variable = { temp_tag2 = THIS.id }
+					flower_ai_push_bottom_right_alert = yes
+				}
+				flower_mc_sync_ui = yes
 			}
-			flower_mc_sync_ui = yes
 		}
 	}
 
@@ -327,13 +349,15 @@ flower_mc_ops_cat = {
 		days_re_enable = 180
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			subtract_from_variable = { flower_mc_inv^66 = 4 }
-			subtract_from_variable = { flower_mc_inv^65 = 3 }
-			add_to_variable = { flower_mc_inv^64 = 1 }
-			add_to_variable = { flower_mc_xp_lv = 15 }
 			custom_effect_tooltip = flower_mc_fight_wither_tt
-			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_wither" } }
-			flower_mc_sync_ui = yes
+			hidden_effect = {
+				subtract_from_variable = { flower_mc_inv^66 = 4 }
+				subtract_from_variable = { flower_mc_inv^65 = 3 }
+				add_to_variable = { flower_mc_inv^64 = 1 }
+				add_to_variable = { flower_mc_xp_lv = 15 }
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_wither" }
+				flower_mc_sync_ui = yes
+			}
 		}
 	}
 
@@ -346,9 +370,11 @@ flower_mc_ops_cat = {
 		fire_only_once = yes
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			subtract_from_variable = { flower_mc_inv^62 = 12 }
+			hidden_effect = {
+				subtract_from_variable = { flower_mc_inv^62 = 12 }
+				flower_mc_sync_ui = yes
+			}
 			country_event = { id = FLWMC.7 }
-			flower_mc_sync_ui = yes
 		}
 	}
 
@@ -361,10 +387,12 @@ flower_mc_ops_cat = {
 		days_re_enable = 120
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			subtract_from_variable = { flower_mc_inv^121 = 3 }
+			hidden_effect = {
+				subtract_from_variable = { flower_mc_inv^121 = 3 }
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_firework" }
+				flower_mc_sync_ui = yes
+			}
 			add_timed_idea = { idea = flower_mc_elytra_drop_idea days = 45 }
-			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_firework" } }
-			flower_mc_sync_ui = yes
 		}
 	}
 }

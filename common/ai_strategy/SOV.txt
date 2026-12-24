@@ -570,6 +570,38 @@ TAM_war_with_PER_AFG = {
 
 
 
+SOV_early_heavy_tank_buildup = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		has_tech = basic_heavy_tank_chassis
+		NOT = { is_special_project_completed = sp:sp_tank_dual_mounted_cannon }
+		num_of_military_factories > 20
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_chassis
+		value = 120
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_chassis
+		value = -60
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_chassis
+		value = -100
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = 10
+	}
+}
+
 SOV_unit_production_apocalypse = {
 	allowed = {
 		original_tag = SOV
@@ -585,6 +617,16 @@ SOV_unit_production_apocalypse = {
 	}
 	ai_strategy = {
 		type = role_ratio
+		id = armor
+		value = -60
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = cavalry
+		value = -100
+	}
+	ai_strategy = {
+		type = role_ratio
 		id = apocalypse
 		value = 80
 	}
@@ -596,7 +638,140 @@ SOV_unit_production_apocalypse = {
 	ai_strategy = {
 		type = build_army
 		id = apocalypse
-		value = 260
+		value = 280
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = 90
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = mechanized
+		value = 60
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_chassis
+		value = 220
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_chassis
+		value = -100
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_chassis
+		value = -150
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = 20
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = mechanized_equipment
+		value = 15
+	}
+}
+
+SOV_apocalypse_production_major = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		is_special_project_completed = sp:sp_tank_dual_mounted_cannon
+		num_of_military_factories > 60
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = 15
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = mechanized_equipment
+		value = 10
+	}
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = heavy_tank_chassis
+		value = 100
+	}
+}
+
+#超级苏联全军超频
+SOV_super_sov_overdrive = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		OR = {
+			has_country_flag = flower_super_sov_enabled
+			flower_sov_has_super_sov = yes
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = force_build_armies
+		value = 220
+	}
+	ai_strategy = {
+		type = ai_wanted_divisions_factor
+		value = 55
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = apocalypse
+		value = 60
+	}
+	ai_strategy = {
+		type = template_prio
+		id = apocalypse
+		value = 240
+	}
+	ai_strategy = {
+		type = build_army
+		id = apocalypse
+		value = 340
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = 25
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = mechanized_equipment
+		value = 15
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = artillery_equipment
+		value = 10
+	}
+}
+
+SOV_limit_cavalry_spam = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		is_ai = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = role_ratio
+		id = cavalry
+		value = -60
+	}
+	ai_strategy = {
+		type = template_prio
+		id = cavalry
+		value = -80
 	}
 }
 
@@ -644,6 +819,135 @@ SOV_unit_production_apocalypse = {
 			type = research_weight_factor
 			id = improved_heavy_tank_chassis
 			value = 900
+		}
+	}
+
+	SOV_ai_research_43HT = {
+		allowed = {
+			original_tag = SOV
+		}
+		enable = {
+			date > 1942.4.1
+			has_tech = improved_heavy_tank_chassis
+			NOT = { has_tech = advanced_heavy_tank_chassis }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = advanced_heavy_tank_chassis
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = advanced_heavy_tank_chassis
+			value = 900
+		}
+	}
+
+	SOV_ai_research_39at1 = {
+		allowed = {
+			original_tag = SOV
+		}
+		enable = {
+			date > 1938.1.1
+			NOT = { has_tech = antitank1 }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = antitank1
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = antitank1
+			value = 400
+		}
+	}
+
+	SOV_ai_research_mech1 = {
+		allowed = {
+			original_tag = SOV
+		}
+		enable = {
+			date > 1938.9.1
+			has_tech = motorised_infantry
+			NOT = { has_tech = mechanised_infantry }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = mechanised_infantry
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = mechanised_infantry
+			value = 500
+		}
+	}
+
+	SOV_ai_research_mech2 = {
+		allowed = {
+			original_tag = SOV
+		}
+		enable = {
+			date > 1941.9.1
+			has_tech = mechanised_infantry
+			NOT = { has_tech = mechanised_infantry2 }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = mechanised_infantry2
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = mechanised_infantry2
+			value = 450
+		}
+	}
+
+	SOV_ai_research_rocket_arty = {
+		allowed = {
+			original_tag = SOV
+		}
+		enable = {
+			date > 1939.6.1
+			NOT = { has_tech = rocket_artillery }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = rocket_artillery
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = rocket_artillery
+			value = 400
+		}
+	}
+
+	SOV_ai_research_fcs = {
+		allowed = {
+			original_tag = SOV
+		}
+		enable = {
+			date > 1938.6.1
+			NOT = { has_tech = basic_fire_control_system }
+		}
+		abort_when_not_enabled = yes
+		ai_strategy = {
+			type = research_tech
+			id = basic_fire_control_system
+			value = 100
+		}
+		ai_strategy = {
+			type = research_weight_factor
+			id = basic_fire_control_system
+			value = 400
 		}
 	}
 

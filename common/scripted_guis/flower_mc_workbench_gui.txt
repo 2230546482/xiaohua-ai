@@ -24,6 +24,10 @@ scripted_gui = {
 		window_name = "flower_mc_workbench_window"
 		visible = { is_ai = no has_global_flag = flower_anomaly_13_active has_country_flag = flower_mc_gui_open flower_mc_panel_no_conflict = yes }
 		ai_enabled = { always = no }
+		dynamic_lists = {
+			flower_mc_book_grid = { array = flower_mc_book_array index = i value = v change_scope = no entry_container = flower_mc_book_entry }
+			flower_mc_inv_grid = { array = flower_mc_inv_list index = i value = v change_scope = no entry_container = flower_mc_inv_entry }
+		}
 		properties = {
 			flower_mc_g1_ico = { frame = flower_mc_g1_frame }
 			flower_mc_g2_ico = { frame = flower_mc_g2_frame }
@@ -36,6 +40,8 @@ scripted_gui = {
 			flower_mc_g9_ico = { frame = flower_mc_g9_frame }
 			flower_mc_out_ico = { frame = flower_mc_out_frame }
 			flower_mc_sel_ico = { frame = flower_mc_sel_frame }
+			flower_mc_book_row_ico = { frame = flower_mc_book_frame_array^i }
+			flower_mc_inv_slot_ico = { frame = flower_mc_inv_frame_list^i }
 		}
 		triggers = {
 			flower_mc_tab_1_on_btn_visible = { check_variable = { flower_mc_panel_tab = 1 } }
@@ -48,6 +54,10 @@ scripted_gui = {
 			flower_mc_tab_4_off_btn_visible = { NOT = { check_variable = { flower_mc_panel_tab = 4 } } }
 			flower_mc_tab_5_on_btn_visible = { check_variable = { flower_mc_panel_tab = 5 } }
 			flower_mc_tab_5_off_btn_visible = { NOT = { check_variable = { flower_mc_panel_tab = 5 } } }
+			flower_mc_book_scroll_visible = { check_variable = { flower_mc_panel_tab = 1 } }
+			flower_mc_inv_scroll_visible = { check_variable = { flower_mc_panel_tab = 1 } }
+			flower_mc_inv_slot_btn_visible = { NOT = { check_variable = { flower_mc_sel_item = v } } }
+			flower_mc_inv_slot_sel_btn_visible = { check_variable = { flower_mc_sel_item = v } }
 			flower_mc_btab_1_btn_visible = { check_variable = { flower_mc_panel_tab = 1 } }
 			flower_mc_btab_1_lbl_visible = { check_variable = { flower_mc_panel_tab = 1 } }
 			flower_mc_btab_2_btn_visible = { check_variable = { flower_mc_panel_tab = 1 } }
@@ -108,15 +118,15 @@ scripted_gui = {
 			flower_mc_g9_btn_visible = { check_variable = { flower_mc_panel_tab = 1 } }
 			flower_mc_g9_ico_visible = { check_variable = { flower_mc_panel_tab = 1 } }
 			flower_mc_g9_cnt_visible = { check_variable = { flower_mc_panel_tab = 1 } }
-			flower_mc_g3_btn_click_enabled = { flower_mc_has_workbench = yes }
-			flower_mc_g6_btn_click_enabled = { flower_mc_has_workbench = yes }
-			flower_mc_g7_btn_click_enabled = { flower_mc_has_workbench = yes }
-			flower_mc_g8_btn_click_enabled = { flower_mc_has_workbench = yes }
-			flower_mc_g9_btn_click_enabled = { flower_mc_has_workbench = yes }
-			flower_mc_out_btn_click_enabled = { check_variable = { flower_mc_out_recipe > 0 } }
-			flower_mc_craft_one_btn_click_enabled = { check_variable = { flower_mc_out_recipe > 0 } }
-			flower_mc_craft_all_btn_click_enabled = { check_variable = { flower_mc_out_recipe > 0 } }
-			flower_mc_fill_grid_btn_click_enabled = { check_variable = { flower_mc_sel_item > 0 } check_variable = { flower_mc_sel_cnt > 0 } }
+			flower_mc_g3_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_WORKBENCH flower_mc_has_workbench = yes } }
+			flower_mc_g6_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_WORKBENCH flower_mc_has_workbench = yes } }
+			flower_mc_g7_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_WORKBENCH flower_mc_has_workbench = yes } }
+			flower_mc_g8_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_WORKBENCH flower_mc_has_workbench = yes } }
+			flower_mc_g9_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_WORKBENCH flower_mc_has_workbench = yes } }
+			flower_mc_out_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_RECIPE check_variable = { flower_mc_out_recipe > 0 } } }
+			flower_mc_craft_one_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_RECIPE check_variable = { flower_mc_out_recipe > 0 } } }
+			flower_mc_craft_all_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_RECIPE check_variable = { flower_mc_out_recipe > 0 } } }
+			flower_mc_fill_grid_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SEL_ITEM check_variable = { flower_mc_sel_item > 0 } check_variable = { flower_mc_sel_cnt > 0 } } }
 			flower_mc_t2_hdr_visible = { check_variable = { flower_mc_panel_tab = 2 } }
 			flower_mc_t2_cut_hdr_visible = { check_variable = { flower_mc_panel_tab = 2 } }
 			flower_mc_t2_smith_hdr_visible = { check_variable = { flower_mc_panel_tab = 2 } }
@@ -225,55 +235,55 @@ scripted_gui = {
 			flower_mc_t5_b4_lbl_visible = { check_variable = { flower_mc_panel_tab = 5 } }
 			flower_mc_t5_b5_btn_visible = { check_variable = { flower_mc_panel_tab = 5 } }
 			flower_mc_t5_b5_lbl_visible = { check_variable = { flower_mc_panel_tab = 5 } }
-			flower_mc_t2_fuel_coal_btn_click_enabled = { OR = { check_variable = { flower_mc_inv^14 > 0 } check_variable = { flower_mc_inv^15 > 0 } } }
-			flower_mc_t2_fuel_cblk_btn_click_enabled = { check_variable = { flower_mc_inv^75 > 0 } }
-			flower_mc_t2_fuel_lava_btn_click_enabled = { check_variable = { flower_mc_inv^79 > 0 } }
-			flower_mc_t2_fuel_plank_btn_click_enabled = { check_variable = { flower_mc_inv^2 > 1 } }
-			flower_mc_t2_smelt_cobble_btn_click_enabled = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^4 > 0 } }
-			flower_mc_t2_smelt_smooth_btn_click_enabled = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^5 > 0 } }
-			flower_mc_t2_smelt_sand_btn_click_enabled = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^12 > 0 } }
-			flower_mc_t2_smelt_char_btn_click_enabled = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^1 > 0 } }
-			flower_mc_t2_smelt_iron_btn_click_enabled = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^16 > 0 } }
-			flower_mc_t2_smelt_gold_btn_click_enabled = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^18 > 0 } }
-			flower_mc_t2_smelt_copper_btn_click_enabled = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^21 > 0 } }
-			flower_mc_t2_smelt_debris_btn_click_enabled = { flower_mc_has_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^57 > 0 } }
-			flower_mc_t2_cut_brick_btn_click_enabled = { flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^5 > 0 } }
-			flower_mc_t2_cut_chisel_btn_click_enabled = { flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^7 > 0 } }
-			flower_mc_t2_cut_slab_btn_click_enabled = { flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^5 > 0 } }
-			flower_mc_t2_smoke_beef_btn_click_enabled = { check_variable = { flower_mc_inv^195 > 0 } OR = { flower_mc_has_campfire = yes AND = { OR = { flower_mc_has_furnace = yes flower_mc_has_smoker = yes } check_variable = { flower_mc_fuel_charge > 0 } } } }
-			flower_mc_t2_smith_pick_btn_click_enabled = { flower_mc_has_smithing_table = yes check_variable = { flower_mc_inv^60 > 0 } check_variable = { flower_mc_inv^100 > 0 } check_variable = { flower_mc_inv^59 > 0 } }
-			flower_mc_t2_smith_sword_btn_click_enabled = { flower_mc_has_smithing_table = yes check_variable = { flower_mc_inv^60 > 0 } check_variable = { flower_mc_inv^105 > 0 } check_variable = { flower_mc_inv^59 > 0 } }
-			flower_mc_t2_smith_armor_btn_click_enabled = { flower_mc_has_smithing_table = yes check_variable = { flower_mc_inv^60 > 0 } check_variable = { flower_mc_inv^59 > 0 } flower_mc_has_any_diamond_armor_piece = yes }
-			flower_mc_t2_smith_tool_btn_click_enabled = { flower_mc_has_smithing_table = yes check_variable = { flower_mc_inv^60 > 0 } check_variable = { flower_mc_inv^59 > 0 } flower_mc_has_any_diamond_tool_upgrade = yes }
-			flower_mc_t3_enc_1_btn_click_enabled = { flower_mc_can_enc_sharp = yes }
-			flower_mc_t3_enc_2_btn_click_enabled = { flower_mc_can_enc_prot = yes }
-			flower_mc_t3_enc_3_btn_click_enabled = { flower_mc_can_enc_eff = yes }
-			flower_mc_t3_enc_4_btn_click_enabled = { flower_mc_can_enc_mend = yes }
-			flower_mc_t3_enc_5_btn_click_enabled = { flower_mc_can_enc_loot = yes }
-			flower_mc_t3_enc_6_btn_click_enabled = { flower_mc_can_enc_frost = yes }
-			flower_mc_t3_anvil_btn_click_enabled = { flower_mc_can_anvil_boost = yes }
-			flower_mc_t3_grind_btn_click_enabled = { flower_mc_has_grindstone = yes OR = { check_variable = { flower_mc_enc_sharp > 0 } check_variable = { flower_mc_enc_prot > 0 } check_variable = { flower_mc_enc_eff > 0 } check_variable = { flower_mc_enc_mend > 0 } check_variable = { flower_mc_enc_loot_lv > 0 } check_variable = { flower_mc_enc_frost > 0 } } }
-			flower_mc_t3_brew_fuel_btn_click_enabled = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_inv^53 > 0 } }
-			flower_mc_t3_brew_awk_btn_click_enabled = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 0 } check_variable = { flower_mc_inv^153 > 2 } check_variable = { flower_mc_inv^49 > 0 } }
-			flower_mc_t3_brew_str_btn_click_enabled = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^53 > 0 } check_variable = { flower_mc_inv^50 > 0 } }
-			flower_mc_t3_brew_swi_btn_click_enabled = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^44 > 0 } check_variable = { flower_mc_inv^50 > 0 } }
-			flower_mc_t3_brew_fir_btn_click_enabled = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^54 > 0 } check_variable = { flower_mc_inv^23 > 0 } }
-			flower_mc_t3_brew_nig_btn_click_enabled = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^151 > 0 } check_variable = { flower_mc_inv^23 > 0 } }
-			flower_mc_t3_brew_wek_btn_click_enabled = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^153 > 2 } check_variable = { flower_mc_inv^45 > 0 } check_variable = { flower_mc_inv^40 > 0 } }
-			flower_mc_t3_brew_hea_btn_click_enabled = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^152 > 0 } check_variable = { flower_mc_inv^50 > 0 } }
-			flower_mc_t4_farm_cobble_btn_click_enabled = { NOT = { has_country_flag = flower_mc_farm_cobble_built } check_variable = { flower_mc_inv^133 > 0 } check_variable = { flower_mc_inv^79 > 0 } check_variable = { flower_mc_inv^23 > 3 } }
-			flower_mc_t4_farm_iron_btn_click_enabled = { NOT = { has_country_flag = flower_mc_farm_iron_built } check_variable = { flower_mc_inv^94 > 2 } check_variable = { flower_mc_inv^129 > 1 } check_variable = { flower_mc_inv^79 > 0 } }
-			flower_mc_t4_farm_mob_btn_click_enabled = { NOT = { has_country_flag = flower_mc_farm_mob_built } check_variable = { flower_mc_inv^136 > 0 } check_variable = { flower_mc_inv^137 > 0 } check_variable = { flower_mc_inv^129 > 1 } }
-			flower_mc_t4_farm_gold_btn_click_enabled = { flower_mc_has_nether_access = yes NOT = { has_country_flag = flower_mc_farm_gold_built } check_variable = { flower_mc_inv^138 > 0 } check_variable = { flower_mc_inv^124 > 5 } check_variable = { flower_mc_inv^27 > 3 } }
-			flower_mc_t4_golem_btn_click_enabled = { any_controlled_state = { always = yes } check_variable = { flower_mc_inv^71 > 3 } check_variable = { flower_mc_inv^39 > 0 } check_variable = { flower_mc_golem_summoned < 6 } }
-			flower_mc_t4_milk_btn_click_enabled = { check_variable = { flower_mc_inv^80 > 0 } flower_mc_milk_has_target = yes }
-			flower_mc_t4_golem_rep_btn_click_enabled = { has_template = "铁傀儡卫队" check_variable = { flower_mc_golem_summoned > 0 } check_variable = { flower_mc_inv^17 > 0 } }
-			flower_mc_t4_golem_disband_btn_click_enabled = { OR = { has_template = "铁傀儡卫队" check_variable = { flower_mc_golem_summoned > 0 } } }
-			flower_mc_t5_b1_btn_click_enabled = { check_variable = { flower_mc_inv^150 > 0 } OR = { has_country_flag = flower_mc_beacon_pyramid_built check_variable = { flower_mc_inv^71 > 8 } check_variable = { flower_mc_inv^72 > 8 } check_variable = { flower_mc_inv^73 > 8 } check_variable = { flower_mc_inv^74 > 8 } } }
-			flower_mc_t5_b2_btn_click_enabled = { check_variable = { flower_mc_inv^150 > 0 } OR = { has_country_flag = flower_mc_beacon_pyramid_built check_variable = { flower_mc_inv^71 > 8 } check_variable = { flower_mc_inv^72 > 8 } check_variable = { flower_mc_inv^73 > 8 } check_variable = { flower_mc_inv^74 > 8 } } }
-			flower_mc_t5_b3_btn_click_enabled = { check_variable = { flower_mc_inv^150 > 0 } OR = { has_country_flag = flower_mc_beacon_pyramid_built check_variable = { flower_mc_inv^71 > 8 } check_variable = { flower_mc_inv^72 > 8 } check_variable = { flower_mc_inv^73 > 8 } check_variable = { flower_mc_inv^74 > 8 } } }
-			flower_mc_t5_b4_btn_click_enabled = { check_variable = { flower_mc_inv^150 > 0 } OR = { has_country_flag = flower_mc_beacon_pyramid_built check_variable = { flower_mc_inv^71 > 8 } check_variable = { flower_mc_inv^72 > 8 } check_variable = { flower_mc_inv^73 > 8 } check_variable = { flower_mc_inv^74 > 8 } } }
-			flower_mc_t5_b5_btn_click_enabled = { check_variable = { flower_mc_inv^150 > 0 } OR = { has_country_flag = flower_mc_beacon_pyramid_built check_variable = { flower_mc_inv^71 > 8 } check_variable = { flower_mc_inv^72 > 8 } check_variable = { flower_mc_inv^73 > 8 } check_variable = { flower_mc_inv^74 > 8 } } }
+			flower_mc_t2_fuel_coal_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_COAL OR = { check_variable = { flower_mc_inv^14 > 0 } check_variable = { flower_mc_inv^15 > 0 } } } }
+			flower_mc_t2_fuel_cblk_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_CBLK check_variable = { flower_mc_inv^75 > 0 } } }
+			flower_mc_t2_fuel_lava_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_LAVA check_variable = { flower_mc_inv^79 > 0 } } }
+			flower_mc_t2_fuel_plank_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_PLANK check_variable = { flower_mc_inv^2 > 1 } } }
+			flower_mc_t2_smelt_cobble_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SMELT_COBBLE flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^4 > 0 } } }
+			flower_mc_t2_smelt_smooth_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SMELT_STONE flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^5 > 0 } } }
+			flower_mc_t2_smelt_sand_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SMELT_SAND flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^12 > 0 } } }
+			flower_mc_t2_smelt_char_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SMELT_LOG flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^1 > 0 } } }
+			flower_mc_t2_smelt_iron_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SMELT_IRON flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^16 > 0 } } }
+			flower_mc_t2_smelt_gold_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SMELT_GOLD flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^18 > 0 } } }
+			flower_mc_t2_smelt_copper_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SMELT_COPPER flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^21 > 0 } } }
+			flower_mc_t2_smelt_debris_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SMELT_DEBRIS flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^57 > 0 } } }
+			flower_mc_t2_cut_brick_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_CUT_STONE flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^5 > 0 } } }
+			flower_mc_t2_cut_chisel_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_CUT_BRICK flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^7 > 0 } } }
+			flower_mc_t2_cut_slab_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_CUT_STONE flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^5 > 0 } } }
+			flower_mc_t2_smoke_beef_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SMOKE_BEEF check_variable = { flower_mc_inv^195 > 0 } OR = { flower_mc_has_campfire = yes AND = { OR = { flower_mc_has_any_furnace = yes flower_mc_has_smoker = yes } check_variable = { flower_mc_fuel_charge > 0 } } } } }
+			flower_mc_t2_smith_pick_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SMITH_PICK flower_mc_has_smithing_table = yes check_variable = { flower_mc_inv^60 > 0 } check_variable = { flower_mc_inv^100 > 0 } check_variable = { flower_mc_inv^59 > 0 } } }
+			flower_mc_t2_smith_sword_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SMITH_SWORD flower_mc_has_smithing_table = yes check_variable = { flower_mc_inv^60 > 0 } check_variable = { flower_mc_inv^105 > 0 } check_variable = { flower_mc_inv^59 > 0 } } }
+			flower_mc_t2_smith_armor_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SMITH_ARMOR flower_mc_has_smithing_table = yes check_variable = { flower_mc_inv^60 > 0 } check_variable = { flower_mc_inv^59 > 0 } flower_mc_has_any_diamond_armor_piece = yes } }
+			flower_mc_t2_smith_tool_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SMITH_TOOL flower_mc_has_smithing_table = yes check_variable = { flower_mc_inv^60 > 0 } check_variable = { flower_mc_inv^59 > 0 } flower_mc_has_any_diamond_tool_upgrade = yes } }
+			flower_mc_t3_enc_1_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_ENC_LV3 flower_mc_can_enc_sharp = yes } }
+			flower_mc_t3_enc_2_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_ENC_LV3 flower_mc_can_enc_prot = yes } }
+			flower_mc_t3_enc_3_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_ENC_LV3 flower_mc_can_enc_eff = yes } }
+			flower_mc_t3_enc_4_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_ENC_LV2 flower_mc_can_enc_mend = yes } }
+			flower_mc_t3_enc_5_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_ENC_LV3 flower_mc_can_enc_loot = yes } }
+			flower_mc_t3_enc_6_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_ENC_LV2 flower_mc_can_enc_frost = yes } }
+			flower_mc_t3_anvil_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_ANVIL flower_mc_can_anvil_boost = yes } }
+			flower_mc_t3_grind_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_GRIND flower_mc_has_grindstone = yes OR = { check_variable = { flower_mc_enc_sharp > 0 } check_variable = { flower_mc_enc_prot > 0 } check_variable = { flower_mc_enc_eff > 0 } check_variable = { flower_mc_enc_mend > 0 } check_variable = { flower_mc_enc_loot_lv > 0 } check_variable = { flower_mc_enc_frost > 0 } } } }
+			flower_mc_t3_brew_fuel_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_BREW_FUEL flower_mc_has_brewing_stand = yes check_variable = { flower_mc_inv^53 > 0 } } }
+			flower_mc_t3_brew_awk_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_BREW_AWK flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 0 } check_variable = { flower_mc_inv^153 > 2 } check_variable = { flower_mc_inv^49 > 0 } } }
+			flower_mc_t3_brew_str_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_BREW_STR flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^53 > 0 } check_variable = { flower_mc_inv^50 > 0 } } }
+			flower_mc_t3_brew_swi_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_BREW_SWI flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^44 > 0 } check_variable = { flower_mc_inv^50 > 0 } } }
+			flower_mc_t3_brew_fir_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_BREW_FIR flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^54 > 0 } check_variable = { flower_mc_inv^23 > 0 } } }
+			flower_mc_t3_brew_nig_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_BREW_NIG flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^151 > 0 } check_variable = { flower_mc_inv^23 > 0 } } }
+			flower_mc_t3_brew_wek_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_BREW_WEK flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^153 > 2 } check_variable = { flower_mc_inv^45 > 0 } check_variable = { flower_mc_inv^40 > 0 } } }
+			flower_mc_t3_brew_hea_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_BREW_HEA flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^152 > 0 } check_variable = { flower_mc_inv^50 > 0 } } }
+			flower_mc_t4_farm_cobble_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_FARM_COBBLE NOT = { has_country_flag = flower_mc_farm_cobble_built } check_variable = { flower_mc_inv^133 > 0 } check_variable = { flower_mc_inv^79 > 0 } check_variable = { flower_mc_inv^23 > 3 } } }
+			flower_mc_t4_farm_iron_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_FARM_IRON NOT = { has_country_flag = flower_mc_farm_iron_built } check_variable = { flower_mc_inv^94 > 2 } check_variable = { flower_mc_inv^129 > 1 } check_variable = { flower_mc_inv^79 > 0 } } }
+			flower_mc_t4_farm_mob_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_FARM_MOB NOT = { has_country_flag = flower_mc_farm_mob_built } check_variable = { flower_mc_inv^136 > 0 } check_variable = { flower_mc_inv^137 > 0 } check_variable = { flower_mc_inv^129 > 1 } } }
+			flower_mc_t4_farm_gold_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_FARM_GOLD flower_mc_has_nether_access = yes NOT = { has_country_flag = flower_mc_farm_gold_built } check_variable = { flower_mc_inv^138 > 0 } check_variable = { flower_mc_inv^124 > 5 } check_variable = { flower_mc_inv^27 > 3 } } }
+			flower_mc_t4_golem_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_GOLEM any_controlled_state = { always = yes } check_variable = { flower_mc_inv^71 > 3 } check_variable = { flower_mc_inv^39 > 0 } check_variable = { flower_mc_golem_summoned < 6 } } }
+			flower_mc_t4_milk_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_MILK check_variable = { flower_mc_inv^80 > 0 } flower_mc_milk_has_target = yes } }
+			flower_mc_t4_golem_rep_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_GOLEM_REP has_template = "铁傀儡卫队" check_variable = { flower_mc_golem_summoned > 0 } check_variable = { flower_mc_inv^17 > 0 } } }
+			flower_mc_t4_golem_disband_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_GOLEM_DISBAND OR = { has_template = "铁傀儡卫队" check_variable = { flower_mc_golem_summoned > 0 } } } }
+			flower_mc_t5_b1_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_BEACON check_variable = { flower_mc_inv^150 > 0 } OR = { has_country_flag = flower_mc_beacon_pyramid_built check_variable = { flower_mc_inv^71 > 8 } check_variable = { flower_mc_inv^72 > 8 } check_variable = { flower_mc_inv^73 > 8 } check_variable = { flower_mc_inv^74 > 8 } } } }
+			flower_mc_t5_b2_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_BEACON check_variable = { flower_mc_inv^150 > 0 } OR = { has_country_flag = flower_mc_beacon_pyramid_built check_variable = { flower_mc_inv^71 > 8 } check_variable = { flower_mc_inv^72 > 8 } check_variable = { flower_mc_inv^73 > 8 } check_variable = { flower_mc_inv^74 > 8 } } } }
+			flower_mc_t5_b3_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_BEACON check_variable = { flower_mc_inv^150 > 0 } OR = { has_country_flag = flower_mc_beacon_pyramid_built check_variable = { flower_mc_inv^71 > 8 } check_variable = { flower_mc_inv^72 > 8 } check_variable = { flower_mc_inv^73 > 8 } check_variable = { flower_mc_inv^74 > 8 } } } }
+			flower_mc_t5_b4_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_BEACON check_variable = { flower_mc_inv^150 > 0 } OR = { has_country_flag = flower_mc_beacon_pyramid_built check_variable = { flower_mc_inv^71 > 8 } check_variable = { flower_mc_inv^72 > 8 } check_variable = { flower_mc_inv^73 > 8 } check_variable = { flower_mc_inv^74 > 8 } } } }
+			flower_mc_t5_b5_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_BEACON check_variable = { flower_mc_inv^150 > 0 } OR = { has_country_flag = flower_mc_beacon_pyramid_built check_variable = { flower_mc_inv^71 > 8 } check_variable = { flower_mc_inv^72 > 8 } check_variable = { flower_mc_inv^73 > 8 } check_variable = { flower_mc_inv^74 > 8 } } } }
 		}
 		effects = {
 			flower_mc_close_btn_click = { flower_mc_clear_grid = yes clr_country_flag = flower_mc_gui_open }
@@ -395,43 +405,7 @@ scripted_gui = {
 			flower_mc_t5_b3_btn_click = { set_temp_variable = { t_bmode = 3 } flower_mc_set_beacon_mode = yes }
 			flower_mc_t5_b4_btn_click = { set_temp_variable = { t_bmode = 4 } flower_mc_set_beacon_mode = yes }
 			flower_mc_t5_b5_btn_click = { set_temp_variable = { t_bmode = 5 } flower_mc_set_beacon_mode = yes }
-		}
-	}
-
-	flower_mc_book_list_gui = {
-		context_type = player_context
-		parent_window_name = "flower_mc_workbench_window"
-		window_name = "flower_mc_book_scroll"
-		visible = { is_ai = no has_global_flag = flower_anomaly_13_active has_country_flag = flower_mc_gui_open flower_mc_panel_no_conflict = yes check_variable = { flower_mc_panel_tab = 1 } }
-		ai_enabled = { always = no }
-		dynamic_lists = {
-			flower_mc_book_grid = { array = flower_mc_book_array index = i value = v change_scope = no entry_container = flower_mc_book_entry }
-		}
-		properties = {
-			flower_mc_book_row_ico = { frame = flower_mc_book_frame_array^i }
-		}
-		effects = {
 			flower_mc_book_row_btn_click = { set_temp_variable = { t_rec_id = v } flower_mc_autofill_recipe_by_var = yes }
-		}
-	}
-
-	flower_mc_inv_list_gui = {
-		context_type = player_context
-		parent_window_name = "flower_mc_workbench_window"
-		window_name = "flower_mc_inv_scroll"
-		visible = { is_ai = no has_global_flag = flower_anomaly_13_active has_country_flag = flower_mc_gui_open flower_mc_panel_no_conflict = yes check_variable = { flower_mc_panel_tab = 1 } }
-		ai_enabled = { always = no }
-		dynamic_lists = {
-			flower_mc_inv_grid = { array = flower_mc_inv_list index = i value = v change_scope = no entry_container = flower_mc_inv_entry }
-		}
-		properties = {
-			flower_mc_inv_slot_ico = { frame = flower_mc_inv_frame_list^i }
-		}
-		triggers = {
-			flower_mc_inv_slot_btn_visible = { NOT = { check_variable = { flower_mc_sel_item = v } } }
-			flower_mc_inv_slot_sel_btn_visible = { check_variable = { flower_mc_sel_item = v } }
-		}
-		effects = {
 			flower_mc_inv_slot_btn_click = { set_variable = { flower_mc_sel_item = v } flower_mc_sync_ui = yes }
 			flower_mc_inv_slot_sel_btn_click = { set_variable = { flower_mc_sel_item = v } flower_mc_sync_ui = yes }
 		}

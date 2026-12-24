@@ -37,6 +37,67 @@ RYU_doom_build_strategy = {
 	ai_strategy = { type = research_tech id = interwar_antiair value = 250 }
 }
 
+#海军配比与科技冲刺
+RYU_doom_meta_navy_strategy = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		has_dlc = "Man the Guns"
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = role_ratio id = naval_cruiser_light value = 450 }
+	ai_strategy = { type = role_ratio id = naval_screen value = 350 }
+	ai_strategy = { type = role_ratio id = naval_carrier value = 300 }
+	ai_strategy = { type = role_ratio id = naval_capital_bb value = 250 }
+	ai_strategy = { type = role_ratio id = naval_submarine value = -200 }
+	ai_strategy = { type = role_ratio id = naval_cruiser_heavy value = -200 }
+	ai_strategy = { type = role_ratio id = naval_mine_sweeper value = -100 }
+	ai_strategy = { type = role_ratio id = naval_mine_layer value = -100 }
+
+	ai_strategy = { type = unit_ratio id = carrier value = 25 }
+	ai_strategy = { type = unit_ratio id = capital_ship value = 25 }
+	ai_strategy = { type = unit_ratio id = screen_ship value = 50 }
+	ai_strategy = { type = unit_ratio id = submarine value = -100 }
+	ai_strategy = { type = unit_ratio id = cv_naval_bomber value = 30 }
+	ai_strategy = { type = unit_ratio id = cv_fighter value = 15 }
+
+	ai_strategy = { type = equipment_production_factor id = cv_naval_bomber value = 60 }
+	ai_strategy = { type = equipment_production_factor id = cv_fighter value = 30 }
+
+	ai_strategy = { type = research_weight_factor id = improved_ship_hull_cruiser value = 180 }
+	ai_strategy = { type = research_weight_factor id = advanced_ship_hull_cruiser value = 180 }
+	ai_strategy = { type = research_weight_factor id = improved_ship_hull_carrier value = 180 }
+	ai_strategy = { type = research_weight_factor id = advanced_ship_hull_carrier value = 180 }
+	ai_strategy = { type = research_weight_factor id = improved_ship_hull_heavy value = 180 }
+	ai_strategy = { type = research_weight_factor id = improved_ship_hull_light value = 180 }
+	ai_strategy = { type = research_weight_factor id = improved_light_battery value = 180 }
+	ai_strategy = { type = research_weight_factor id = basic_dp_light_battery value = 180 }
+
+	ai_strategy = { type = research_tech id = improved_ship_hull_cruiser value = 120 }
+	ai_strategy = { type = research_tech id = advanced_ship_hull_cruiser value = 120 }
+	ai_strategy = { type = research_tech id = improved_ship_hull_carrier value = 120 }
+	ai_strategy = { type = research_tech id = advanced_ship_hull_carrier value = 120 }
+	ai_strategy = { type = research_tech id = improved_ship_hull_heavy value = 120 }
+	ai_strategy = { type = research_tech id = improved_ship_hull_light value = 120 }
+	ai_strategy = { type = research_tech id = improved_light_battery value = 120 }
+	ai_strategy = { type = research_tech id = basic_dp_light_battery value = 120 }
+}
+
+#运输船保底
+RYU_doom_convoy_floor = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		has_equipment = { convoy < 350 }
+	}
+	abort = {
+		has_equipment = { convoy > 450 }
+	}
+
+	ai_strategy = { type = equipment_production_min_factories id = convoy value = 4 }
+}
+
 # 强制暴兵倾向（对齐 DVL 高难暴兵策略，至 260 师）
 RYU_doom_force_build_armies = {
 	allowed = { original_tag = RYU }

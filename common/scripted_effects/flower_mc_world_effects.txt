@@ -2,7 +2,6 @@
 
 flower_mc_spawn_iron_golem_unit = {
 	hidden_effect = {
-		if = { limit = { NOT = { has_tech = flower_mc_iron_golem_tech } } set_technology = { flower_mc_iron_golem_tech = 1 popup = no } }
 		if = {
 			limit = { NOT = { has_template = "铁傀儡卫队" } }
 			division_template = {
@@ -20,7 +19,7 @@ flower_mc_spawn_iron_golem_unit = {
 		add_equipment_to_stockpile = { type = mc_iron_golem_equipment_0 amount = 80 producer = THIS }
 	}
 	if = {
-		limit = { capital_scope = { is_controlled_by = ROOT } }
+		limit = { capital_scope = { is_controlled_by = ROOT impassable = no } }
 		capital_scope = {
 			create_unit = {
 				division = "name = \"铁傀儡卫队师\" division_template = \"铁傀儡卫队\" start_experience_factor = 0.6 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
@@ -28,8 +27,10 @@ flower_mc_spawn_iron_golem_unit = {
 			}
 		}
 	}
-	else = {
+	else_if = {
+		limit = { any_controlled_state = { impassable = no } }
 		random_controlled_state = {
+			limit = { impassable = no }
 			create_unit = {
 				division = "name = \"铁傀儡卫队师\" division_template = \"铁傀儡卫队\" start_experience_factor = 0.6 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 				owner = ROOT
