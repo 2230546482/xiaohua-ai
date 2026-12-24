@@ -346,7 +346,14 @@ flower_mc_on_state_control_changed = {
 					add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
 					add_equipment_to_stockpile = { type = support_equipment_1 amount = 200 }
 					if = { limit = { has_idea = flower_mc_creeper_shock_idea } remove_ideas = flower_mc_creeper_shock_idea }
-					if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_totem" } set_temp_variable = { temp_alert_id = 945 } set_temp_variable = { temp_tag = THIS.id } set_temp_variable = { temp_tag2 = ROOT.id } flower_ai_push_bottom_right_alert = yes }
+					if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_totem" } }
+					if = {
+						limit = { OR = { is_ai = no ROOT = { is_ai = no } } }
+						set_temp_variable = { temp_alert_id = 945 }
+						set_temp_variable = { temp_tag = THIS.id }
+						set_temp_variable = { temp_tag2 = ROOT.id }
+						flower_ai_broadcast_bottom_right_alert = yes
+					}
 					flower_mc_sync_ui = yes
 				}
 			}

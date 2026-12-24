@@ -1068,8 +1068,20 @@ flower_ai_push_bottom_right_alert = {
 			}
 			add_to_array = { adorable_heart_prompt_alerts_progressbars = -317 }
 			set_variable_to_random = global.adorable_heart_alerts_dirty
-			country_event = { id = alerts_mechanism.1 }
+			if = {
+				limit = { NOT = { has_country_flag = adorable_heart_alert_loop_active } }
+				set_country_flag = { flag = adorable_heart_alert_loop_active days = 5 value = 1 }
+				country_event = { id = alerts_mechanism.1 }
+			}
 		}
+	}
+}
+
+#全球玩家右下角播报
+flower_ai_broadcast_bottom_right_alert = {
+	every_country = {
+		limit = { is_ai = no }
+		flower_ai_push_bottom_right_alert = yes
 	}
 }
 

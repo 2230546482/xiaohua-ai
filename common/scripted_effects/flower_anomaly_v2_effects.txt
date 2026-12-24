@@ -187,7 +187,7 @@ flower_ai_anom9_refresh_state = {
 					set_temp_variable = { temp_alert_id = 922 }
 					set_temp_variable = { temp_tag = THIS.id }
 					set_temp_variable = { temp_tag2 = THIS.id }
-					flower_ai_push_bottom_right_alert = yes
+					flower_ai_broadcast_bottom_right_alert = yes
 				}
 			}
 		}
@@ -222,7 +222,7 @@ flower_ai_anom9_refresh_state = {
 					set_temp_variable = { temp_alert_id = 923 }
 					set_temp_variable = { temp_tag = THIS.id }
 					set_temp_variable = { temp_tag2 = THIS.id }
-					flower_ai_push_bottom_right_alert = yes
+					flower_ai_broadcast_bottom_right_alert = yes
 				}
 			}
 			else_if = {
@@ -433,6 +433,8 @@ flower_ai_anom10_call_dad = {
 		add_timed_idea = { idea = flower_anom10_jianguo_idea days = 45 }
 		set_temp_variable = { temp_dad_caster = THIS.id }
 		set_temp_variable = { temp_dad_target = THIS.id }
+		set_temp_variable = { temp_alert_has_human = 0 }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_alert_has_human = 1 } }
 		if = {
 			limit = {
 				any_enemy_country = {
@@ -480,24 +482,28 @@ flower_ai_anom10_call_dad = {
 			add_timed_idea = { idea = flower_anom10_exposed_idea days = 30 }
 			if = {
 				limit = { is_ai = no }
+				set_temp_variable = { temp_alert_has_human = 1 }
+				set_temp_variable = { temp_dad_target = THIS.id }
 				if = {
 					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
 					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
 					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_jianguo" }
 				}
-				set_temp_variable = { temp_alert_id = 925 }
-				set_temp_variable = { temp_tag = temp_dad_caster }
-				set_temp_variable = { temp_tag2 = THIS.id }
-				flower_ai_push_bottom_right_alert = yes
 			}
 		}
 		if = {
 			limit = { is_ai = no }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_jianguo" }
+		}
+		if = {
+			limit = {
+				check_variable = { temp_alert_has_human > 0 }
+				has_variable = temp_var:temp_dad_target
+			}
 			set_temp_variable = { temp_alert_id = 925 }
 			set_temp_variable = { temp_tag = temp_dad_caster }
 			set_temp_variable = { temp_tag2 = temp_dad_target }
-			flower_ai_push_bottom_right_alert = yes
+			flower_ai_broadcast_bottom_right_alert = yes
 		}
 	}
 }
@@ -515,6 +521,8 @@ flower_ai_anom10_raccoon_note = {
 		add_timed_idea = { idea = flower_anom10_raccoon_idea days = 60 }
 		set_temp_variable = { temp_note_caster = THIS.id }
 		set_temp_variable = { temp_note_target = THIS.id }
+		set_temp_variable = { temp_alert_has_human = 0 }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_alert_has_human = 1 } }
 		if = {
 			limit = { has_war = yes }
 			if = {
@@ -564,24 +572,28 @@ flower_ai_anom10_raccoon_note = {
 				add_timed_idea = { idea = flower_anom10_zako_note_idea days = 45 }
 				if = {
 					limit = { is_ai = no }
+					set_temp_variable = { temp_alert_has_human = 1 }
+					set_temp_variable = { temp_note_target = THIS.id }
 					if = {
 						limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
 						set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
 						hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
 					}
-					set_temp_variable = { temp_alert_id = 929 }
-					set_temp_variable = { temp_tag = temp_note_caster }
-					set_temp_variable = { temp_tag2 = THIS.id }
-					flower_ai_push_bottom_right_alert = yes
 				}
 			}
 			if = {
 				limit = { is_ai = no }
 				hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+			}
+			if = {
+				limit = {
+					check_variable = { temp_alert_has_human > 0 }
+					has_variable = temp_var:temp_note_target
+				}
 				set_temp_variable = { temp_alert_id = 929 }
 				set_temp_variable = { temp_tag = temp_note_caster }
 				set_temp_variable = { temp_tag2 = temp_note_target }
-				flower_ai_push_bottom_right_alert = yes
+				flower_ai_broadcast_bottom_right_alert = yes
 			}
 		}
 		else_if = {
@@ -603,6 +615,8 @@ flower_ai_anom10_rest67_peile = {
 		add_timed_idea = { idea = flower_anom10_peile_idea days = 45 }
 		set_temp_variable = { temp_r67_caster = THIS.id }
 		set_temp_variable = { temp_r67_target = THIS.id }
+		set_temp_variable = { temp_alert_has_human = 0 }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_alert_has_human = 1 } }
 		if = {
 			limit = {
 				any_enemy_country = {
@@ -663,24 +677,28 @@ flower_ai_anom10_rest67_peile = {
 			}
 			if = {
 				limit = { is_ai = no }
+				set_temp_variable = { temp_alert_has_human = 1 }
+				set_temp_variable = { temp_r67_target = THIS.id }
 				if = {
 					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
 					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
 					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
 				}
-				set_temp_variable = { temp_alert_id = 927 }
-				set_temp_variable = { temp_tag = temp_r67_caster }
-				set_temp_variable = { temp_tag2 = THIS.id }
-				flower_ai_push_bottom_right_alert = yes
 			}
 		}
 		if = {
 			limit = { is_ai = no }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+		}
+		if = {
+			limit = {
+				check_variable = { temp_alert_has_human > 0 }
+				has_variable = temp_var:temp_r67_target
+			}
 			set_temp_variable = { temp_alert_id = 927 }
 			set_temp_variable = { temp_tag = temp_r67_caster }
 			set_temp_variable = { temp_tag2 = temp_r67_target }
-			flower_ai_push_bottom_right_alert = yes
+			flower_ai_broadcast_bottom_right_alert = yes
 		}
 	}
 }
@@ -698,6 +716,8 @@ flower_ai_anom10_antman_ambush = {
 		add_timed_idea = { idea = flower_anom10_antman_stealth_idea days = 45 }
 		set_temp_variable = { temp_ant_caster = THIS.id }
 		set_temp_variable = { temp_ant_target = THIS.id }
+		set_temp_variable = { temp_alert_has_human = 0 }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_alert_has_human = 1 } }
 		if = {
 			limit = {
 				any_enemy_country = {
@@ -764,24 +784,28 @@ flower_ai_anom10_antman_ambush = {
 			}
 			if = {
 				limit = { is_ai = no }
+				set_temp_variable = { temp_alert_has_human = 1 }
+				set_temp_variable = { temp_ant_target = THIS.id }
 				if = {
 					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
 					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
 					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
 				}
-				set_temp_variable = { temp_alert_id = 932 }
-				set_temp_variable = { temp_tag = temp_ant_caster }
-				set_temp_variable = { temp_tag2 = THIS.id }
-				flower_ai_push_bottom_right_alert = yes
 			}
 		}
 		if = {
 			limit = { is_ai = no }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+		}
+		if = {
+			limit = {
+				check_variable = { temp_alert_has_human > 0 }
+				has_variable = temp_var:temp_ant_target
+			}
 			set_temp_variable = { temp_alert_id = 932 }
 			set_temp_variable = { temp_tag = temp_ant_caster }
 			set_temp_variable = { temp_tag2 = temp_ant_target }
-			flower_ai_push_bottom_right_alert = yes
+			flower_ai_broadcast_bottom_right_alert = yes
 		}
 	}
 }
@@ -800,6 +824,8 @@ flower_ai_anom10_digest_accel = {
 		set_temp_variable = { temp_dig_caster = THIS.id }
 		set_temp_variable = { temp_dig_target = THIS.id }
 		set_temp_variable = { temp_dig_combo = 0 }
+		set_temp_variable = { temp_alert_has_human = 0 }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_alert_has_human = 1 } }
 		if = {
 			limit = {
 				any_enemy_country = {
@@ -895,20 +921,24 @@ flower_ai_anom10_digest_accel = {
 			}
 			if = {
 				limit = { is_ai = no }
+				set_temp_variable = { temp_alert_has_human = 1 }
+				set_temp_variable = { temp_dig_target = THIS.id }
 				if = {
 					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
 					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
 					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
 				}
-				set_temp_variable = { temp_alert_id = temp_victim_alert }
-				set_temp_variable = { temp_tag = temp_dig_caster }
-				set_temp_variable = { temp_tag2 = THIS.id }
-				flower_ai_push_bottom_right_alert = yes
 			}
 		}
 		if = {
 			limit = { is_ai = no }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+		}
+		if = {
+			limit = {
+				check_variable = { temp_alert_has_human > 0 }
+				has_variable = temp_var:temp_dig_target
+			}
 			if = {
 				limit = { check_variable = { temp_dig_combo > 0 } }
 				set_temp_variable = { temp_alert_id = 940 }
@@ -918,7 +948,7 @@ flower_ai_anom10_digest_accel = {
 			}
 			set_temp_variable = { temp_tag = temp_dig_caster }
 			set_temp_variable = { temp_tag2 = temp_dig_target }
-			flower_ai_push_bottom_right_alert = yes
+			flower_ai_broadcast_bottom_right_alert = yes
 		}
 	}
 }
@@ -934,6 +964,8 @@ flower_ai_anom10_bio_snap = {
 		add_timed_idea = { idea = flower_anom10_bio_k2_idea days = 60 }
 		set_temp_variable = { temp_snap_caster = THIS.id }
 		set_temp_variable = { temp_snap_target = THIS.id }
+		set_temp_variable = { temp_alert_has_human = 0 }
+		if = { limit = { is_ai = no } set_temp_variable = { temp_alert_has_human = 1 } }
 		if = {
 			limit = {
 				any_enemy_country = {
@@ -993,24 +1025,28 @@ flower_ai_anom10_bio_snap = {
 			}
 			if = {
 				limit = { is_ai = no }
+				set_temp_variable = { temp_alert_has_human = 1 }
+				set_temp_variable = { temp_snap_target = THIS.id }
 				if = {
 					limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
 					set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
 					hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
 				}
-				set_temp_variable = { temp_alert_id = 927 }
-				set_temp_variable = { temp_tag = temp_snap_caster }
-				set_temp_variable = { temp_tag2 = THIS.id }
-				flower_ai_push_bottom_right_alert = yes
 			}
 		}
 		if = {
 			limit = { is_ai = no }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_anomaly_10_thanos" }
+		}
+		if = {
+			limit = {
+				check_variable = { temp_alert_has_human > 0 }
+				has_variable = temp_var:temp_snap_target
+			}
 			set_temp_variable = { temp_alert_id = 927 }
 			set_temp_variable = { temp_tag = temp_snap_caster }
 			set_temp_variable = { temp_tag2 = temp_snap_target }
-			flower_ai_push_bottom_right_alert = yes
+			flower_ai_broadcast_bottom_right_alert = yes
 		}
 	}
 }
@@ -1257,6 +1293,25 @@ flower_ai_on_state_changed_anomalies_v2 = {
 				flower_ai_push_bottom_right_alert = yes
 			}
 		}
+		if = {
+			limit = {
+				OR = {
+					FROM = { is_ai = no }
+					ROOT = { is_ai = no }
+				}
+			}
+			every_country = {
+				limit = {
+					is_ai = no
+					NOT = { tag = FROM }
+					NOT = { tag = ROOT }
+				}
+				set_temp_variable = { temp_alert_id = 935 }
+				set_temp_variable = { temp_tag = FROM.id }
+				set_temp_variable = { temp_tag2 = ROOT.id }
+				flower_ai_push_bottom_right_alert = yes
+			}
+		}
 	}
 
 	#畸变7：失守核心省即时刷新
@@ -1332,27 +1387,16 @@ flower_ai_on_state_changed_anomalies_v2 = {
 				}
 			}
 			if = {
-				limit = { ROOT = { is_ai = no } }
-				ROOT = {
-					set_temp_variable = { temp_alert_id = 928 }
-					set_temp_variable = { temp_tag = FROM.id }
-					set_temp_variable = { temp_tag2 = ROOT.id }
-					flower_ai_push_bottom_right_alert = yes
-				}
-			}
-			if = {
 				limit = {
-					FROM = {
-						is_ai = no
-						NOT = { tag = ROOT }
+					OR = {
+						ROOT = { is_ai = no }
+						FROM = { is_ai = no }
 					}
 				}
-				FROM = {
-					set_temp_variable = { temp_alert_id = 928 }
-					set_temp_variable = { temp_tag = FROM.id }
-					set_temp_variable = { temp_tag2 = ROOT.id }
-					flower_ai_push_bottom_right_alert = yes
-				}
+				set_temp_variable = { temp_alert_id = 928 }
+				set_temp_variable = { temp_tag = FROM.id }
+				set_temp_variable = { temp_tag2 = ROOT.id }
+				flower_ai_broadcast_bottom_right_alert = yes
 			}
 		}
 		FROM = {
@@ -1429,7 +1473,7 @@ flower_ai_on_state_changed_anomalies_v2 = {
 				set_temp_variable = { temp_alert_id = 926 }
 				set_temp_variable = { temp_tag = ROOT.id }
 				set_temp_variable = { temp_tag2 = FROM.id }
-				flower_ai_push_bottom_right_alert = yes
+				flower_ai_broadcast_bottom_right_alert = yes
 			}
 		}
 	}
@@ -1735,7 +1779,7 @@ flower_ai_anom2_exec_open_gate = {
 			set_temp_variable = { temp_alert_id = 937 }
 			set_temp_variable = { temp_tag = THIS.id }
 			set_temp_variable = { temp_tag2 = THIS.id }
-			flower_ai_push_bottom_right_alert = yes
+			flower_ai_broadcast_bottom_right_alert = yes
 		}
 	}
 }
