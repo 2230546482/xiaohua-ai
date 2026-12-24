@@ -1028,9 +1028,16 @@ hua_lunyi_decisions_categories = {
             always = yes
         }
         fire_only_once = no
+        days_re_enable = 0
         ai_will_do = { base = 0 }
         complete_effect = {
-            flower_mv_play_cutscene = yes
+            if = {
+                limit = { NOT = { has_global_flag = flower_mv_vote_settled } }
+                flower_mv_open_vote_ui = yes
+            }
+            else = {
+                flower_mv_play_cutscene = yes
+            }
         }
     }
 

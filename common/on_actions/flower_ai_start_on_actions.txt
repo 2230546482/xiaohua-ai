@@ -2267,6 +2267,28 @@ on_actions = {
         effect = {
             if = {
                 limit = {
+                    is_ai = no
+                    NOT = { has_global_flag = flower_vote_daily_recalc_cd }
+                }
+                set_global_flag = { flag = flower_vote_daily_recalc_cd days = 1 value = 1 }
+                if = {
+                    limit = {
+                        has_global_flag = flower_anomaly_voting_open
+                        NOT = { has_global_flag = flower_anomaly_voting_settled }
+                    }
+                    flower_ai_recalc_anomaly_ready = yes
+                }
+                if = {
+                    limit = {
+                        has_global_flag = flower_anomaly_10_active
+                        NOT = { has_global_flag = flower_mv_vote_settled }
+                    }
+                    flower_mv_recalc_vote_ready = yes
+                    flower_mv_try_settle = yes
+                }
+            }
+            if = {
+                limit = {
                     has_global_flag = flower_anomaly_3_active
                     has_global_flag = THE_BIG_DEPRESSION_has_come
                     NOT = { has_global_flag = flower_stk_depression_crash_fired }

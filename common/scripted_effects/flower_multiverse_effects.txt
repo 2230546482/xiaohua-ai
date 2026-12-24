@@ -80,6 +80,7 @@ flower_mv_open_vote_ui = {
 		}
 		set_country_flag = flower_mv_vote_ui_open
 		flower_mv_recalc_vote_ready = yes
+		flower_mv_try_settle = yes
 	}
 }
 
@@ -128,6 +129,36 @@ flower_mv_toggle_ryu = {
 	}
 }
 
+flower_mv_try_settle = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = flower_mv_vote_settled }
+			check_variable = { global.flower_mv_total > 0 }
+			NOT = { check_variable = { global.flower_mv_ready < global.flower_mv_total } }
+		}
+		set_global_flag = flower_mv_vote_settled
+		every_country = {
+			limit = { is_ai = no }
+			flower_mv_recruit_heroes_effect = yes
+			hidden_effect = { scoped_sound_effect = "flower_sfx_multiverse_confirm" }
+		}
+		if = {
+			limit = { check_variable = { global.flower_mv_vote_shy > 0 } }
+			set_global_flag = flower_mv_shy_selected
+			SHY_awaken_oceania_effect = yes
+		}
+		if = {
+			limit = { check_variable = { global.flower_mv_vote_dlk > 0 } }
+			set_global_flag = flower_mv_dlk_selected
+		}
+		if = {
+			limit = { check_variable = { global.flower_mv_vote_ryu > 0 } }
+			set_global_flag = flower_mv_ryu_selected
+			RYU_awaken_taffyveria_effect = yes
+		}
+	}
+}
+
 flower_mv_confirm_and_try_settle = {
 	if = {
 		limit = { NOT = { has_global_flag = flower_mv_vote_settled } }
@@ -139,32 +170,7 @@ flower_mv_confirm_and_try_settle = {
 			set_country_flag = flower_mv_player_ready
 		}
 		flower_mv_recalc_vote_ready = yes
-		if = {
-			limit = {
-				check_variable = { global.flower_mv_total > 0 }
-				NOT = { check_variable = { global.flower_mv_ready < global.flower_mv_total } }
-			}
-			set_global_flag = flower_mv_vote_settled
-			every_country = {
-				limit = { is_ai = no }
-				flower_mv_recruit_heroes_effect = yes
-				hidden_effect = { scoped_sound_effect = "flower_sfx_multiverse_confirm" }
-			}
-			if = {
-				limit = { check_variable = { global.flower_mv_vote_shy > 0 } }
-				set_global_flag = flower_mv_shy_selected
-				SHY_awaken_oceania_effect = yes
-			}
-			if = {
-				limit = { check_variable = { global.flower_mv_vote_dlk > 0 } }
-				set_global_flag = flower_mv_dlk_selected
-			}
-			if = {
-				limit = { check_variable = { global.flower_mv_vote_ryu > 0 } }
-				set_global_flag = flower_mv_ryu_selected
-				RYU_awaken_taffyveria_effect = yes
-			}
-		}
+		flower_mv_try_settle = yes
 	}
 	else = {
 		flower_mv_close_ui = yes

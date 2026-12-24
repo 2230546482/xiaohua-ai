@@ -24,10 +24,6 @@ scripted_gui = {
 		window_name = "flower_mc_workbench_window"
 		visible = { is_ai = no has_global_flag = flower_anomaly_13_active has_country_flag = flower_mc_gui_open flower_mc_panel_no_conflict = yes }
 		ai_enabled = { always = no }
-		dynamic_lists = {
-			flower_mc_book_grid = { array = flower_mc_book_array index = i value = v change_scope = no entry_container = flower_mc_book_entry }
-			flower_mc_inv_grid = { array = flower_mc_inv_list index = i value = v change_scope = no entry_container = flower_mc_inv_entry }
-		}
 		properties = {
 			flower_mc_g1_ico = { frame = flower_mc_g1_frame }
 			flower_mc_g2_ico = { frame = flower_mc_g2_frame }
@@ -40,8 +36,6 @@ scripted_gui = {
 			flower_mc_g9_ico = { frame = flower_mc_g9_frame }
 			flower_mc_out_ico = { frame = flower_mc_out_frame }
 			flower_mc_sel_ico = { frame = flower_mc_sel_frame }
-			flower_mc_book_row_ico = { frame = flower_mc_book_frame_array^i }
-			flower_mc_inv_slot_ico = { frame = flower_mc_inv_frame_list^i }
 		}
 		triggers = {
 			flower_mc_tab_1_on_btn_visible = { check_variable = { flower_mc_panel_tab = 1 } }
@@ -54,10 +48,6 @@ scripted_gui = {
 			flower_mc_tab_4_off_btn_visible = { NOT = { check_variable = { flower_mc_panel_tab = 4 } } }
 			flower_mc_tab_5_on_btn_visible = { check_variable = { flower_mc_panel_tab = 5 } }
 			flower_mc_tab_5_off_btn_visible = { NOT = { check_variable = { flower_mc_panel_tab = 5 } } }
-			flower_mc_book_scroll_visible = { check_variable = { flower_mc_panel_tab = 1 } }
-			flower_mc_inv_scroll_visible = { check_variable = { flower_mc_panel_tab = 1 } }
-			flower_mc_inv_slot_btn_visible = { NOT = { check_variable = { flower_mc_sel_item = v } } }
-			flower_mc_inv_slot_sel_btn_visible = { check_variable = { flower_mc_sel_item = v } }
 			flower_mc_btab_1_btn_visible = { check_variable = { flower_mc_panel_tab = 1 } }
 			flower_mc_btab_1_lbl_visible = { check_variable = { flower_mc_panel_tab = 1 } }
 			flower_mc_btab_2_btn_visible = { check_variable = { flower_mc_panel_tab = 1 } }
@@ -405,7 +395,43 @@ scripted_gui = {
 			flower_mc_t5_b3_btn_click = { set_temp_variable = { t_bmode = 3 } flower_mc_set_beacon_mode = yes }
 			flower_mc_t5_b4_btn_click = { set_temp_variable = { t_bmode = 4 } flower_mc_set_beacon_mode = yes }
 			flower_mc_t5_b5_btn_click = { set_temp_variable = { t_bmode = 5 } flower_mc_set_beacon_mode = yes }
+		}
+	}
+
+	flower_mc_book_scroll_gui = {
+		context_type = player_context
+		parent_window_name = "flower_mc_workbench_window"
+		window_name = "flower_mc_book_scroll"
+		visible = { is_ai = no has_global_flag = flower_anomaly_13_active has_country_flag = flower_mc_gui_open flower_mc_panel_no_conflict = yes check_variable = { flower_mc_panel_tab = 1 } }
+		ai_enabled = { always = no }
+		dynamic_lists = {
+			flower_mc_book_grid = { array = flower_mc_book_array index = i value = v change_scope = no entry_container = flower_mc_book_entry }
+		}
+		properties = {
+			flower_mc_book_row_ico = { frame = flower_mc_book_frame_array^i }
+		}
+		effects = {
 			flower_mc_book_row_btn_click = { set_temp_variable = { t_rec_id = v } flower_mc_autofill_recipe_by_var = yes }
+		}
+	}
+
+	flower_mc_inv_scroll_gui = {
+		context_type = player_context
+		parent_window_name = "flower_mc_workbench_window"
+		window_name = "flower_mc_inv_scroll"
+		visible = { is_ai = no has_global_flag = flower_anomaly_13_active has_country_flag = flower_mc_gui_open flower_mc_panel_no_conflict = yes check_variable = { flower_mc_panel_tab = 1 } }
+		ai_enabled = { always = no }
+		dynamic_lists = {
+			flower_mc_inv_grid = { array = flower_mc_inv_list index = i value = v change_scope = no entry_container = flower_mc_inv_entry }
+		}
+		properties = {
+			flower_mc_inv_slot_ico = { frame = flower_mc_inv_frame_list^i }
+		}
+		triggers = {
+			flower_mc_inv_slot_btn_visible = { NOT = { check_variable = { flower_mc_sel_item = v } } }
+			flower_mc_inv_slot_sel_btn_visible = { check_variable = { flower_mc_sel_item = v } }
+		}
+		effects = {
 			flower_mc_inv_slot_btn_click = { set_variable = { flower_mc_sel_item = v } flower_mc_sync_ui = yes }
 			flower_mc_inv_slot_sel_btn_click = { set_variable = { flower_mc_sel_item = v } flower_mc_sync_ui = yes }
 		}
