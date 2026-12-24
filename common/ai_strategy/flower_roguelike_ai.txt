@@ -553,6 +553,7 @@ flower_roguelike_norm_sov_apocalypse = {
 	allowed = { original_tag = SOV }
 	enable = {
 		is_special_project_completed = sp:sp_tank_dual_mounted_cannon
+		NOT = { has_country_flag = flower_super_sov_enabled }
 		OR = {
 			has_country_flag = flower_roguelike_wave_ai
 			has_country_flag = flower_roguelike_guerrilla_ai
@@ -563,7 +564,7 @@ flower_roguelike_norm_sov_apocalypse = {
 	ai_strategy = {
 		type = role_ratio
 		id = apocalypse
-		value = -40
+		value = -20
 	}
 }
 
@@ -589,6 +590,52 @@ flower_roguelike_norm_dvl = {
 	ai_strategy = { type = role_ratio id = infantry value = -60 }
 	ai_strategy = { type = role_ratio id = armor value = -20 }
 	ai_strategy = { type = role_ratio id = special_armor value = 40 }
+}
+
+#羽教圣国(SHY)基盘归一化
+flower_roguelike_norm_shy = {
+	allowed = { original_tag = SHY }
+	enable = {
+		has_global_flag = SHY_has_awakened
+		OR = {
+			has_country_flag = flower_roguelike_slayer_ai
+			has_country_flag = flower_roguelike_corp_ai
+			has_country_flag = flower_roguelike_arty_ai
+			has_country_flag = flower_roguelike_tank_ai
+			has_country_flag = flower_roguelike_wave_ai
+			has_country_flag = flower_roguelike_nightingale_ai
+			has_country_flag = flower_roguelike_guerrilla_ai
+			has_country_flag = flower_roguelike_undead_ai
+			has_country_flag = flower_roguelike_magic_ai
+			has_country_flag = flower_roguelike_steampunk_ai
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio id = infantry value = -25 }
+	ai_strategy = { type = role_ratio id = special_armor value = 30 }
+}
+
+#塔菲维利亚(RYU)基盘归一化
+flower_roguelike_norm_ryu = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		OR = {
+			has_country_flag = flower_roguelike_slayer_ai
+			has_country_flag = flower_roguelike_corp_ai
+			has_country_flag = flower_roguelike_arty_ai
+			has_country_flag = flower_roguelike_tank_ai
+			has_country_flag = flower_roguelike_wave_ai
+			has_country_flag = flower_roguelike_nightingale_ai
+			has_country_flag = flower_roguelike_guerrilla_ai
+			has_country_flag = flower_roguelike_undead_ai
+			has_country_flag = flower_roguelike_magic_ai
+			has_country_flag = flower_roguelike_steampunk_ai
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = role_ratio id = infantry value = -25 }
+	ai_strategy = { type = role_ratio id = special_armor value = 30 }
 }
 
 #圣杯(ENG)骑士基盘保护与归一化
@@ -3236,7 +3283,7 @@ flower_roguelike_magic_tank_research_3 = {
 }
 
 flower_roguelike_magic_tank_deploy = {
-	allowed = { NOT = { tag = DVL tag = ZDW tag = WL1 } }
+	allowed = { NOT = { tag = DVL tag = ZDW tag = WL1 tag = SHY tag = RYU } }
 	enable = {
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		NOT = { has_country_flag = no_god }

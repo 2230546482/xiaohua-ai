@@ -600,19 +600,19 @@ flower_hq_monthly_tick = {
 		if = {
 			limit = { check_variable = { flower_card_copies_93 > 2 } }
 			add_equipment_to_stockpile = { type = infantry_equipment amount = 3200 }
-			add_equipment_to_stockpile = { type = artillery_equipment amount = 320 }
-			add_equipment_to_stockpile = { type = anti_air_equipment amount = 160 }
+			if = { limit = { has_tech = gw_artillery } add_equipment_to_stockpile = { type = artillery_equipment amount = 320 } }
+			if = { limit = { has_tech = interwar_antiair } add_equipment_to_stockpile = { type = anti_air_equipment amount = 160 } }
 		}
 		else_if = {
 			limit = { check_variable = { flower_card_copies_93 = 2 } }
 			add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 }
-			add_equipment_to_stockpile = { type = artillery_equipment amount = 200 }
-			add_equipment_to_stockpile = { type = anti_air_equipment amount = 100 }
+			if = { limit = { has_tech = gw_artillery } add_equipment_to_stockpile = { type = artillery_equipment amount = 200 } }
+			if = { limit = { has_tech = interwar_antiair } add_equipment_to_stockpile = { type = anti_air_equipment amount = 100 } }
 		}
 		else = {
 			add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 }
-			add_equipment_to_stockpile = { type = artillery_equipment amount = 120 }
-			add_equipment_to_stockpile = { type = anti_air_equipment amount = 60 }
+			if = { limit = { has_tech = gw_artillery } add_equipment_to_stockpile = { type = artillery_equipment amount = 120 } }
+			if = { limit = { has_tech = interwar_antiair } add_equipment_to_stockpile = { type = anti_air_equipment amount = 60 } }
 		}
 		if = {
 			limit = { has_country_flag = flower_combo_16_done }
@@ -1119,7 +1119,7 @@ flower_hq_apply_new_card_by_id = {
 		limit = { check_variable = { temp_grant_card_id = 66 } }
 		set_country_flag = { flag = flower_hq_card_66_cd days = 90 value = 1 }
 		every_controlled_state = {
-			limit = { NOT = { is_core_of = ROOT } }
+			limit = { NOT = { is_core_of = ROOT } has_resistance = yes }
 			add_compliance = 10
 			add_resistance = -20
 		}

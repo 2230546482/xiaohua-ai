@@ -78,6 +78,10 @@ flower_mc_sync_ui = {
 		set_variable = { flower_mc_bookshelf_eff = flower_mc_inv^89 } clamp_variable = { var = flower_mc_bookshelf_eff min = 0 max = 15 }
 		set_variable = { flower_mc_max_enc_lv = flower_mc_bookshelf_eff } multiply_variable = { flower_mc_max_enc_lv = 2 }
 		if = { limit = { check_variable = { flower_mc_max_enc_lv < 6 } } set_variable = { flower_mc_max_enc_lv = 6 } }
+		if = { limit = { check_variable = { flower_mc_book_array^num < 1 } }
+			if = { limit = { check_variable = { flower_mc_book_tab < 1 } } set_variable = { flower_mc_book_tab = 1 } }
+			flower_mc_rebuild_recipe_list = yes
+		}
 		flower_mc_rebuild_inv_list = yes
 		add_to_variable = { flower_mc_ui_dirty = 1 }
 	}
@@ -780,7 +784,8 @@ flower_mc_recalc_modifiers = {
 	set_variable = { flower_mc_dm_atk = 0 } set_variable = { flower_mc_dm_brk = 0 }
 	if = { limit = { check_variable = { flower_mc_inv^106 > 0 } } set_variable = { flower_mc_dm_atk = 0.10 } set_variable = { flower_mc_dm_brk = 0.10 } }
 	else_if = { limit = { OR = { check_variable = { flower_mc_inv^105 > 0 } check_variable = { flower_mc_inv^104 > 0 } } } set_variable = { flower_mc_dm_atk = 0.10 } set_variable = { flower_mc_dm_brk = 0.05 } }
-	else_if = { limit = { OR = { check_variable = { flower_mc_inv^103 > 0 } check_variable = { flower_mc_inv^102 > 0 } } } set_variable = { flower_mc_dm_atk = 0.05 } set_variable = { flower_mc_dm_brk = 0.05 } }
+	else_if = { limit = { check_variable = { flower_mc_inv^103 > 0 } } set_variable = { flower_mc_dm_atk = 0.05 } set_variable = { flower_mc_dm_brk = 0.05 } }
+	else_if = { limit = { check_variable = { flower_mc_inv^102 > 0 } } set_variable = { flower_mc_dm_atk = 0.05 } }
 	if = { limit = { check_variable = { flower_mc_axe_tier > 2 } } add_to_variable = { flower_mc_dm_brk = 0.05 } }
 	if = { limit = { check_variable = { flower_mc_inv^113 > 0 } check_variable = { flower_mc_inv^114 > 3 } } add_to_variable = { flower_mc_dm_atk = 0.05 } }
 	if = { limit = { check_variable = { flower_mc_inv^116 > 0 } check_variable = { flower_mc_inv^114 > 3 } } add_to_variable = { flower_mc_dm_brk = 0.05 } }

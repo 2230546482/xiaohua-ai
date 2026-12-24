@@ -983,6 +983,39 @@ focus_tree = {
 		available = {
 			is_subject = no
 			NOT = { is_in_faction_with = ENG }
+			hidden_trigger = {
+				OR = {
+					is_ai = no
+					has_war_with = ENG
+					date > 1942.6.1
+					AND = {
+						FRA = {
+							OR = {
+								exists = no
+								has_capitulated = yes
+								is_subject_of = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+						GER = {
+							OR = {
+								exists = no
+								has_capitulated = yes
+								is_subject_of = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+						NOT = {
+							any_home_area_neighbor_country = {
+								has_war_with = ROOT
+								NOT = { tag = DEN }
+								NOT = { tag = ITA }
+								NOT = { tag = ALS }
+							}
+						}
+					}
+				}
+			}
 		}
 		bypass = {
 			ENG = {
@@ -1398,6 +1431,21 @@ focus_tree = {
 		available = {
 			is_subject = no
 			NOT = { is_in_faction_with = TRB }
+			hidden_trigger = {
+				OR = {
+					is_ai = no
+					has_war_with = TRB
+					date > 1941.12.31
+					NOT = {
+						any_home_area_neighbor_country = {
+							has_war_with = ROOT
+							NOT = { tag = DEN }
+							NOT = { tag = ITA }
+							NOT = { tag = ALS }
+						}
+					}
+				}
+			}
 		}
 		bypass = {
 			TRB = {
@@ -1523,6 +1571,32 @@ focus_tree = {
 			is_subject = no
 			NOT = { is_in_faction_with = ALS }
 			NOT = { is_in_faction_with = ITA }
+			hidden_trigger = {
+				OR = {
+					is_ai = no
+					has_war_with = ALS
+					has_war_with = ITA
+					date > 1941.12.31
+					AND = {
+						GER = {
+							OR = {
+								exists = no
+								has_capitulated = yes
+								is_subject_of = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+						NOT = {
+							any_home_area_neighbor_country = {
+								has_war_with = ROOT
+								NOT = { tag = DEN }
+								NOT = { tag = ITA }
+								NOT = { tag = ALS }
+							}
+						}
+					}
+				}
+			}
 		}
 		bypass = {
 			ALS = {

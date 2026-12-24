@@ -33,6 +33,29 @@ on_actions = {
                 limit = {
                     has_game_rule = {
                         rule = FLOWER_AI_SUPER_BOSS_RULE
+                        option = SUPER_SOV
+                    }
+                }
+                SOV = {
+                    if = {
+                        limit = { is_ai = yes }
+                        add_ideas = red_super_sov
+                        set_country_flag = flower_super_sov_enabled
+                        set_technology = {
+                            basic_heavy_tank_chassis = 1
+                            improved_heavy_tank_chassis = 1
+                            antitank1 = 1
+                            antitank2 = 1
+                            antitank3 = 1
+                            popup = no
+                        }
+                    }
+                }
+            }
+            else_if = {
+                limit = {
+                    has_game_rule = {
+                        rule = FLOWER_AI_SUPER_BOSS_RULE
                         option = SUPER_SOV_DVL
                     }
                 }
@@ -47,11 +70,15 @@ on_actions = {
                 SOV = {
                     if = {
                         limit = { is_ai = yes }
+                        add_ideas = red_super_sov
+                        set_country_flag = flower_super_sov_enabled
                         set_technology = {
+                            basic_heavy_tank_chassis = 1
                             improved_heavy_tank_chassis = 1
                             antitank1 = 1
                             antitank2 = 1
                             antitank3 = 1
+                            popup = no
                         }
                     }
                 }
@@ -238,11 +265,13 @@ on_actions = {
                     }
                 }
             }
-            #玩家选PAO时拉普拉塔内战偏向LHS
+            #玩家选PAO时拉普拉塔内战轻度偏向LHS
             if = {
                 limit = {
                     PAO = { is_ai = no }
                     LHS = { exists = yes is_ai = yes }
+                    has_game_rule = { rule = AH_PAM_ai_behavior_SELECTION option = DEFAULT }
+                    NOT = { has_game_rule = { rule = AH_LHS_ai_behavior_SELECTION option = LHS_GAME_RULE_4 } }
                 }
                 LHS = { add_ideas = flower_pao_player_lhs_win_idea }
                 if = {
@@ -754,6 +783,8 @@ on_actions = {
                     is_ai = yes
                     PAO = { is_ai = no }
                     NOT = { has_war_with = PAO }
+                    has_game_rule = { rule = AH_PAM_ai_behavior_SELECTION option = DEFAULT }
+                    NOT = { has_game_rule = { rule = AH_LHS_ai_behavior_SELECTION option = LHS_GAME_RULE_4 } }
                     OR = {
                         PAU = { exists = yes is_ai = yes }
                         PAM = { exists = yes is_ai = yes }
@@ -772,9 +803,9 @@ on_actions = {
                         }
                     }
                     set_country_flag = flower_pao_lhs_civilwar_supply_given
-                    add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 }
-                    add_equipment_to_stockpile = { type = artillery_equipment amount = 400 }
-                    add_equipment_to_stockpile = { type = support_equipment_1 amount = 300 }
+                    add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 }
+                    add_equipment_to_stockpile = { type = artillery_equipment amount = 120 }
+                    add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 }
                 }
             }
             if = {
@@ -785,6 +816,8 @@ on_actions = {
                     }
                     is_ai = yes
                     PAO = { is_ai = no }
+                    has_game_rule = { rule = AH_PAM_ai_behavior_SELECTION option = DEFAULT }
+                    NOT = { has_game_rule = { rule = AH_LHS_ai_behavior_SELECTION option = LHS_GAME_RULE_4 } }
                     LHS = {
                         exists = yes
                         is_ai = yes
@@ -2144,6 +2177,11 @@ on_actions = {
                     flower_ai_maintain_magic_tank_variants = yes
                 }
                 if = {
+                    limit = { is_ai = yes }
+                    flower_ai_dvl_boost_progression = yes
+                    flower_ai_sync_super_boss_late_dm = yes
+                }
+                if = {
                     limit = { NOT = { has_global_flag = flower_dvl_europe_conquered_fired } }
                     flower_ai_trigger_dvl_europe_phase3 = yes
                 }
@@ -2205,6 +2243,7 @@ on_actions = {
                 if = {
                     limit = { is_ai = yes }
                     flower_ai_sov_boost_progression = yes
+                    flower_ai_sync_super_boss_late_dm = yes
                     flower_ai_check_sov_desperate_cast = yes
                     flower_ai_sov_check_player_war_warning = yes
                 }
@@ -2212,6 +2251,14 @@ on_actions = {
                     limit = { NOT = { has_global_flag = flower_sov_europe_conquered_fired } }
                     flower_ai_trigger_sov_europe_phase3 = yes
                 }
+            }
+            if = {
+                limit = {
+                    tag = SOV
+                    is_ai = yes
+                    is_special_project_completed = sp:sp_tank_dual_mounted_cannon
+                }
+                flower_ai_maintain_sov_apocalypse_variants = yes
             }
         }
     }
