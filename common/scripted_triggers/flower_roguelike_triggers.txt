@@ -1214,6 +1214,14 @@ flower_ai_profile_cavalry_core = {
 		has_template_containing_unit = silverspear_pegasus
 		has_template_containing_unit = magic_silverspear_pegasus
 		has_template_containing_unit = tachka
+		AND = { original_tag = LHS has_completed_focus = LHS_youqi }
+		AND = { original_tag = USA has_completed_focus = USA_Iron_cavalry }
+		AND = { original_tag = POL has_completed_focus = POL_per_capita_horsepower }
+		AND = {
+			has_doctrine = mobile_infantry
+			has_army_size = { size < 6 type = armor }
+			NOT = { original_tag = DVL original_tag = KMK original_tag = ENG }
+		}
 		AND = {
 			has_template_containing_unit = cavalry
 			OR = {
@@ -1277,14 +1285,131 @@ flower_ai_profile_specops_core = {
 			has_tech = Airborne_tanks_tech
 		}
 		AND = {
+			original_tag = RYU
+			has_global_flag = RYU_taffyveria_active
+		}
+		AND = {
+			original_tag = DVL
+			OR = {
+				has_completed_focus = DVL_Refining_Originium
+				has_completed_focus = DVL_stinger_of_serpent_staff
+			}
+		}
+		AND = {
+			original_tag = ENG
+			OR = {
+				has_completed_focus = ENG_119_tzbd
+				has_completed_focus = ENG_117_mltk
+				has_completed_focus = ENG_118_mfbb
+				has_tech = construct_knight_1
+			}
+		}
+		AND = { original_tag = FRA has_completed_focus = FRA_New_Airborne_Forces }
+		AND = {
+			original_tag = USA
+			OR = {
+				has_completed_focus = USA_elite_do_not_ear_name
+				has_completed_focus = USA_Excellent_Magic_Gun_spirit_suit
+			}
+		}
+		AND = {
+			original_tag = JAP
+			OR = {
+				has_completed_focus = JAP_new143
+				has_completed_focus = JAPexpand_the_snlf
+			}
+		}
+		AND = { original_tag = KMK has_completed_focus = KMK_HRR_the_magic }
+		AND = { original_tag = POL has_completed_focus = POL_magic_synthesis_camp }
+		AND = { original_tag = SOV has_completed_focus = SOV_popularize_magical_knowledge }
+		AND = {
+			original_tag = GER
+			OR = {
+				has_completed_focus = GER_himmler_05
+				has_completed_focus = GER_Utena_institute
+			}
+		}
+		AND = {
+			original_tag = LHS
+			OR = {
+				has_completed_focus = LHS_xxyw
+				has_completed_focus = LHS_wckq
+			}
+		}
+		AND = {
 			original_tag = MGU
 			NOT = { has_country_flag = MGU_commisium_MTK }
 			OR = {
 				has_completed_focus = MGU_H_001
 				has_global_flag = MGU_Homura_COUP
 				has_tech = Sky_Thunder_tech
+				has_completed_focus = MGU_yuki_magic
+				has_game_rule = { rule = AH_MGU_ai_behavior_SELECTION option = MGU_GAME_RULE_2 }
 				NOT = { has_completed_focus = MGU_Next }
 			}
+		}
+		AND = {
+			original_tag = FRA
+			NOT = { has_country_flag = KNM_ai }
+			OR = {
+				has_tech = magic_weapons1
+				has_template_containing_unit = magic_assault
+			}
+		}
+		OR = {
+			original_tag = PAN
+			original_tag = CUB
+			original_tag = PAJ
+			original_tag = MST
+			original_tag = MGS
+			original_tag = MRB
+			original_tag = MGC
+		}
+		has_tech = Artifact_0
+		has_template_containing_unit = Artifact_USER
+		has_template_containing_unit = Artifact_Holylance
+		has_template_containing_unit = grail_knight_units
+		has_template_containing_unit = jap_luzhanjianniang
+		AND = {
+			has_tech = amphibious_mechanized_infantry
+			has_tech = amphibious_tank_chassis
+		}
+		has_template_containing_unit = ELF_yaojing
+		has_tech = xrkl_tech
+		has_template_containing_unit = xrkl
+		AND = {
+			original_tag = SHY
+			has_global_flag = SHY_has_awakened
+			has_tech = magic_weapons1
+		}
+		AND = {
+			original_tag = DVL
+			OR = {
+				has_tech = magic_tank_chassis
+				has_template_containing_unit = magic_tank
+			}
+		}
+		AND = {
+			has_tech = magic_weapons1
+			has_tech = magic_artillery1
+			NOT = { has_country_flag = no_god }
+			NOT = { has_country_flag = MGU_commisium_MTK }
+			NOT = { has_country_flag = KNM_ai }
+		}
+		AND = {
+			OR = {
+				has_template_containing_unit = magic_tank
+				has_template_containing_unit = magic_artillery
+			}
+			NOT = { has_country_flag = no_god }
+			NOT = { has_country_flag = MGU_commisium_MTK }
+			NOT = { has_country_flag = KNM_ai }
+		}
+		AND = {
+			has_tech = magic_tank_chassis
+			NOT = { has_country_flag = no_god }
+			NOT = { has_country_flag = MGU_commisium_MTK }
+			NOT = { has_country_flag = KNM_ai }
 		}
 		AND = {
 			original_tag = PAU
@@ -1314,19 +1439,76 @@ flower_ai_profile_specops_core = {
 flower_ai_profile_armor_core = {
 	NOT = { original_tag = PAO }
 	NOT = { original_tag = TAM }
+	NOT = { AND = { original_tag = RYU has_global_flag = RYU_taffyveria_active } }
 	OR = {
 		original_tag = XYK
-		original_tag = KMK
+		AND = {
+			original_tag = KMK
+			NOT = { has_completed_focus = KMK_Specialized_in_artillery_tactics }
+			NOT = { has_completed_focus = KMK_HRR_the_magic }
+		}
+		AND = {
+			original_tag = KMK
+			OR = {
+				has_completed_focus = KMK_Specialized_in_armor_tactics
+				has_tech = the_world_0
+			}
+		}
 		original_tag = KNM
 		original_tag = DVL
 		original_tag = SHY
 		AND = {
-			original_tag = RYU
-			has_global_flag = RYU_taffyveria_active
+			original_tag = GER
+			OR = {
+				has_completed_focus = GER_army_09
+				has_completed_focus = GER_army_11
+			}
 		}
+		AND = {
+			original_tag = FRA
+			OR = {
+				has_completed_focus = FRA_Armor_advantage
+				has_completed_focus = FRA_Speed_advantage
+				has_completed_focus = FRA_Concentrated_breakthroughs
+			}
+		}
+		AND = { original_tag = SOV has_completed_focus = SOV_armor_production_line }
+		AND = {
+			original_tag = ENG
+			OR = {
+				has_completed_focus = ENG_20_3_jdbl
+				has_completed_focus = ENG_114_jgmt
+			}
+		}
+		AND = { original_tag = JAP has_completed_focus = JAParmored_divisions }
+		AND = { original_tag = POL has_completed_focus = POL_armor_program }
+		AND = { original_tag = MGU has_completed_focus = TBMGU_131_3 }
+		AND = { original_tag = LHS has_completed_focus = LHS_zmtz }
+		AND = { original_tag = PAU has_country_flag = PAU_light_armor_doctrine_unlocked }
 		original_tag = GER
-		original_tag = PAN
+		original_tag = SOV
+		original_tag = LIB
 		original_tag = PAY
+		AND = {
+			original_tag = PAU
+			NOT = { has_country_flag = PAU_lhs_integrated }
+			OR = {
+				has_tech = improved_light_tank_chassis
+				has_tech = basic_medium_tank_chassis
+			}
+		}
+		has_tech = basic_heavy_tank_chassis
+		has_template_containing_unit = heavy_armor
+		has_template_containing_unit = modern_armor
+		has_template_containing_unit = the_worldtank
+		AND = {
+			OR = {
+				has_tech = improved_medium_tank_chassis
+				has_tech = main_battle_tank_chassis
+			}
+			num_of_factories > 40
+			NOT = { flower_ai_profile_specops_core = yes }
+		}
 		original_tag = FRG
 		original_tag = UKR
 		original_tag = SWE
@@ -1378,6 +1560,27 @@ flower_ai_profile_guerrilla_core = {
 			has_country_flag = MGU_commisium_MTK
 			NOT = { has_tech = basic_medium_tank_chassis }
 		}
+		AND = { original_tag = SOV has_completed_focus = SOV_guerrilla_forces }
+		AND = { original_tag = FRA has_completed_focus = FRA_GFN_Hare_Guerrilla_Warfare }
+		AND = { original_tag = ROC has_completed_focus = ROC_focus_innovate_native_tactics }
+		AND = { original_tag = PRC has_completed_focus = PRC_Rectification_exercise }
+		AND = { original_tag = PAM has_tech = youjidui_tech }
+		AND = {
+			original_tag = MGU
+			OR = {
+				has_completed_focus = TBMGU_ZZ_01
+				has_completed_focus = MTK_com_01
+			}
+			NOT = { has_tech = basic_medium_tank_chassis }
+		}
+		has_template_containing_unit = youjibudui
+		AND = {
+			has_template_containing_unit = irregular_infantry
+			NOT = { has_tech = basic_medium_tank_chassis }
+			num_of_factories < 45
+		}
+		has_doctrine = LHS_guerilla_war
+		has_doctrine = youji_on_end
 	}
 }
 
@@ -1404,13 +1607,215 @@ flower_ai_profile_air_core = {
 			}
 			num_of_factories > 45
 		}
+		AND = {
+			original_tag = GER
+			OR = {
+				has_completed_focus = GER_Goring_01
+				has_game_rule = { rule = AH_GER_ai_behavior_SELECTION option = GER_GAME_RULE_4 }
+			}
+		}
+		AND = {
+			original_tag = ENG
+			OR = {
+				has_completed_focus = ENG_132_zlhz
+				has_completed_focus = ENG_133_jjzy
+			}
+		}
+		AND = {
+			original_tag = FRA
+			OR = {
+				has_completed_focus = FRA_Air_supremacy_seized
+				has_completed_focus = FRA_Aerial_competition
+				has_completed_focus = FRA_Industrial_strike_capabilities
+			}
+		}
+		AND = {
+			original_tag = KMK
+			OR = {
+				has_completed_focus = KMK_Remilia_armed_Air_supremacy_seized
+				has_completed_focus = KMK_Remilia_armed_Industrial_strike_capabilities
+			}
+		}
+		AND = { original_tag = SOV has_completed_focus = SOV_ground_support }
+		AND = { original_tag = USA has_completed_focus = USA_air_support }
+		AND = {
+			original_tag = JAP
+			OR = {
+				has_completed_focus = JAPfighter_modernization
+				has_completed_focus = JAPbomber_modernization
+			}
+		}
+		AND = {
+			original_tag = POL
+			OR = {
+				has_completed_focus = POL_air_force_expansion
+				has_completed_focus = POL_ground_support
+			}
+		}
+		has_tech = Siege_helicopter_0
+		has_template_containing_unit = unit_helicoptery
+		AND = {
+			has_tech = improved_small_airframe
+			has_deployed_air_force_size = { size > 500 }
+		}
+		has_tech = advanced_small_airframe
 		has_deployed_air_force_size = { size > 800 }
 	}
 }
 
-#AI核心路线觉醒需变阵判定
+#科研核心路线画像
+flower_ai_profile_science_core = {
+	OR = {
+		AND = { original_tag = GER has_game_rule = { rule = AH_GER_ai_behavior_SELECTION option = GER_GAME_RULE_12 } }
+		AND = { original_tag = DVL has_completed_focus = DVL_Ministry_of_Scientific_Research }
+		AND = { original_tag = ENG has_completed_focus = ENG_71_btzxwqy }
+		AND = { original_tag = SOV has_completed_focus = SOV_investment_research_institute }
+		AND = { original_tag = MGU has_completed_focus = MGU_yuki_technology }
+		AND = { original_tag = LHS has_completed_focus = LHS_keyan }
+		AND = {
+			original_tag = TAM
+			OR = {
+				has_completed_focus = TAM_focus_Magic_Research_Restart_2
+				has_completed_focus = TAM_focus_Magic_Research_Restart_3
+			}
+		}
+		AND = {
+			OR = { original_tag = NPT original_tag = ELF original_tag = DEN }
+			num_of_factories > 35
+		}
+		AND = {
+			OR = { original_tag = NOR original_tag = FRG }
+			has_tech = AUTO_META_research_available
+		}
+		has_tech = auto_meta_0
+		has_template_containing_unit = auto_meta_units
+		AND = {
+			has_tech = computing_machine
+			has_tech = sp_armored_engineer_tech
+			num_of_factories > 45
+		}
+		AND = {
+			amount_research_slots > 4
+			num_of_factories > 45
+		}
+	}
+}
+
+#和平发育/资本/种田核心路线画像
+flower_ai_profile_econ_core = {
+	has_war = no
+	OR = {
+		AND = { original_tag = ENG has_completed_focus = ENG_72_zczbjt }
+		AND = { original_tag = SOV has_completed_focus = SOV_peace_and_development }
+		AND = { original_tag = MGU has_completed_focus = MGU_yuki_peace_factory }
+		AND = { original_tag = CHI has_completed_focus = CHI_focus_Appointed_entrepreneur }
+		AND = { original_tag = JAP has_completed_focus = JAP_new107 }
+		AND = {
+			original_tag = NGD
+			OR = {
+				has_game_rule = { rule = AH_NGD_ai_behavior_SELECTION option = NGD_GAME_RULE_1 }
+				has_game_rule = { rule = AH_NGD_ai_behavior_SELECTION option = NGD_GAME_RULE_2 }
+			}
+		}
+		AND = { original_tag = USA has_game_rule = { rule = AH_USA_ai_behavior_SELECTION option = USA_GAME_RULE_1 } }
+		AND = { original_tag = DVL has_game_rule = { rule = AH_DVL_ai_behavior_SELECTION option = DVL_GAME_RULE_1 } date < 1939.1.1 }
+	}
+}
+
+#人海/海量步炮/敢死潮核心路线画像
+flower_ai_profile_wave_core = {
+	OR = {
+		AND = { original_tag = DVL has_completed_focus = DVL_The_tide_of_wreckage }
+		AND = { original_tag = USA has_completed_focus = USA_Enlarge_the_guard }
+		AND = { original_tag = MGU has_completed_focus = TBMGU_131_2 }
+		AND = { original_tag = KMK has_completed_focus = KMK_Specialized_in_artillery_tactics }
+		AND = {
+			has_doctrine = mass_assault
+			has_manpower > 500000
+		}
+		AND = {
+			has_tech = artillery2
+			NOT = { has_tech = basic_medium_tank_chassis }
+			NOT = { has_tech = basic_heavy_tank_chassis }
+			NOT = { has_tech = magic_weapons1 }
+			has_manpower > 450000
+		}
+		AND = {
+			original_tag = PAO
+			has_template_containing_unit = wangling2
+			NOT = { flower_ai_profile_pao_route2 = yes }
+		}
+	}
+}
+
+#进阶分支子路线：极速穿插装甲
+flower_ai_route_speed_armor = {
+	OR = {
+		has_completed_focus = GER_army_11
+		has_completed_focus = FRA_Speed_advantage
+		has_completed_focus = ENG_20_3_jdbl
+		has_completed_focus = KMK_Specialized_in_armor_tactics
+		has_tech = the_world_0
+		has_template_containing_unit = the_worldtank
+		has_template_containing_unit = the_world_modern_tank
+		AND = {
+			has_tech = improved_light_tank_chassis
+			NOT = { has_tech = basic_heavy_tank_chassis }
+		}
+		AND = {
+			has_tech = improved_medium_tank_chassis
+			has_tech = mechanised_infantry
+			NOT = { has_tech = basic_heavy_tank_chassis }
+		}
+		AND = { original_tag = PAU has_country_flag = PAU_light_armor_doctrine_unlocked }
+	}
+}
+
+#进阶分支子路线：重甲正面平推
+flower_ai_route_heavy_armor = {
+	OR = {
+		has_completed_focus = GER_army_09
+		has_completed_focus = FRA_Armor_advantage
+		has_completed_focus = SOV_armor_production_line
+		original_tag = SOV
+		has_template_containing_unit = heavy_armor
+		has_tech = basic_heavy_tank_chassis
+		has_tech = improved_heavy_tank_chassis
+		has_tech = advanced_heavy_tank_chassis
+	}
+}
+
+#进阶分支子路线：对地支援轰炸
+flower_ai_route_air_cas = {
+	OR = {
+		has_completed_focus = ENG_133_jjzy
+		has_completed_focus = SOV_ground_support
+		has_completed_focus = POL_ground_support
+		has_completed_focus = USA_air_support
+		has_completed_focus = JAPbomber_modernization
+		has_completed_focus = FRA_Industrial_strike_capabilities
+		has_completed_focus = KMK_Remilia_armed_Industrial_strike_capabilities
+		has_doctrine = new_battlefield_support
+	}
+}
+
+#进阶分支子路线：制空权夺取
+flower_ai_route_air_sup = {
+	OR = {
+		has_completed_focus = ENG_132_zlhz
+		has_completed_focus = FRA_Air_supremacy_seized
+		has_completed_focus = FRA_Aerial_competition
+		has_completed_focus = KMK_Remilia_armed_Air_supremacy_seized
+		has_completed_focus = JAPfighter_modernization
+		has_completed_focus = POL_air_force_expansion
+		has_doctrine = new_operational_integrity
+		has_doctrine = new_strategic_destruction
+	}
+}
+
+#AI核心路线觉醒需变阵判定（支持开局 + 点完路线国策后至多 2 次校准）
 flower_ai_needs_role_pivot = {
-	NOT = { has_country_flag = flower_ai_role_pivot_done }
+	check_variable = { flower_ai_role_pivot_count < 2 }
 	OR = {
 		AND = {
 			flower_ai_profile_cavalry_core = yes
@@ -1419,7 +1824,19 @@ flower_ai_needs_role_pivot = {
 		}
 		AND = {
 			flower_ai_profile_specops_core = yes
-			num_divisions < 70
+			OR = {
+				num_divisions < 70
+				AND = { original_tag = RYU has_global_flag = RYU_taffyveria_active }
+				has_tech = magic_tank_chassis
+				has_tech = magic_artillery1
+				has_tech = construct_knight_1
+				has_tech = Artifact_0
+				has_template_containing_unit = magic_assault
+				has_template_containing_unit = grail_knight_units
+				has_completed_focus = DVL_Refining_Originium
+				has_completed_focus = ENG_119_tzbd
+				has_completed_focus = JAP_new143
+			}
 			NOT = { has_country_flag = flower_roguelike_magic_ai }
 			flower_pool_arch_10_open = yes
 		}
@@ -1434,6 +1851,19 @@ flower_ai_needs_role_pivot = {
 			surrender_progress < 0.10
 			NOT = { has_country_flag = flower_roguelike_guerrilla_ai }
 			flower_pool_arch_8_open = yes
+		}
+		AND = {
+			flower_ai_profile_air_core = yes
+			num_of_factories > 40
+			NOT = { has_country_flag = flower_roguelike_air_ai }
+			flower_pool_arch_5_open = yes
+		}
+		AND = {
+			flower_ai_profile_science_core = yes
+			has_war = no
+			num_of_factories > 35
+			NOT = { has_country_flag = flower_roguelike_steampunk_ai }
+			flower_pool_arch_11_open = yes
 		}
 	}
 }

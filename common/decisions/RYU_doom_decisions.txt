@@ -78,25 +78,30 @@ RYU_doom_category = {
 						609 = { controller = { is_ai = no has_war_with = RYU } }
 					}
 				}
-				set_global_flag = RYU_china_portal_charging
-				every_country = {
-					limit = {
-						is_ai = no
-						has_war_with = RYU
-						OR = {
-							controls_state = 592
-							controls_state = 743
-							controls_state = 598
-							controls_state = 609
-						}
-					}
-					country_event = { id = flower_ryu.203 days = 0 }
-				}
-				RYU = { country_event = { id = flower_ryu.204 days = 30 } }
 				custom_effect_tooltip = RYU_portal_30day_warning_tt
+				hidden_effect = {
+					set_global_flag = RYU_china_portal_charging
+					every_country = {
+						limit = {
+							is_ai = no
+							has_war_with = RYU
+							OR = {
+								controls_state = 592
+								controls_state = 743
+								controls_state = 598
+								controls_state = 609
+							}
+						}
+						country_event = { id = flower_ryu.203 days = 0 }
+					}
+					RYU = { country_event = { id = flower_ryu.204 days = 30 } }
+				}
 			}
 			else = {
-				RYU_execute_china_portal_effect = yes
+				custom_effect_tooltip = RYU_black_magic_portal_china_tt
+				hidden_effect = {
+					RYU_execute_china_portal_effect = yes
+				}
 			}
 		}
 	}
@@ -127,6 +132,39 @@ RYU_doom_category = {
 			}
 			else = {
 				RYU_execute_india_portal_effect = yes
+			}
+		}
+	}
+
+	#黑魔法裂隙直登远东双港
+	RYU_black_magic_portal_soviet = {
+		icon = flower_dec_ryu_portal
+		priority = 84
+		allowed = { original_tag = RYU }
+		visible = {
+			has_global_flag = RYU_taffyveria_active
+			has_global_flag = RYU_portal_soviet_unlocked
+			NOT = { has_global_flag = RYU_soviet_portal_opened }
+			NOT = { has_global_flag = RYU_soviet_portal_charging }
+		}
+		available = {
+			has_war_with = SOV
+		}
+		fire_only_once = yes
+		ai_will_do = { base = 500 }
+		complete_effect = {
+			if = {
+				limit = { SOV = { is_ai = no } }
+				set_global_flag = RYU_soviet_portal_charging
+				SOV = { country_event = { id = flower_ryu.207 days = 0 } }
+				RYU = { country_event = { id = flower_ryu.208 days = 30 } }
+				custom_effect_tooltip = RYU_portal_30day_warning_tt
+			}
+			else = {
+				custom_effect_tooltip = RYU_black_magic_portal_soviet_tt
+				hidden_effect = {
+					RYU_execute_soviet_portal_effect = yes
+				}
 			}
 		}
 	}
@@ -173,11 +211,11 @@ RYU_doom_category = {
 			has_global_flag = RYU_taffyveria_active
 		}
 		available = {
+			NOT = { has_country_flag = RYU_summon_lingzhuang_legion_cd }
 			has_war = yes
 		}
 		cost = 50
 		days_remove = 14
-		days_re_enable = 120
 		fire_only_once = no
 		ai_will_do = {
 			base = 0
@@ -190,6 +228,7 @@ RYU_doom_category = {
 		remove_effect = {
 			custom_effect_tooltip = RYU_summon_lingzhuang_legion_tt
 			hidden_effect = {
+				set_country_flag = { flag = RYU_summon_lingzhuang_legion_cd days = 120 value = 1 }
 				RYU_spawn_lingzhuang_mars_4_effect = yes
 			}
 		}
@@ -204,12 +243,17 @@ RYU_doom_category = {
 			has_global_flag = RYU_taffyveria_active
 			NOT = { check_variable = { RYU_offmap_factory_uses > 9 } }
 		}
+		available = {
+			NOT = { has_country_flag = RYU_craft_offmap_factories_cd }
+		}
 		cost = 50
 		days_remove = 30
-		days_re_enable = 60
 		fire_only_once = no
 		ai_will_do = { base = 120 }
 		remove_effect = {
+			hidden_effect = {
+				set_country_flag = { flag = RYU_craft_offmap_factories_cd days = 60 value = 1 }
+			}
 			add_to_variable = { RYU_offmap_factory_uses = 1 }
 			add_offsite_building = { type = industrial_complex level = 3 }
 			add_offsite_building = { type = arms_factory level = 3 }
@@ -458,7 +502,10 @@ RYU_doom_category = {
 		days_re_enable = 0
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			flower_mv_open_vote_ui = yes
+			custom_effect_tooltip = RYU_debug_open_multiverse_vote_tt
+			hidden_effect = {
+				flower_mv_open_vote_ui = yes
+			}
 		}
 	}
 }

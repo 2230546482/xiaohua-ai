@@ -87,14 +87,37 @@ news_event = {
 	option = { name = flower_shy.108.a }
 }
 
-# 击败 SHY 终局收尾新闻
+#终局收尾新闻
 news_event = {
 	id = flower_shy.109
 	title = flower_shy.109.t
 	desc = flower_shy.109.d
 	picture = GFX_news_event_SHY_PRISONER_1
+	major = no
 	is_triggered_only = yes
 	option = { name = flower_shy.109.a }
+}
+
+#光之化身加冕全球新闻
+news_event = {
+	id = flower_shy.110
+	title = flower_shy.110.t
+	desc = flower_shy.110.d
+	picture = GFX_news_shy_awaken
+	major = no
+	is_triggered_only = yes
+	option = { name = flower_shy.110.a }
+}
+
+#神国终末清算全球新闻
+news_event = {
+	id = flower_shy.111
+	title = flower_shy.111.t
+	desc = flower_shy.111.d
+	picture = GFX_news_event_SHY_PRISONER_1
+	major = no
+	is_triggered_only = yes
+	option = { name = flower_shy.111.a }
 }
 
 # ============ 玩家预警与战利品互动事件 ============
@@ -112,7 +135,7 @@ country_event = {
 	}
 }
 
-# SHY 对玩家 PAN 30 天后宣战执行
+#对304控制者30天后宣战
 country_event = {
 	id = flower_shy.202
 	title = flower_shy.202.t
@@ -121,7 +144,31 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		if = {
-			limit = { PAN = { exists = yes NOT = { is_subject_of = SHY } } }
+			limit = {
+				304 = {
+					owner = {
+						NOT = { tag = SHY }
+						NOT = { is_subject_of = SHY }
+						NOT = { is_in_faction_with = SHY }
+						NOT = { has_war_with = SHY }
+					}
+				}
+			}
+			304 = {
+				owner = {
+					SHY = { declare_war_on = { target = PREV type = annex_everything } }
+				}
+			}
+		}
+		if = {
+			limit = {
+				PAN = {
+					exists = yes
+					NOT = { is_subject_of = SHY }
+					NOT = { is_in_faction_with = SHY }
+					NOT = { has_war_with = SHY }
+				}
+			}
 			SHY = { declare_war_on = { target = PAN type = annex_everything } }
 		}
 	}

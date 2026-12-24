@@ -15,7 +15,10 @@ SHY_boss_category = {
 		fire_only_once = yes
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			SHY_awaken_oceania_effect = yes
+			custom_effect_tooltip = SHY_manual_summon_boss_tt
+			hidden_effect = {
+				SHY_awaken_oceania_effect = yes
+			}
 		}
 	}
 
@@ -103,16 +106,18 @@ SHY_boss_category = {
 						is_ai = no
 					}
 				}
-				set_global_flag = SHY_sa_port_landing_charging
-				every_enemy_country = {
-					limit = {
-						SHY_is_south_america_target = yes
-						is_ai = no
-					}
-					country_event = { id = flower_shy.203 days = 0 }
-				}
-				SHY = { country_event = { id = flower_shy.204 days = 30 } }
 				custom_effect_tooltip = SHY_sa_port_landing_30d_tt
+				hidden_effect = {
+					set_global_flag = SHY_sa_port_landing_charging
+					every_enemy_country = {
+						limit = {
+							SHY_is_south_america_target = yes
+							is_ai = no
+						}
+						country_event = { id = flower_shy.203 days = 0 }
+					}
+					SHY = { country_event = { id = flower_shy.204 days = 30 } }
+				}
 			}
 			else = {
 				custom_effect_tooltip = SHY_sa_mass_port_landing_tt
@@ -170,11 +175,11 @@ SHY_boss_category = {
 			has_global_flag = SHY_has_awakened
 		}
 		available = {
+			NOT = { has_country_flag = SHY_summon_xeno_legion_cd }
 			has_war = yes
 		}
 		cost = 50
 		days_remove = 14
-		days_re_enable = 120
 		fire_only_once = no
 		ai_will_do = {
 			base = 0
@@ -187,6 +192,7 @@ SHY_boss_category = {
 		remove_effect = {
 			custom_effect_tooltip = SHY_summon_xeno_legion_tt
 			hidden_effect = {
+				set_country_flag = { flag = SHY_summon_xeno_legion_cd days = 120 value = 1 }
 				SHY_spawn_xeno_mars_4_effect = yes
 			}
 		}
@@ -205,7 +211,10 @@ SHY_boss_category = {
 		days_re_enable = 0
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			set_country_flag = flower_shy_gui_open
+			custom_effect_tooltip = SHY_open_curse_gui_tt
+			hidden_effect = {
+				set_country_flag = flower_shy_gui_open
+			}
 		}
 	}
 

@@ -1,15 +1,15 @@
-# 塔菲维利亚（RYU）对标魔导国（DVL）终局精锐编制
+# 塔菲维利亚（RYU）全链路灵装主导编制模板
 infantry_RYU_doom = {
 	available_for = {
 		RYU
 	}
 	role = infantry
 	upgrade_prio = {
-		base = 85
+		base = 40
 	}
 	infantry_default_RYU_doom = {
 		upgrade_prio = {
-			base = 85
+			base = 40
 		}
 		target_template = {
 			support = {
@@ -29,19 +29,27 @@ infantry_RYU_doom = {
 	}
 }
 
-# 两栖强袭精锐（36宽）
+# 纯灵装两栖强袭（吃满 magic_assault 与 magic_tank 全地形/两栖加成，无火炮登陆惩罚）
 marine_RYU_doom = {
 	available_for = {
 		RYU
 	}
 	role = marines
 	upgrade_prio = {
-		base = 150
+		base = 170
 	}
-	marine_elite_RYU_doom = {
+	ryu_magic_marine_early = {
 		upgrade_prio = {
 			base = 150
+			modifier = {
+				factor = 0
+				has_tech = magic_tank_chassis
+			}
 		}
+		enable = {
+			has_tech = magic_weapons1
+		}
+		reinforce_prio = 1
 		target_template = {
 			support = {
 				engineer = 1
@@ -51,25 +59,60 @@ marine_RYU_doom = {
 				logistics_company = 1
 			}
 			regiments = {
-				marine = 12
-				artillery_brigade = 4
+				magic_assault = 18
+			}
+		}
+		replace_at_match = 0.75
+		replace_with = ryu_magic_marine_tank
+		target_min_match = 0.30
+	}
+	ryu_magic_marine_tank = {
+		upgrade_prio = {
+			base = 220
+		}
+		enable = {
+			has_tech = magic_weapons1
+			has_tech = magic_tank_chassis
+		}
+		can_upgrade_in_field = {
+			OR = {
+				has_equipment = { magic_tank_chassis > 40 }
+				flower_ai_is_high_diff_tier = yes
+			}
+		}
+		reinforce_prio = 1
+		target_template = {
+			support = {
+				engineer = 1
+				anti_air = 1
+				magic_tank_support = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+			regiments = {
+				magic_assault = 14
+				magic_tank = 4
 			}
 		}
 	}
 }
 
-# 灵装魔坦主力（对标 DVL 4 阶升级链，无 mofa 死门控）
+# 灵装魔炮→灵装魔坦主力（6 阶升级链，无 mofa 死门控）
 special_armor_RYU_doom = {
 	available_for = {
 		RYU
 	}
 	role = special_armor
 	upgrade_prio = {
-		base = 220
+		base = 260
 	}
-	ryu_magic_early = {
+		ryu_magic_early = {
 		upgrade_prio = {
 			base = 140
+			modifier = {
+				factor = 0
+				has_tech = magic_tank_chassis
+			}
 			modifier = {
 				factor = 0
 				has_tech = magic_tank_chassis
@@ -96,15 +139,15 @@ special_armor_RYU_doom = {
 		}
 		replace_at_match = 0.75
 		replace_with = ryu_magic_tank_main
-		target_min_match = 0.30
+		target_min_match = 0.25
 	}
-	ryu_magic_tank_main = {
+		ryu_magic_tank_main = {
 		upgrade_prio = {
-			base = 260
+			base = 280
+
 			modifier = {
 				factor = 0
-				has_tech = flamethrower
-				has_tech = basic_medium_tank_chassis
+				has_tech = magic_tank_2
 			}
 		}
 		enable = {
@@ -135,29 +178,20 @@ special_armor_RYU_doom = {
 			}
 		}
 		replace_at_match = 0.75
-		replace_with = ryu_magic_tank_flame
-		target_min_match = 0.30
+		replace_with = ryu_magic_tank_super
+		target_min_match = 0.25
 	}
-	ryu_magic_tank_flame = {
+		ryu_magic_tank_super = {
 		upgrade_prio = {
-			base = 300
-			modifier = {
-				factor = 0
-				has_tech = sp_armored_engineer_tech
-			}
+			base = 400
 		}
 		enable = {
 			has_tech = magic_weapons1
-			has_tech = magic_tank_chassis
-			has_tech = flamethrower
-			has_tech = basic_medium_tank_chassis
+			has_tech = magic_tank_2
 		}
 		can_upgrade_in_field = {
 			OR = {
-				AND = {
-					has_equipment = { magic_tank_chassis > 40 }
-					has_equipment = { medium_tank_flame_chassis > 20 }
-				}
+				has_equipment = { magic_tank_chassis > 60 }
 				flower_ai_is_high_diff_tier = yes
 			}
 		}
@@ -167,96 +201,43 @@ special_armor_RYU_doom = {
 				engineer = 1
 				anti_air = 1
 				magic_tank_support = 1
-				medium_flame_tank = 1
+				field_hospital = 1
 				logistics_company = 1
 			}
 			regimental_support = {
 				field_guns = 4
 			}
 			regiments = {
-				magic_assault = 14
-				magic_tank = 4
-			}
-		}
-		replace_at_match = 0.80
-		replace_with = ryu_magic_tank_ae
-		target_min_match = 0.30
-	}
-	ryu_magic_tank_ae = {
-		upgrade_prio = {
-			base = 340
-		}
-		enable = {
-			has_tech = magic_weapons1
-			has_tech = magic_tank_chassis
-			has_tech = flamethrower
-			has_tech = basic_medium_tank_chassis
-			has_tech = sp_armored_engineer_tech
-		}
-		can_upgrade_in_field = {
-			OR = {
-				AND = {
-					has_equipment = { magic_tank_chassis > 40 }
-					has_equipment = { medium_tank_flame_chassis > 20 }
-					has_equipment = { armored_support_vehicle > 30 }
-				}
-				AND = {
-					flower_ai_is_high_diff_tier = yes
-					has_equipment = { armored_support_vehicle > 40 }
-				}
-			}
-		}
-		reinforce_prio = 1
-		target_template = {
-			support = {
-				armored_engineer = 1
-				anti_air = 1
-				magic_tank_support = 1
-				medium_flame_tank = 1
-				logistics_company = 1
-			}
-			regimental_support = {
-				field_guns = 4
-			}
-			regiments = {
-				magic_assault = 14
-				magic_tank = 4
+				magic_assault = 12
+				magic_tank = 6
 			}
 		}
 	}
 }
 
-# 常规装甲副线（对标 DVL 中坦→现坦升级链）
-armor_RYU_doom = {
+# 翡翠灵装魔炮重火力链（与脚本刷出的“翡翠灵装突击师”同构）
+magic_artillery_RYU_doom = {
 	available_for = {
 		RYU
 	}
-	role = armor
+	role = ryu_magic_artillery
 	upgrade_prio = {
-		base = 120
+		base = 210
 	}
-	ryu_medium_armor_mot = {
+	ryu_magic_artillery_heavy = {
 		upgrade_prio = {
-			base = 100
-			modifier = {
-				factor = 0
-				has_tech = mechanised_infantry
-				OR = {
-					has_equipment = { mechanized_equipment > 120 }
-					flower_ai_is_high_diff_tier = yes
-				}
-			}
+			base = 210
 		}
 		enable = {
-			has_tech = basic_medium_tank_chassis
-			has_tech = motorised_infantry
+			has_tech = magic_weapons1
+			has_tech = magic_artillery1
 		}
 		reinforce_prio = 1
 		target_template = {
 			support = {
 				engineer = 1
+				artillery = 1
 				anti_air = 1
-				recon = 1
 				field_hospital = 1
 				logistics_company = 1
 			}
@@ -264,245 +245,8 @@ armor_RYU_doom = {
 				field_guns = 3
 			}
 			regiments = {
-				motorized = 10
-				medium_armor = 8
-			}
-		}
-		replace_at_match = 0.80
-		replace_with = ryu_medium_armor_mech
-		target_min_match = 0.50
-	}
-	ryu_medium_armor_mech = {
-		upgrade_prio = {
-			base = 120
-			modifier = {
-				factor = 0
-				NOT = { has_tech = mechanised_infantry }
-			}
-			modifier = {
-				factor = 0
-				has_tech = flamethrower
-			}
-			modifier = {
-				factor = 0
-				has_tech = main_battle_tank_chassis
-			}
-		}
-		enable = {
-			has_tech = basic_medium_tank_chassis
-			has_tech = mechanised_infantry
-		}
-		can_upgrade_in_field = {
-			OR = {
-				has_equipment = { mechanized_equipment > 120 }
-				flower_ai_is_high_diff_tier = yes
-			}
-		}
-		reinforce_prio = 1
-		target_template = {
-			support = {
-				engineer = 1
-				anti_air = 1
-				recon = 1
-				field_hospital = 1
-				logistics_company = 1
-			}
-			regimental_support = {
-				field_guns = 3
-			}
-			regiments = {
-				mechanized = 10
-				medium_armor = 8
-			}
-		}
-		replace_at_match = 0.80
-		replace_with = ryu_medium_armor_mech_flame
-		target_min_match = 0.50
-	}
-	ryu_medium_armor_mech_flame = {
-		upgrade_prio = {
-			base = 140
-			modifier = {
-				factor = 0
-				has_tech = main_battle_tank_chassis
-			}
-		}
-		enable = {
-			has_tech = basic_medium_tank_chassis
-			has_tech = mechanised_infantry
-			has_tech = flamethrower
-		}
-		can_upgrade_in_field = {
-			OR = {
-				AND = {
-					has_equipment = { mechanized_equipment > 120 }
-					has_equipment = { medium_tank_flame_chassis > 20 }
-				}
-				flower_ai_is_high_diff_tier = yes
-			}
-		}
-		reinforce_prio = 1
-		target_template = {
-			support = {
-				engineer = 1
-				anti_air = 1
-				medium_flame_tank = 1
-				field_hospital = 1
-				logistics_company = 1
-			}
-			regimental_support = {
-				field_guns = 3
-			}
-			regiments = {
-				mechanized = 10
-				medium_armor = 8
-			}
-		}
-		replace_at_match = 0.80
-		replace_with = ryu_modern_armor_mech
-		target_min_match = 0.50
-	}
-	ryu_modern_armor_mech = {
-		upgrade_prio = {
-			base = 0
-			modifier = {
-				add = 160
-				has_tech = main_battle_tank_chassis
-				has_tech = mechanised_infantry
-				NOT = {
-					AND = {
-						has_tech = flamethrower
-						has_tech = basic_medium_tank_chassis
-					}
-				}
-			}
-		}
-		enable = {
-			has_tech = main_battle_tank_chassis
-			has_tech = mechanised_infantry
-		}
-		can_upgrade_in_field = {
-			OR = {
-				has_equipment = { modern_tank_chassis > 80 }
-				flower_ai_is_high_diff_tier = yes
-			}
-		}
-		reinforce_prio = 1
-		target_template = {
-			support = {
-				engineer = 1
-				anti_air = 1
-				recon = 1
-				field_hospital = 1
-				logistics_company = 1
-			}
-			regimental_support = {
-				field_guns = 3
-			}
-			regiments = {
-				mechanized = 10
-				modern_armor = 8
-			}
-		}
-		replace_at_match = 0.80
-		replace_with = ryu_modern_armor_mech_flame
-		target_min_match = 0.50
-	}
-	ryu_modern_armor_mech_flame = {
-		upgrade_prio = {
-			base = 0
-			modifier = {
-				add = 180
-				has_tech = main_battle_tank_chassis
-				has_tech = mechanised_infantry
-				has_tech = flamethrower
-				has_tech = basic_medium_tank_chassis
-				NOT = { has_tech = sp_armored_engineer_tech }
-			}
-		}
-		enable = {
-			has_tech = main_battle_tank_chassis
-			has_tech = mechanised_infantry
-			has_tech = flamethrower
-			has_tech = basic_medium_tank_chassis
-		}
-		can_upgrade_in_field = {
-			OR = {
-				AND = {
-					has_equipment = { modern_tank_chassis > 80 }
-					has_equipment = { medium_tank_flame_chassis > 20 }
-				}
-				flower_ai_is_high_diff_tier = yes
-			}
-		}
-		reinforce_prio = 1
-		target_template = {
-			support = {
-				engineer = 1
-				anti_air = 1
-				medium_flame_tank = 1
-				field_hospital = 1
-				logistics_company = 1
-			}
-			regimental_support = {
-				field_guns = 3
-			}
-			regiments = {
-				mechanized = 10
-				modern_armor = 8
-			}
-		}
-		replace_at_match = 0.80
-		replace_with = ryu_modern_armor_mech_ae
-		target_min_match = 0.50
-	}
-	ryu_modern_armor_mech_ae = {
-		upgrade_prio = {
-			base = 0
-			modifier = {
-				add = 200
-				has_tech = main_battle_tank_chassis
-				has_tech = mechanised_infantry
-				has_tech = flamethrower
-				has_tech = basic_medium_tank_chassis
-				has_tech = sp_armored_engineer_tech
-			}
-		}
-		enable = {
-			has_tech = main_battle_tank_chassis
-			has_tech = mechanised_infantry
-			has_tech = flamethrower
-			has_tech = basic_medium_tank_chassis
-			has_tech = sp_armored_engineer_tech
-		}
-		can_upgrade_in_field = {
-			OR = {
-				AND = {
-					has_equipment = { modern_tank_chassis > 80 }
-					has_equipment = { medium_tank_flame_chassis > 20 }
-					has_equipment = { armored_support_vehicle > 30 }
-				}
-				AND = {
-					flower_ai_is_high_diff_tier = yes
-					has_equipment = { armored_support_vehicle > 40 }
-				}
-			}
-		}
-		reinforce_prio = 1
-		target_template = {
-			support = {
-				armored_engineer = 1
-				anti_air = 1
-				medium_flame_tank = 1
-				field_hospital = 1
-				logistics_company = 1
-			}
-			regimental_support = {
-				field_guns = 3
-			}
-			regiments = {
-				mechanized = 10
-				modern_armor = 8
+				magic_assault = 12
+				magic_artillery = 4
 			}
 		}
 	}

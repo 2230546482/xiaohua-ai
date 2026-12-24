@@ -197,7 +197,7 @@ AI_force_build_armies_safe = {
         OR = {
             AND = {
                 is_major = yes
-                num_divisions < 260
+                num_divisions < 220
             }
             AND = {
                 is_major = no
@@ -1053,7 +1053,7 @@ AI_high_diff_major_army_scale_t1 = {
         is_ai = yes
         flower_ai_is_high_diff_tier = yes
         num_of_military_factories > 100
-        num_divisions < 400
+        num_divisions < 300
         OR = {
             has_war = yes
             check_variable = { Debt_ratio < 0.95 }
@@ -1085,7 +1085,7 @@ AI_high_diff_major_army_scale_t2 = {
         is_ai = yes
         flower_ai_is_high_diff_tier = yes
         num_of_military_factories > 220
-        num_divisions < 520
+        num_divisions < 340
         OR = {
             has_war = yes
             check_variable = { Debt_ratio < 0.95 }
@@ -1262,6 +1262,7 @@ Ifyouhavethemusethem3 = {
         }
     }
     enable = {
+    	NOT = { flower_ai_has_roguelike_mainline_role = yes }
         always = yes
     }
     abort_when_not_enabled = yes
@@ -1269,7 +1270,7 @@ Ifyouhavethemusethem3 = {
     ai_strategy = {
         type = template_prio
         id = infantry
-        value = 100
+        value = 60
     }
     ai_strategy = {
         type = role_ratio
@@ -1279,7 +1280,7 @@ Ifyouhavethemusethem3 = {
     ai_strategy = {
         type = build_army
         id = infantry
-        value = 100
+        value = 60
     }
 }
 
@@ -1309,8 +1310,7 @@ moren_garrison_role_ratio = {
         }
     }
     enable = {
-        num_of_naval_factories > 5
-        num_of_military_factories > 15
+        always = no
     }
     abort_when_not_enabled = yes
 
@@ -1402,10 +1402,7 @@ moren_mountaineer_role_ratio = {
         }
     }
     enable = {
-        has_country_flag = no_god
-        NOT = { has_country_flag = flower_roguelike_magic_ai }
-        has_tech = tech_mountaineers
-        num_of_military_factories > 30
+        always = no
     }
     abort_when_not_enabled = yes
 
@@ -1461,6 +1458,10 @@ moren_magic_elite_role_ratio = {
         }
     }
     enable = {
+    	NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+        NOT = { flower_ai_has_roguelike_mainline_role = yes }
+        NOT = { has_tech = basic_medium_tank_chassis }
+        NOT = { has_tech = magic_tank_chassis }
         NOT = { has_country_flag = no_god }
         NOT = { has_country_flag = flower_roguelike_magic_ai }
         has_tech = magic_weapons1
@@ -1471,7 +1472,7 @@ moren_magic_elite_role_ratio = {
     ai_strategy = {
         type = role_ratio
         id = magic_elite
-        value = 18
+        value = 60
     }
     ai_strategy = {
         type = template_prio
@@ -1481,7 +1482,7 @@ moren_magic_elite_role_ratio = {
     ai_strategy = {
         type = build_army
         id = magic_elite
-        value = 80
+        value = 180
     }
 }
 
@@ -1525,13 +1526,7 @@ moren_magic_elite_mofa_trim = {
         }
     }
     enable = {
-        NOT = { has_country_flag = no_god }
-        NOT = { has_country_flag = flower_roguelike_magic_ai }
-        date > 1938.1.1
-        has_idea = mofa
-        has_tech = magic_weapons1
-        has_tech = basic_medium_tank_chassis
-        num_of_military_factories > 25
+        always = no
     }
     abort_when_not_enabled = yes
 
@@ -1576,6 +1571,8 @@ youhavethemusethemmofa = {
         }
     }
     enable = {
+    	NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+        NOT = { flower_ai_has_roguelike_mainline_role = yes }
         NOT = { has_country_flag = no_god }
         has_idea = mofa
         OR = {
@@ -1599,7 +1596,7 @@ youhavethemusethemmofa = {
     ai_strategy = {
         type = build_army
         id = special_armor
-        value = 100
+        value = 180
     }
     ai_strategy = {
         type = template_prio
@@ -1609,7 +1606,7 @@ youhavethemusethemmofa = {
     ai_strategy = {
         type = role_ratio
         id = special_armor
-        value = 25
+        value = 55
     }
 }
 
@@ -1639,6 +1636,8 @@ youhavethemusethem2 = {
         }
     }
     enable = {
+    	NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+        NOT = { flower_ai_has_roguelike_mainline_role = yes }
         NOT = { has_idea = mofa }
         OR = {
             AND = {
@@ -1671,7 +1670,7 @@ youhavethemusethem2 = {
     ai_strategy = {
         type = role_ratio
         id = armor
-        value = 35
+        value = 30
     }
 }
 
@@ -1701,13 +1700,14 @@ more_division = {
         }
     }
     enable = {
+    	NOT = { flower_ai_has_roguelike_mainline_role = yes }
         OR = {
             has_war = yes
             check_variable = { Debt_ratio < 1.10 }
         }
         NOT = { has_idea = mofa }
         OR = {
-            AND = { is_major = yes num_divisions < 260 }
+            AND = { is_major = yes num_divisions < 220 }
             AND = { is_major = no num_of_military_factories > 15 num_divisions < 85 }
             AND = { is_major = no num_of_military_factories < 16 num_divisions < 28 }
         }
@@ -1715,7 +1715,7 @@ more_division = {
     abort_when_not_enabled = yes
 
     ai_strategy = { type = build_army id = armor value = 160 }
-    ai_strategy = { type = build_army id = infantry value = 350 }
+    ai_strategy = { type = build_army id = infantry value = 70 }
 }
 
 #魔法国扩军
@@ -1744,21 +1744,22 @@ more_special_armor_division = {
         }
     }
     enable = {
+    	NOT = { flower_ai_has_roguelike_mainline_role = yes }
         OR = {
             has_war = yes
             check_variable = { Debt_ratio < 1.10 }
         }
         has_idea = mofa
         OR = {
-            AND = { is_major = yes num_divisions < 260 }
+            AND = { is_major = yes num_divisions < 220 }
             AND = { is_major = no num_of_military_factories > 15 num_divisions < 85 }
             AND = { is_major = no num_of_military_factories < 16 num_divisions < 28 }
         }
     }
     abort_when_not_enabled = yes
 
-    ai_strategy = { type = build_army id = armor value = 120 }
-    ai_strategy = { type = build_army id = infantry value = 350 }
+    ai_strategy = { type = build_army id = armor value = 0 }
+    ai_strategy = { type = build_army id = infantry value = 60 }
     ai_strategy = { type = build_army id = special_armor value = 200 }
 }
 
@@ -4886,6 +4887,8 @@ AI_magic_tank_deploy = {
         }
     }
     enable = {
+    	NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+        NOT = { flower_ai_has_roguelike_mainline_role = yes }
         NOT = { has_country_flag = no_god }
         has_tech = magic_tank_chassis
         has_tech = motorised_infantry
@@ -4905,17 +4908,17 @@ AI_magic_tank_deploy = {
     ai_strategy = {
         type = role_ratio
         id = magic_tank_armor
-        value = 18
+        value = 0
     }
     ai_strategy = {
         type = template_prio
         id = magic_tank_armor
-        value = 150
+        value = 0
     }
     ai_strategy = {
         type = build_army
         id = magic_tank_armor
-        value = 120
+        value = 0
     }
     ai_strategy = {
         type = equipment_production_min_factories_archetype
@@ -4944,6 +4947,8 @@ AI_magic_tank_deploy_mofa_boost = {
         }
     }
     enable = {
+    	NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+        NOT = { flower_ai_has_roguelike_mainline_role = yes }
         NOT = { has_country_flag = no_god }
         has_idea = mofa
         has_tech = magic_tank_chassis
@@ -4964,7 +4969,7 @@ AI_magic_tank_deploy_mofa_boost = {
     ai_strategy = {
         type = role_ratio
         id = magic_tank_armor
-        value = 10
+        value = 0
     }
     ai_strategy = {
         type = equipment_production_min_factories_archetype
@@ -5734,6 +5739,10 @@ AI_mid_diff_elite_boost = {
         }
     }
     enable = {
+    	NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+        NOT = { flower_ai_has_roguelike_mainline_role = yes }
+        NOT = { has_tech = basic_medium_tank_chassis }
+        NOT = { has_tech = magic_tank_chassis }
         flower_ai_is_mid_plus_diff_tier = yes
         NOT = { flower_ai_is_high_diff_tier = yes }
         NOT = { has_country_flag = no_god }
@@ -5750,12 +5759,12 @@ AI_mid_diff_elite_boost = {
     ai_strategy = {
         type = role_ratio
         id = armor
-        value = 10
+        value = 0
     }
     ai_strategy = {
         type = role_ratio
         id = special_armor
-        value = 10
+        value = 0
     }
 }
 
@@ -5786,6 +5795,9 @@ AI_high_diff_heavy_army_boost = {
         }
     }
     enable = {
+    	NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+        NOT = { flower_ai_has_roguelike_mainline_role = yes }
+        num_divisions < 320
         flower_ai_is_high_diff_tier = yes
         num_of_military_factories > 10
     }
@@ -5802,7 +5814,7 @@ AI_high_diff_heavy_army_boost = {
     ai_strategy = {
         type = role_ratio
         id = armor
-        value = 25
+        value = 0
     }
     ai_strategy = {
         type = equipment_production_factor
@@ -5858,6 +5870,10 @@ AI_high_diff_elite_boost = {
         }
     }
     enable = {
+    	NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+        NOT = { flower_ai_has_roguelike_mainline_role = yes }
+        NOT = { has_tech = basic_medium_tank_chassis }
+        NOT = { has_tech = magic_tank_chassis }
         flower_ai_is_high_diff_tier = yes
         NOT = { has_country_flag = no_god }
         has_tech = magic_weapons1
@@ -5878,7 +5894,7 @@ AI_high_diff_elite_boost = {
     ai_strategy = {
         type = role_ratio
         id = special_armor
-        value = 20
+        value = 0
     }
 }
 
@@ -5924,6 +5940,9 @@ AI_apocalypse_max_heavy_boost = {
         }
     }
     enable = {
+    	NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+        NOT = { flower_ai_has_roguelike_mainline_role = yes }
+        num_divisions < 340
         flower_ai_is_apocalypse_tier = yes
         num_of_military_factories > 10
     }
@@ -5932,12 +5951,12 @@ AI_apocalypse_max_heavy_boost = {
     ai_strategy = {
         type = role_ratio
         id = magic_elite
-        value = 10
+        value = 0
     }
     ai_strategy = {
         type = role_ratio
         id = armor
-        value = 15
+        value = 0
     }
     ai_strategy = {
         type = equipment_production_factor
@@ -6003,20 +6022,25 @@ AI_strongest_template_shift_magic = {
         }
     }
     enable = {
+    	NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+        NOT = { flower_ai_has_roguelike_mainline_role = yes }
         NOT = { has_country_flag = no_god }
         has_tech = magic_weapons1
-        has_tech = magic_tank_chassis
+        OR = {
+            has_tech = magic_tank_chassis
+            has_tech = basic_medium_tank_chassis
+        }
         num_of_military_factories > 20
     }
     abort_when_not_enabled = yes
-    ai_strategy = { type = role_ratio id = infantry value = -30 }
-    ai_strategy = { type = role_ratio id = armor value = -25 }
-    ai_strategy = { type = role_ratio id = special_armor value = 65 }
-    ai_strategy = { type = role_ratio id = magic_tank_armor value = 25 }
-    ai_strategy = { type = template_prio id = special_armor value = 220 }
-    ai_strategy = { type = template_prio id = magic_tank_armor value = 220 }
+    ai_strategy = { type = role_ratio id = infantry value = -50 }
+    ai_strategy = { type = role_ratio id = armor value = -60 }
+    ai_strategy = { type = role_ratio id = special_armor value = 75 }
+    ai_strategy = { type = role_ratio id = magic_tank_armor value = 0 }
+    ai_strategy = { type = template_prio id = special_armor value = 260 }
+    ai_strategy = { type = template_prio id = magic_tank_armor value = 0 }
     ai_strategy = { type = build_army id = special_armor value = 220 }
-    ai_strategy = { type = build_army id = magic_tank_armor value = 180 }
+    ai_strategy = { type = build_army id = magic_tank_armor value = 0 }
     ai_strategy = { type = equipment_production_min_factories_archetype id = magic_assault_equipment value = 8 }
     ai_strategy = { type = equipment_production_min_factories_archetype id = magic_tank_chassis value = 8 }
     ai_strategy = { type = equipment_variant_production_factor id = magic_tank_chassis value = 160 }
@@ -6145,18 +6169,20 @@ AI_strongest_template_shift_armor = {
         }
     }
     enable = {
+    	NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+        NOT = { flower_ai_has_roguelike_mainline_role = yes }
         OR = {
             has_country_flag = no_god
-            NOT = { has_tech = magic_tank_chassis }
+            NOT = { has_tech = magic_weapons1 }
         }
         has_tech = basic_medium_tank_chassis
         num_of_military_factories > 30
     }
     abort_when_not_enabled = yes
-    ai_strategy = { type = role_ratio id = infantry value = -25 }
+    ai_strategy = { type = role_ratio id = infantry value = -50 }
     ai_strategy = { type = role_ratio id = armor value = 45 }
-    ai_strategy = { type = template_prio id = armor value = 180 }
-    ai_strategy = { type = build_army id = armor value = 200 }
+    ai_strategy = { type = template_prio id = armor value = 240 }
+    ai_strategy = { type = build_army id = armor value = 220 }
     ai_strategy = { type = equipment_production_factor id = armor value = 120 }
     ai_strategy = { type = equipment_production_factor id = mechanized value = 100 }
 }
@@ -6167,6 +6193,7 @@ AI_TAM_heavy_armor_and_logistics = {
         original_tag = TAM
     }
     enable = {
+    	num_divisions < 260
         is_ai = yes
         has_tech = basic_medium_tank_chassis
         num_of_military_factories > 30
@@ -6197,5 +6224,49 @@ AI_wartime_logistics_infra_build = {
         type = build_building
         id = air_base
         value = 50
+    }
+}
+
+#全局师数硬刹车常规档
+AI_global_division_cap_brake = {
+    allowed = {
+        NOT = { tag = ZDW tag = WL1 tag = YSS }
+    }
+    enable = {
+        is_ai = yes
+        NOT = { flower_ai_is_high_diff_tier = yes }
+        num_divisions > 320
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = force_build_armies
+        value = -150
+    }
+    ai_strategy = {
+        type = build_army
+        id = infantry
+        value = -200
+    }
+}
+
+#全局师数硬刹车高难档
+AI_global_division_cap_brake_super = {
+    allowed = {
+        NOT = { tag = ZDW tag = WL1 tag = YSS }
+    }
+    enable = {
+        is_ai = yes
+        flower_ai_is_high_diff_tier = yes
+        num_divisions > 450
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = force_build_armies
+        value = -150
+    }
+    ai_strategy = {
+        type = build_army
+        id = infantry
+        value = -200
     }
 }

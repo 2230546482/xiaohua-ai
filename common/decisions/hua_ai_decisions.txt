@@ -328,10 +328,13 @@ hua_lunyi_decisions_categories = {
         ai_will_do = { base = 0 }
 
         complete_effect = {
-            FROM = {
-                add_ideas = red_super_gutou
-                set_country_flag = flower_super_gutou_enabled
-                set_variable = { DVL_Battle_for_prime_ministers_var = 10 }
+            custom_effect_tooltip = hua_super_gutou_decisions_effect_tt
+            hidden_effect = {
+                FROM = {
+                    add_ideas = red_super_gutou
+                    set_country_flag = flower_super_gutou_enabled
+                    set_variable = { DVL_Battle_for_prime_ministers_var = 10 }
+                }
             }
         }
     }
@@ -406,9 +409,12 @@ hua_lunyi_decisions_categories = {
         ai_will_do = { base = 0 }
 
         complete_effect = {
-            FROM = {
-                add_ideas = red_super_sov
-                set_country_flag = flower_super_sov_enabled
+            custom_effect_tooltip = hua_super_sov_decisions_effect_tt
+            hidden_effect = {
+                FROM = {
+                    add_ideas = red_super_sov
+                    set_country_flag = flower_super_sov_enabled
+                }
             }
         }
     }
@@ -654,6 +660,7 @@ hua_lunyi_decisions_categories = {
         priority = 70
         allowed = { }
         available = {
+            NOT = { has_country_flag = hua_global_difficulty_up_dec_cd }
             NOT = { has_global_flag = red_apocalypse_ai }
         }
         visible = {
@@ -663,56 +670,70 @@ hua_lunyi_decisions_categories = {
             NOT = { has_global_flag = red_apocalypse_ai }
         }
         fire_only_once = no
-        days_re_enable = 90
         ai_will_do = { base = 0 }
         complete_effect = {
+            hidden_effect = {
+                set_country_flag = { flag = hua_global_difficulty_up_dec_cd days = 90 value = 1 }
+            }
             if = {
                 limit = { has_global_flag = red_most_hard }
-                clr_global_flag = red_most_hard
-                set_global_flag = red_apocalypse_ai
-                every_country = {
-                    limit = { is_ai = yes }
-                    remove_ideas = { red_most_hard_ai red_hard_ai red_normal_hard_ai }
-                    add_ideas = red_apocalypse_ai
+                custom_effect_tooltip = hua_global_diff_up_apocalypse_tt
+                hidden_effect = {
+                    clr_global_flag = red_most_hard
+                    set_global_flag = red_apocalypse_ai
+                    every_country = {
+                        limit = { is_ai = yes }
+                        remove_ideas = { red_most_hard_ai red_hard_ai red_normal_hard_ai }
+                        add_ideas = red_apocalypse_ai
+                    }
+                    every_country = {
+                        limit = { is_ai = no }
+                        remove_ideas = { red_most_hard_player }
+                        add_ideas = red_apocalypse_player
+                    }
+                    DVL = { flower_ai_grant_dvl_apocalypse_europe_cores = yes }
                 }
-                every_country = {
-                    limit = { is_ai = no }
-                    remove_ideas = { red_most_hard_player }
-                    add_ideas = red_apocalypse_player
-                }
-                DVL = { flower_ai_grant_dvl_apocalypse_europe_cores = yes }
             }
             else_if = {
                 limit = { has_global_flag = red_hard }
-                clr_global_flag = red_hard
-                set_global_flag = red_most_hard
-                every_country = {
-                    limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
-                    remove_ideas = { red_hard_ai red_normal_hard_ai }
-                    add_ideas = red_most_hard_ai
-                }
-                every_country = {
-                    limit = { is_ai = no }
-                    remove_ideas = { red_apocalypse_player }
-                    add_ideas = red_most_hard_player
+                custom_effect_tooltip = hua_global_diff_up_most_hard_tt
+                hidden_effect = {
+                    clr_global_flag = red_hard
+                    set_global_flag = red_most_hard
+                    every_country = {
+                        limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
+                        remove_ideas = { red_hard_ai red_normal_hard_ai }
+                        add_ideas = red_most_hard_ai
+                    }
+                    every_country = {
+                        limit = { is_ai = no }
+                        remove_ideas = { red_apocalypse_player }
+                        add_ideas = red_most_hard_player
+                    }
                 }
             }
             else_if = {
                 limit = { has_global_flag = red_normal_hard }
-                clr_global_flag = red_normal_hard
-                set_global_flag = red_hard
-                every_country = {
-                    limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
-                    remove_ideas = { red_normal_hard_ai }
-                    add_ideas = red_hard_ai
+                custom_effect_tooltip = hua_global_diff_up_hard_tt
+                hidden_effect = {
+                    clr_global_flag = red_normal_hard
+                    set_global_flag = red_hard
+                    every_country = {
+                        limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
+                        remove_ideas = { red_normal_hard_ai }
+                        add_ideas = red_hard_ai
+                    }
                 }
             }
             else = {
-                clr_global_flag = red_none_hard
-                set_global_flag = red_normal_hard
-                every_country = {
-                    limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
-                    add_ideas = red_normal_hard_ai
+                custom_effect_tooltip = hua_global_diff_up_normal_hard_tt
+                hidden_effect = {
+                    clr_global_flag = red_none_hard
+                    set_global_flag = red_normal_hard
+                    every_country = {
+                        limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
+                        add_ideas = red_normal_hard_ai
+                    }
                 }
             }
         }
@@ -724,6 +745,7 @@ hua_lunyi_decisions_categories = {
         priority = 69
         allowed = { }
         available = {
+            NOT = { has_country_flag = hua_global_difficulty_down_dec_cd }
             OR = {
                 has_global_flag = red_apocalypse_ai
                 has_global_flag = red_most_hard
@@ -743,63 +765,77 @@ hua_lunyi_decisions_categories = {
             }
         }
         fire_only_once = no
-        days_re_enable = 90
         ai_will_do = { base = 0 }
         complete_effect = {
+            hidden_effect = {
+                set_country_flag = { flag = hua_global_difficulty_down_dec_cd days = 90 value = 1 }
+            }
             if = {
                 limit = { has_global_flag = red_apocalypse_ai }
-                clr_global_flag = red_apocalypse_ai
-                set_global_flag = red_most_hard
-                every_country = {
-                    limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
-                    remove_ideas = { red_apocalypse_ai }
-                    add_ideas = red_most_hard_ai
-                }
-                every_country = {
-                    limit = { is_ai = no }
-                    remove_ideas = { red_apocalypse_player }
-                    add_ideas = red_most_hard_player
+                custom_effect_tooltip = hua_global_diff_down_most_hard_tt
+                hidden_effect = {
+                    clr_global_flag = red_apocalypse_ai
+                    set_global_flag = red_most_hard
+                    every_country = {
+                        limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
+                        remove_ideas = { red_apocalypse_ai }
+                        add_ideas = red_most_hard_ai
+                    }
+                    every_country = {
+                        limit = { is_ai = no }
+                        remove_ideas = { red_apocalypse_player }
+                        add_ideas = red_most_hard_player
+                    }
                 }
             }
             else_if = {
                 limit = { has_global_flag = red_most_hard }
-                clr_global_flag = red_most_hard
-                set_global_flag = red_hard
-                every_country = {
-                    limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
-                    remove_ideas = { red_most_hard_ai }
-                    add_ideas = red_hard_ai
-                }
-                every_country = {
-                    limit = { is_ai = no }
-                    remove_ideas = { red_apocalypse_player red_most_hard_player }
+                custom_effect_tooltip = hua_global_diff_down_hard_tt
+                hidden_effect = {
+                    clr_global_flag = red_most_hard
+                    set_global_flag = red_hard
+                    every_country = {
+                        limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
+                        remove_ideas = { red_most_hard_ai }
+                        add_ideas = red_hard_ai
+                    }
+                    every_country = {
+                        limit = { is_ai = no }
+                        remove_ideas = { red_apocalypse_player red_most_hard_player }
+                    }
                 }
             }
             else_if = {
                 limit = { has_global_flag = red_hard }
-                clr_global_flag = red_hard
-                set_global_flag = red_normal_hard
-                every_country = {
-                    limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
-                    remove_ideas = { red_hard_ai }
-                    add_ideas = red_normal_hard_ai
-                }
-                every_country = {
-                    limit = { is_ai = no }
-                    remove_ideas = { red_apocalypse_player red_most_hard_player }
+                custom_effect_tooltip = hua_global_diff_down_normal_hard_tt
+                hidden_effect = {
+                    clr_global_flag = red_hard
+                    set_global_flag = red_normal_hard
+                    every_country = {
+                        limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
+                        remove_ideas = { red_hard_ai }
+                        add_ideas = red_normal_hard_ai
+                    }
+                    every_country = {
+                        limit = { is_ai = no }
+                        remove_ideas = { red_apocalypse_player red_most_hard_player }
+                    }
                 }
             }
             else_if = {
                 limit = { has_global_flag = red_normal_hard }
-                clr_global_flag = red_normal_hard
-                set_global_flag = red_none_hard
-                every_country = {
-                    limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
-                    remove_ideas = { red_normal_hard_ai }
-                }
-                every_country = {
-                    limit = { is_ai = no }
-                    remove_ideas = { red_apocalypse_player red_most_hard_player }
+                custom_effect_tooltip = hua_global_diff_down_none_tt
+                hidden_effect = {
+                    clr_global_flag = red_normal_hard
+                    set_global_flag = red_none_hard
+                    every_country = {
+                        limit = { is_ai = yes NOT = { has_country_flag = flower_ai_single_apocalypse } }
+                        remove_ideas = { red_normal_hard_ai }
+                    }
+                    every_country = {
+                        limit = { is_ai = no }
+                        remove_ideas = { red_apocalypse_player red_most_hard_player }
+                    }
                 }
             }
         }
@@ -811,7 +847,9 @@ hua_lunyi_decisions_categories = {
         priority = 55
         allowed = { }
         available = {
-            always = yes
+            FROM = {
+                NOT = { has_country_flag = hua_target_apocalypse_cd }
+            }
         }
         visible = {
             is_ai = no
@@ -836,20 +874,23 @@ hua_lunyi_decisions_categories = {
             }
         }
         fire_only_once = no
-        days_re_enable = 90
         ai_will_do = { base = 0 }
         complete_effect = {
-            FROM = {
-                set_country_flag = flower_ai_single_apocalypse
-                remove_ideas = { red_most_hard_ai red_hard_ai red_normal_hard_ai }
-                add_ideas = red_apocalypse_ai
-            }
-            every_country = {
-                limit = { is_ai = no }
-                set_temp_variable = { temp_alert_id = 903 }
-                set_temp_variable = { temp_tag = ROOT }
-                set_temp_variable = { temp_tag2 = FROM }
-                flower_ai_push_bottom_right_alert = yes
+            custom_effect_tooltip = hua_target_apocalypse_on_tt
+            hidden_effect = {
+                FROM = {
+                    set_country_flag = { flag = hua_target_apocalypse_cd days = 90 value = 1 }
+                    set_country_flag = flower_ai_single_apocalypse
+                    remove_ideas = { red_most_hard_ai red_hard_ai red_normal_hard_ai }
+                    add_ideas = red_apocalypse_ai
+                }
+                every_country = {
+                    limit = { is_ai = no }
+                    set_temp_variable = { temp_alert_id = 903 }
+                    set_temp_variable = { temp_tag = ROOT }
+                    set_temp_variable = { temp_tag2 = FROM }
+                    flower_ai_push_bottom_right_alert = yes
+                }
             }
         }
     }
@@ -860,7 +901,9 @@ hua_lunyi_decisions_categories = {
         priority = 56
         allowed = { }
         available = {
-            always = yes
+            FROM = {
+                NOT = { has_country_flag = hua_target_apocalypse_cd }
+            }
         }
         visible = {
             is_ai = no
@@ -880,31 +923,34 @@ hua_lunyi_decisions_categories = {
             }
         }
         fire_only_once = no
-        days_re_enable = 90
         ai_will_do = { base = 0 }
         complete_effect = {
-            FROM = {
-                clr_country_flag = flower_ai_single_apocalypse
-                remove_ideas = { red_apocalypse_ai }
-                if = {
-                    limit = { has_global_flag = red_most_hard }
-                    add_ideas = red_most_hard_ai
+            custom_effect_tooltip = hua_target_apocalypse_off_tt
+            hidden_effect = {
+                FROM = {
+                    set_country_flag = { flag = hua_target_apocalypse_cd days = 90 value = 1 }
+                    clr_country_flag = flower_ai_single_apocalypse
+                    remove_ideas = { red_apocalypse_ai }
+                    if = {
+                        limit = { has_global_flag = red_most_hard }
+                        add_ideas = red_most_hard_ai
+                    }
+                    else_if = {
+                        limit = { has_global_flag = red_hard }
+                        add_ideas = red_hard_ai
+                    }
+                    else_if = {
+                        limit = { has_global_flag = red_normal_hard }
+                        add_ideas = red_normal_hard_ai
+                    }
                 }
-                else_if = {
-                    limit = { has_global_flag = red_hard }
-                    add_ideas = red_hard_ai
+                every_country = {
+                    limit = { is_ai = no }
+                    set_temp_variable = { temp_alert_id = 904 }
+                    set_temp_variable = { temp_tag = ROOT }
+                    set_temp_variable = { temp_tag2 = FROM }
+                    flower_ai_push_bottom_right_alert = yes
                 }
-                else_if = {
-                    limit = { has_global_flag = red_normal_hard }
-                    add_ideas = red_normal_hard_ai
-                }
-            }
-            every_country = {
-                limit = { is_ai = no }
-                set_temp_variable = { temp_alert_id = 904 }
-                set_temp_variable = { temp_tag = ROOT }
-                set_temp_variable = { temp_tag2 = FROM }
-                flower_ai_push_bottom_right_alert = yes
             }
         }
     }
@@ -926,30 +972,33 @@ hua_lunyi_decisions_categories = {
         fire_only_once = no
         ai_will_do = { base = 0 }
         complete_effect = {
-            set_global_flag = flower_anomaly_5_active
-            if = {
-                limit = { NOT = { has_idea = flower_anomaly_heroes_idea } }
-                add_ideas = flower_anomaly_heroes_idea
-            }
-            add_political_power = 500
-            add_command_power = 100
-            every_country_division = {
-                random_select_amount = 6
-                add_divisional_commander_xp = 500
-                add_history_entry = {
-                    key = flower_wujiacun_debug_history_entry
-                    subject = "吴家村宗祠大比"
-                    allow = yes
+            custom_effect_tooltip = flower_debug_start_wujiacun_tt
+            hidden_effect = {
+                set_global_flag = flower_anomaly_5_active
+                if = {
+                    limit = { NOT = { has_idea = flower_anomaly_heroes_idea } }
+                    add_ideas = flower_anomaly_heroes_idea
                 }
-            }
-            random_country_division = {
-                add_history_entry = {
-                    key = flower_wujiacun_debug_history_entry
-                    subject = "吴家村宗祠大比"
-                    allow = yes
+                add_political_power = 500
+                add_command_power = 100
+                every_country_division = {
+                    random_select_amount = 6
+                    add_divisional_commander_xp = 500
+                    add_history_entry = {
+                        key = flower_wujiacun_debug_history_entry
+                        subject = "吴家村宗祠大比"
+                        allow = yes
+                    }
                 }
-                add_unit_medal_to_latest_entry = {
-                    unit_medals = flower_wujiacun_medal_ancestor
+                random_country_division = {
+                    add_history_entry = {
+                        key = flower_wujiacun_debug_history_entry
+                        subject = "吴家村宗祠大比"
+                        allow = yes
+                    }
+                    add_unit_medal_to_latest_entry = {
+                        unit_medals = flower_wujiacun_medal_ancestor
+                    }
                 }
             }
         }
@@ -972,22 +1021,25 @@ hua_lunyi_decisions_categories = {
         fire_only_once = no
         ai_will_do = { base = 0 }
         complete_effect = {
-            set_global_flag = flower_anomaly_11_active
-            flower_ai_sync_country_anomalies_v2 = yes
-            if = {
-                limit = { has_dlc = "Arms Against Tyranny" }
-                mio:flower_lakers_aviation_organization = {
-                    add_mio_size = 3
-                    add_mio_funds = 500
+            custom_effect_tooltip = flower_debug_start_manba_tt
+            hidden_effect = {
+                set_global_flag = flower_anomaly_11_active
+                flower_ai_sync_country_anomalies_v2 = yes
+                if = {
+                    limit = { has_dlc = "Arms Against Tyranny" }
+                    mio:flower_lakers_aviation_organization = {
+                        add_mio_size = 3
+                        add_mio_funds = 500
+                    }
                 }
-            }
-            add_equipment_to_stockpile = {
-                type = helicopter_equipment_1
-                amount = 100
-            }
-            add_equipment_to_stockpile = {
-                type = siege_helicopter_equipment_0
-                amount = 100
+                add_equipment_to_stockpile = {
+                    type = helicopter_equipment_1
+                    amount = 100
+                }
+                add_equipment_to_stockpile = {
+                    type = siege_helicopter_equipment_0
+                    amount = 100
+                }
             }
         }
     }
@@ -1009,7 +1061,10 @@ hua_lunyi_decisions_categories = {
         fire_only_once = no
         ai_will_do = { base = 0 }
         complete_effect = {
-            flower_anom6_open_trio_unlock_ui = yes
+            custom_effect_tooltip = flower_anom6_open_yellow_rally_ui_tt
+            hidden_effect = {
+                flower_anom6_open_trio_unlock_ui = yes
+            }
         }
     }
 
@@ -1031,12 +1086,15 @@ hua_lunyi_decisions_categories = {
         days_re_enable = 0
         ai_will_do = { base = 0 }
         complete_effect = {
-            if = {
-                limit = { NOT = { has_global_flag = flower_mv_vote_settled } }
-                flower_mv_open_vote_ui = yes
-            }
-            else = {
-                flower_mv_play_cutscene = yes
+            custom_effect_tooltip = flower_anom10_open_multiverse_ui_tt
+            hidden_effect = {
+                if = {
+                    limit = { NOT = { has_global_flag = flower_mv_vote_settled } }
+                    flower_mv_open_vote_ui = yes
+                }
+                else = {
+                    flower_mv_play_cutscene = yes
+                }
             }
         }
     }
@@ -1058,24 +1116,27 @@ hua_lunyi_decisions_categories = {
         fire_only_once = no
         ai_will_do = { base = 0 }
         complete_effect = {
-            set_global_flag = flower_anomaly_6_active
-            set_global_flag = flower_anomaly_1_active
-            every_country = {
-                limit = { is_ai = yes }
-                if = {
-                    limit = { NOT = { has_idea = flower_anomaly_nightmare_ai_idea } }
-                    add_ideas = flower_anomaly_nightmare_ai_idea
-                }
-                if = {
-                    limit = {
-                        NOT = { tag = ZDW }
-                        NOT = { tag = WL1 }
+            custom_effect_tooltip = flower_debug_start_nightmare_tt
+            hidden_effect = {
+                set_global_flag = flower_anomaly_6_active
+                set_global_flag = flower_anomaly_1_active
+                every_country = {
+                    limit = { is_ai = yes }
+                    if = {
+                        limit = { NOT = { has_idea = flower_anomaly_nightmare_ai_idea } }
+                        add_ideas = flower_anomaly_nightmare_ai_idea
                     }
-                    flower_anom6_recruit_yellow_trio = yes
+                    if = {
+                        limit = {
+                            NOT = { tag = ZDW }
+                            NOT = { tag = WL1 }
+                        }
+                        flower_anom6_recruit_yellow_trio = yes
+                    }
                 }
+                clr_country_flag = flower_anom6_cutscene_played
+                flower_anom6_play_yellow_rally_cutscene = yes
             }
-            clr_country_flag = flower_anom6_cutscene_played
-            flower_anom6_play_yellow_rally_cutscene = yes
         }
     }
 }

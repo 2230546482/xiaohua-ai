@@ -7,17 +7,25 @@ RYU_doom_build_strategy = {
 	}
 	abort_when_not_enabled = yes
 
-	ai_strategy = { type = role_ratio id = infantry value = 35 }
-	ai_strategy = { type = role_ratio id = marines value = 25 }
-	ai_strategy = { type = role_ratio id = special_armor value = 25 }
-	ai_strategy = { type = role_ratio id = armor value = 15 }
-	ai_strategy = { type = build_army id = infantry value = 220 }
+	ai_strategy = { type = role_ratio id = special_armor value = 65 }
+	ai_strategy = { type = role_ratio id = ryu_magic_artillery value = 15 }
+	ai_strategy = { type = role_ratio id = marines value = 10 }
+	ai_strategy = { type = role_ratio id = infantry value = 10 }
+	ai_strategy = { type = role_ratio id = armor value = 0 }
+	ai_strategy = { type = role_ratio id = motorized value = 0 }
+	ai_strategy = { type = role_ratio id = mechanized value = 0 }
+	ai_strategy = { type = role_ratio id = cavalry value = 0 }
+	ai_strategy = { type = role_ratio id = garrison value = 0 }
+	ai_strategy = { type = template_prio id = special_armor value = 260 }
+	ai_strategy = { type = template_prio id = ryu_magic_artillery value = 200 }
+	ai_strategy = { type = template_prio id = marines value = 180 }
+	ai_strategy = { type = template_prio id = infantry value = 50 }
+	ai_strategy = { type = build_army id = special_armor value = 180 }
+	ai_strategy = { type = build_army id = ryu_magic_artillery value = 80 }
 	ai_strategy = { type = build_army id = marines value = 60 }
-	ai_strategy = { type = build_army id = special_armor value = 100 }
-	ai_strategy = { type = build_army id = armor value = 40 }
+	ai_strategy = { type = build_army id = infantry value = 40 }
+	ai_strategy = { type = build_army id = armor value = -200 }
 	ai_strategy = { type = equipment_stockpile_surplus_ratio value = -35 }
-	ai_strategy = { type = equipment_production_factor id = infantry value = 40 }
-	ai_strategy = { type = equipment_production_factor id = artillery value = 30 }
 	ai_strategy = { type = naval_invasion_focus value = 350 }
 	ai_strategy = { type = invasion_unit_request tag = JAP value = 30 }
 	ai_strategy = { type = invasion_unit_request tag = ROC value = 24 }
@@ -30,11 +38,249 @@ RYU_doom_build_strategy = {
 	ai_strategy = { type = equipment_production_factor id = naval_bomber value = 30 }
 	ai_strategy = { type = equipment_production_factor id = cas value = 25 }
 	ai_strategy = { type = research_tech id = magic_weapons1 value = 500 }
-	ai_strategy = { type = research_tech id = magic_tank_chassis value = 250 }
-	ai_strategy = { type = research_tech id = basic_medium_tank_chassis value = 250 }
-	ai_strategy = { type = research_tech id = mechanised_infantry value = 250 }
-	ai_strategy = { type = research_tech id = flamethrower value = 250 }
+	ai_strategy = { type = research_tech id = magic_tank_chassis value = 400 }
 	ai_strategy = { type = research_tech id = interwar_antiair value = 250 }
+	ai_strategy = { type = research_tech id = flamethrower value = 150 }
+}
+
+# 灵装与魔炮产线保底（对标 DVL）
+RYU_doom_magic_production_core = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		has_tech = magic_weapons1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_production_min_factories_archetype id = magic_assault_equipment value = 12 }
+	ai_strategy = { type = equipment_variant_production_factor id = magic_assault_equipment value = 240 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = magic_artillery_equipment value = 6 }
+	ai_strategy = { type = equipment_variant_production_factor id = magic_artillery_equipment value = 140 }
+}
+
+RYU_doom_magic_production_scale = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		has_tech = magic_weapons1
+		num_of_military_factories > 60
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_production_min_factories_archetype id = magic_assault_equipment value = 14 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = magic_artillery_equipment value = 6 }
+}
+
+RYU_doom_magic_tank_production_core = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		has_tech = magic_tank_chassis
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_production_min_factories_archetype id = magic_tank_chassis value = 14 }
+	ai_strategy = { type = equipment_variant_production_factor id = magic_tank_chassis value = 220 }
+	ai_strategy = { type = build_army id = special_armor value = 260 }
+	ai_strategy = { type = template_prio id = special_armor value = 240 }
+}
+
+RYU_doom_alchemy_originium_boost = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		has_tech = magic_weapons0
+		has_resources_in_country = {
+			resource = originium
+			amount < 40
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = building_target id = Alchemy_Workshop value = 12 }
+}
+
+# 全世代灵装/魔炮/魔坦科研抢研链
+RYU_doom_research_magic_weapons_2 = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		date > 1937.4.1
+		has_tech = magic_weapons1
+		NOT = { has_tech = magic_weapons2 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_weapons2 value = 100 }
+	ai_strategy = { type = research_weight_factor id = magic_weapons2 value = 540 }
+}
+
+RYU_doom_research_magic_weapons_3 = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		date > 1939.4.1
+		has_tech = magic_weapons2
+		NOT = { has_tech = magic_weapons3 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_weapons3 value = 100 }
+	ai_strategy = { type = research_weight_factor id = magic_weapons3 value = 540 }
+}
+
+RYU_doom_research_magic_weapons_4 = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		date > 1941.4.1
+		has_tech = magic_weapons3
+		NOT = { has_tech = magic_weapons4 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_weapons4 value = 100 }
+	ai_strategy = { type = research_weight_factor id = magic_weapons4 value = 520 }
+}
+
+RYU_doom_research_magic_weapons_5 = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		date > 1942.4.1
+		has_tech = magic_weapons4
+		NOT = { has_tech = magic_weapons5 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_weapons5 value = 100 }
+	ai_strategy = { type = research_weight_factor id = magic_weapons5 value = 520 }
+}
+
+RYU_doom_research_magic_weapons_6 = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		date > 1944.4.1
+		has_tech = magic_weapons5
+		NOT = { has_tech = magic_weapons6 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_weapons6 value = 100 }
+	ai_strategy = { type = research_weight_factor id = magic_weapons6 value = 500 }
+}
+
+RYU_doom_research_magic_weapons_7 = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		date > 1946.4.1
+		has_tech = magic_weapons6
+		NOT = { has_tech = magic_weapons7 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_weapons7 value = 100 }
+	ai_strategy = { type = research_weight_factor id = magic_weapons7 value = 500 }
+}
+
+RYU_doom_research_magic_artillery_2 = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		date > 1939.4.1
+		has_tech = magic_artillery1
+		NOT = { has_tech = magic_artillery2 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery2 value = 100 }
+	ai_strategy = { type = research_weight_factor id = magic_artillery2 value = 540 }
+}
+
+RYU_doom_research_magic_artillery_3 = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		date > 1941.4.1
+		has_tech = magic_artillery2
+		NOT = { has_tech = magic_artillery3 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery3 value = 100 }
+	ai_strategy = { type = research_weight_factor id = magic_artillery3 value = 560 }
+}
+
+RYU_doom_research_magic_artillery_4 = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		date > 1942.9.1
+		has_tech = magic_artillery3
+		NOT = { has_tech = magic_artillery4 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery4 value = 100 }
+	ai_strategy = { type = research_weight_factor id = magic_artillery4 value = 580 }
+}
+
+RYU_doom_research_magic_artillery_5 = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		date > 1944.4.1
+		has_tech = magic_artillery4
+		NOT = { has_tech = magic_artillery5 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery5 value = 100 }
+	ai_strategy = { type = research_weight_factor id = magic_artillery5 value = 540 }
+}
+
+RYU_doom_research_magic_artillery_6 = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		date > 1946.4.1
+		has_tech = magic_artillery5
+		NOT = { has_tech = magic_artillery6 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_artillery6 value = 100 }
+	ai_strategy = { type = research_weight_factor id = magic_artillery6 value = 520 }
+}
+
+RYU_doom_research_magic_tank_1 = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		date > 1937.1.1
+		has_tech = basic_light_tank_chassis
+		NOT = { has_tech = magic_tank_chassis }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_tank_chassis value = 100 }
+	ai_strategy = { type = research_weight_factor id = magic_tank_chassis value = 600 }
+}
+
+RYU_doom_research_magic_tank_2 = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		date > 1940.4.1
+		has_tech = magic_tank_chassis
+		NOT = { has_tech = magic_tank_2 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_tank_2 value = 100 }
+	ai_strategy = { type = research_weight_factor id = magic_tank_2 value = 600 }
+}
+
+RYU_doom_research_magic_tank_3 = {
+	allowed = { original_tag = RYU }
+	enable = {
+		has_global_flag = RYU_taffyveria_active
+		date > 1946.4.1
+		has_tech = magic_tank_2
+		NOT = { has_tech = magic_tank_3 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = research_tech id = magic_tank_3 value = 100 }
+	ai_strategy = { type = research_weight_factor id = magic_tank_3 value = 560 }
 }
 
 #海军配比与科技冲刺
@@ -170,6 +416,7 @@ RYU_doom_cap_divisions = {
 	ai_strategy = { type = build_army id = marines value = -200 }
 	ai_strategy = { type = build_army id = armor value = -200 }
 	ai_strategy = { type = build_army id = special_armor value = -200 }
+	ai_strategy = { type = build_army id = ryu_magic_artillery value = -200 }
 }
 
 RYU_doom_dvl_coop = {

@@ -634,8 +634,10 @@ flower_roguelike_norm_ryu = {
 		}
 	}
 	abort_when_not_enabled = yes
-	ai_strategy = { type = role_ratio id = infantry value = -25 }
+	ai_strategy = { type = role_ratio id = infantry value = -15 }
+	ai_strategy = { type = role_ratio id = armor value = -20 }
 	ai_strategy = { type = role_ratio id = special_armor value = 30 }
+	ai_strategy = { type = role_ratio id = ryu_magic_artillery value = 10 }
 }
 
 #圣杯(ENG)骑士基盘保护与归一化
@@ -688,6 +690,7 @@ flower_roguelike_norm_kmk = {
 flower_roguelike_norm_generic_mainline = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		NOT = { AND = { has_country_flag = flower_roguelike_arty_ai flower_ai_profile_cavalry_exclusive_preserve = yes } }
 		OR = {
@@ -704,7 +707,7 @@ flower_roguelike_norm_generic_mainline = {
 	ai_strategy = {
 		type = role_ratio
 		id = infantry
-		value = -45
+		value = -55
 	}
 	ai_strategy = {
 		type = role_ratio
@@ -720,6 +723,7 @@ flower_roguelike_norm_generic_mainline = {
 flower_roguelike_norm_generic_heavy = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		NOT = {
 			has_country_flag = flower_roguelike_slayer_ai
@@ -749,7 +753,7 @@ flower_roguelike_norm_generic_heavy = {
 	ai_strategy = {
 		type = role_ratio
 		id = infantry
-		value = -15
+		value = -55
 	}
 	ai_strategy = {
 		type = role_ratio
@@ -769,6 +773,7 @@ flower_roguelike_norm_generic_heavy = {
 flower_roguelike_slayer_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_country_flag = flower_roguelike_slayer_ai
 	}
@@ -784,6 +789,17 @@ flower_roguelike_slayer_ai_strat = {
 		id = infantry
 		value = 140
 	}
+}
+
+flower_roguelike_slayer_ai_strat_build_cap = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_slayer_ai
+		num_divisions < 280
+	}
+	abort_when_not_enabled = yes
 	ai_strategy = {
 		type = force_build_armies
 		value = 120
@@ -852,6 +868,7 @@ flower_roguelike_corp_mot_prod = {
 flower_roguelike_corp_heavy_role_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_country_flag = flower_roguelike_corp_ai
 		OR = {
@@ -874,6 +891,7 @@ flower_roguelike_corp_heavy_role_strat = {
 flower_roguelike_arty_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_country_flag = flower_roguelike_arty_ai
 		NOT = { flower_ai_profile_cavalry_exclusive_preserve = yes }
@@ -988,6 +1006,7 @@ flower_roguelike_arty_pao_qshj_supply_strat = {
 flower_roguelike_tank_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_country_flag = flower_roguelike_tank_ai
 	}
@@ -1082,6 +1101,7 @@ flower_roguelike_air_ai_strat = {
 flower_roguelike_air_s2_heli_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_country_flag = flower_roguelike_air_ai
 		OR = {
@@ -1102,6 +1122,7 @@ flower_roguelike_air_s2_heli_strat = {
 flower_roguelike_wave_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_country_flag = flower_roguelike_wave_ai
 	}
@@ -1113,12 +1134,23 @@ flower_roguelike_wave_ai_strat = {
 		value = 100
 	}
 	ai_strategy = {
-		type = force_build_armies
-		value = 260
-	}
-	ai_strategy = {
 		type = equipment_production_factor
 		id = infantry
+		value = 260
+	}
+}
+
+flower_roguelike_wave_ai_strat_build_cap = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_wave_ai
+		num_divisions < 280
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = force_build_armies
 		value = 260
 	}
 }
@@ -1144,6 +1176,7 @@ flower_roguelike_wave_arty_prod = {
 flower_roguelike_nightingale_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_country_flag = flower_roguelike_nightingale_ai
 	}
@@ -1182,6 +1215,7 @@ flower_roguelike_nightingale_arty_prod = {
 flower_roguelike_guerrilla_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_country_flag = flower_roguelike_guerrilla_ai
 	}
@@ -1197,6 +1231,17 @@ flower_roguelike_guerrilla_ai_strat = {
 		id = infantry
 		value = 180
 	}
+}
+
+flower_roguelike_guerrilla_ai_strat_build_cap = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_guerrilla_ai
+		num_divisions < 280
+	}
+	abort_when_not_enabled = yes
 	ai_strategy = {
 		type = force_build_armies
 		value = 150
@@ -1224,6 +1269,7 @@ flower_roguelike_guerrilla_arty_prod = {
 flower_roguelike_undead_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_country_flag = flower_roguelike_undead_ai
 	}
@@ -1235,13 +1281,24 @@ flower_roguelike_undead_ai_strat = {
 		value = 95
 	}
 	ai_strategy = {
-		type = force_build_armies
-		value = 180
-	}
-	ai_strategy = {
 		type = equipment_production_factor
 		id = infantry
 		value = 170
+	}
+}
+
+flower_roguelike_undead_ai_strat_build_cap = {
+	allowed = { NOT = { tag = ZDW tag = WL1 } }
+	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
+		has_country_flag = flower_roguelike_undead_ai
+		num_divisions < 280
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = force_build_armies
+		value = 180
 	}
 }
 
@@ -1266,6 +1323,7 @@ flower_roguelike_undead_arty_prod = {
 flower_roguelike_magic_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 original_tag = PAQ } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_country_flag = flower_roguelike_magic_ai
 		OR = {
@@ -1328,6 +1386,7 @@ flower_roguelike_magic_arty_prod = {
 flower_roguelike_steampunk_ai_strat = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		has_country_flag = flower_roguelike_steampunk_ai
 		has_tech = basic_medium_tank_chassis
@@ -1374,6 +1433,7 @@ flower_roguelike_steampunk_mot_prod = {
 flower_devour_steampunk_ai_strat = {
 	allowed = { NOT = { original_tag = DEN } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		is_ai = yes
 		has_global_flag = flower_anomaly_4_active
 		has_tech = steamtank1
@@ -2909,6 +2969,7 @@ flower_roguelike_res_gambler_magic_1940 = {
 flower_roguelike_high_diff_special_boost = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		flower_ai_is_high_diff_tier = yes
 		has_country_flag = flower_roguelike_magic_ai
@@ -2923,6 +2984,7 @@ flower_roguelike_high_diff_special_boost = {
 flower_roguelike_high_diff_armor_boost = {
 	allowed = { NOT = { tag = ZDW tag = WL1 } }
 	enable = {
+		NOT = { flower_ai_has_exclusive_mainline_tag = yes }
 		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
 		flower_ai_is_high_diff_tier = yes
 		has_tech = basic_medium_tank_chassis
@@ -3285,11 +3347,7 @@ flower_roguelike_magic_tank_research_3 = {
 flower_roguelike_magic_tank_deploy = {
 	allowed = { NOT = { tag = DVL tag = ZDW tag = WL1 tag = SHY tag = RYU } }
 	enable = {
-		OR = { has_global_flag = flower_anomaly_1_active has_global_flag = flower_anomaly_4_active }
-		NOT = { has_country_flag = no_god }
-		has_tech = magic_tank_chassis
-		has_tech = motorised_infantry
-		is_major = yes
+		always = no
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = { type = role_ratio id = flower_magic_tank_armor value = 22 }

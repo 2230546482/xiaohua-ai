@@ -25,7 +25,7 @@ flower_mc_init_country = {
 		set_variable = { flower_mc_beacon_mode = 0 }
 		set_variable = { flower_mc_golem_summoned = 0 }
 		set_variable = { flower_mc_steel_farm_bonus = 0 }
-		if = { limit = { NOT = { has_idea = flower_anom13_base_idea } } add_ideas = flower_anom13_base_idea }
+		if = { limit = { is_ai = no NOT = { has_idea = flower_anom13_base_idea } } add_ideas = flower_anom13_base_idea }
 		if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_gear_dm } } } add_dynamic_modifier = { modifier = flower_mc_gear_dm } }
 		if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_enchant_dm } } } add_dynamic_modifier = { modifier = flower_mc_enchant_dm } }
 		flower_mc_recalc_modifiers = yes
@@ -717,6 +717,7 @@ flower_mc_recalc_modifiers = {
 	else_if = { limit = { check_variable = { flower_mc_inv^107 > 0 } } set_variable = { flower_mc_axe_tier = 3 } }
 	else_if = { limit = { check_variable = { flower_mc_inv^162 > 0 } } set_variable = { flower_mc_axe_tier = 2 } }
 	else_if = { limit = { check_variable = { flower_mc_inv^161 > 0 } } set_variable = { flower_mc_axe_tier = 1 } }
+	if = { limit = { has_idea = flower_anom13_base_idea check_variable = { flower_mc_axe_tier > 1 } } remove_ideas = flower_anom13_base_idea }
 
 	set_variable = { flower_mc_shovel_tier = 0 }
 	if = { limit = { check_variable = { flower_mc_inv^168 > 0 } } set_variable = { flower_mc_shovel_tier = 5 } }

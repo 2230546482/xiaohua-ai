@@ -20,20 +20,20 @@ RYU_ensure_templates_effect = {
 				name = "雏草毁灭铁卫"
 				priority = 2
 				regiments = {
-					infantry = { x = 0 y = 0 }
-					infantry = { x = 0 y = 1 }
-					infantry = { x = 0 y = 2 }
-					infantry = { x = 0 y = 3 }
-					infantry = { x = 1 y = 0 }
-					infantry = { x = 1 y = 1 }
-					infantry = { x = 1 y = 2 }
-					infantry = { x = 2 y = 0 }
-					infantry = { x = 2 y = 1 }
-					infantry = { x = 2 y = 2 }
-					artillery_brigade = { x = 3 y = 0 }
-					artillery_brigade = { x = 3 y = 1 }
-					artillery_brigade = { x = 3 y = 2 }
-					artillery_brigade = { x = 3 y = 3 }
+					magic_assault = { x = 0 y = 0 }
+					magic_assault = { x = 0 y = 1 }
+					magic_assault = { x = 0 y = 2 }
+					magic_assault = { x = 0 y = 3 }
+					magic_assault = { x = 1 y = 0 }
+					magic_assault = { x = 1 y = 1 }
+					magic_assault = { x = 1 y = 2 }
+					magic_assault = { x = 1 y = 3 }
+					magic_assault = { x = 2 y = 0 }
+					magic_assault = { x = 2 y = 1 }
+					magic_assault = { x = 2 y = 2 }
+					magic_assault = { x = 2 y = 3 }
+					magic_artillery = { x = 3 y = 0 }
+					magic_artillery = { x = 3 y = 1 }
 				}
 				support = {
 					engineer = { x = 0 y = 0 }
@@ -50,22 +50,21 @@ RYU_ensure_templates_effect = {
 				name = "黑魔法陆战先锋"
 				priority = 2
 				regiments = {
-					marine = { x = 0 y = 0 }
-					marine = { x = 0 y = 1 }
-					marine = { x = 0 y = 2 }
-					marine = { x = 0 y = 3 }
-					marine = { x = 1 y = 0 }
-					marine = { x = 1 y = 1 }
-					marine = { x = 1 y = 2 }
-					marine = { x = 1 y = 3 }
-					marine = { x = 2 y = 0 }
-					marine = { x = 2 y = 1 }
-					marine = { x = 2 y = 2 }
-					marine = { x = 2 y = 3 }
-					artillery_brigade = { x = 3 y = 0 }
-					artillery_brigade = { x = 3 y = 1 }
-					artillery_brigade = { x = 3 y = 2 }
-					artillery_brigade = { x = 3 y = 3 }
+					magic_assault = { x = 0 y = 0 }
+					magic_assault = { x = 0 y = 1 }
+					magic_assault = { x = 0 y = 2 }
+					magic_assault = { x = 0 y = 3 }
+					magic_assault = { x = 1 y = 0 }
+					magic_assault = { x = 1 y = 1 }
+					magic_assault = { x = 1 y = 2 }
+					magic_assault = { x = 1 y = 3 }
+					magic_assault = { x = 2 y = 0 }
+					magic_assault = { x = 2 y = 1 }
+					magic_assault = { x = 2 y = 2 }
+					magic_assault = { x = 2 y = 3 }
+					magic_assault = { x = 3 y = 0 }
+					magic_assault = { x = 3 y = 1 }
+					magic_assault = { x = 3 y = 2 }
 				}
 				support = {
 					engineer = { x = 0 y = 0 }
@@ -182,11 +181,21 @@ RYU_awaken_taffyveria_effect = {
 				set_technology = {
 					marines = 1
 					tech_logistics_company = 1
+					tech_field_hospital = 1
 					interwar_artillery = 1
+					interwar_antiair = 1
 					magic_weapons0 = 1
 					magic_weapons1 = 1
 					magic_artillery1 = 1
 					popup = no
+				}
+				if = {
+					limit = { has_dlc = "No Step Back" }
+					set_technology = {
+						gwtank_chassis = 1
+						basic_light_tank_chassis = 1
+						popup = no
+					}
 				}
 				if = {
 					limit = { has_dlc = "Man the Guns" }
@@ -288,11 +297,29 @@ RYU_awaken_taffyveria_effect = {
 				add_offsite_building = { type = arms_factory level = 8 }
 				add_offsite_building = { type = dockyard level = 6 }
 				add_equipment_to_stockpile = { type = convoy amount = 450 producer = RYU }
-				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 55000 producer = RYU }
-				add_equipment_to_stockpile = { type = support_equipment amount = 7000 producer = RYU }
-				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 6000 producer = RYU }
-				add_equipment_to_stockpile = { type = magic_assault_equipment_0 amount = 28000 producer = RYU }
-				add_equipment_to_stockpile = { type = magic_artillery_equipment_1 amount = 5000 producer = RYU }
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 15000 producer = RYU }
+				add_equipment_to_stockpile = { type = support_equipment amount = 8000 producer = RYU }
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 3000 producer = RYU }
+				add_equipment_to_stockpile = { type = magic_assault_equipment_0 amount = 80000 producer = RYU }
+				add_equipment_to_stockpile = { type = magic_artillery_equipment_1 amount = 12000 producer = RYU }
+				add_equipment_production = {
+					equipment = {
+						type = magic_assault_equipment_0
+						creator = "RYU"
+					}
+					requested_factories = 10
+					progress = 0.2
+					efficiency = 50
+				}
+				add_equipment_production = {
+					equipment = {
+						type = magic_artillery_equipment_1
+						creator = "RYU"
+					}
+					requested_factories = 5
+					progress = 0.2
+					efficiency = 50
+				}
 
 				# 四岛魔导基地强化（含 1.20 能源煤炭与源石）
 				326 = {
@@ -319,6 +346,7 @@ RYU_awaken_taffyveria_effect = {
 					add_building_construction = { type = dockyard level = 4 instant_build = yes }
 					add_building_construction = { type = air_base level = 4 instant_build = yes }
 					add_building_construction = { type = coastal_bunker level = 4 province = 7186 instant_build = yes }
+					add_resource = { type = originium amount = 80 }
 					add_resource = { type = coal amount = 120 }
 					add_resource = { type = steel amount = 60 }
 					add_resource = { type = oil amount = 40 }
@@ -338,6 +366,16 @@ RYU_awaken_taffyveria_effect = {
 					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
 					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
 					add_building_construction = { type = coastal_bunker level = 4 province = 4189 instant_build = yes }
+					add_resource = { type = originium amount = 40 }
+				}
+
+				# 清理原版常规轻坦模板，防止 AI 扩编非灵装装甲
+				if = {
+					limit = { has_template = "圣杯联邦装甲师" }
+					delete_unit_template_and_units = {
+						division_template = "圣杯联邦装甲师"
+						disband = yes
+					}
 				}
 
 				# 确保精锐编制就位（自愈保护）
@@ -1162,6 +1200,72 @@ RYU_execute_india_portal_effect = {
 				division = "name = \"孟买灵装师\" division_template = \"翡翠灵装突击师\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
 				owner = RYU
 				prioritize_location = 1349
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+			}
+		}
+	}
+}
+
+#黑魔法裂隙直登远东双港
+RYU_execute_soviet_portal_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = RYU_soviet_portal_opened } }
+		set_global_flag = RYU_soviet_portal_opened
+		RYU = {
+			add_timed_idea = { idea = RYU_portal_supply_grace days = 90 }
+		}
+		RYU_ensure_templates_effect = yes
+		if = {
+			limit = {
+				408 = {
+					owner = {
+						is_ai = yes
+						has_war_with = RYU
+					}
+				}
+			}
+			RYU = { set_state_controller = 408 }
+		}
+		if = {
+			limit = {
+				409 = {
+					owner = {
+						is_ai = yes
+						has_war_with = RYU
+					}
+				}
+			}
+			RYU = { set_state_controller = 409 }
+		}
+		408 = {
+			create_unit = {
+				division = "name = \"远东裂隙铁卫\" division_template = \"雏草毁灭铁卫\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+				owner = RYU
+				prioritize_location = 957
+				allow_spawning_on_enemy_provs = yes
+				count = 4
+			}
+			create_unit = {
+				division = "name = \"海参崴灵装师\" division_template = \"翡翠灵装突击师\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+				owner = RYU
+				prioritize_location = 957
+				allow_spawning_on_enemy_provs = yes
+				count = 2
+			}
+		}
+		409 = {
+			create_unit = {
+				division = "name = \"伯力黑魔先锋\" division_template = \"黑魔法陆战先锋\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+				owner = RYU
+				prioritize_location = 9604
+				allow_spawning_on_enemy_provs = yes
+				count = 4
+			}
+			create_unit = {
+				division = "name = \"冻土灵装突击师\" division_template = \"翡翠灵装突击师\" start_experience_factor = 0.85 start_equipment_factor = 1.0"
+				owner = RYU
+				prioritize_location = 9604
 				allow_spawning_on_enemy_provs = yes
 				count = 2
 			}
