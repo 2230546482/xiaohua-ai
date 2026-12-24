@@ -100,7 +100,7 @@ SHY_sa_unification_ready = {
 	}
 }
 
-# 中美洲是否已平定（PAN/GUA 不存在或已附庸，且控制 304 与 277）
+# 中美洲是否已平定（PAN/GUA/PAJ 不存在或已附庸，且控制 304 与 277）
 SHY_central_america_conquered = {
 	OR = {
 		NOT = { country_exists = PAN }
@@ -109,6 +109,10 @@ SHY_central_america_conquered = {
 	OR = {
 		NOT = { country_exists = GUA }
 		GUA = { is_subject_of = SHY }
+	}
+	OR = {
+		NOT = { country_exists = PAJ }
+		PAJ = { is_subject_of = SHY }
 	}
 	304 = { is_controlled_by_ROOT_or_subject = yes }
 	277 = { is_controlled_by_ROOT_or_subject = yes }
@@ -146,10 +150,12 @@ SHY_at_war_with_north_america = {
 	any_enemy_country = {
 		OR = {
 			tag = USA
-			tag = NPT
 			tag = CAN
-			tag = NGD
 			tag = FRG
+			tag = NGD
+			tag = NEE
+			tag = NFA
+			tag = ASK
 			tag = CUB
 		}
 	}
