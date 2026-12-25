@@ -162,7 +162,10 @@ flower_roguelike_ops_cat = {
 				}
 				AND = {
 					command_power > 49.99
-					NOT = { check_variable = { ubs_save < 350 } }
+					custom_trigger_tooltip = {
+						tooltip = FLOWER_REQ_HCP_350_TT
+						NOT = { check_variable = { ubs_save < 350 } }
+					}
 				}
 			}
 		}
@@ -219,7 +222,10 @@ flower_roguelike_ops_cat = {
 		}
 		available = {
 			has_political_power > 59.99
-			NOT = { check_variable = { ubs_save < 400 } }
+			custom_trigger_tooltip = {
+				tooltip = FLOWER_REQ_HCP_400_TT
+				NOT = { check_variable = { ubs_save < 400 } }
+			}
 		}
 		ai_will_do = {
 			base = 18
@@ -273,7 +279,10 @@ flower_roguelike_ops_cat = {
 			NOT = { tag = WL1 }
 		}
 		available = {
-			check_variable = { flower_tavern_free_visits > 0 }
+			custom_trigger_tooltip = {
+				tooltip = FLOWER_TAVERN_REFRESH_AVAIL_TT
+				check_variable = { flower_tavern_free_visits > 0 }
+			}
 		}
 		ai_will_do = { base = 0 }
 		complete_effect = {
@@ -301,7 +310,10 @@ flower_roguelike_ops_cat = {
 			flower_hero_skill_is_anytime = yes
 		}
 		available = {
-			flower_hero_skill_can_use = yes
+			custom_trigger_tooltip = {
+				tooltip = FLOWER_HERO_SKILL_OPS_DEC_AVAIL_TT
+				flower_hero_skill_can_use = yes
+			}
 		}
 		ai_will_do = { base = 0 }
 		complete_effect = {
@@ -1155,14 +1167,17 @@ flower_roguelike_ops_cat = {
 		}
 		available = {
 			NOT = { has_country_flag = flower_op_gambler_chips_cd }
-			OR = {
-				NOT = { check_variable = { ubs_save < 100 } }
-				has_political_power > 39.99
-				AND = {
-					has_country_flag = flower_card_owned_52
-					OR = {
-						NOT = { check_variable = { ubs_save < 50 } }
-						has_political_power > 19.99
+			custom_trigger_tooltip = {
+				tooltip = FLOWER_OP_GAMBLER_CHIPS_AVAIL_TT
+				OR = {
+					NOT = { check_variable = { ubs_save < 100 } }
+					has_political_power > 39.99
+					AND = {
+						has_country_flag = flower_card_owned_52
+						OR = {
+							NOT = { check_variable = { ubs_save < 50 } }
+							has_political_power > 19.99
+						}
 					}
 				}
 			}

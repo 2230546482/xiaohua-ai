@@ -327,6 +327,25 @@ flower_mc_ops_cat = {
 		}
 	}
 
+	#探索村庄
+	flower_mc_explore_village_dec = {
+		icon = flower_dec_mc_golem
+		visible = { has_global_flag = flower_anomaly_13_active }
+		available = {
+			NOT = { has_country_flag = flower_mc_explore_village_dec_cd }
+		}
+		cost = 15
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			hidden_effect = {
+				flower_mc_init_country = yes
+				set_country_flag = { flag = flower_mc_explore_village_dec_cd days = 60 value = 1 }
+			}
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_villager" } }
+			country_event = { id = FLWMC.8 }
+		}
+	}
+
 	#绿宝石村民集市
 	flower_mc_villager_trade_dec = {
 		icon = flower_dec_mc_golem

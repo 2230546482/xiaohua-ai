@@ -119,6 +119,8 @@ flower_ai_play_draft_ready_bell = {
 		limit = {
 			is_ai = no
 			NOT = { check_variable = { temp_card_sfx_played_this_frame = 1 } }
+			NOT = { has_country_flag = flower_mv_cutscene_open }
+			NOT = { has_country_flag = flower_anom6_cutscene_open }
 		}
 		hidden_effect = { scoped_sound_effect = "flower_sfx_draft_bell" }
 	}
@@ -1091,6 +1093,7 @@ flower_ai_push_bottom_right_alert = {
 				limit = {
 					NOT = { has_country_flag = flower_alert_ping_cd }
 					NOT = { has_country_flag = flower_auto_meme_sfx_cd }
+					NOT = { check_variable = { temp_silent_alert = 1 } }
 				}
 				set_country_flag = { flag = flower_alert_ping_cd days = 10 value = 1 }
 				scoped_sound_effect = "diplomatic_notification"
@@ -1879,6 +1882,16 @@ flower_ai_lock_in_anomalies_and_start = {
 		clr_country_flag = flower_anomaly_player_skip
 	}
 	if = {
+		limit = {
+			OR = {
+				has_global_flag = flower_anomaly_6_active
+				has_global_flag = flower_anomaly_10_active
+			}
+		}
+		set_temp_variable = { temp_card_sfx_played_this_frame = 1 }
+		set_temp_variable = { temp_silent_alert = 1 }
+	}
+	if = {
 		limit = { has_global_flag = flower_anomaly_1_active }
 		set_variable = { global.flower_next_wave_months = 4 }
 		flower_ai_trigger_roguelike_wave = yes
@@ -1916,6 +1929,13 @@ flower_ai_lock_in_anomalies_and_start = {
 				NOT = { has_country_flag = flower_anom6_cutscene_played }
 			}
 			flower_anom6_play_yellow_rally_cutscene = yes
+			if = {
+				limit = {
+					has_global_flag = flower_anomaly_10_active
+					NOT = { has_country_flag = flower_mv_cutscene_played }
+				}
+				set_country_flag = flower_queue_mv_cutscene
+			}
 		}
 	}
 	#畸变10多元宇宙碰撞开场动画（全员人类仅播一次）
@@ -1925,6 +1945,8 @@ flower_ai_lock_in_anomalies_and_start = {
 			limit = {
 				is_ai = no
 				NOT = { has_country_flag = flower_mv_cutscene_played }
+				NOT = { has_country_flag = flower_anom6_cutscene_open }
+				NOT = { has_country_flag = flower_queue_mv_cutscene }
 			}
 			flower_mv_play_cutscene = yes
 		}
