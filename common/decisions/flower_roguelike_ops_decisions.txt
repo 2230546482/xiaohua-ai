@@ -273,68 +273,41 @@ flower_roguelike_ops_cat = {
 			NOT = { tag = WL1 }
 		}
 		available = {
-			OR = {
-				check_variable = { flower_tavern_free_visits > 0 }
-				AND = {
-					NOT = { has_country_flag = flower_tavern_paid_refresh_cd }
-					OR = {
-						has_political_power > 99.99
-						check_variable = { ubs_save > 249.99 }
-						AND = {
-							has_idea = flower_st_econ_ledger
-							OR = {
-								has_political_power > 74.99
-								check_variable = { ubs_save > 199.99 }
-							}
-						}
-					}
-				}
-			}
+			check_variable = { flower_tavern_free_visits > 0 }
 		}
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			if = {
-				limit = { check_variable = { flower_tavern_free_visits > 0 } }
-				custom_effect_tooltip = flower_tavern_refresh_free_tt
-				hidden_effect = {
-					subtract_from_variable = { flower_tavern_free_visits = 1 }
-				}
-			}
-			else_if = {
-				limit = { has_idea = flower_st_econ_ledger }
-				if = {
-					limit = { has_political_power > 74.99 }
-					add_political_power = -75
-				}
-				else = {
-					custom_effect_tooltip = flower_hcp_minus_200_tt
-					hidden_effect = {
-						add_to_variable = { ubs_save = -200 }
-						flower_ai_sync_hcp_ui = yes
-					}
-				}
-				hidden_effect = {
-					set_country_flag = { flag = flower_tavern_paid_refresh_cd days = 90 value = 1 }
-				}
-			}
-			else_if = {
-				limit = { has_political_power > 99.99 }
-				add_political_power = -100
-				hidden_effect = {
-					set_country_flag = { flag = flower_tavern_paid_refresh_cd days = 120 value = 1 }
-				}
-			}
-			else = {
-				custom_effect_tooltip = flower_hcp_minus_250_tt
-				hidden_effect = {
-					add_to_variable = { ubs_save = -250 }
-					flower_ai_sync_hcp_ui = yes
-					set_country_flag = { flag = flower_tavern_paid_refresh_cd days = 120 value = 1 }
-				}
-			}
+			custom_effect_tooltip = flower_tavern_refresh_free_tt
 			hidden_effect = {
+				subtract_from_variable = { flower_tavern_free_visits = 1 }
 				set_country_flag = flower_draft_manual_open
 				flower_ai_open_roguelike_draft = yes
+			}
+		}
+	}
+
+	#总控1B：非牌面型主流派牌技
+	flower_hero_skill_ops_dec = {
+		icon = flower_dec_draft_cat
+		priority = 94
+		visible = {
+			is_ai = no
+			OR = {
+				has_global_flag = flower_anomaly_1_active
+				has_global_flag = flower_anomaly_4_active
+			}
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+			flower_hero_skill_is_anytime = yes
+		}
+		available = {
+			flower_hero_skill_can_use = yes
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			custom_effect_tooltip = FLOWER_HERO_SKILL_OPS_DEC_EFFECT_TT
+			hidden_effect = {
+				flower_hero_skill_execute = yes
 			}
 		}
 	}

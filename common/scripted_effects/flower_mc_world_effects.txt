@@ -39,6 +39,22 @@ flower_mc_spawn_iron_golem_unit = {
 	}
 }
 
+flower_mc_sync_golem_count = {
+	if = {
+		limit = { NOT = { has_country_flag = flower_mc_golem_just_spawned } }
+		if = {
+			limit = { has_template = "铁傀儡卫队" }
+			set_variable = { flower_mc_golem_summoned = num_battalions_with_type@flower_mc_iron_golem }
+			divide_variable = { flower_mc_golem_summoned = 4 }
+			round_variable = flower_mc_golem_summoned
+			clamp_variable = { var = flower_mc_golem_summoned min = 0 max = 6 }
+		}
+		else = {
+			set_variable = { flower_mc_golem_summoned = 0 }
+		}
+	}
+}
+
 flower_mc_summon_iron_golem = {
 	if = {
 		limit = {
@@ -50,6 +66,7 @@ flower_mc_summon_iron_golem = {
 		subtract_from_variable = { flower_mc_inv^71 = 4 }
 		subtract_from_variable = { flower_mc_inv^39 = 1 }
 		add_to_variable = { flower_mc_golem_summoned = 1 }
+		set_country_flag = { flag = flower_mc_golem_just_spawned days = 2 value = 1 }
 		flower_mc_spawn_iron_golem_unit = yes
 		flower_mc_sync_ui = yes
 	}
@@ -217,13 +234,16 @@ flower_mc_monthly_tick = {
 					65 = {}
 				}
 			}
+			flower_mc_sync_golem_count = yes
 			flower_mc_recalc_modifiers = yes
 			flower_mc_sync_ui = yes
 		}
 		else = {
 			#AI平滑成长线
+			set_temp_variable = { t_mc_ai_changed = 0 }
 			if = {
 				limit = { date > 1936.9.1 check_variable = { flower_mc_inv^99 < 1 } }
+				set_temp_variable = { t_mc_ai_changed = 1 }
 				set_variable = { flower_mc_inv^82 = 1 } set_variable = { flower_mc_inv^83 = 1 }
 				set_variable = { flower_mc_inv^99 = 1 } set_variable = { flower_mc_inv^107 = 1 }
 				set_variable = { flower_mc_inv^166 = 1 } set_variable = { flower_mc_inv^171 = 1 }
@@ -239,6 +259,7 @@ flower_mc_monthly_tick = {
 						AND = { date > 1937.9.1 OR = { flower_is_major_or_proxy_combat = yes num_of_factories > 35 } }
 					}
 				}
+				set_temp_variable = { t_mc_ai_changed = 1 }
 				set_variable = { flower_mc_inv^83 = 1 } set_variable = { flower_mc_inv^112 = 1 }
 				set_variable = { flower_mc_inv^100 = 1 } set_variable = { flower_mc_inv^108 = 1 }
 				set_variable = { flower_mc_inv^167 = 1 } set_variable = { flower_mc_inv^172 = 1 }
@@ -262,6 +283,7 @@ flower_mc_monthly_tick = {
 						date > 1941.6.1
 					}
 				}
+				set_temp_variable = { t_mc_ai_changed = 1 }
 				set_variable = { flower_mc_inv^83 = 1 } set_variable = { flower_mc_inv^112 = 1 }
 				set_variable = { flower_mc_inv^101 = 1 } set_variable = { flower_mc_inv^163 = 1 }
 				set_variable = { flower_mc_inv^168 = 1 } set_variable = { flower_mc_inv^173 = 1 }
@@ -295,6 +317,28 @@ flower_mc_monthly_tick = {
 			if = {
 				limit = {
 					has_war = yes has_capitulated = no
+					OR = { has_idea = flower_nightmare_final_boss_idea flower_ai_is_high_diff_tier = yes date > 1939.1.1 }
+					OR = { flower_is_major_or_proxy_combat = yes num_of_factories > 45 }
+					NOT = { has_country_flag = flower_mc_ai_weak_cd }
+					any_enemy_country = {
+						is_ai = no
+						NOT = { has_idea = flower_mc_pot_weak_enemy_idea }
+					}
+				}
+				set_country_flag = { flag = flower_mc_ai_weak_cd days = 240 value = 1 }
+				random_list = {
+					20 = {
+						random_enemy_country = {
+							limit = { is_ai = no NOT = { has_idea = flower_mc_pot_weak_enemy_idea } }
+							add_timed_idea = { idea = flower_mc_pot_weak_enemy_idea days = 30 }
+						}
+					}
+					80 = {}
+				}
+			}
+			if = {
+				limit = {
+					has_war = yes has_capitulated = no
 					any_controlled_state = { always = yes }
 					surrender_progress > 0.20
 					flower_is_major_or_proxy_combat = yes
@@ -304,6 +348,7 @@ flower_mc_monthly_tick = {
 				}
 				set_country_flag = { flag = flower_mc_ai_golem_cd days = 90 value = 1 }
 				add_to_variable = { flower_mc_golem_summoned = 1 }
+				set_country_flag = { flag = flower_mc_golem_just_spawned days = 2 value = 1 }
 				flower_mc_spawn_iron_golem_unit = yes
 			}
 			if = {
@@ -315,7 +360,10 @@ flower_mc_monthly_tick = {
 				set_country_flag = { flag = flower_mc_ai_golem_rep_cd days = 90 value = 1 }
 				add_equipment_to_stockpile = { type = mc_iron_golem_equipment_0 amount = 25 producer = THIS }
 			}
-			flower_mc_recalc_modifiers = yes
+			if = {
+				limit = { check_variable = { t_mc_ai_changed > 0 } }
+				flower_mc_recalc_modifiers = yes
+			}
 		}
 	}
 }

@@ -530,6 +530,58 @@ flower_ai_play_card_chosen_sfx = {
 			limit = { check_variable = { flower_record_card_id = 96 } }
 			hidden_effect = { scoped_sound_effect = "flower_sfx_card_96_bicycle" }
 		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 97 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_card_97_mamba_back" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 98 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_card_98_thanos_dad" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 99 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_card_99_linglong_dead" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 100 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_card_100_snow_leopard_shut" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 101 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_card_101_cheese_leopard" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 102 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_card_102_hajimi" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 103 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_card_103_where_am_i" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 104 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_card_104_so_what" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 105 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_card_105_check_card" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 106 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_card_106_not_funny" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 107 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_card_107_sweating" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 108 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_card_108_then_i_ask" }
+		}
+		else_if = {
+			limit = { check_variable = { flower_record_card_id = 109 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_card_109_shine_shoes" }
+		}
 		else = {
 			hidden_effect = { scoped_sound_effect = "flower_sfx_combo_awakening" }
 		}
@@ -567,6 +619,7 @@ flower_ai_pop_next_queued_draft = {
 		set_variable = { flower_draft_slot_1 = 0 }
 		set_variable = { flower_draft_slot_2 = 0 }
 		set_variable = { flower_draft_slot_3 = 0 }
+		set_variable = { flower_draft_locked_slot = 0 }
 		set_variable = { flower_draft_gui_mode = 0 }
 		if = {
 			limit = { check_variable = { flower_queue_triple_reward > 0 } }
@@ -824,8 +877,9 @@ flower_ai_check_archetype_milestones = {
 			}
 			set_country_flag = flower_milestone_arch_1_done
 			army_experience = 50
-			add_to_variable = { flower_tavern_free_visits = 1 }
-			flower_ai_on_free_visit_granted = yes
+			add_to_variable = { ubs_save = 150 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+			flower_ai_sync_hcp_ui = yes
 		}
 		#流派2里程碑：全国工厂总数达75座
 		if = {
@@ -838,8 +892,9 @@ flower_ai_check_archetype_milestones = {
 			flower_ai_add_builder_stack = yes
 			add_to_variable = { ubs_save = 200 }
 			flower_ai_sync_hcp_ui = yes
-			add_to_variable = { flower_tavern_free_visits = 1 }
-			flower_ai_on_free_visit_granted = yes
+			add_to_variable = { ubs_save = 150 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+			flower_ai_sync_hcp_ui = yes
 		}
 		#流派3里程碑：战时骑摩机成军或卡车/现役规模达标
 		if = {
@@ -855,8 +910,9 @@ flower_ai_check_archetype_milestones = {
 			}
 			set_country_flag = flower_milestone_arch_3_done
 			army_experience = 50
-			add_to_variable = { flower_tavern_free_visits = 1 }
-			flower_ai_on_free_visit_granted = yes
+			add_to_variable = { ubs_save = 150 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+			flower_ai_sync_hcp_ui = yes
 		}
 		#流派4里程碑
 		if = {
@@ -872,8 +928,9 @@ flower_ai_check_archetype_milestones = {
 			}
 			set_country_flag = flower_milestone_arch_4_done
 			army_experience = 50
-			add_to_variable = { flower_tavern_free_visits = 1 }
-			flower_ai_on_free_visit_granted = yes
+			add_to_variable = { ubs_save = 150 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+			flower_ai_sync_hcp_ui = yes
 		}
 		#流派5里程碑
 		if = {
@@ -889,8 +946,9 @@ flower_ai_check_archetype_milestones = {
 			}
 			set_country_flag = flower_milestone_arch_5_done
 			air_experience = 50
-			add_to_variable = { flower_tavern_free_visits = 1 }
-			flower_ai_on_free_visit_granted = yes
+			add_to_variable = { ubs_save = 150 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+			flower_ai_sync_hcp_ui = yes
 		}
 		#流派6里程碑：现役陆军达80师
 		if = {
@@ -901,8 +959,9 @@ flower_ai_check_archetype_milestones = {
 			}
 			set_country_flag = flower_milestone_arch_6_done
 			army_experience = 50
-			add_to_variable = { flower_tavern_free_visits = 1 }
-			flower_ai_on_free_visit_granted = yes
+			add_to_variable = { ubs_save = 150 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+			flower_ai_sync_hcp_ui = yes
 		}
 		#流派7里程碑：战时百骑劫魏营流派达二阶以上
 		if = {
@@ -917,8 +976,9 @@ flower_ai_check_archetype_milestones = {
 			}
 			set_country_flag = flower_milestone_arch_7_done
 			add_command_power = 40
-			add_to_variable = { flower_tavern_free_visits = 1 }
-			flower_ai_on_free_visit_granted = yes
+			add_to_variable = { ubs_save = 150 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+			flower_ai_sync_hcp_ui = yes
 		}
 		#流派8里程碑：战时野火游击流派达二阶以上
 		if = {
@@ -933,8 +993,9 @@ flower_ai_check_archetype_milestones = {
 			}
 			set_country_flag = flower_milestone_arch_8_done
 			army_experience = 50
-			add_to_variable = { flower_tavern_free_visits = 1 }
-			flower_ai_on_free_visit_granted = yes
+			add_to_variable = { ubs_save = 150 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+			flower_ai_sync_hcp_ui = yes
 		}
 		#流派9里程碑：战时绝境血炉流派达二阶以上
 		if = {
@@ -949,8 +1010,9 @@ flower_ai_check_archetype_milestones = {
 			}
 			set_country_flag = flower_milestone_arch_9_done
 			army_experience = 50
-			add_to_variable = { flower_tavern_free_visits = 1 }
-			flower_ai_on_free_visit_granted = yes
+			add_to_variable = { ubs_save = 150 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+			flower_ai_sync_hcp_ui = yes
 		}
 		#流派10里程碑：战时王牌特种流派达二
 		if = {
@@ -969,8 +1031,9 @@ flower_ai_check_archetype_milestones = {
 			set_country_flag = flower_milestone_arch_10_done
 			army_experience = 50
 			add_command_power = 40
-			add_to_variable = { flower_tavern_free_visits = 1 }
-			flower_ai_on_free_visit_granted = yes
+			add_to_variable = { ubs_save = 150 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+			flower_ai_sync_hcp_ui = yes
 		}
 		#流派11里程碑
 		if = {
@@ -993,8 +1056,9 @@ flower_ai_check_archetype_milestones = {
 				specialization = specialization_air
 				value = 1
 			}
-			add_to_variable = { flower_tavern_free_visits = 1 }
-			flower_ai_on_free_visit_granted = yes
+			add_to_variable = { ubs_save = 150 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+			flower_ai_sync_hcp_ui = yes
 		}
 		#流派12里程碑：怪蛋破壳或半年军令状达标
 		if = {
@@ -1009,8 +1073,9 @@ flower_ai_check_archetype_milestones = {
 			}
 			set_country_flag = flower_milestone_arch_12_done
 			set_country_flag = flower_gambler_insured
-			add_to_variable = { flower_tavern_free_visits = 1 }
-			flower_ai_on_free_visit_granted = yes
+			add_to_variable = { ubs_save = 150 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+			flower_ai_sync_hcp_ui = yes
 		}
 	}
 }
@@ -1197,8 +1262,9 @@ flower_ai_recalc_slayer_book = {
 		}
 		set_country_flag = flower_slayer_milestone_10_done
 		army_experience = 50
-		add_to_variable = { flower_tavern_free_visits = 1 }
-		flower_ai_on_free_visit_granted = yes
+		add_to_variable = { ubs_save = 150 }
+		if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+		flower_ai_sync_hcp_ui = yes
 	}
 	flower_ai_check_dual_mastery_synergy = yes
 }
@@ -1440,12 +1506,13 @@ flower_ai_trigger_roguelike_wave = {
 				OR = {
 					is_ai = no
 					flower_is_major_or_proxy_combat = yes
+					num_of_factories > 19
 				}
 				NOT = { tag = ZDW }
 				NOT = { tag = WL1 }
 			}
 			add_to_variable = { flower_tavern_free_visits = 1 }
-			add_to_variable = { flower_free_reroll_charges = 1 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
 			flower_ai_on_free_visit_granted = yes
 		}
 	}
@@ -1813,7 +1880,7 @@ flower_ai_lock_in_anomalies_and_start = {
 	}
 	if = {
 		limit = { has_global_flag = flower_anomaly_1_active }
-		set_global_flag = { flag = flower_roguelike_wave_cd days = 120 value = 1 }
+		set_variable = { global.flower_next_wave_months = 4 }
 		flower_ai_trigger_roguelike_wave = yes
 		every_country = {
 			limit = {
@@ -1829,6 +1896,7 @@ flower_ai_lock_in_anomalies_and_start = {
 	else_if = {
 		limit = { has_global_flag = flower_anomaly_4_active }
 		#单开畸变4《这是什么？能吃吗？》时
+		set_variable = { global.flower_next_wave_months = 4 }
 		flower_ai_trigger_roguelike_wave = yes
 	}
 	every_country = {

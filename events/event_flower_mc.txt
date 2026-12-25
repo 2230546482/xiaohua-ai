@@ -185,6 +185,23 @@ country_event = {
 			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_drink" }
 		}
 	}
+	option = {
+		name = FLWMC.3.z
+		trigger = {
+			check_variable = { flower_mc_inv^155 < 1 }
+			check_variable = { flower_mc_inv^156 < 1 }
+			check_variable = { flower_mc_inv^157 < 1 }
+			check_variable = { flower_mc_inv^158 < 1 }
+			check_variable = { flower_mc_inv^122 < 1 }
+			check_variable = { flower_mc_inv^196 < 1 }
+			check_variable = { flower_mc_inv^198 < 1 }
+			check_variable = { flower_mc_inv^194 < 1 }
+			NOT = { AND = { check_variable = { flower_mc_inv^80 > 0 } flower_mc_milk_has_target = yes } }
+		}
+		custom_effect_tooltip = FLWMC.3.z_tt
+		add_political_power = 10
+		hidden_effect = { clr_country_flag = flower_mc_use_consumable_dec_cd }
+	}
 }
 
 #绿宝石村民集市
@@ -211,7 +228,12 @@ country_event = {
 	}
 	option = {
 		name = FLWMC.4.b
-		trigger = { check_variable = { flower_mc_inv^26 > 2 } }
+		trigger = {
+			OR = {
+				check_variable = { flower_mc_inv^26 > 2 }
+				AND = { has_country_flag = flower_mc_villager_cured check_variable = { flower_mc_inv^26 > 0 } }
+			}
+		}
 		custom_effect_tooltip = FLWMC.4.b_tt
 		hidden_effect = {
 			if = { limit = { has_country_flag = flower_mc_villager_cured } subtract_from_variable = { flower_mc_inv^26 = 1 } }
@@ -263,6 +285,26 @@ country_event = {
 			flower_mc_sync_ui = yes
 		}
 	}
+	option = {
+		name = FLWMC.4.g
+		trigger = { has_idea = flower_mc_bad_omen_idea }
+		custom_effect_tooltip = FLWMC.4.g_tt
+		remove_ideas = flower_mc_bad_omen_idea
+		hidden_effect = {
+			add_to_variable = { flower_mc_inv^26 = 6 }
+			add_to_variable = { flower_mc_inv^40 = 6 }
+			add_to_variable = { flower_mc_xp_lv = 8 }
+			if = {
+				limit = { has_idea = flower_mc_hero_village_idea }
+				add_to_variable = { flower_mc_inv^26 = 4 }
+			}
+			else = {
+				add_timed_idea = { idea = flower_mc_hero_village_idea days = 90 }
+			}
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_villager" }
+			flower_mc_sync_ui = yes
+		}
+	}
 }
 
 #探险家地图副本
@@ -276,6 +318,7 @@ country_event = {
 	option = {
 		name = FLWMC.5.a
 		custom_effect_tooltip = FLWMC.5.a_tt
+		add_timed_idea = { idea = flower_mc_bad_omen_idea days = 60 }
 		hidden_effect = {
 			add_to_variable = { flower_mc_inv^119 = 1 }
 			add_to_variable = { flower_mc_inv^26 = 6 }

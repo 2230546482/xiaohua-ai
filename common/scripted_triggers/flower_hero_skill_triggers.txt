@@ -1,0 +1,92 @@
+#是否为非牌面型随时牌技
+flower_hero_skill_is_anytime = {
+	OR = {
+		check_variable = { flower_primary_arch_id = 1 }
+		check_variable = { flower_primary_arch_id = 2 }
+		check_variable = { flower_primary_arch_id = 5 }
+		check_variable = { flower_primary_arch_id = 9 }
+		check_variable = { flower_primary_arch_id = 12 }
+	}
+}
+
+#主流派牌技可用判定
+flower_hero_skill_can_use = {
+	check_variable = { flower_primary_arch_id > 0 }
+	NOT = { has_country_flag = flower_hero_skill_used_this_round }
+	OR = {
+		AND = {
+			check_variable = { flower_primary_arch_id = 1 }
+			NOT = { has_country_flag = flower_hero_skill_arch1_cd }
+			OR = {
+				AND = {
+					has_equipment = { infantry_equipment > 1199 }
+					has_equipment = { artillery_equipment > 119 }
+				}
+				check_variable = { ubs_save > 149.99 }
+			}
+		}
+		AND = {
+			check_variable = { flower_primary_arch_id = 2 }
+			NOT = { has_country_flag = flower_hero_skill_ops_cd }
+			check_variable = { ubs_save > 74.99 }
+		}
+		check_variable = { flower_primary_arch_id = 3 }
+		AND = {
+			check_variable = { flower_primary_arch_id = 4 }
+			check_variable = { ubs_save > 74.99 }
+			check_variable = { flower_draft_locked_slot > 0 }
+		}
+		AND = {
+			check_variable = { flower_primary_arch_id = 5 }
+			NOT = { has_country_flag = flower_hero_skill_ops_cd }
+			check_variable = { ubs_save > 59.99 }
+		}
+		AND = {
+			check_variable = { flower_primary_arch_id = 6 }
+			check_variable = { ubs_save > 74.99 }
+			flower_hq_has_any_upgradable_card = yes
+		}
+		AND = {
+			check_variable = { flower_primary_arch_id = 7 }
+			check_variable = { ubs_save > 99.99 }
+		}
+		check_variable = { flower_primary_arch_id = 8 }
+		AND = {
+			check_variable = { flower_primary_arch_id = 9 }
+			NOT = { has_country_flag = flower_hero_skill_ops_cd }
+			has_political_power > 29.99
+			has_war_support > 0.02
+		}
+		AND = {
+			check_variable = { flower_primary_arch_id = 10 }
+			check_variable = { ubs_save > 49.99 }
+		}
+		AND = {
+			check_variable = { flower_primary_arch_id = 11 }
+			check_variable = { ubs_save > 99.99 }
+		}
+		AND = {
+			check_variable = { flower_primary_arch_id = 12 }
+			NOT = { has_country_flag = flower_hero_skill_ops_cd }
+			check_variable = { ubs_save > 59.99 }
+		}
+	}
+}
+
+#当前三槽是否已有必拿高优卡
+flower_hero_has_top_draft_card = {
+	OR = {
+		check_variable = { flower_draft_slot_1_owned > 1 }
+		check_variable = { flower_draft_slot_2_owned > 1 }
+		check_variable = { flower_draft_slot_3_owned > 1 }
+		check_variable = { flower_draft_slot_1 = 21 }
+		check_variable = { flower_draft_slot_2 = 21 }
+		check_variable = { flower_draft_slot_3 = 21 }
+		check_variable = { flower_draft_slot_1 = 22 }
+		check_variable = { flower_draft_slot_2 = 22 }
+		check_variable = { flower_draft_slot_3 = 22 }
+		AND = { check_variable = { flower_draft_slot_1 > 76 } check_variable = { flower_draft_slot_1 < 81 } }
+		AND = { check_variable = { flower_draft_slot_2 > 76 } check_variable = { flower_draft_slot_2 < 81 } }
+		AND = { check_variable = { flower_draft_slot_3 > 76 } check_variable = { flower_draft_slot_3 < 81 } }
+	}
+}

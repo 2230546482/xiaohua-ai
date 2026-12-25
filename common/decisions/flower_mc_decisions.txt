@@ -36,12 +36,24 @@ flower_mc_ops_cat = {
 		timeout_effect = {
 			clr_country_flag = flower_mc_creeper_active
 			add_timed_idea = { idea = flower_mc_creeper_shock_idea days = 30 }
-			random_controlled_state = {
-				limit = { NOT = { has_state_flag = flower_mc_state_lit } NOT = { has_state_flag = flower_mc_state_blast_cd } }
-				set_state_flag = { flag = flower_mc_state_blast_cd days = 60 value = 1 }
-				set_state_flag = { flag = flower_mc_creeper_ruin days = 30 value = 1 }
-				if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_state_creeper_mod } } } add_dynamic_modifier = { modifier = flower_mc_state_creeper_mod } }
-				if = { limit = { infrastructure > 1 } damage_building = { type = infrastructure damage = 1 } }
+			if = {
+				limit = { any_controlled_state = { NOT = { has_state_flag = flower_mc_state_lit } NOT = { has_state_flag = flower_mc_state_blast_cd } any_neighbor_state = { controller = { has_war_with = ROOT } } } }
+				random_controlled_state = {
+					limit = { NOT = { has_state_flag = flower_mc_state_lit } NOT = { has_state_flag = flower_mc_state_blast_cd } any_neighbor_state = { controller = { has_war_with = ROOT } } }
+					set_state_flag = { flag = flower_mc_state_blast_cd days = 60 value = 1 }
+					set_state_flag = { flag = flower_mc_creeper_ruin days = 30 value = 1 }
+					if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_state_creeper_mod } } } add_dynamic_modifier = { modifier = flower_mc_state_creeper_mod } }
+					if = { limit = { infrastructure > 1 } damage_building = { type = infrastructure damage = 1 } }
+				}
+			}
+			else = {
+				random_controlled_state = {
+					limit = { NOT = { has_state_flag = flower_mc_state_lit } NOT = { has_state_flag = flower_mc_state_blast_cd } }
+					set_state_flag = { flag = flower_mc_state_blast_cd days = 60 value = 1 }
+					set_state_flag = { flag = flower_mc_creeper_ruin days = 30 value = 1 }
+					if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_state_creeper_mod } } } add_dynamic_modifier = { modifier = flower_mc_state_creeper_mod } }
+					if = { limit = { infrastructure > 1 } damage_building = { type = infrastructure damage = 1 } }
+				}
 			}
 			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_tnt" } }
 		}
@@ -152,6 +164,15 @@ flower_mc_ops_cat = {
 						set_state_flag = { flag = flower_mc_state_lit days = 180 value = 1 }
 						if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_state_lit_mod } } } add_dynamic_modifier = { modifier = flower_mc_state_lit_mod } }
 					}
+					if = {
+						limit = { check_variable = { flower_mc_inv^95 > 3 } any_controlled_state = { NOT = { has_state_flag = flower_mc_state_lit } any_neighbor_state = { controller = { has_war_with = ROOT } } } }
+						subtract_from_variable = { flower_mc_inv^95 = 4 }
+						random_controlled_state = {
+							limit = { NOT = { has_state_flag = flower_mc_state_lit } any_neighbor_state = { controller = { has_war_with = ROOT } } }
+							set_state_flag = { flag = flower_mc_state_lit days = 180 value = 1 }
+							if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_state_lit_mod } } } add_dynamic_modifier = { modifier = flower_mc_state_lit_mod } }
+						}
+					}
 				}
 				else = {
 					random_controlled_state = {
@@ -247,7 +268,7 @@ flower_mc_ops_cat = {
 				check_variable = { flower_mc_inv^156 > 0 }
 				check_variable = { flower_mc_inv^157 > 0 }
 				check_variable = { flower_mc_inv^158 > 0 }
-				check_variable = { flower_mc_inv^80 > 0 }
+				AND = { check_variable = { flower_mc_inv^80 > 0 } flower_mc_milk_has_target = yes }
 				check_variable = { flower_mc_inv^194 > 0 }
 				check_variable = { flower_mc_inv^196 > 0 }
 				check_variable = { flower_mc_inv^198 > 0 }
@@ -264,13 +285,65 @@ flower_mc_ops_cat = {
 		}
 	}
 
+	#战时投掷喷溅虚弱药水
+	flower_mc_throw_weakness_dec = {
+		icon = flower_dec_mc_craft
+		visible = {
+			has_global_flag = flower_anomaly_13_active
+			check_variable = { flower_mc_inv^159 > 0 }
+		}
+		available = {
+			NOT = { has_country_flag = flower_mc_throw_weakness_dec_cd }
+			has_war = yes
+			custom_trigger_tooltip = {
+				tooltip = flower_mc_need_weak_enemy_tt
+				any_enemy_country = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { tag = WRQ }
+					NOT = { has_idea = flower_mc_pot_weak_enemy_idea }
+				}
+			}
+		}
+		cost = 10
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			custom_effect_tooltip = flower_mc_throw_weakness_tt
+			hidden_effect = {
+				set_country_flag = { flag = flower_mc_throw_weakness_dec_cd days = 60 value = 1 }
+				subtract_from_variable = { flower_mc_inv^159 = 1 }
+				random_enemy_country = {
+					limit = {
+						NOT = { tag = ZDW }
+						NOT = { tag = WL1 }
+						NOT = { tag = WRQ }
+						NOT = { has_idea = flower_mc_pot_weak_enemy_idea }
+					}
+					add_timed_idea = { idea = flower_mc_pot_weak_enemy_idea days = 45 }
+				}
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_brew" }
+				flower_mc_sync_ui = yes
+			}
+		}
+	}
+
 	#绿宝石村民集市
 	flower_mc_villager_trade_dec = {
 		icon = flower_dec_mc_golem
 		visible = { has_global_flag = flower_anomaly_13_active }
 		available = {
 			NOT = { has_country_flag = flower_mc_villager_trade_dec_cd }
-			custom_trigger_tooltip = { tooltip = flower_mc_need_emerald_or_cure_tt OR = { check_variable = { flower_mc_inv^26 > 2 } check_variable = { flower_mc_inv^35 > 15 } AND = { check_variable = { flower_mc_inv^159 > 0 } check_variable = { flower_mc_inv^122 > 0 } } } }
+			custom_trigger_tooltip = {
+				tooltip = flower_mc_need_emerald_or_cure_tt
+				OR = {
+					check_variable = { flower_mc_inv^26 > 2 }
+					AND = { has_country_flag = flower_mc_villager_cured check_variable = { flower_mc_inv^26 > 0 } }
+					check_variable = { flower_mc_inv^35 > 15 }
+					NOT = { check_variable = { ubs_save < 120 } }
+					AND = { NOT = { has_country_flag = flower_mc_villager_cured } check_variable = { flower_mc_inv^159 > 0 } check_variable = { flower_mc_inv^122 > 0 } }
+					has_idea = flower_mc_bad_omen_idea
+				}
+			}
 		}
 		cost = 15
 		ai_will_do = { base = 0 }

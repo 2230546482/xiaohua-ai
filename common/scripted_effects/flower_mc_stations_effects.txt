@@ -1,68 +1,416 @@
 #工站烧炼烟熏切石锻造附魔酿造生电
+flower_mc_fuel_add_coal_step = {
+	if = { limit = { check_variable = { flower_mc_inv^14 > 0 } } subtract_from_variable = { flower_mc_inv^14 = 1 } add_to_variable = { flower_mc_fuel_charge = 8 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { flower_mc_inv^15 > 0 } } subtract_from_variable = { flower_mc_inv^15 = 1 } add_to_variable = { flower_mc_fuel_charge = 8 } set_temp_variable = { t_did = 1 } }
+}
 flower_mc_fuel_add_coal = {
-	if = { limit = { check_variable = { flower_mc_inv^14 > 0 } } subtract_from_variable = { flower_mc_inv^14 = 1 } add_to_variable = { flower_mc_fuel_charge = 8 } flower_mc_sync_ui = yes }
-	else_if = { limit = { check_variable = { flower_mc_inv^15 > 0 } } subtract_from_variable = { flower_mc_inv^15 = 1 } add_to_variable = { flower_mc_fuel_charge = 8 } flower_mc_sync_ui = yes }
+	set_temp_variable = { t_did = 0 }
+	flower_mc_fuel_add_coal_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_fuel_add_coal_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_fuel_add_coal_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_fuel_add_coal_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_fuel_add_coal_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_fuel_add_coal_block_step = {
+	if = { limit = { check_variable = { flower_mc_inv^75 > 0 } } subtract_from_variable = { flower_mc_inv^75 = 1 } add_to_variable = { flower_mc_fuel_charge = 80 } set_temp_variable = { t_did = 1 } }
 }
 flower_mc_fuel_add_coal_block = {
-	if = { limit = { check_variable = { flower_mc_inv^75 > 0 } } subtract_from_variable = { flower_mc_inv^75 = 1 } add_to_variable = { flower_mc_fuel_charge = 80 } flower_mc_sync_ui = yes }
+	set_temp_variable = { t_did = 0 }
+	flower_mc_fuel_add_coal_block_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_fuel_add_coal_block_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_fuel_add_coal_block_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_fuel_add_coal_block_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_fuel_add_coal_block_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_fuel_add_lava_step = {
+	if = { limit = { check_variable = { flower_mc_inv^79 > 0 } } subtract_from_variable = { flower_mc_inv^79 = 1 } add_to_variable = { flower_mc_inv^78 = 1 } add_to_variable = { flower_mc_fuel_charge = 100 } set_temp_variable = { t_did = 1 } }
 }
 flower_mc_fuel_add_lava = {
-	if = { limit = { check_variable = { flower_mc_inv^79 > 0 } } subtract_from_variable = { flower_mc_inv^79 = 1 } add_to_variable = { flower_mc_inv^78 = 1 } add_to_variable = { flower_mc_fuel_charge = 100 } flower_mc_sync_ui = yes }
+	set_temp_variable = { t_did = 0 }
+	flower_mc_fuel_add_lava_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_fuel_add_lava_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_fuel_add_lava_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_fuel_add_lava_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_fuel_add_lava_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_fuel_add_planks_step = {
+	if = { limit = { check_variable = { flower_mc_inv^2 > 1 } } subtract_from_variable = { flower_mc_inv^2 = 2 } add_to_variable = { flower_mc_fuel_charge = 3 } set_temp_variable = { t_did = 1 } }
 }
 flower_mc_fuel_add_planks = {
-	if = { limit = { check_variable = { flower_mc_inv^2 > 1 } } subtract_from_variable = { flower_mc_inv^2 = 2 } add_to_variable = { flower_mc_fuel_charge = 3 } flower_mc_sync_ui = yes }
+	set_temp_variable = { t_did = 0 }
+	flower_mc_fuel_add_planks_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_fuel_add_planks_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_fuel_add_planks_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_fuel_add_planks_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_fuel_add_planks_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
 }
 
-flower_mc_smelt_cobble = {
+flower_mc_smelt_cobble_step = {
 	if = { limit = { flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^4 > 0 } }
-		subtract_from_variable = { flower_mc_inv^4 = 1 } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^5 = 1 } flower_mc_sync_ui = yes
+		subtract_from_variable = { flower_mc_inv^4 = 1 } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^5 = 1 } set_temp_variable = { t_did = 1 }
+	}
+}
+flower_mc_smelt_cobble = {
+	set_temp_variable = { t_did = 0 }
+	flower_mc_smelt_cobble_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_cobble_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_cobble_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_cobble_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_cobble_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_smooth_stone_step = {
+	if = { limit = { flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^5 > 0 } }
+		subtract_from_variable = { flower_mc_inv^5 = 1 } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^6 = 1 } set_temp_variable = { t_did = 1 }
 	}
 }
 flower_mc_smelt_smooth_stone = {
-	if = { limit = { flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^5 > 0 } }
-		subtract_from_variable = { flower_mc_inv^5 = 1 } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^6 = 1 } flower_mc_sync_ui = yes
+	set_temp_variable = { t_did = 0 }
+	flower_mc_smelt_smooth_stone_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_smooth_stone_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_smooth_stone_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_smooth_stone_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_smooth_stone_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_sand_step = {
+	if = { limit = { flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^12 > 0 } }
+		subtract_from_variable = { flower_mc_inv^12 = 1 } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^13 = 1 } set_temp_variable = { t_did = 1 }
 	}
 }
 flower_mc_smelt_sand = {
-	if = { limit = { flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^12 > 0 } }
-		subtract_from_variable = { flower_mc_inv^12 = 1 } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^13 = 1 } flower_mc_sync_ui = yes
+	set_temp_variable = { t_did = 0 }
+	flower_mc_smelt_sand_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_sand_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_sand_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_sand_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_sand_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_charcoal_step = {
+	if = { limit = { flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^1 > 0 } }
+		subtract_from_variable = { flower_mc_inv^1 = 1 } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^15 = 1 } set_temp_variable = { t_did = 1 }
 	}
 }
 flower_mc_smelt_charcoal = {
-	if = { limit = { flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^1 > 0 } }
-		subtract_from_variable = { flower_mc_inv^1 = 1 } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^15 = 1 } flower_mc_sync_ui = yes
-	}
+	set_temp_variable = { t_did = 0 }
+	flower_mc_smelt_charcoal_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
 }
-flower_mc_smelt_iron = {
+flower_mc_smelt_charcoal_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_charcoal_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_charcoal_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_charcoal_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_iron_step = {
 	if = { limit = { flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^16 > 0 } }
 		set_temp_variable = { t_n = 1 }
 		if = { limit = { flower_mc_has_blast_furnace = yes check_variable = { flower_mc_inv^16 > 1 } } set_temp_variable = { t_n = 2 } }
-		subtract_from_variable = { flower_mc_inv^16 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^17 = t_n } add_to_variable = { flower_mc_xp_lv = 1 } flower_mc_sync_ui = yes
+		subtract_from_variable = { flower_mc_inv^16 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^17 = t_n } add_to_variable = { flower_mc_xp_lv = 1 } set_temp_variable = { t_did = 1 }
 	}
 }
-flower_mc_smelt_gold = {
+flower_mc_smelt_iron = {
+	set_temp_variable = { t_did = 0 }
+	flower_mc_smelt_iron_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_iron_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_iron_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_iron_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_iron_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_gold_step = {
 	if = { limit = { flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^18 > 0 } }
 		set_temp_variable = { t_n = 1 }
 		if = { limit = { flower_mc_has_blast_furnace = yes check_variable = { flower_mc_inv^18 > 1 } } set_temp_variable = { t_n = 2 } }
-		subtract_from_variable = { flower_mc_inv^18 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^19 = t_n } add_to_variable = { flower_mc_xp_lv = 1 } flower_mc_sync_ui = yes
+		subtract_from_variable = { flower_mc_inv^18 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^19 = t_n } add_to_variable = { flower_mc_xp_lv = 1 } set_temp_variable = { t_did = 1 }
 	}
 }
-flower_mc_smelt_copper = {
+flower_mc_smelt_gold = {
+	set_temp_variable = { t_did = 0 }
+	flower_mc_smelt_gold_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_gold_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_gold_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_gold_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_gold_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_copper_step = {
 	if = { limit = { flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^21 > 0 } }
 		set_temp_variable = { t_n = 1 }
 		if = { limit = { flower_mc_has_blast_furnace = yes check_variable = { flower_mc_inv^21 > 1 } } set_temp_variable = { t_n = 2 } }
-		subtract_from_variable = { flower_mc_inv^21 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^22 = t_n } flower_mc_sync_ui = yes
+		subtract_from_variable = { flower_mc_inv^21 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^22 = t_n } set_temp_variable = { t_did = 1 }
 	}
 }
-flower_mc_smelt_debris = {
+flower_mc_smelt_copper = {
+	set_temp_variable = { t_did = 0 }
+	flower_mc_smelt_copper_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_copper_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_copper_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_copper_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_copper_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_debris_step = {
 	if = { limit = { flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^57 > 0 } }
 		set_temp_variable = { t_n = 1 }
 		if = { limit = { flower_mc_has_blast_furnace = yes check_variable = { flower_mc_inv^57 > 1 } } set_temp_variable = { t_n = 2 } }
-		subtract_from_variable = { flower_mc_inv^57 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^58 = t_n } add_to_variable = { flower_mc_xp_lv = 2 } flower_mc_sync_ui = yes
+		subtract_from_variable = { flower_mc_inv^57 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^58 = t_n } add_to_variable = { flower_mc_xp_lv = 2 } set_temp_variable = { t_did = 1 }
 	}
 }
+flower_mc_smelt_debris = {
+	set_temp_variable = { t_did = 0 }
+	flower_mc_smelt_debris_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_debris_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_debris_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smelt_debris_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smelt_debris_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
 
-flower_mc_smoke_beef = {
+flower_mc_smoke_beef_step = {
 	if = {
 		limit = {
 			check_variable = { flower_mc_inv^195 > 0 }
@@ -90,18 +438,134 @@ flower_mc_smoke_beef = {
 			subtract_from_variable = { flower_mc_fuel_charge = 1 }
 			add_to_variable = { flower_mc_inv^196 = 1 }
 		}
-		flower_mc_sync_ui = yes
+		set_temp_variable = { t_did = 1 }
 	}
 }
+flower_mc_smoke_beef = {
+	set_temp_variable = { t_did = 0 }
+	flower_mc_smoke_beef_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smoke_beef_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smoke_beef_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_smoke_beef_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smoke_beef_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
 
+flower_mc_stonecut_bricks_step = {
+	if = { limit = { flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^5 > 0 } } subtract_from_variable = { flower_mc_inv^5 = 1 } add_to_variable = { flower_mc_inv^7 = 1 } set_temp_variable = { t_did = 1 } }
+}
 flower_mc_stonecut_bricks = {
-	if = { limit = { flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^5 > 0 } } subtract_from_variable = { flower_mc_inv^5 = 1 } add_to_variable = { flower_mc_inv^7 = 1 } flower_mc_sync_ui = yes }
+	set_temp_variable = { t_did = 0 }
+	flower_mc_stonecut_bricks_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_stonecut_bricks_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_stonecut_bricks_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_stonecut_bricks_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_stonecut_bricks_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_stonecut_chiseled_step = {
+	if = { limit = { flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^7 > 0 } } subtract_from_variable = { flower_mc_inv^7 = 1 } add_to_variable = { flower_mc_inv^8 = 1 } set_temp_variable = { t_did = 1 } }
 }
 flower_mc_stonecut_chiseled = {
-	if = { limit = { flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^7 > 0 } } subtract_from_variable = { flower_mc_inv^7 = 1 } add_to_variable = { flower_mc_inv^8 = 1 } flower_mc_sync_ui = yes }
+	set_temp_variable = { t_did = 0 }
+	flower_mc_stonecut_chiseled_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_stonecut_chiseled_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_stonecut_chiseled_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_stonecut_chiseled_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_stonecut_chiseled_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_stonecut_slab_step = {
+	if = { limit = { flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^5 > 0 } } subtract_from_variable = { flower_mc_inv^5 = 1 } add_to_variable = { flower_mc_inv^9 = 2 } set_temp_variable = { t_did = 1 } }
 }
 flower_mc_stonecut_slab = {
-	if = { limit = { flower_mc_has_stonecutter = yes check_variable = { flower_mc_inv^5 > 0 } } subtract_from_variable = { flower_mc_inv^5 = 1 } add_to_variable = { flower_mc_inv^9 = 2 } flower_mc_sync_ui = yes }
+	set_temp_variable = { t_did = 0 }
+	flower_mc_stonecut_slab_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_stonecut_slab_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_stonecut_slab_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_stonecut_slab_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_stonecut_slab_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
 }
 
 flower_mc_smith_netherite_pick = {
@@ -136,38 +600,241 @@ flower_mc_smith_netherite_tool = {
 	}
 }
 
+flower_mc_brew_add_fuel_step = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_inv^53 > 0 } } subtract_from_variable = { flower_mc_inv^53 = 1 } add_to_variable = { flower_mc_brew_fuel = 20 } set_temp_variable = { t_did = 1 } }
+}
 flower_mc_brew_add_fuel = {
-	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_inv^53 > 0 } } subtract_from_variable = { flower_mc_inv^53 = 1 } add_to_variable = { flower_mc_brew_fuel = 20 } flower_mc_sync_ui = yes }
+	set_temp_variable = { t_did = 0 }
+	flower_mc_brew_add_fuel_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_add_fuel_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_brew_add_fuel_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_add_fuel_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_brew_add_fuel_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_awkward_step = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 0 } check_variable = { flower_mc_inv^153 > 2 } check_variable = { flower_mc_inv^49 > 0 } }
+		subtract_from_variable = { flower_mc_brew_fuel = 1 } subtract_from_variable = { flower_mc_inv^153 = 3 } subtract_from_variable = { flower_mc_inv^49 = 1 } add_to_variable = { flower_mc_inv^154 = 3 } set_temp_variable = { t_did = 1 }
+	}
 }
 flower_mc_brew_awkward = {
-	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 0 } check_variable = { flower_mc_inv^153 > 2 } check_variable = { flower_mc_inv^49 > 0 } }
-		subtract_from_variable = { flower_mc_brew_fuel = 1 } subtract_from_variable = { flower_mc_inv^153 = 3 } subtract_from_variable = { flower_mc_inv^49 = 1 } add_to_variable = { flower_mc_inv^154 = 3 } flower_mc_sync_ui = yes
+	set_temp_variable = { t_did = 0 }
+	flower_mc_brew_awkward_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_awkward_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_brew_awkward_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_awkward_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_brew_awkward_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_strength_step = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^53 > 0 } check_variable = { flower_mc_inv^50 > 0 } }
+		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^154 = 3 } subtract_from_variable = { flower_mc_inv^53 = 1 } subtract_from_variable = { flower_mc_inv^50 = 1 } add_to_variable = { flower_mc_inv^155 = 3 } set_temp_variable = { t_did = 1 }
 	}
 }
 flower_mc_brew_strength = {
-	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^53 > 0 } check_variable = { flower_mc_inv^50 > 0 } }
-		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^154 = 3 } subtract_from_variable = { flower_mc_inv^53 = 1 } subtract_from_variable = { flower_mc_inv^50 = 1 } add_to_variable = { flower_mc_inv^155 = 3 } flower_mc_sync_ui = yes
+	set_temp_variable = { t_did = 0 }
+	flower_mc_brew_strength_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_strength_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_brew_strength_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_strength_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_brew_strength_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_swift_step = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^44 > 0 } check_variable = { flower_mc_inv^50 > 0 } }
+		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^154 = 3 } subtract_from_variable = { flower_mc_inv^44 = 1 } subtract_from_variable = { flower_mc_inv^50 = 1 } add_to_variable = { flower_mc_inv^156 = 3 } set_temp_variable = { t_did = 1 }
 	}
 }
 flower_mc_brew_swift = {
-	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^44 > 0 } check_variable = { flower_mc_inv^50 > 0 } }
-		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^154 = 3 } subtract_from_variable = { flower_mc_inv^44 = 1 } subtract_from_variable = { flower_mc_inv^50 = 1 } add_to_variable = { flower_mc_inv^156 = 3 } flower_mc_sync_ui = yes
+	set_temp_variable = { t_did = 0 }
+	flower_mc_brew_swift_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_swift_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_brew_swift_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_swift_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_brew_swift_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_fire_res_step = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^54 > 0 } check_variable = { flower_mc_inv^23 > 0 } }
+		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^154 = 3 } subtract_from_variable = { flower_mc_inv^54 = 1 } subtract_from_variable = { flower_mc_inv^23 = 1 } add_to_variable = { flower_mc_inv^157 = 3 } set_temp_variable = { t_did = 1 }
 	}
 }
 flower_mc_brew_fire_res = {
-	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^54 > 0 } check_variable = { flower_mc_inv^23 > 0 } }
-		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^154 = 3 } subtract_from_variable = { flower_mc_inv^54 = 1 } subtract_from_variable = { flower_mc_inv^23 = 1 } add_to_variable = { flower_mc_inv^157 = 3 } flower_mc_sync_ui = yes
+	set_temp_variable = { t_did = 0 }
+	flower_mc_brew_fire_res_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_fire_res_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_brew_fire_res_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_fire_res_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_brew_fire_res_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_night_vision_step = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^151 > 0 } check_variable = { flower_mc_inv^23 > 0 } }
+		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^154 = 3 } subtract_from_variable = { flower_mc_inv^151 = 1 } subtract_from_variable = { flower_mc_inv^23 = 1 } add_to_variable = { flower_mc_inv^158 = 3 } set_temp_variable = { t_did = 1 }
 	}
 }
 flower_mc_brew_night_vision = {
-	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^151 > 0 } check_variable = { flower_mc_inv^23 > 0 } }
-		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^154 = 3 } subtract_from_variable = { flower_mc_inv^151 = 1 } subtract_from_variable = { flower_mc_inv^23 = 1 } add_to_variable = { flower_mc_inv^158 = 3 } flower_mc_sync_ui = yes
+	set_temp_variable = { t_did = 0 }
+	flower_mc_brew_night_vision_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_night_vision_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_brew_night_vision_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_night_vision_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_brew_night_vision_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_splash_weak_step = {
+	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^153 > 2 } check_variable = { flower_mc_inv^45 > 0 } check_variable = { flower_mc_inv^40 > 0 } }
+		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^153 = 3 } subtract_from_variable = { flower_mc_inv^45 = 1 } subtract_from_variable = { flower_mc_inv^40 = 1 } add_to_variable = { flower_mc_inv^159 = 3 } set_temp_variable = { t_did = 1 }
 	}
 }
 flower_mc_brew_splash_weak = {
-	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^153 > 2 } check_variable = { flower_mc_inv^45 > 0 } check_variable = { flower_mc_inv^40 > 0 } }
-		subtract_from_variable = { flower_mc_brew_fuel = 2 } subtract_from_variable = { flower_mc_inv^153 = 3 } subtract_from_variable = { flower_mc_inv^45 = 1 } subtract_from_variable = { flower_mc_inv^40 = 1 } add_to_variable = { flower_mc_inv^159 = 3 } flower_mc_sync_ui = yes
+	set_temp_variable = { t_did = 0 }
+	flower_mc_brew_splash_weak_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_splash_weak_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_brew_splash_weak_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
 	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+flower_mc_brew_splash_weak_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_brew_splash_weak_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
 }
 flower_mc_brew_healing = {
 	if = { limit = { flower_mc_has_brewing_stand = yes check_variable = { flower_mc_brew_fuel > 1 } check_variable = { flower_mc_inv^154 > 2 } check_variable = { flower_mc_inv^152 > 0 } check_variable = { flower_mc_inv^50 > 0 } }

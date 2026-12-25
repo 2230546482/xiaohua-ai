@@ -1,0 +1,519 @@
+#将目标卡放入未冻结槽位
+flower_hero_place_card_in_unlocked_slot = {
+	if = {
+		limit = {
+			check_variable = { temp_hero_target_card > 0 }
+			NOT = { check_variable = { flower_draft_slot_1 = temp_hero_target_card } }
+			NOT = { check_variable = { flower_draft_slot_2 = temp_hero_target_card } }
+			NOT = { check_variable = { flower_draft_slot_3 = temp_hero_target_card } }
+		}
+		if = {
+			limit = { check_variable = { flower_draft_locked_slot = 3 } }
+			set_variable = { flower_draft_slot_1 = temp_hero_target_card }
+		}
+		else = {
+			set_variable = { flower_draft_slot_3 = temp_hero_target_card }
+		}
+		flower_tavern_sync_draft_slot_tiers = yes
+		flower_tavern_try_play_can_triple_vo = yes
+	}
+}
+
+#空投1张当前阶位随机战地锦囊
+flower_hero_airdrop_random_tactic = {
+	set_temp_variable = { t_shop_pick = 0 }
+	set_temp_variable = { t_shop_price = 0 }
+	flower_hq_pick_one_tshop_card = yes
+	if = {
+		limit = { check_variable = { t_shop_pick > 0 } }
+		set_temp_variable = { temp_grant_card_id = t_shop_pick }
+		flower_hq_deliver_purchased_tactic = yes
+	}
+	else = {
+		add_to_variable = { ubs_save = 120 }
+		army_experience = 25
+		flower_ai_sync_hcp_ui = yes
+	}
+}
+
+#强征听牌选卡(优先未在槽位中的2/3对子)
+flower_hero_pick_upgradable_card_for_arch6 = {
+	set_temp_variable = { temp_hero_target_card = 0 }
+	for_each_loop = {
+		array = flower_owned_cards_array
+		value = v
+		if = {
+			limit = {
+				check_variable = { temp_hero_target_card = 0 }
+				flower_v_card_is_pair = yes
+				NOT = { check_variable = { flower_draft_slot_1 = v } }
+				NOT = { check_variable = { flower_draft_slot_2 = v } }
+				NOT = { check_variable = { flower_draft_slot_3 = v } }
+			}
+			set_temp_variable = { temp_hero_target_card = v }
+		}
+	}
+	if = {
+		limit = { check_variable = { temp_hero_target_card = 0 } }
+		for_each_loop = {
+			array = flower_owned_cards_array
+			value = v_card
+			if = {
+				limit = {
+					check_variable = { temp_hero_target_card = 0 }
+					flower_v_card_is_single = yes
+					NOT = { check_variable = { flower_draft_slot_1 = v_card } }
+					NOT = { check_variable = { flower_draft_slot_2 = v_card } }
+					NOT = { check_variable = { flower_draft_slot_3 = v_card } }
+				}
+				set_temp_variable = { temp_hero_target_card = v_card }
+			}
+		}
+	}
+	if = {
+		limit = { check_variable = { temp_hero_target_card = 0 } }
+		for_each_loop = {
+			array = flower_owned_cards_array
+			value = v_card
+			if = {
+				limit = {
+					check_variable = { temp_hero_target_card = 0 }
+					flower_can_upgrade_v_card = yes
+					NOT = { check_variable = { flower_draft_slot_1 = v_card } }
+					NOT = { check_variable = { flower_draft_slot_2 = v_card } }
+					NOT = { check_variable = { flower_draft_slot_3 = v_card } }
+				}
+				set_temp_variable = { temp_hero_target_card = v_card }
+			}
+		}
+	}
+}
+
+#夜探暗线选卡(优先补未达成隐藏组合缺卡)
+flower_hero_pick_combo_card_for_arch7 = {
+	set_temp_variable = { temp_hero_target_card = 0 }
+	if = {
+		limit = { NOT = { has_country_flag = flower_combo_3_done } has_country_flag = flower_roguelike_nightingale_ai NOT = { has_country_flag = flower_card_owned_20 } check_variable = { flower_card_copies_20 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 20 } } NOT = { check_variable = { flower_draft_slot_2 = 20 } } NOT = { check_variable = { flower_draft_slot_3 = 20 } } }
+		set_temp_variable = { temp_hero_target_card = 20 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_3_done } has_country_flag = flower_roguelike_nightingale_ai NOT = { has_country_flag = flower_card_owned_28 } check_variable = { flower_card_copies_28 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 28 } } NOT = { check_variable = { flower_draft_slot_2 = 28 } } NOT = { check_variable = { flower_draft_slot_3 = 28 } } }
+		set_temp_variable = { temp_hero_target_card = 28 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_6_done } has_country_flag = flower_roguelike_nightingale_ai NOT = { has_country_flag = flower_card_owned_34 } check_variable = { flower_card_copies_34 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 34 } } NOT = { check_variable = { flower_draft_slot_2 = 34 } } NOT = { check_variable = { flower_draft_slot_3 = 34 } } }
+		set_temp_variable = { temp_hero_target_card = 34 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_1_done } has_country_flag = flower_card_owned_27 check_variable = { flower_card_copies_14 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 14 } } NOT = { check_variable = { flower_draft_slot_2 = 14 } } NOT = { check_variable = { flower_draft_slot_3 = 14 } } }
+		set_temp_variable = { temp_hero_target_card = 14 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_2_done } has_country_flag = flower_card_owned_26 check_variable = { flower_card_copies_5 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 5 } } NOT = { check_variable = { flower_draft_slot_2 = 5 } } NOT = { check_variable = { flower_draft_slot_3 = 5 } } }
+		set_temp_variable = { temp_hero_target_card = 5 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_4_done } OR = { has_country_flag = flower_card_owned_13 has_country_flag = flower_card_owned_16 } check_variable = { flower_card_copies_27 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 27 } } NOT = { check_variable = { flower_draft_slot_2 = 27 } } NOT = { check_variable = { flower_draft_slot_3 = 27 } } }
+		set_temp_variable = { temp_hero_target_card = 27 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_5_done } has_country_flag = flower_card_owned_17 check_variable = { flower_card_copies_30 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 30 } } NOT = { check_variable = { flower_draft_slot_2 = 30 } } NOT = { check_variable = { flower_draft_slot_3 = 30 } } }
+		set_temp_variable = { temp_hero_target_card = 30 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_7_done } OR = { has_country_flag = flower_card_owned_9 has_country_flag = flower_card_owned_29 } check_variable = { flower_card_copies_28 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 28 } } NOT = { check_variable = { flower_draft_slot_2 = 28 } } NOT = { check_variable = { flower_draft_slot_3 = 28 } } }
+		set_temp_variable = { temp_hero_target_card = 28 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_8_done } has_country_flag = flower_card_owned_6 check_variable = { flower_card_copies_10 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 10 } } NOT = { check_variable = { flower_draft_slot_2 = 10 } } NOT = { check_variable = { flower_draft_slot_3 = 10 } } }
+		set_temp_variable = { temp_hero_target_card = 10 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_11_done } has_country_flag = flower_card_owned_81 check_variable = { flower_card_copies_82 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 82 } } NOT = { check_variable = { flower_draft_slot_2 = 82 } } NOT = { check_variable = { flower_draft_slot_3 = 82 } } }
+		set_temp_variable = { temp_hero_target_card = 82 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_11_done } has_country_flag = flower_card_owned_82 check_variable = { flower_card_copies_81 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 81 } } NOT = { check_variable = { flower_draft_slot_2 = 81 } } NOT = { check_variable = { flower_draft_slot_3 = 81 } } }
+		set_temp_variable = { temp_hero_target_card = 81 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_12_done } has_country_flag = flower_card_owned_83 check_variable = { flower_card_copies_62 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 62 } } NOT = { check_variable = { flower_draft_slot_2 = 62 } } NOT = { check_variable = { flower_draft_slot_3 = 62 } } }
+		set_temp_variable = { temp_hero_target_card = 62 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_13_done } has_country_flag = flower_card_owned_84 check_variable = { flower_card_copies_2 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 2 } } NOT = { check_variable = { flower_draft_slot_2 = 2 } } NOT = { check_variable = { flower_draft_slot_3 = 2 } } }
+		set_temp_variable = { temp_hero_target_card = 2 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_15_done } has_country_flag = flower_card_owned_85 check_variable = { flower_card_copies_28 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 28 } } NOT = { check_variable = { flower_draft_slot_2 = 28 } } NOT = { check_variable = { flower_draft_slot_3 = 28 } } }
+		set_temp_variable = { temp_hero_target_card = 28 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_16_done } has_country_flag = flower_card_owned_93 check_variable = { flower_card_copies_5 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 5 } } NOT = { check_variable = { flower_draft_slot_2 = 5 } } NOT = { check_variable = { flower_draft_slot_3 = 5 } } }
+		set_temp_variable = { temp_hero_target_card = 5 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_16_done } has_country_flag = flower_card_owned_5 check_variable = { flower_card_copies_93 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 93 } } NOT = { check_variable = { flower_draft_slot_2 = 93 } } NOT = { check_variable = { flower_draft_slot_3 = 93 } } }
+		set_temp_variable = { temp_hero_target_card = 93 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_17_done } OR = { has_country_flag = flower_card_used_106 check_variable = { flower_tactic_hand_slot_1 = 106 } check_variable = { flower_tactic_hand_slot_2 = 106 } } check_variable = { flower_card_copies_97 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 97 } } NOT = { check_variable = { flower_draft_slot_2 = 97 } } NOT = { check_variable = { flower_draft_slot_3 = 97 } } }
+		set_temp_variable = { temp_hero_target_card = 97 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_18_done } has_country_flag = flower_card_owned_100 check_variable = { flower_card_copies_101 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 101 } } NOT = { check_variable = { flower_draft_slot_2 = 101 } } NOT = { check_variable = { flower_draft_slot_3 = 101 } } }
+		set_temp_variable = { temp_hero_target_card = 101 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_18_done } has_country_flag = flower_card_owned_101 check_variable = { flower_card_copies_100 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 100 } } NOT = { check_variable = { flower_draft_slot_2 = 100 } } NOT = { check_variable = { flower_draft_slot_3 = 100 } } }
+		set_temp_variable = { temp_hero_target_card = 100 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_19_done } OR = { has_country_flag = flower_card_used_108 check_variable = { flower_tactic_hand_slot_1 = 108 } check_variable = { flower_tactic_hand_slot_2 = 108 } } check_variable = { flower_card_copies_19 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 19 } } NOT = { check_variable = { flower_draft_slot_2 = 19 } } NOT = { check_variable = { flower_draft_slot_3 = 19 } } }
+		set_temp_variable = { temp_hero_target_card = 19 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = flower_combo_20_done } OR = { has_country_flag = flower_card_used_105 check_variable = { flower_tactic_hand_slot_1 = 105 } check_variable = { flower_tactic_hand_slot_2 = 105 } } check_variable = { flower_card_copies_109 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 109 } } NOT = { check_variable = { flower_draft_slot_2 = 109 } } NOT = { check_variable = { flower_draft_slot_3 = 109 } } }
+		set_temp_variable = { temp_hero_target_card = 109 }
+	}
+	#兜底百骑劫魏营核心卡
+	else_if = {
+		limit = { check_variable = { flower_card_copies_25 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 25 } } NOT = { check_variable = { flower_draft_slot_2 = 25 } } NOT = { check_variable = { flower_draft_slot_3 = 25 } } }
+		set_temp_variable = { temp_hero_target_card = 25 }
+	}
+	else_if = {
+		limit = { check_variable = { flower_card_copies_45 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 45 } } NOT = { check_variable = { flower_draft_slot_2 = 45 } } NOT = { check_variable = { flower_draft_slot_3 = 45 } } }
+		set_temp_variable = { temp_hero_target_card = 45 }
+	}
+	else_if = {
+		limit = { check_variable = { flower_card_copies_46 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 46 } } NOT = { check_variable = { flower_draft_slot_2 = 46 } } NOT = { check_variable = { flower_draft_slot_3 = 46 } } }
+		set_temp_variable = { temp_hero_target_card = 46 }
+	}
+	else_if = {
+		limit = { check_variable = { flower_card_copies_1 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 1 } } NOT = { check_variable = { flower_draft_slot_2 = 1 } } NOT = { check_variable = { flower_draft_slot_3 = 1 } } }
+		set_temp_variable = { temp_hero_target_card = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { flower_card_copies_4 < 3 } NOT = { check_variable = { flower_draft_slot_1 = 4 } } NOT = { check_variable = { flower_draft_slot_2 = 4 } } NOT = { check_variable = { flower_draft_slot_3 = 4 } } }
+		set_temp_variable = { temp_hero_target_card = 4 }
+	}
+}
+
+#AI自动选择保底冻结槽位
+flower_hero_ai_select_lock_slot = {
+	set_variable = { flower_draft_locked_slot = 0 }
+	if = { limit = { flower_draft_slot_1_can_combo = yes } set_variable = { flower_draft_locked_slot = 1 } }
+	else_if = { limit = { flower_draft_slot_2_can_combo = yes } set_variable = { flower_draft_locked_slot = 2 } }
+	else_if = { limit = { flower_draft_slot_3_can_combo = yes } set_variable = { flower_draft_locked_slot = 3 } }
+	else_if = { limit = { check_variable = { flower_draft_slot_1 > 80 } check_variable = { flower_draft_slot_1 < 85 } } set_variable = { flower_draft_locked_slot = 1 } }
+	else_if = { limit = { check_variable = { flower_draft_slot_2 > 80 } check_variable = { flower_draft_slot_2 < 85 } } set_variable = { flower_draft_locked_slot = 2 } }
+	else_if = { limit = { check_variable = { flower_draft_slot_3 > 80 } check_variable = { flower_draft_slot_3 < 85 } } set_variable = { flower_draft_locked_slot = 3 } }
+	else_if = { limit = { check_variable = { flower_draft_slot_1_owned = 1 } } set_variable = { flower_draft_locked_slot = 1 } }
+	else_if = { limit = { check_variable = { flower_draft_slot_2_owned = 1 } } set_variable = { flower_draft_locked_slot = 2 } }
+	else_if = { limit = { check_variable = { flower_draft_slot_3_owned = 1 } } set_variable = { flower_draft_locked_slot = 3 } }
+}
+
+#执行主流派牌技
+flower_hero_skill_execute = {
+	if = {
+		limit = { flower_hero_skill_can_use = yes }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { flower_draft_gui_mode = 2 }
+					NOT = { flower_hero_skill_is_anytime = yes }
+				}
+			}
+			set_country_flag = flower_hero_skill_used_this_round
+		}
+		#1战地扒装备：军火换牌
+		if = {
+			limit = { check_variable = { flower_primary_arch_id = 1 } }
+			if = {
+				limit = {
+					has_equipment = { infantry_equipment > 1199 }
+					has_equipment = { artillery_equipment > 119 }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = -1200 }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = -120 }
+			}
+			else = {
+				add_to_variable = { ubs_save = -150 }
+			}
+			set_country_flag = { flag = flower_hero_skill_arch1_cd days = 240 value = 1 }
+			add_to_variable = { flower_tavern_free_visits = 1 }
+			if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+			flower_ai_recalc_pending_drafts = yes
+			if = {
+				limit = {
+					is_ai = no
+					check_variable = { flower_draft_gui_mode = 0 }
+				}
+				flower_ai_on_free_visit_granted = yes
+			}
+			flower_ai_sync_hcp_ui = yes
+		}
+		#2大基建五年计划：压缩工期
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 2 } }
+			add_to_variable = { ubs_save = -75 }
+			set_country_flag = { flag = flower_hero_skill_ops_cd days = 120 value = 1 }
+			if = {
+				limit = { check_variable = { flower_hq_tier < 4 } }
+				flower_hq_add_discount_step = yes
+				flower_hq_recalc_costs = yes
+			}
+			else_if = {
+				limit = { check_variable = { flower_free_reroll_charges < 3 } }
+				add_to_variable = { flower_free_reroll_charges = 1 }
+			}
+			else = {
+				add_political_power = 25
+			}
+			flower_ai_sync_hcp_ui = yes
+		}
+		#3骑兵连：轻骑换防
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 3 } }
+			flower_ai_roll_roguelike_draft_once = yes
+			flower_tavern_try_play_can_triple_vo = yes
+		}
+		#4时停装甲：怀表留影
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 4 } }
+			add_to_variable = { ubs_save = -75 }
+			if = { limit = { check_variable = { flower_draft_locked_slot = 1 } } set_variable = { flower_carry_over_card_id = flower_draft_slot_1 } }
+			else_if = { limit = { check_variable = { flower_draft_locked_slot = 2 } } set_variable = { flower_carry_over_card_id = flower_draft_slot_2 } }
+			else_if = { limit = { check_variable = { flower_draft_locked_slot = 3 } } set_variable = { flower_carry_over_card_id = flower_draft_slot_3 } }
+			flower_ai_sync_hcp_ui = yes
+		}
+		#5斯图卡洗头房：精准空投
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 5 } }
+			add_to_variable = { ubs_save = -60 }
+			set_country_flag = { flag = flower_hero_skill_ops_cd days = 120 value = 1 }
+			flower_hero_airdrop_random_tactic = yes
+			flower_hq_add_discount_step = yes
+			flower_hq_recalc_costs = yes
+			flower_ai_sync_hcp_ui = yes
+		}
+		#6督战队人海：强征听牌
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 6 } }
+			add_to_variable = { ubs_save = -75 }
+			flower_hero_pick_upgradable_card_for_arch6 = yes
+			if = {
+				limit = { check_variable = { temp_hero_target_card > 0 } }
+				flower_hero_place_card_in_unlocked_slot = yes
+			}
+			else = {
+				add_to_variable = { ubs_save = 75 }
+			}
+			flower_ai_sync_hcp_ui = yes
+		}
+		#7百骑劫魏营：夜探暗线
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 7 } }
+			add_to_variable = { ubs_save = -100 }
+			flower_hero_pick_combo_card_for_arch7 = yes
+			if = {
+				limit = { check_variable = { temp_hero_target_card > 0 } }
+				flower_hero_place_card_in_unlocked_slot = yes
+			}
+			else = {
+				add_to_variable = { ubs_save = 100 }
+			}
+			flower_ai_sync_hcp_ui = yes
+		}
+		#8敌后游击战：敌后截运
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 8 } }
+			flower_ai_roll_roguelike_draft_once = yes
+			add_to_variable = { ubs_save = 60 }
+			add_to_variable = { flower_hero_arch8_charges = 1 }
+			if = {
+				limit = { check_variable = { flower_hero_arch8_charges > 1 } }
+				set_variable = { flower_hero_arch8_charges = 0 }
+				add_to_variable = { flower_tavern_free_visits = 1 }
+				flower_ai_recalc_pending_drafts = yes
+			}
+			flower_ai_sync_hcp_ui = yes
+			flower_tavern_try_play_can_triple_vo = yes
+		}
+		#9战地敢死队：以命换牌
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 9 } }
+			add_political_power = -30
+			add_war_support = -0.02
+			set_country_flag = { flag = flower_hero_skill_ops_cd days = 120 value = 1 }
+			add_to_variable = { ubs_save = 100 }
+			if = {
+				limit = { check_variable = { flower_free_reroll_charges < 3 } }
+				add_to_variable = { flower_free_reroll_charges = 1 }
+			}
+			else = {
+				add_to_variable = { ubs_save = 50 }
+			}
+			flower_ai_sync_hcp_ui = yes
+		}
+		#10王牌特种兵团：精兵点将
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 10 } }
+			add_to_variable = { ubs_save = -50 }
+			if = {
+				limit = { check_variable = { flower_hq_tier = 1 } }
+				set_variable = { flower_hq_tier = 2 }
+				set_country_flag = flower_hq_promo_debut_roll
+				flower_ai_roll_roguelike_draft_once = yes
+				set_variable = { flower_hq_tier = 1 }
+			}
+			else = {
+				set_country_flag = flower_hq_promo_debut_roll
+				flower_ai_roll_roguelike_draft_once = yes
+			}
+			flower_tavern_try_play_can_triple_vo = yes
+			flower_ai_sync_hcp_ui = yes
+		}
+		#11疯狂科研实验室：超前立项
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 11 } }
+			add_to_variable = { ubs_save = -100 }
+			if = {
+				limit = { check_variable = { flower_hq_tier < 4 } }
+				add_to_variable = { flower_hq_tier = 1 }
+				set_country_flag = flower_hq_promo_debut_roll
+				flower_ai_roll_roguelike_draft_once = yes
+				subtract_from_variable = { flower_hq_tier = 1 }
+			}
+			else = {
+				set_country_flag = flower_hq_promo_debut_roll
+				flower_ai_roll_roguelike_draft_once = yes
+			}
+			flower_tavern_try_play_can_triple_vo = yes
+			flower_ai_sync_hcp_ui = yes
+		}
+		#12黑市俄罗斯轮盘：黑箱加注
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 12 } }
+			add_to_variable = { ubs_save = -60 }
+			set_country_flag = { flag = flower_hero_skill_ops_cd days = 120 value = 1 }
+			random_list = {
+				30 = {
+					add_to_variable = { flower_tavern_free_visits = 1 }
+					flower_ai_recalc_pending_drafts = yes
+					if = {
+						limit = {
+							is_ai = no
+							check_variable = { flower_draft_gui_mode = 0 }
+						}
+						flower_ai_on_free_visit_granted = yes
+					}
+				}
+				35 = {
+					add_to_variable = { ubs_save = 80 }
+					if = { limit = { check_variable = { flower_free_reroll_charges < 2 } } add_to_variable = { flower_free_reroll_charges = 2 } }
+					else_if = { limit = { check_variable = { flower_free_reroll_charges = 2 } } add_to_variable = { flower_free_reroll_charges = 1 } add_to_variable = { ubs_save = 40 } }
+					else = { add_to_variable = { ubs_save = 80 } }
+				}
+				20 = {
+					flower_hero_airdrop_random_tactic = yes
+				}
+				15 = {
+					add_to_variable = { ubs_save = 20 }
+				}
+			}
+			flower_ai_sync_hcp_ui = yes
+		}
+	}
+}
+
+#AI自动评估并发动主流派牌技
+flower_hero_skill_ai_evaluate = {
+	if = {
+		limit = {
+			is_ai = yes
+			NOT = { has_country_flag = flower_draft_is_triple_reward }
+			flower_hero_skill_can_use = yes
+		}
+		#1战地扒装备：安全储备充足即换额外抽牌
+		if = {
+			limit = { check_variable = { flower_primary_arch_id = 1 } OR = { AND = { has_equipment = { infantry_equipment > 1799 } has_equipment = { artillery_equipment > 199 } } check_variable = { ubs_save > 349.99 } } }
+			flower_hero_skill_execute = yes
+		}
+		#2大基建：储备富余且未满Ⅳ阶时压缩工期
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 2 } check_variable = { ubs_save > 299.99 } check_variable = { flower_hq_tier < 4 } }
+			flower_hero_skill_execute = yes
+		}
+		#3骑兵连：无高优必拿卡则免费冻结重洗
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 3 } NOT = { flower_hero_has_top_draft_card = yes } }
+			flower_hero_ai_select_lock_slot = yes
+			flower_hero_skill_execute = yes
+			set_variable = { flower_draft_locked_slot = 0 }
+		}
+		#4时停装甲：同时有至少2张优质卡时留影1张
+		else_if = {
+			limit = {
+				check_variable = { flower_primary_arch_id = 4 }
+				check_variable = { ubs_save > 299.99 }
+				check_variable = { flower_carry_over_card_id < 1 }
+				OR = {
+					AND = { check_variable = { flower_draft_slot_1_owned > 0 } check_variable = { flower_draft_slot_2_owned > 0 } }
+					AND = { check_variable = { flower_draft_slot_1_owned > 0 } check_variable = { flower_draft_slot_3_owned > 0 } }
+					AND = { check_variable = { flower_draft_slot_2_owned > 0 } check_variable = { flower_draft_slot_3_owned > 0 } }
+				}
+			}
+			if = { limit = { check_variable = { flower_draft_slot_2_owned > 0 } } set_variable = { flower_draft_locked_slot = 2 } }
+			else = { set_variable = { flower_draft_locked_slot = 1 } }
+			flower_hero_skill_execute = yes
+			set_variable = { flower_draft_locked_slot = 0 }
+		}
+		#5斯图卡：储备充足时精准空投
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 5 } check_variable = { ubs_save > 299.99 } }
+			flower_hero_skill_execute = yes
+		}
+		#6督战队人海：无顶级必拿卡时定向听牌
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 6 } check_variable = { ubs_save > 249.99 } NOT = { flower_hero_has_top_draft_card = yes } }
+			flower_hero_skill_execute = yes
+		}
+		#7百骑劫魏营：无顶级必拿卡且储备富余时夜探暗线
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 7 } check_variable = { ubs_save > 349.99 } NOT = { flower_hero_has_top_draft_card = yes } }
+			flower_hero_skill_execute = yes
+		}
+		#8敌后游击战：无顶级必拿卡则免费截运攒多抽
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 8 } NOT = { flower_hero_has_top_draft_card = yes } }
+			flower_hero_ai_select_lock_slot = yes
+			flower_hero_skill_execute = yes
+			set_variable = { flower_draft_locked_slot = 0 }
+		}
+		#9战地敢死队：政治点与战争支持充足时换券
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 9 } has_political_power > 149.99 has_war_support > 0.35 check_variable = { flower_free_reroll_charges < 3 } }
+			flower_hero_skill_execute = yes
+		}
+		#10王牌特种：无顶级必拿卡且储备充足时精兵点将
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 10 } check_variable = { ubs_save > 249.99 } NOT = { flower_hero_has_top_draft_card = yes } }
+			flower_hero_ai_select_lock_slot = yes
+			flower_hero_skill_execute = yes
+			set_variable = { flower_draft_locked_slot = 0 }
+		}
+		#11疯狂科研：无顶级必拿卡且储备富余时超前立项
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 11 } check_variable = { ubs_save > 349.99 } NOT = { flower_hero_has_top_draft_card = yes } }
+			flower_hero_ai_select_lock_slot = yes
+			flower_hero_skill_execute = yes
+			set_variable = { flower_draft_locked_slot = 0 }
+		}
+		#12黑市轮盘：储备充足即黑箱加注
+		else_if = {
+			limit = { check_variable = { flower_primary_arch_id = 12 } check_variable = { ubs_save > 249.99 } }
+			flower_hero_skill_execute = yes
+		}
+	}
+}

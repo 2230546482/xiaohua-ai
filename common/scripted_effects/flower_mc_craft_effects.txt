@@ -2487,3 +2487,17 @@ flower_mc_autofill_recipe_shift = {
 	}
 	flower_mc_eval_crafting_grid = yes
 }
+
+flower_mc_autofill_recipe_craft_one = {
+	flower_mc_clear_grid = yes
+	flower_mc_autofill_recipe_step = yes
+	if = {
+		limit = { check_variable = { t_autofill_ok > 0 } }
+		flower_mc_eval_crafting_grid = yes
+		flower_mc_craft_take_one = yes
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_craft" } }
+	}
+	else = {
+		flower_mc_sync_ui = yes
+	}
+}

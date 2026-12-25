@@ -232,6 +232,7 @@ on_actions = {
                 set_variable = { global.flower_anomaly_vote_12 = 0 }
                 set_variable = { global.flower_anomaly_vote_13 = 0 }
                 set_variable = { global.flower_months_elapsed = 0 }
+                set_variable = { global.flower_next_wave_months = 4 }
                 flower_ai_recalc_anomaly_ready = yes
                 flower_badge_hub_sync_state = yes
             }
@@ -301,6 +302,21 @@ on_actions = {
                 limit = { NOT = { has_global_flag = flower_global_month_tick_cd } }
                 set_global_flag = { flag = flower_global_month_tick_cd days = 25 value = 1 }
                 add_to_variable = { global.flower_months_elapsed = 1 }
+                if = {
+                    limit = {
+                        OR = {
+                            has_global_flag = flower_anomaly_1_active
+                            has_global_flag = flower_anomaly_4_active
+                        }
+                        check_variable = { global.flower_roguelike_round > 0 }
+                    }
+                    subtract_from_variable = { global.flower_next_wave_months = 1 }
+                    if = {
+                        limit = { check_variable = { global.flower_next_wave_months < 1 } }
+                        set_variable = { global.flower_next_wave_months = 4 }
+                        flower_ai_trigger_roguelike_wave = yes
+                    }
+                }
                 flower_ai_recalc_global_late_tier = yes
                 if = {
                     limit = {
@@ -466,9 +482,10 @@ on_actions = {
                 		OR = { num_of_factories > 24 num_divisions > 19 }
                 	}
                 	set_country_flag = flower_peace_prep_milestone_done
-                	add_to_variable = { flower_tavern_free_visits = 1 }
+                	add_to_variable = { ubs_save = 150 }
+                	if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
                 	flower_hq_add_discount_step = yes
-                	flower_ai_on_free_visit_granted = yes
+                	flower_ai_sync_hcp_ui = yes
                 }
                 flower_player_tick_auto_ops = yes
                 #词条60《赶紧投降早打完早下班》
@@ -621,15 +638,6 @@ on_actions = {
                 }
                 set_country_flag = flower_ai_auto_branch_1938_done
                 flower_ai_open_branch_evolution_event = yes
-            }
-            #定时战术抽牌波次
-            if = {
-                limit = {
-                    has_global_flag = flower_anomaly_1_active
-                    NOT = { has_global_flag = flower_roguelike_wave_cd }
-                }
-                if = { limit = { date < 1940.1.1 } set_global_flag = { flag = flower_roguelike_wave_cd days = 120 value = 1 } } else = { set_global_flag = { flag = flower_roguelike_wave_cd days = 150 value = 1 } }
-                flower_ai_trigger_roguelike_wave = yes
             }
             #【华尔街军火大亨】年度金融风暴事件
             if = {
@@ -1185,10 +1193,11 @@ on_actions = {
                         set_country_flag = flower_first_war_draft_done
                         if = {
                             limit = { FROM = { is_major = yes } }
-                            add_to_variable = { flower_free_reroll_charges = 1 }
+                            if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
                         }
-                        add_to_variable = { flower_tavern_free_visits = 1 }
-                        flower_ai_on_free_visit_granted = yes
+                        add_to_variable = { ubs_save = 150 }
+                        if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+                        flower_ai_sync_hcp_ui = yes
                     }
                 }
                 if = {
@@ -1207,10 +1216,11 @@ on_actions = {
                         set_country_flag = flower_first_war_draft_done
                         if = {
                             limit = { ROOT = { is_major = yes } }
-                            add_to_variable = { flower_free_reroll_charges = 1 }
+                            if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
                         }
-                        add_to_variable = { flower_tavern_free_visits = 1 }
-                        flower_ai_on_free_visit_granted = yes
+                        add_to_variable = { ubs_save = 150 }
+                        if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+                        flower_ai_sync_hcp_ui = yes
                     }
                 }
             }
@@ -1460,7 +1470,9 @@ on_actions = {
                                 }
                             }
                             set_country_flag = { flag = flower_devour_draft_cd days = 180 value = 1 }
-                            flower_ai_open_roguelike_draft = yes
+                            add_to_variable = { ubs_save = 150 }
+                            if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+                            flower_ai_sync_hcp_ui = yes
                         }
                     }
                     if = {
@@ -1558,8 +1570,9 @@ on_actions = {
                     }
                 }
                 FROM = {
-                    set_temp_variable = { temp_steal_victim = ROOT.id }
-                    flower_tavern_trigger_steal_from_defeated = yes
+                    add_to_variable = { ubs_save = 200 }
+                    if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+                    flower_ai_sync_hcp_ui = yes
                 }
             }
             #畸变7：主要国家非内战战败停止抵抗时
@@ -1738,7 +1751,9 @@ on_actions = {
                                 }
                             }
                             set_country_flag = { flag = flower_devour_draft_cd days = 180 value = 1 }
-                            flower_ai_open_roguelike_draft = yes
+                            add_to_variable = { ubs_save = 150 }
+                            if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+                            flower_ai_sync_hcp_ui = yes
                         }
                     }
                     if = {
@@ -1784,8 +1799,9 @@ on_actions = {
                     }
                 }
                 ROOT = {
-                    set_temp_variable = { temp_steal_victim = FROM.id }
-                    flower_tavern_trigger_steal_from_defeated = yes
+                    add_to_variable = { ubs_save = 200 }
+                    if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+                    flower_ai_sync_hcp_ui = yes
                 }
             }
             #畸变7：交战直接吞并非内战主要敌国时

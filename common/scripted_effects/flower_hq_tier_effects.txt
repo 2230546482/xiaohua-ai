@@ -621,6 +621,53 @@ flower_hq_monthly_tick = {
 			flower_ai_sync_hcp_ui = yes
 		}
 	}
+	#卡98战时查成分减益
+	if = {
+		limit = {
+			has_country_flag = flower_card_owned_98
+			has_war = yes
+			NOT = { has_country_flag = flower_card98_dox_cd }
+			any_enemy_country = {
+				NOT = { tag = ZDW }
+				NOT = { tag = WL1 }
+				NOT = { tag = WRQ }
+				has_capitulated = no
+			}
+		}
+		set_country_flag = { flag = flower_card98_dox_cd days = 120 value = 1 }
+		if = {
+			limit = {
+				any_enemy_country = {
+					is_major = yes
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { tag = WRQ }
+					has_capitulated = no
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					is_major = yes
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { tag = WRQ }
+					has_capitulated = no
+				}
+				add_timed_idea = { idea = flower_card98_enemy_debuff_idea days = 45 }
+			}
+		}
+		else = {
+			random_enemy_country = {
+				limit = {
+					NOT = { tag = ZDW }
+					NOT = { tag = WL1 }
+					NOT = { tag = WRQ }
+					has_capitulated = no
+				}
+				add_timed_idea = { idea = flower_card98_enemy_debuff_idea days = 45 }
+			}
+		}
+	}
 	flower_ai_check_chemical_combos = yes
 	flower_hq_recalc_81_dm = yes
 }
@@ -923,6 +970,15 @@ flower_hq_promote_card_to_gold = {
 	else_if = { limit = { check_variable = { temp_promote_card_id = 94 } } set_country_flag = flower_card_owned_94 set_variable = { flower_card_copies_94 = 3 } remove_ideas = { flower_card94_keikaku_idea flower_card94_keikaku_idea_2 } add_ideas = flower_card94_keikaku_idea_gold flower_tavern_on_card_triple_gold = yes }
 	else_if = { limit = { check_variable = { temp_promote_card_id = 95 } } set_country_flag = flower_card_owned_95 set_variable = { flower_card_copies_95 = 3 } remove_ideas = { flower_card95_surprise_idea flower_card95_surprise_idea_2 } add_ideas = flower_card95_surprise_idea_gold flower_tavern_on_card_triple_gold = yes }
 	else_if = { limit = { check_variable = { temp_promote_card_id = 96 } } set_country_flag = flower_card_owned_96 set_variable = { flower_card_copies_96 = 3 } remove_ideas = { flower_card96_bicycle_idea flower_card96_bicycle_idea_2 } add_ideas = flower_card96_bicycle_idea_gold flower_tavern_on_card_triple_gold = yes }
+	else_if = { limit = { check_variable = { temp_promote_card_id = 97 } } set_country_flag = flower_card_owned_97 set_variable = { flower_card_copies_97 = 3 } remove_ideas = { flower_card97_mamba_idea flower_card97_mamba_idea_2 } add_ideas = flower_card97_mamba_idea_gold flower_tavern_on_card_triple_gold = yes }
+	else_if = { limit = { check_variable = { temp_promote_card_id = 98 } } set_country_flag = flower_card_owned_98 set_variable = { flower_card_copies_98 = 3 } remove_ideas = { flower_card98_thanos_idea flower_card98_thanos_idea_2 } add_ideas = flower_card98_thanos_idea_gold flower_tavern_on_card_triple_gold = yes }
+	else_if = { limit = { check_variable = { temp_promote_card_id = 99 } } set_country_flag = flower_card_owned_99 set_variable = { flower_card_copies_99 = 3 } remove_ideas = { flower_card99_linglong_idea flower_card99_linglong_idea_2 } add_ideas = flower_card99_linglong_idea_gold flower_tavern_on_card_triple_gold = yes }
+	else_if = { limit = { check_variable = { temp_promote_card_id = 100 } } set_country_flag = flower_card_owned_100 set_variable = { flower_card_copies_100 = 3 } remove_ideas = { flower_card100_leopard_shut_idea flower_card100_leopard_shut_idea_2 } add_ideas = flower_card100_leopard_shut_idea_gold flower_tavern_on_card_triple_gold = yes }
+	else_if = { limit = { check_variable = { temp_promote_card_id = 101 } } set_country_flag = flower_card_owned_101 set_variable = { flower_card_copies_101 = 3 } remove_ideas = { flower_card101_cheese_leopard_idea flower_card101_cheese_leopard_idea_2 } add_ideas = flower_card101_cheese_leopard_idea_gold flower_tavern_on_card_triple_gold = yes }
+	else_if = { limit = { check_variable = { temp_promote_card_id = 102 } } set_country_flag = flower_card_owned_102 set_variable = { flower_card_copies_102 = 3 } remove_ideas = { flower_card102_hajimi_idea flower_card102_hajimi_idea_2 } add_ideas = flower_card102_hajimi_idea_gold flower_tavern_on_card_triple_gold = yes }
+	else_if = { limit = { check_variable = { temp_promote_card_id = 103 } } set_country_flag = flower_card_owned_103 set_variable = { flower_card_copies_103 = 3 } remove_ideas = { flower_card103_where_idea flower_card103_where_idea_2 } add_ideas = flower_card103_where_idea_gold flower_tavern_on_card_triple_gold = yes }
+	else_if = { limit = { check_variable = { temp_promote_card_id = 104 } } set_country_flag = flower_card_owned_104 set_variable = { flower_card_copies_104 = 3 } remove_ideas = { flower_card104_so_what_idea flower_card104_so_what_idea_2 } add_ideas = flower_card104_so_what_idea_gold flower_tavern_on_card_triple_gold = yes }
+	else_if = { limit = { check_variable = { temp_promote_card_id = 109 } } set_country_flag = flower_card_owned_109 set_variable = { flower_card_copies_109 = 3 } remove_ideas = { flower_card109_shine_shoes_idea flower_card109_shine_shoes_idea_2 } add_ideas = flower_card109_shine_shoes_idea_gold flower_tavern_on_card_triple_gold = yes }
 }
 
 #卡77一键镀金补星
@@ -1011,6 +1067,7 @@ flower_hq_apply_tactic_archetype_synergy = {
 			OR = {
 				AND = { check_variable = { temp_grant_card_id > 64 } check_variable = { temp_grant_card_id < 77 } }
 				AND = { check_variable = { temp_grant_card_id > 84 } check_variable = { temp_grant_card_id < 90 } }
+				AND = { check_variable = { temp_grant_card_id > 104 } check_variable = { temp_grant_card_id < 109 } }
 			}
 		}
 		random_list = {
@@ -1623,11 +1680,245 @@ flower_hq_apply_new_card_by_id = {
 			flower_tavern_on_card_triple_gold = yes
 		}
 	}
+	#卡97至108效果
+	else_if = {
+		limit = { check_variable = { temp_grant_card_id = 97 } }
+		set_country_flag = flower_card_owned_97
+		add_to_variable = { flower_card_copies_97 = 1 }
+		if = {
+			limit = { check_variable = { flower_card_copies_97 = 1 } }
+			add_ideas = flower_card97_mamba_idea
+		}
+		else_if = {
+			limit = { check_variable = { flower_card_copies_97 = 2 } }
+			remove_ideas = flower_card97_mamba_idea
+			add_ideas = flower_card97_mamba_idea_2
+			flower_tavern_on_card_pair = yes
+		}
+		else = {
+			set_variable = { flower_card_copies_97 = 3 }
+			remove_ideas = { flower_card97_mamba_idea flower_card97_mamba_idea_2 }
+			add_ideas = flower_card97_mamba_idea_gold
+			flower_tavern_on_card_triple_gold = yes
+		}
+	}
+	else_if = {
+		limit = { check_variable = { temp_grant_card_id = 98 } }
+		set_country_flag = flower_card_owned_98
+		add_to_variable = { flower_card_copies_98 = 1 }
+		if = {
+			limit = { check_variable = { flower_card_copies_98 = 1 } }
+			add_ideas = flower_card98_thanos_idea
+		}
+		else_if = {
+			limit = { check_variable = { flower_card_copies_98 = 2 } }
+			remove_ideas = flower_card98_thanos_idea
+			add_ideas = flower_card98_thanos_idea_2
+			flower_tavern_on_card_pair = yes
+		}
+		else = {
+			set_variable = { flower_card_copies_98 = 3 }
+			remove_ideas = { flower_card98_thanos_idea flower_card98_thanos_idea_2 }
+			add_ideas = flower_card98_thanos_idea_gold
+			flower_tavern_on_card_triple_gold = yes
+		}
+	}
+	else_if = {
+		limit = { check_variable = { temp_grant_card_id = 99 } }
+		set_country_flag = flower_card_owned_99
+		add_to_variable = { flower_card_copies_99 = 1 }
+		if = {
+			limit = { check_variable = { flower_card_copies_99 = 1 } }
+			add_ideas = flower_card99_linglong_idea
+		}
+		else_if = {
+			limit = { check_variable = { flower_card_copies_99 = 2 } }
+			remove_ideas = flower_card99_linglong_idea
+			add_ideas = flower_card99_linglong_idea_2
+			flower_tavern_on_card_pair = yes
+		}
+		else = {
+			set_variable = { flower_card_copies_99 = 3 }
+			remove_ideas = { flower_card99_linglong_idea flower_card99_linglong_idea_2 }
+			add_ideas = flower_card99_linglong_idea_gold
+			flower_tavern_on_card_triple_gold = yes
+		}
+	}
+	else_if = {
+		limit = { check_variable = { temp_grant_card_id = 100 } }
+		set_country_flag = flower_card_owned_100
+		add_to_variable = { flower_card_copies_100 = 1 }
+		if = {
+			limit = { check_variable = { flower_card_copies_100 = 1 } }
+			add_ideas = flower_card100_leopard_shut_idea
+		}
+		else_if = {
+			limit = { check_variable = { flower_card_copies_100 = 2 } }
+			remove_ideas = flower_card100_leopard_shut_idea
+			add_ideas = flower_card100_leopard_shut_idea_2
+			flower_tavern_on_card_pair = yes
+		}
+		else = {
+			set_variable = { flower_card_copies_100 = 3 }
+			remove_ideas = { flower_card100_leopard_shut_idea flower_card100_leopard_shut_idea_2 }
+			add_ideas = flower_card100_leopard_shut_idea_gold
+			flower_tavern_on_card_triple_gold = yes
+		}
+	}
+	else_if = {
+		limit = { check_variable = { temp_grant_card_id = 101 } }
+		set_country_flag = flower_card_owned_101
+		add_to_variable = { flower_card_copies_101 = 1 }
+		if = {
+			limit = { check_variable = { flower_card_copies_101 = 1 } }
+			add_ideas = flower_card101_cheese_leopard_idea
+			add_breakthrough_points = { specialization = specialization_land value = 1 }
+		}
+		else_if = {
+			limit = { check_variable = { flower_card_copies_101 = 2 } }
+			remove_ideas = flower_card101_cheese_leopard_idea
+			add_ideas = flower_card101_cheese_leopard_idea_2
+			flower_tavern_on_card_pair = yes
+		}
+		else = {
+			set_variable = { flower_card_copies_101 = 3 }
+			remove_ideas = { flower_card101_cheese_leopard_idea flower_card101_cheese_leopard_idea_2 }
+			add_ideas = flower_card101_cheese_leopard_idea_gold
+			flower_tavern_on_card_triple_gold = yes
+		}
+	}
+	else_if = {
+		limit = { check_variable = { temp_grant_card_id = 102 } }
+		set_country_flag = flower_card_owned_102
+		add_to_variable = { flower_card_copies_102 = 1 }
+		if = {
+			limit = { check_variable = { flower_card_copies_102 = 1 } }
+			add_ideas = flower_card102_hajimi_idea
+		}
+		else_if = {
+			limit = { check_variable = { flower_card_copies_102 = 2 } }
+			remove_ideas = flower_card102_hajimi_idea
+			add_ideas = flower_card102_hajimi_idea_2
+			flower_tavern_on_card_pair = yes
+		}
+		else = {
+			set_variable = { flower_card_copies_102 = 3 }
+			remove_ideas = { flower_card102_hajimi_idea flower_card102_hajimi_idea_2 }
+			add_ideas = flower_card102_hajimi_idea_gold
+			flower_tavern_on_card_triple_gold = yes
+		}
+	}
+	else_if = {
+		limit = { check_variable = { temp_grant_card_id = 103 } }
+		set_country_flag = flower_card_owned_103
+		add_to_variable = { flower_card_copies_103 = 1 }
+		if = {
+			limit = { check_variable = { flower_card_copies_103 = 1 } }
+			add_ideas = flower_card103_where_idea
+		}
+		else_if = {
+			limit = { check_variable = { flower_card_copies_103 = 2 } }
+			remove_ideas = flower_card103_where_idea
+			add_ideas = flower_card103_where_idea_2
+			flower_tavern_on_card_pair = yes
+		}
+		else = {
+			set_variable = { flower_card_copies_103 = 3 }
+			remove_ideas = { flower_card103_where_idea flower_card103_where_idea_2 }
+			add_ideas = flower_card103_where_idea_gold
+			flower_tavern_on_card_triple_gold = yes
+		}
+	}
+	else_if = {
+		limit = { check_variable = { temp_grant_card_id = 104 } }
+		set_country_flag = flower_card_owned_104
+		add_to_variable = { flower_card_copies_104 = 1 }
+		if = {
+			limit = { check_variable = { flower_card_copies_104 = 1 } }
+			add_ideas = flower_card104_so_what_idea
+		}
+		else_if = {
+			limit = { check_variable = { flower_card_copies_104 = 2 } }
+			remove_ideas = flower_card104_so_what_idea
+			add_ideas = flower_card104_so_what_idea_2
+			flower_tavern_on_card_pair = yes
+		}
+		else = {
+			set_variable = { flower_card_copies_104 = 3 }
+			remove_ideas = { flower_card104_so_what_idea flower_card104_so_what_idea_2 }
+			add_ideas = flower_card104_so_what_idea_gold
+			flower_tavern_on_card_triple_gold = yes
+		}
+	}
+	else_if = {
+		limit = { check_variable = { temp_grant_card_id = 105 } }
+		set_country_flag = flower_card_used_105
+		set_country_flag = { flag = flower_hq_card_105_cd days = 90 value = 1 }
+		add_to_variable = { ubs_save = 100 }
+		if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+		else = { add_to_variable = { ubs_save = 50 } }
+		if = { limit = { check_variable = { flower_free_reroll_charges < 3 } } add_to_variable = { flower_free_reroll_charges = 1 } }
+		else = { add_to_variable = { ubs_save = 50 } }
+		flower_ai_sync_hcp_ui = yes
+		every_enemy_country = {
+			limit = { NOT = { tag = ZDW } NOT = { tag = WL1 } NOT = { tag = WRQ } has_capitulated = no }
+			add_timed_idea = { idea = flower_hq_tactic_105_enemy_idea days = 60 }
+		}
+		flower_ai_check_chemical_combos = yes
+	}
+	else_if = {
+		limit = { check_variable = { temp_grant_card_id = 106 } }
+		set_country_flag = flower_card_used_106
+		set_country_flag = { flag = flower_hq_card_106_cd days = 90 value = 1 }
+		add_timed_idea = { idea = flower_hq_tactic_106_idea days = 60 }
+		every_enemy_country = {
+			limit = { NOT = { tag = ZDW } NOT = { tag = WL1 } NOT = { tag = WRQ } has_capitulated = no }
+			add_timed_idea = { idea = flower_hq_tactic_106_enemy_idea days = 60 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { temp_grant_card_id = 107 } }
+		set_country_flag = { flag = flower_hq_card_107_cd days = 90 value = 1 }
+		add_command_power = 25
+		every_enemy_country = {
+			limit = { NOT = { tag = ZDW } NOT = { tag = WL1 } NOT = { tag = WRQ } has_capitulated = no }
+			add_timed_idea = { idea = flower_hq_tactic_107_enemy_idea days = 60 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { temp_grant_card_id = 108 } }
+		set_country_flag = flower_card_used_108
+		set_country_flag = { flag = flower_hq_card_108_cd days = 90 value = 1 }
+		add_command_power = 30
+		add_timed_idea = { idea = flower_hq_tactic_108_idea days = 60 }
+	}
+	else_if = {
+		limit = { check_variable = { temp_grant_card_id = 109 } }
+		set_country_flag = flower_card_owned_109
+		add_to_variable = { flower_card_copies_109 = 1 }
+		if = {
+			limit = { check_variable = { flower_card_copies_109 = 1 } }
+			add_ideas = flower_card109_shine_shoes_idea
+		}
+		else_if = {
+			limit = { check_variable = { flower_card_copies_109 = 2 } }
+			remove_ideas = flower_card109_shine_shoes_idea
+			add_ideas = flower_card109_shine_shoes_idea_2
+			flower_tavern_on_card_pair = yes
+		}
+		else = {
+			set_variable = { flower_card_copies_109 = 3 }
+			remove_ideas = { flower_card109_shine_shoes_idea flower_card109_shine_shoes_idea_2 }
+			add_ideas = flower_card109_shine_shoes_idea_gold
+			flower_tavern_on_card_triple_gold = yes
+		}
+	}
 	if = {
 		limit = {
 			OR = {
 				AND = { check_variable = { temp_grant_card_id > 64 } check_variable = { temp_grant_card_id < 77 } }
 				AND = { check_variable = { temp_grant_card_id > 84 } check_variable = { temp_grant_card_id < 90 } }
+				AND = { check_variable = { temp_grant_card_id > 104 } check_variable = { temp_grant_card_id < 109 } }
 			}
 		}
 		flower_hq_apply_tactic_archetype_synergy = yes
@@ -1687,7 +1978,7 @@ flower_hq_pick_guaranteed_tactic = {
 			set_variable = { flower_draft_temp = 76 }
 		}
 		12 = {
-			modifier = { factor = 0 OR = { check_variable = { flower_hq_tier < 4 } has_country_flag = flower_hq_card_77_cd check_variable = { flower_draft_slot_1 = 77 } check_variable = { flower_draft_slot_2 = 77 } } }
+			modifier = { factor = 0 OR = { check_variable = { flower_hq_tier < 4 } has_country_flag = flower_hq_card_77_cd check_variable = { flower_draft_slot_1 = 77 } check_variable = { flower_draft_slot_2 = 77 } NOT = { flower_hq_has_any_upgradable_card = yes } } }
 			set_variable = { flower_draft_temp = 77 }
 		}
 		9 = {
@@ -1722,6 +2013,22 @@ flower_hq_pick_guaranteed_tactic = {
 			modifier = { factor = 0 OR = { check_variable = { flower_hq_tier < 2 } has_country_flag = flower_hq_card_89_cd check_variable = { flower_draft_slot_1 = 89 } check_variable = { flower_draft_slot_2 = 89 } } }
 			set_variable = { flower_draft_temp = 89 }
 		}
+		11 = {
+			modifier = { factor = 0 OR = { check_variable = { flower_hq_tier < 2 } has_country_flag = flower_hq_card_105_cd check_variable = { flower_draft_slot_1 = 105 } check_variable = { flower_draft_slot_2 = 105 } } }
+			set_variable = { flower_draft_temp = 105 }
+		}
+		12 = {
+			modifier = { factor = 0 OR = { check_variable = { flower_hq_tier < 3 } has_country_flag = flower_hq_card_106_cd check_variable = { flower_draft_slot_1 = 106 } check_variable = { flower_draft_slot_2 = 106 } } }
+			set_variable = { flower_draft_temp = 106 }
+		}
+		11 = {
+			modifier = { factor = 0 OR = { check_variable = { flower_hq_tier < 2 } has_country_flag = flower_hq_card_107_cd check_variable = { flower_draft_slot_1 = 107 } check_variable = { flower_draft_slot_2 = 107 } } }
+			set_variable = { flower_draft_temp = 107 }
+		}
+		11 = {
+			modifier = { factor = 0 OR = { check_variable = { flower_hq_tier < 2 } has_country_flag = flower_hq_card_108_cd check_variable = { flower_draft_slot_1 = 108 } check_variable = { flower_draft_slot_2 = 108 } } }
+			set_variable = { flower_draft_temp = 108 }
+		}
 	}
 }
 
@@ -1743,6 +2050,15 @@ flower_hq_pick_tier_debut_card = {
 			12 = { modifier = { factor = 0 check_variable = { flower_card_copies_92 > 2 } } set_variable = { flower_draft_temp = 92 } }
 			12 = { modifier = { factor = 0 check_variable = { flower_card_copies_94 > 2 } } set_variable = { flower_draft_temp = 94 } }
 			14 = { modifier = { factor = 0 check_variable = { flower_card_copies_95 > 2 } } set_variable = { flower_draft_temp = 95 } }
+			12 = { modifier = { factor = 0 check_variable = { flower_card_copies_98 > 2 } } set_variable = { flower_draft_temp = 98 } }
+			12 = { modifier = { factor = 0 check_variable = { flower_card_copies_100 > 2 } } set_variable = { flower_draft_temp = 100 } }
+			12 = { modifier = { factor = 0 check_variable = { flower_card_copies_101 > 2 } } set_variable = { flower_draft_temp = 101 } }
+			12 = { modifier = { factor = 0 check_variable = { flower_card_copies_102 > 2 } } set_variable = { flower_draft_temp = 102 } }
+			12 = { modifier = { factor = 0 check_variable = { flower_card_copies_104 > 2 } } set_variable = { flower_draft_temp = 104 } }
+			12 = { modifier = { factor = 0 check_variable = { flower_card_copies_109 > 2 } } set_variable = { flower_draft_temp = 109 } }
+			12 = { modifier = { factor = 0 has_country_flag = flower_hq_card_105_cd } set_variable = { flower_draft_temp = 105 } }
+			12 = { modifier = { factor = 0 has_country_flag = flower_hq_card_107_cd } set_variable = { flower_draft_temp = 107 } }
+			12 = { modifier = { factor = 0 has_country_flag = flower_hq_card_108_cd } set_variable = { flower_draft_temp = 108 } }
 		}
 	}
 	else_if = {
@@ -1757,6 +2073,10 @@ flower_hq_pick_tier_debut_card = {
 			18 = { modifier = { factor = 0 has_country_flag = flower_hq_card_85_cd } set_variable = { flower_draft_temp = 85 } }
 			18 = { modifier = { factor = 0 has_country_flag = flower_hq_card_86_cd } set_variable = { flower_draft_temp = 86 } }
 			16 = { modifier = { factor = 0 has_country_flag = flower_hq_card_87_cd } set_variable = { flower_draft_temp = 87 } }
+			16 = { modifier = { factor = 0 check_variable = { flower_card_copies_97 > 2 } } set_variable = { flower_draft_temp = 97 } }
+			16 = { modifier = { factor = 0 check_variable = { flower_card_copies_99 > 2 } } set_variable = { flower_draft_temp = 99 } }
+			16 = { modifier = { factor = 0 check_variable = { flower_card_copies_103 > 2 } } set_variable = { flower_draft_temp = 103 } }
+			16 = { modifier = { factor = 0 has_country_flag = flower_hq_card_106_cd } set_variable = { flower_draft_temp = 106 } }
 		}
 	}
 	else = {
@@ -1771,7 +2091,7 @@ flower_hq_pick_tier_debut_card = {
 			12 = { modifier = { factor = 0 has_country_flag = flower_hq_card_73_cd } set_variable = { flower_draft_temp = 73 } }
 			12 = { modifier = { factor = 0 has_country_flag = flower_hq_card_74_cd } set_variable = { flower_draft_temp = 74 } }
 			12 = { modifier = { factor = 0 has_country_flag = flower_hq_card_75_cd } set_variable = { flower_draft_temp = 75 } }
-			12 = { modifier = { factor = 0 has_country_flag = flower_hq_card_77_cd } set_variable = { flower_draft_temp = 77 } }
+			12 = { modifier = { factor = 0 OR = { has_country_flag = flower_hq_card_77_cd NOT = { flower_hq_has_any_upgradable_card = yes } } } set_variable = { flower_draft_temp = 77 } }
 		}
 	}
 }
@@ -2211,6 +2531,26 @@ flower_hq_pick_one_tshop_card = {
 			set_temp_variable = { t_shop_pick = 89 }
 			set_temp_variable = { t_shop_price = 150 }
 		}
+		14 = {
+			modifier = { factor = 0 OR = { check_variable = { flower_hq_tier < 2 } has_country_flag = flower_hq_card_105_cd check_variable = { flower_tactic_shop_slot_1 = 105 } check_variable = { flower_tactic_shop_slot_2 = 105 } check_variable = { flower_tactic_hand_slot_1 = 105 } check_variable = { flower_tactic_hand_slot_2 = 105 } } }
+			set_temp_variable = { t_shop_pick = 105 }
+			set_temp_variable = { t_shop_price = 150 }
+		}
+		15 = {
+			modifier = { factor = 0 OR = { check_variable = { flower_hq_tier < 3 } has_country_flag = flower_hq_card_106_cd check_variable = { flower_tactic_shop_slot_1 = 106 } check_variable = { flower_tactic_shop_slot_2 = 106 } check_variable = { flower_tactic_hand_slot_1 = 106 } check_variable = { flower_tactic_hand_slot_2 = 106 } } }
+			set_temp_variable = { t_shop_pick = 106 }
+			set_temp_variable = { t_shop_price = 220 }
+		}
+		14 = {
+			modifier = { factor = 0 OR = { check_variable = { flower_hq_tier < 2 } has_country_flag = flower_hq_card_107_cd check_variable = { flower_tactic_shop_slot_1 = 107 } check_variable = { flower_tactic_shop_slot_2 = 107 } check_variable = { flower_tactic_hand_slot_1 = 107 } check_variable = { flower_tactic_hand_slot_2 = 107 } } }
+			set_temp_variable = { t_shop_pick = 107 }
+			set_temp_variable = { t_shop_price = 160 }
+		}
+		14 = {
+			modifier = { factor = 0 OR = { check_variable = { flower_hq_tier < 2 } has_country_flag = flower_hq_card_108_cd check_variable = { flower_tactic_shop_slot_1 = 108 } check_variable = { flower_tactic_shop_slot_2 = 108 } check_variable = { flower_tactic_hand_slot_1 = 108 } check_variable = { flower_tactic_hand_slot_2 = 108 } } }
+			set_temp_variable = { t_shop_pick = 108 }
+			set_temp_variable = { t_shop_price = 150 }
+		}
 		}
 	}
 }
@@ -2265,6 +2605,10 @@ flower_hq_restock_tactic_shop_full = {
 	clr_country_flag = flower_hq_card_87_cd
 	clr_country_flag = flower_hq_card_88_cd
 	clr_country_flag = flower_hq_card_89_cd
+	clr_country_flag = flower_hq_card_105_cd
+	clr_country_flag = flower_hq_card_106_cd
+	clr_country_flag = flower_hq_card_107_cd
+	clr_country_flag = flower_hq_card_108_cd
 	flower_hq_roll_tactic_shop = yes
 }
 
@@ -2300,6 +2644,7 @@ flower_hq_deliver_purchased_tactic = {
 			OR = {
 				AND = { check_variable = { temp_grant_card_id > 64 } check_variable = { temp_grant_card_id < 77 } }
 				AND = { check_variable = { temp_grant_card_id > 84 } check_variable = { temp_grant_card_id < 90 } }
+				AND = { check_variable = { temp_grant_card_id > 104 } check_variable = { temp_grant_card_id < 109 } }
 			}
 			check_variable = { flower_tactic_hand_slot_1 < 1 }
 		}
@@ -2311,6 +2656,7 @@ flower_hq_deliver_purchased_tactic = {
 			OR = {
 				AND = { check_variable = { temp_grant_card_id > 64 } check_variable = { temp_grant_card_id < 77 } }
 				AND = { check_variable = { temp_grant_card_id > 84 } check_variable = { temp_grant_card_id < 90 } }
+				AND = { check_variable = { temp_grant_card_id > 104 } check_variable = { temp_grant_card_id < 109 } }
 			}
 			check_variable = { flower_tactic_hand_slot_2 < 1 }
 		}
