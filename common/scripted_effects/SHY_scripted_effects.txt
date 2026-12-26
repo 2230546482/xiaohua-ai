@@ -1335,6 +1335,31 @@ SHY_join_dvl_faction_effect = {
 	}
 }
 
+#世羽请求与塔菲结盟
+SHY_request_ryu_alliance_effect = {
+	custom_effect_tooltip = SHY_ryu_taffy_pact_tt
+	show_ideas_tooltip = RYU_SHY_jade_silver_pact
+	hidden_effect = {
+		if = {
+			limit = { SHY = { is_in_faction_with = RYU } }
+			RYU_SHY_form_mutual_faction_from_shy_effect = yes
+		}
+		else_if = {
+			limit = { SHY_can_ally_ryu_trigger = yes }
+			if = {
+				limit = { RYU = { is_ai = no } }
+				RYU = { country_event = { id = flower_ryu.302 days = 1 } }
+			}
+			else = {
+				RYU_SHY_form_mutual_faction_from_shy_effect = yes
+			}
+		}
+		else = {
+			SHY = { add_ideas = SHY_eden_indep_crusade }
+		}
+	}
+}
+
 # 内战期突袭 AI 夏连特拉（MAL）与各派系（开战前彻底解除 ENG 宗主/阵营/保障）
 SHY_invade_mal_civil_war_effect = {
 	if = {

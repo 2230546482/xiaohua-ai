@@ -122,6 +122,28 @@ news_event = {
 	option = { name = flower_ryu.113.a }
 }
 
+#翡翠白银跨洋合盟
+news_event = {
+	id = flower_ryu.114
+	title = flower_ryu.114.t
+	desc = flower_ryu.114.d
+	picture = GFX_news_ryu_doomsday
+	major = no
+	is_triggered_only = yes
+	option = { name = flower_ryu.114.a }
+}
+
+#毁灭神君级下水
+news_event = {
+	id = flower_ryu.115
+	title = flower_ryu.115.t
+	desc = flower_ryu.115.d
+	picture = GFX_news_ryu_doomsday
+	major = no
+	is_triggered_only = yes
+	option = { name = flower_ryu.115.a }
+}
+
 # ============ 玩家 30 天裂隙抢滩预警与执行 ============
 
 # 樱花帝国玩家预警
@@ -250,5 +272,72 @@ country_event = {
 		RYU_form_cuf_as_leader_effect = yes
 	}
 	option = {
+	}
+}
+
+#羽教圣国请求合盟
+country_event = {
+	id = flower_ryu.302
+	title = flower_ryu.302.t
+	desc = flower_ryu.302.d
+	picture = GFX_news_ryu_doomsday
+	is_triggered_only = yes
+
+	option = {
+		name = flower_ryu.302.a
+		ai_chance = { factor = 100 }
+		RYU_SHY_form_mutual_faction_from_shy_effect = yes
+	}
+
+	option = {
+		name = flower_ryu.302.b
+		ai_chance = { factor = 0 }
+		SHY = { add_ideas = SHY_eden_indep_crusade }
+	}
+}
+
+#塔菲维利亚战败战利品
+country_event = {
+	id = flower_ryu.300
+	title = flower_ryu.300.t
+	desc = flower_ryu.300.d
+	picture = GFX_news_ryu_doomsday
+	is_triggered_only = yes
+
+	option = {
+		name = flower_ryu.300.a
+		ai_chance = { factor = 60 }
+		RYU = {
+			every_character = {
+				limit = {
+					is_character = RYU_taffy
+					is_general_advisor = no
+				}
+				set_nationality = ROOT
+			}
+		}
+		add_stability = 0.10
+	}
+
+	option = {
+		name = flower_ryu.300.b
+		ai_chance = { factor = 30 }
+		add_equipment_to_stockpile = { type = magic_assault_equipment_0 amount = 12000 producer = ROOT }
+		add_equipment_to_stockpile = { type = magic_artillery_equipment_1 amount = 2400 producer = ROOT }
+		add_war_support = 0.10
+	}
+
+	option = {
+		name = flower_ryu.300.c
+		ai_chance = { factor = 10 }
+		add_political_power = 300
+		custom_effect_tooltip = RYU_sixth_slot_cap_tt
+		if = {
+			limit = { amount_research_slots < 6 }
+			add_research_slot = 1
+		}
+		else = {
+			add_political_power = 150
+		}
 	}
 }

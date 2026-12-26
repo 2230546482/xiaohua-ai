@@ -1,0 +1,474 @@
+#魔导国玩家主动超位施法决议
+DVL_super_magic_cast_cat = {
+
+	#本土防卫极速瞬发：课金沙漏（3天不可反制）
+	DVL_cast_homeland_instant_dec = {
+		icon = DVL_sm_magic
+		priority = 110
+		target_array = enemies
+		target_root_trigger = {
+			tag = DVL
+			is_ai = no
+			DVL_super_magic_system_enabled = yes
+		}
+		target_trigger = {
+			FROM = {
+				DVL_enemy_occupies_homeland = yes
+				NOT = { has_country_flag = DVL_sm_homeland_uncounterable }
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = DVL_sm_homeland_cd_ready_tt
+				OR = {
+					NOT = { has_country_flag = DVL_homeland_emergency_used }
+					NOT = { has_country_flag = DVL_homeland_cast_cd }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = DVL_sm_no_other_chant_tt
+				NOT = {
+					any_enemy_country = {
+						NOT = { tag = FROM }
+						has_country_flag = DVL_super_magic_warning_active
+					}
+				}
+			}
+			command_power > 24.99
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			add_command_power = -25
+			set_country_flag = DVL_homeland_emergency_used
+			set_country_flag = { flag = DVL_homeland_cast_cd days = 90 value = 1 }
+			custom_effect_tooltip = DVL_cast_homeland_instant_dec_tt
+			hidden_effect = {
+				if = {
+					limit = { FROM = { has_country_flag = DVL_super_magic_warning_active } }
+					FROM = { DVL_sm_clear_warning_state = yes }
+				}
+				set_temp_variable = { temp_dvl_sm_target = FROM.id }
+				set_temp_variable = { temp_dvl_sm_mode = 2 }
+				DVL_sm_start_warning = yes
+			}
+		}
+	}
+
+	#博丽大结界定点超位轰炸
+	DVL_cast_maginot_strike_dec = {
+		icon = DVL_sm_magic
+		priority = 105
+		visible = {
+			DVL_super_magic_barrier_enabled = yes
+			DVL_sm_maginot_target_ready = yes
+		}
+		available = {
+			NOT = { has_idea = DVL_sm_magic_backlash_idea }
+			command_power > 29.99
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			add_command_power = -30
+			custom_effect_tooltip = DVL_cast_maginot_strike_dec_tt
+			hidden_effect = {
+				DVL_sm_schedule_maginot_strike = yes
+			}
+		}
+	}
+
+	#一阶段超位：《天空坠落》（18天预警）
+	DVL_cast_fallen_down_dec = {
+		icon = DVL_sm_magic
+		priority = 100
+		target_array = enemies
+		target_root_trigger = {
+			tag = DVL
+			is_ai = no
+			DVL_super_magic_system_enabled = yes
+		}
+		target_trigger = {
+			FROM = {
+				DVL_sm_is_valid_target = yes
+				OR = {
+					is_ai = no
+					is_major = yes
+					DVL_is_frontline_engaged_target = yes
+				}
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = DVL_sm_no_active_chant_tt
+				NOT = { any_enemy_country = { has_country_flag = DVL_super_magic_warning_active } }
+			}
+			custom_trigger_tooltip = {
+				tooltip = DVL_sm_target_fallen_ready_tt
+				FROM = { NOT = { has_country_flag = DVL_super_magic_fallen_cd } }
+			}
+			NOT = { has_idea = DVL_sm_magic_backlash_idea }
+			command_power > 29.99
+			has_political_power > 24.99
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			add_command_power = -30
+			add_political_power = -25
+			custom_effect_tooltip = DVL_cast_fallen_down_dec_tt
+			hidden_effect = {
+				set_temp_variable = { temp_dvl_sm_target = FROM.id }
+				set_temp_variable = { temp_dvl_sm_mode = 0 }
+				DVL_sm_start_warning = yes
+			}
+		}
+	}
+
+	#二阶段终焉超位：《献给黑山羊幼崽的贡品》（14天预警）
+	DVL_cast_shub_niggurath_dec = {
+		icon = DVL_sm_magic
+		priority = 95
+		target_array = enemies
+		target_root_trigger = {
+			tag = DVL
+			is_ai = no
+			DVL_super_magic_system_enabled = yes
+		}
+		target_trigger = {
+			FROM = {
+				DVL_sm_is_valid_target = yes
+				is_neighbor_of = DVL
+				OR = {
+					is_ai = no
+					is_major = yes
+				}
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = DVL_sm_no_active_chant_tt
+				NOT = { any_enemy_country = { has_country_flag = DVL_super_magic_warning_active } }
+			}
+			custom_trigger_tooltip = {
+				tooltip = DVL_sm_shub_cd_ready_tt
+				NOT = { has_country_flag = DVL_shub_cast_cd }
+			}
+			custom_trigger_tooltip = {
+				tooltip = DVL_sm_front_weeks_tt
+				FROM = { check_variable = { DVL_front_war_weeks > 3 } }
+			}
+			NOT = { has_idea = DVL_sm_magic_backlash_idea }
+			command_power > 49.99
+			has_political_power > 49.99
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			add_command_power = -50
+			add_political_power = -50
+			set_country_flag = { flag = DVL_shub_cast_cd days = 120 value = 1 }
+			custom_effect_tooltip = DVL_cast_shub_niggurath_dec_tt
+			hidden_effect = {
+				set_temp_variable = { temp_dvl_sm_target = FROM.id }
+				set_temp_variable = { temp_dvl_sm_mode = 1 }
+				DVL_sm_start_warning = yes
+			}
+		}
+	}
+}
+
+#受击国超位预警倒计时与4项反制决议
+DVL_super_magic_counter_cat = {
+
+	#一阶段《天空坠落》18天倒计时
+	DVL_super_magic_fallen_mission = {
+		icon = DVL_sm_magic
+		allowed = { always = yes }
+		activation = { always = no }
+		available = { always = no }
+		is_good = no
+		days_mission_timeout = 18
+		selectable_mission = no
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = DVL }
+				DVL = { exists = no }
+				NOT = { DVL_super_magic_system_enabled = yes }
+			}
+		}
+		cancel_effect = {
+			DVL_sm_clear_warning_state = yes
+		}
+		timeout_effect = {
+			DVL_sm_execute_strike = yes
+		}
+	}
+
+	#二阶段《献给黑山羊幼崽的贡品》14天倒计时
+	DVL_super_magic_shub_mission = {
+		icon = DVL_sm_magic
+		allowed = { always = yes }
+		activation = { always = no }
+		available = { always = no }
+		is_good = no
+		days_mission_timeout = 14
+		selectable_mission = no
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = DVL }
+				DVL = { exists = no }
+				NOT = { DVL_super_magic_system_enabled = yes }
+			}
+		}
+		cancel_effect = {
+			DVL_sm_clear_warning_state = yes
+		}
+		timeout_effect = {
+			DVL_sm_execute_strike = yes
+		}
+	}
+
+	#本土防卫《课金沙漏》3天极速引爆倒计时
+	DVL_super_magic_homeland_mission = {
+		icon = DVL_sm_magic
+		allowed = { always = yes }
+		activation = { always = no }
+		available = { always = no }
+		is_good = no
+		days_mission_timeout = 3
+		selectable_mission = no
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = DVL }
+				DVL = { exists = no }
+				NOT = { DVL_super_magic_system_enabled = yes }
+			}
+		}
+		cancel_effect = {
+			DVL_sm_clear_warning_state = yes
+		}
+		timeout_effect = {
+			DVL_sm_execute_strike = yes
+		}
+	}
+
+	#超级魔导天空坠落12日倒计时
+	flower_dvl_super_fallen_mission = {
+		icon = DVL_sm_magic
+		allowed = { always = yes }
+		activation = { always = no }
+		available = { always = no }
+		is_good = no
+		days_mission_timeout = 12
+		selectable_mission = no
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = DVL }
+				DVL = { exists = no }
+				NOT = { DVL_super_magic_system_enabled = yes }
+			}
+		}
+		cancel_effect = {
+			DVL_sm_clear_warning_state = yes
+		}
+		timeout_effect = {
+			DVL_sm_execute_strike = yes
+		}
+	}
+
+	#超级魔导黑山羊10日倒计时
+	flower_dvl_super_shub_mission = {
+		icon = DVL_sm_magic
+		allowed = { always = yes }
+		activation = { always = no }
+		available = { always = no }
+		is_good = no
+		days_mission_timeout = 10
+		selectable_mission = no
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = DVL }
+				DVL = { exists = no }
+				NOT = { DVL_super_magic_system_enabled = yes }
+			}
+		}
+		cancel_effect = {
+			DVL_sm_clear_warning_state = yes
+		}
+		timeout_effect = {
+			DVL_sm_execute_strike = yes
+		}
+	}
+
+	#超级魔导课金沙漏3日倒计时
+	flower_dvl_super_homeland_mission = {
+		icon = DVL_sm_magic
+		allowed = { always = yes }
+		activation = { always = no }
+		available = { always = no }
+		is_good = no
+		days_mission_timeout = 3
+		selectable_mission = no
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = DVL }
+				DVL = { exists = no }
+				NOT = { DVL_super_magic_system_enabled = yes }
+			}
+		}
+		cancel_effect = {
+			DVL_sm_clear_warning_state = yes
+		}
+		timeout_effect = {
+			DVL_sm_execute_strike = yes
+		}
+	}
+
+	#反制1：假信标电磁干扰
+	DVL_sm_op_jamming_dec = {
+		icon = DVL_sm_ward
+		priority = 99
+		visible = {
+			has_country_flag = DVL_super_magic_warning_active
+			NOT = { has_country_flag = DVL_sm_op_jam_done }
+			NOT = { has_country_flag = DVL_sm_homeland_uncounterable }
+			has_war_with = DVL
+		}
+		available = {
+			OR = {
+				AND = {
+					command_power > 39.99
+					has_air_experience > 34.99
+				}
+				AND = {
+					command_power > 49.99
+					custom_trigger_tooltip = {
+						tooltip = DVL_sm_ubs_350_tt
+						NOT = { check_variable = { ubs_save < 350 } }
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = { factor = 1.5 has_air_experience > 50 }
+			modifier = { factor = 0 check_variable = { DVL_sm_disrupt > 69 } }
+		}
+		complete_effect = {
+			if = {
+				limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+				custom_effect_tooltip = flower_dvl_sm_op_jamming_super_tt
+			}
+			else = {
+				custom_effect_tooltip = DVL_sm_op_jamming_dec_tt
+			}
+			DVL_sm_op_jamming = yes
+		}
+	}
+
+	#反制2：突袭魔力增幅塔
+	DVL_sm_op_commando_dec = {
+		icon = DVL_sm_specops
+		priority = 98
+		visible = {
+			has_country_flag = DVL_super_magic_warning_active
+			NOT = { has_country_flag = DVL_sm_op_cmd_done }
+			NOT = { has_country_flag = DVL_sm_homeland_uncounterable }
+			has_war_with = DVL
+		}
+		available = {
+			command_power > 44.99
+			OR = {
+				AND = {
+					OR = {
+						has_template_containing_unit = paratrooper
+						has_template_containing_unit = mountaineers
+						has_template_containing_unit = marine
+						has_template_containing_unit = magic_assault
+					}
+					has_manpower > 3999
+					has_equipment = { infantry_equipment > 1199 }
+				}
+				AND = {
+					has_manpower > 7999
+					has_equipment = { infantry_equipment > 2399 }
+				}
+			}
+		}
+		ai_will_do = {
+			base = 18
+			modifier = { factor = 1.4 has_manpower > 300000 }
+			modifier = { factor = 0 check_variable = { DVL_sm_disrupt > 69 } }
+		}
+		complete_effect = {
+			if = {
+				limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+				custom_effect_tooltip = flower_dvl_sm_op_commando_super_tt
+			}
+			else = {
+				custom_effect_tooltip = DVL_sm_op_commando_dec_tt
+			}
+			DVL_sm_op_commando = yes
+		}
+	}
+
+	#反制3：逆向破魔结界
+	DVL_sm_op_arcane_dec = {
+		icon = DVL_sm_ward
+		priority = 97
+		visible = {
+			has_country_flag = DVL_super_magic_warning_active
+			NOT = { has_country_flag = DVL_sm_op_arc_done }
+			NOT = { has_country_flag = DVL_sm_homeland_uncounterable }
+			has_war_with = DVL
+		}
+		available = {
+			has_political_power > 59.99
+			custom_trigger_tooltip = {
+				tooltip = DVL_sm_ubs_400_tt
+				NOT = { check_variable = { ubs_save < 400 } }
+			}
+		}
+		ai_will_do = {
+			base = 18
+			modifier = { factor = 1.5 OR = { has_tech = magic_weapons1 has_intelligence_agency = yes } }
+			modifier = { factor = 0 check_variable = { DVL_sm_disrupt > 69 } }
+		}
+		complete_effect = {
+			if = {
+				limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+				custom_effect_tooltip = flower_dvl_sm_op_arcane_super_tt
+			}
+			else = {
+				custom_effect_tooltip = DVL_sm_op_arcane_dec_tt
+			}
+			DVL_sm_op_arcane = yes
+		}
+	}
+
+	#反制4：紧急民防疏散
+	DVL_sm_op_civil_dec = {
+		icon = DVL_sm_ward
+		priority = 96
+		visible = {
+			has_country_flag = DVL_super_magic_warning_active
+			NOT = { has_country_flag = DVL_sm_op_civ_done }
+			NOT = { has_country_flag = DVL_sm_homeland_uncounterable }
+			has_war_with = DVL
+		}
+		available = {
+			has_political_power > 49.99
+		}
+		ai_will_do = {
+			base = 25
+			modifier = { factor = 0 check_variable = { DVL_sm_disrupt > 79 } }
+		}
+		complete_effect = {
+			if = {
+				limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+				custom_effect_tooltip = flower_dvl_sm_op_civil_super_tt
+			}
+			else = {
+				custom_effect_tooltip = DVL_sm_op_civil_dec_tt
+			}
+			DVL_sm_op_civil = yes
+		}
+	}
+}

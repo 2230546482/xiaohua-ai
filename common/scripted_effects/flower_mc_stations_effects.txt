@@ -580,24 +580,58 @@ flower_mc_smith_netherite_sword = {
 		add_to_variable = { flower_mc_inv^106 = 1 } flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
 	}
 }
-flower_mc_smith_netherite_armor = {
+flower_mc_smith_netherite_armor_step = {
 	if = { limit = { flower_mc_has_smithing_table = yes check_variable = { flower_mc_inv^60 > 0 } check_variable = { flower_mc_inv^59 > 0 } flower_mc_has_any_diamond_armor_piece = yes }
 		subtract_from_variable = { flower_mc_inv^60 = 1 } subtract_from_variable = { flower_mc_inv^59 = 1 }
 		if = { limit = { check_variable = { flower_mc_inv^110 > 0 } } subtract_from_variable = { flower_mc_inv^110 = 1 } add_to_variable = { flower_mc_inv^111 = 1 } }
 		else_if = { limit = { check_variable = { flower_mc_inv^179 > 0 } } subtract_from_variable = { flower_mc_inv^179 = 1 } add_to_variable = { flower_mc_inv^182 = 1 } }
 		else_if = { limit = { check_variable = { flower_mc_inv^180 > 0 } } subtract_from_variable = { flower_mc_inv^180 = 1 } add_to_variable = { flower_mc_inv^183 = 1 } }
 		else_if = { limit = { check_variable = { flower_mc_inv^181 > 0 } } subtract_from_variable = { flower_mc_inv^181 = 1 } add_to_variable = { flower_mc_inv^184 = 1 } }
-		flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+		set_temp_variable = { t_did = 1 }
 	}
 }
-flower_mc_smith_netherite_tool = {
+flower_mc_smith_netherite_armor = {
+	set_temp_variable = { t_did = 0 }
+	flower_mc_smith_netherite_armor_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes }
+}
+flower_mc_smith_netherite_armor_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 4 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smith_netherite_armor_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes }
+}
+flower_mc_smith_netherite_tool_step = {
 	if = { limit = { flower_mc_has_smithing_table = yes check_variable = { flower_mc_inv^60 > 0 } check_variable = { flower_mc_inv^59 > 0 } flower_mc_has_any_diamond_tool_upgrade = yes }
 		subtract_from_variable = { flower_mc_inv^60 = 1 } subtract_from_variable = { flower_mc_inv^59 = 1 }
 		if = { limit = { check_variable = { flower_mc_inv^108 > 0 } } subtract_from_variable = { flower_mc_inv^108 = 1 } add_to_variable = { flower_mc_inv^163 = 1 } }
 		else_if = { limit = { check_variable = { flower_mc_inv^167 > 0 } } subtract_from_variable = { flower_mc_inv^167 = 1 } add_to_variable = { flower_mc_inv^168 = 1 } }
 		else_if = { limit = { check_variable = { flower_mc_inv^172 > 0 } } subtract_from_variable = { flower_mc_inv^172 = 1 } add_to_variable = { flower_mc_inv^173 = 1 } }
-		flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+		set_temp_variable = { t_did = 1 }
 	}
+}
+flower_mc_smith_netherite_tool = {
+	set_temp_variable = { t_did = 0 }
+	flower_mc_smith_netherite_tool_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes }
+}
+flower_mc_smith_netherite_tool_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 3 value = t_st_i break = t_st_break
+		set_temp_variable = { t_did = 0 }
+		flower_mc_smith_netherite_tool_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes }
 }
 
 flower_mc_brew_add_fuel_step = {
@@ -845,7 +879,7 @@ flower_mc_brew_healing = {
 	}
 }
 
-flower_mc_apply_enchant = {
+flower_mc_apply_enchant_step = {
 	set_temp_variable = { t_did = 0 }
 	if = { limit = { check_variable = { t_enc_kind = 1 } flower_mc_can_enc_sharp = yes } add_to_variable = { flower_mc_enc_sharp = 1 } set_temp_variable = { t_did = 1 } }
 	else_if = { limit = { check_variable = { t_enc_kind = 2 } flower_mc_can_enc_prot = yes } add_to_variable = { flower_mc_enc_prot = 1 } set_temp_variable = { t_did = 1 } }
@@ -856,16 +890,62 @@ flower_mc_apply_enchant = {
 	if = {
 		limit = { check_variable = { t_did > 0 } }
 		subtract_from_variable = { flower_mc_inv^24 = 3 } subtract_from_variable = { flower_mc_xp_lv = 3 }
+	}
+}
+
+flower_mc_apply_enchant = {
+	flower_mc_apply_enchant_step = yes
+	if = {
+		limit = { check_variable = { t_did > 0 } }
 		flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
 	}
 }
 
-flower_mc_anvil_boost = {
+flower_mc_apply_enchant_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 3 value = t_st_i break = t_st_break
+		flower_mc_apply_enchant_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = {
+		limit = { check_variable = { t_st_any > 0 } }
+		flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_anvil_boost_step = {
+	set_temp_variable = { t_did = 0 }
 	if = { limit = { flower_mc_can_anvil_boost = yes }
 		subtract_from_variable = { flower_mc_inv^34 = 1 } subtract_from_variable = { flower_mc_xp_lv = 10 } add_to_variable = { flower_mc_anvil_penalty = 1 }
 		if = { limit = { check_variable = { flower_mc_enc_sharp < 3 } } add_to_variable = { flower_mc_enc_sharp = 1 } }
 		else_if = { limit = { check_variable = { flower_mc_enc_prot < 3 } } add_to_variable = { flower_mc_enc_prot = 1 } }
 		else_if = { limit = { check_variable = { flower_mc_enc_eff < 3 } } add_to_variable = { flower_mc_enc_eff = 1 } }
+		set_temp_variable = { t_did = 1 }
+	}
+}
+
+flower_mc_anvil_boost = {
+	flower_mc_anvil_boost_step = yes
+	if = {
+		limit = { check_variable = { t_did > 0 } }
+		flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_anvil_boost_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		flower_mc_anvil_boost_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = {
+		limit = { check_variable = { t_st_any > 0 } }
 		flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
 	}
 }
@@ -905,12 +985,42 @@ flower_mc_build_gold_farm = {
 	}
 }
 
-flower_mc_repair_golems = {
+flower_mc_repair_golems_step = {
+	set_temp_variable = { t_did = 0 }
 	if = { limit = { has_template = "铁傀儡卫队" check_variable = { flower_mc_golem_summoned > 0 } check_variable = { flower_mc_inv^17 > 0 } }
 		subtract_from_variable = { flower_mc_inv^17 = 1 }
 		add_equipment_to_stockpile = { type = mc_iron_golem_equipment_0 amount = 25 producer = THIS }
-		flower_mc_sync_ui = yes
+		set_temp_variable = { t_did = 1 }
 	}
+}
+
+flower_mc_repair_golems = {
+	flower_mc_repair_golems_step = yes
+	if = { limit = { check_variable = { t_did > 0 } } flower_mc_sync_ui = yes }
+}
+
+flower_mc_repair_golems_5 = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_st_i break = t_st_break
+		flower_mc_repair_golems_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
+}
+
+flower_mc_repair_golems_all = {
+	set_temp_variable = { t_st_break = 0 }
+	set_temp_variable = { t_st_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 20 value = t_st_i break = t_st_break
+		flower_mc_repair_golems_step = yes
+		if = { limit = { check_variable = { t_did > 0 } } set_temp_variable = { t_st_any = 1 } }
+		else = { set_temp_variable = { t_st_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_st_any > 0 } } flower_mc_sync_ui = yes }
 }
 
 flower_mc_disband_golems = {

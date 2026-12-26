@@ -413,23 +413,136 @@ flower_mc_slot_9_pick_item = {
 	if = { limit = { check_variable = { flower_mc_g9 > 0 } } set_variable = { flower_mc_sel_item = flower_mc_g9 } flower_mc_sync_ui = yes }
 }
 
+flower_mc_fill_empty_slots_step = {
+	set_temp_variable = { t_fill_ok = 0 }
+	if = {
+		limit = { check_variable = { flower_mc_sel_item > 0 } }
+		set_temp_variable = { t_sel = flower_mc_sel_item }
+		if = {
+			limit = { check_variable = { flower_mc_inv^t_sel > 0 } }
+			set_temp_variable = { t_empty = 0 }
+			set_temp_variable = { t_same = 0 }
+			if = { limit = { check_variable = { flower_mc_g1 = 0 } } add_to_temp_variable = { t_empty = 1 } }
+			else_if = { limit = { check_variable = { flower_mc_g1 = t_sel } check_variable = { flower_mc_g1_c < 64 } } add_to_temp_variable = { t_same = 1 } }
+			if = { limit = { check_variable = { flower_mc_g2 = 0 } } add_to_temp_variable = { t_empty = 1 } }
+			else_if = { limit = { check_variable = { flower_mc_g2 = t_sel } check_variable = { flower_mc_g2_c < 64 } } add_to_temp_variable = { t_same = 1 } }
+			if = { limit = { check_variable = { flower_mc_g4 = 0 } } add_to_temp_variable = { t_empty = 1 } }
+			else_if = { limit = { check_variable = { flower_mc_g4 = t_sel } check_variable = { flower_mc_g4_c < 64 } } add_to_temp_variable = { t_same = 1 } }
+			if = { limit = { check_variable = { flower_mc_g5 = 0 } } add_to_temp_variable = { t_empty = 1 } }
+			else_if = { limit = { check_variable = { flower_mc_g5 = t_sel } check_variable = { flower_mc_g5_c < 64 } } add_to_temp_variable = { t_same = 1 } }
+			if = {
+				limit = { flower_mc_has_workbench = yes }
+				if = { limit = { check_variable = { flower_mc_g3 = 0 } } add_to_temp_variable = { t_empty = 1 } }
+				else_if = { limit = { check_variable = { flower_mc_g3 = t_sel } check_variable = { flower_mc_g3_c < 64 } } add_to_temp_variable = { t_same = 1 } }
+				if = { limit = { check_variable = { flower_mc_g6 = 0 } } add_to_temp_variable = { t_empty = 1 } }
+				else_if = { limit = { check_variable = { flower_mc_g6 = t_sel } check_variable = { flower_mc_g6_c < 64 } } add_to_temp_variable = { t_same = 1 } }
+				if = { limit = { check_variable = { flower_mc_g7 = 0 } } add_to_temp_variable = { t_empty = 1 } }
+				else_if = { limit = { check_variable = { flower_mc_g7 = t_sel } check_variable = { flower_mc_g7_c < 64 } } add_to_temp_variable = { t_same = 1 } }
+				if = { limit = { check_variable = { flower_mc_g8 = 0 } } add_to_temp_variable = { t_empty = 1 } }
+				else_if = { limit = { check_variable = { flower_mc_g8 = t_sel } check_variable = { flower_mc_g8_c < 64 } } add_to_temp_variable = { t_same = 1 } }
+				if = { limit = { check_variable = { flower_mc_g9 = 0 } } add_to_temp_variable = { t_empty = 1 } }
+				else_if = { limit = { check_variable = { flower_mc_g9 = t_sel } check_variable = { flower_mc_g9_c < 64 } } add_to_temp_variable = { t_same = 1 } }
+			}
+			if = {
+				limit = { check_variable = { t_empty > 0 } }
+				if = { limit = { check_variable = { flower_mc_g1 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g1 = t_sel } set_variable = { flower_mc_g1_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+				if = { limit = { check_variable = { flower_mc_g2 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g2 = t_sel } set_variable = { flower_mc_g2_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+				if = { limit = { check_variable = { flower_mc_g4 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g4 = t_sel } set_variable = { flower_mc_g4_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+				if = { limit = { check_variable = { flower_mc_g5 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g5 = t_sel } set_variable = { flower_mc_g5_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+				if = {
+					limit = { flower_mc_has_workbench = yes }
+					if = { limit = { check_variable = { flower_mc_g3 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g3 = t_sel } set_variable = { flower_mc_g3_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+					if = { limit = { check_variable = { flower_mc_g6 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g6 = t_sel } set_variable = { flower_mc_g6_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+					if = { limit = { check_variable = { flower_mc_g7 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g7 = t_sel } set_variable = { flower_mc_g7_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+					if = { limit = { check_variable = { flower_mc_g8 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g8 = t_sel } set_variable = { flower_mc_g8_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+					if = { limit = { check_variable = { flower_mc_g9 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g9 = t_sel } set_variable = { flower_mc_g9_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { t_same > 0 } NOT = { check_variable = { flower_mc_inv^t_sel < t_same } } }
+				if = { limit = { check_variable = { flower_mc_g1 = t_sel } check_variable = { flower_mc_g1_c < 64 } } add_to_variable = { flower_mc_g1_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+				if = { limit = { check_variable = { flower_mc_g2 = t_sel } check_variable = { flower_mc_g2_c < 64 } } add_to_variable = { flower_mc_g2_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+				if = { limit = { check_variable = { flower_mc_g4 = t_sel } check_variable = { flower_mc_g4_c < 64 } } add_to_variable = { flower_mc_g4_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+				if = { limit = { check_variable = { flower_mc_g5 = t_sel } check_variable = { flower_mc_g5_c < 64 } } add_to_variable = { flower_mc_g5_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+				if = {
+					limit = { flower_mc_has_workbench = yes }
+					if = { limit = { check_variable = { flower_mc_g3 = t_sel } check_variable = { flower_mc_g3_c < 64 } } add_to_variable = { flower_mc_g3_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+					if = { limit = { check_variable = { flower_mc_g6 = t_sel } check_variable = { flower_mc_g6_c < 64 } } add_to_variable = { flower_mc_g6_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+					if = { limit = { check_variable = { flower_mc_g7 = t_sel } check_variable = { flower_mc_g7_c < 64 } } add_to_variable = { flower_mc_g7_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+					if = { limit = { check_variable = { flower_mc_g8 = t_sel } check_variable = { flower_mc_g8_c < 64 } } add_to_variable = { flower_mc_g8_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+					if = { limit = { check_variable = { flower_mc_g9 = t_sel } check_variable = { flower_mc_g9_c < 64 } } add_to_variable = { flower_mc_g9_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_fill_ok = 1 } }
+				}
+			}
+		}
+	}
+}
+
 flower_mc_fill_empty_slots = {
 	set_variable = { flower_mc_last_autofill_rec = 0 }
-	if = { limit = { check_variable = { flower_mc_sel_item > 0 } }
-		set_temp_variable = { t_sel = flower_mc_sel_item }
-		if = { limit = { check_variable = { flower_mc_g1 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g1 = t_sel } set_variable = { flower_mc_g1_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } }
-		if = { limit = { check_variable = { flower_mc_g2 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g2 = t_sel } set_variable = { flower_mc_g2_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } }
-		if = { limit = { check_variable = { flower_mc_g4 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g4 = t_sel } set_variable = { flower_mc_g4_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } }
-		if = { limit = { check_variable = { flower_mc_g5 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g5 = t_sel } set_variable = { flower_mc_g5_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } }
-		if = { limit = { flower_mc_has_workbench = yes }
-			if = { limit = { check_variable = { flower_mc_g3 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g3 = t_sel } set_variable = { flower_mc_g3_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } }
-			if = { limit = { check_variable = { flower_mc_g6 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g6 = t_sel } set_variable = { flower_mc_g6_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } }
-			if = { limit = { check_variable = { flower_mc_g7 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g7 = t_sel } set_variable = { flower_mc_g7_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } }
-			if = { limit = { check_variable = { flower_mc_g8 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g8 = t_sel } set_variable = { flower_mc_g8_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } }
-			if = { limit = { check_variable = { flower_mc_g9 = 0 } check_variable = { flower_mc_inv^t_sel > 0 } } set_variable = { flower_mc_g9 = t_sel } set_variable = { flower_mc_g9_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } }
-		}
-		flower_mc_eval_crafting_grid = yes
+	flower_mc_fill_empty_slots_step = yes
+	if = { limit = { check_variable = { t_fill_ok > 0 } } flower_mc_eval_crafting_grid = yes }
+	else = { flower_mc_sync_ui = yes }
+}
+
+flower_mc_fill_empty_slots_5 = {
+	set_variable = { flower_mc_last_autofill_rec = 0 }
+	set_temp_variable = { t_fl_break = 0 }
+	set_temp_variable = { t_fl_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 5 value = t_fl_i break = t_fl_break
+		flower_mc_fill_empty_slots_step = yes
+		if = { limit = { check_variable = { t_fill_ok > 0 } } set_temp_variable = { t_fl_any = 1 } }
+		else = { set_temp_variable = { t_fl_break = 1 } }
 	}
+	if = { limit = { check_variable = { t_fl_any > 0 } } flower_mc_eval_crafting_grid = yes }
+	else = { flower_mc_sync_ui = yes }
+}
+
+flower_mc_fill_empty_slots_all = {
+	set_variable = { flower_mc_last_autofill_rec = 0 }
+	set_temp_variable = { t_fl_break = 0 }
+	set_temp_variable = { t_fl_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_fl_i break = t_fl_break
+		flower_mc_fill_empty_slots_step = yes
+		if = { limit = { check_variable = { t_fill_ok > 0 } } set_temp_variable = { t_fl_any = 1 } }
+		else = { set_temp_variable = { t_fl_break = 1 } }
+	}
+	if = { limit = { check_variable = { t_fl_any > 0 } } flower_mc_eval_crafting_grid = yes }
+	else = { flower_mc_sync_ui = yes }
+}
+
+#背包快速放入1个
+flower_mc_quick_put_one = {
+	set_variable = { flower_mc_last_autofill_rec = 0 }
+	set_temp_variable = { t_qp_done = 0 }
+	if = {
+		limit = { check_variable = { flower_mc_sel_item > 0 } }
+		set_temp_variable = { t_sel = flower_mc_sel_item }
+		if = {
+			limit = { check_variable = { flower_mc_inv^t_sel > 0 } }
+			if = { limit = { check_variable = { flower_mc_g1 = 0 } } set_variable = { flower_mc_g1 = t_sel } set_variable = { flower_mc_g1_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { check_variable = { flower_mc_g2 = 0 } } set_variable = { flower_mc_g2 = t_sel } set_variable = { flower_mc_g2_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { flower_mc_has_workbench = yes check_variable = { flower_mc_g3 = 0 } } set_variable = { flower_mc_g3 = t_sel } set_variable = { flower_mc_g3_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { check_variable = { flower_mc_g4 = 0 } } set_variable = { flower_mc_g4 = t_sel } set_variable = { flower_mc_g4_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { check_variable = { flower_mc_g5 = 0 } } set_variable = { flower_mc_g5 = t_sel } set_variable = { flower_mc_g5_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { flower_mc_has_workbench = yes check_variable = { flower_mc_g6 = 0 } } set_variable = { flower_mc_g6 = t_sel } set_variable = { flower_mc_g6_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { flower_mc_has_workbench = yes check_variable = { flower_mc_g7 = 0 } } set_variable = { flower_mc_g7 = t_sel } set_variable = { flower_mc_g7_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { flower_mc_has_workbench = yes check_variable = { flower_mc_g8 = 0 } } set_variable = { flower_mc_g8 = t_sel } set_variable = { flower_mc_g8_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { flower_mc_has_workbench = yes check_variable = { flower_mc_g9 = 0 } } set_variable = { flower_mc_g9 = t_sel } set_variable = { flower_mc_g9_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { check_variable = { flower_mc_g1 = t_sel } check_variable = { flower_mc_g1_c < 64 } } add_to_variable = { flower_mc_g1_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { check_variable = { flower_mc_g2 = t_sel } check_variable = { flower_mc_g2_c < 64 } } add_to_variable = { flower_mc_g2_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { flower_mc_has_workbench = yes check_variable = { flower_mc_g3 = t_sel } check_variable = { flower_mc_g3_c < 64 } } add_to_variable = { flower_mc_g3_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { check_variable = { flower_mc_g4 = t_sel } check_variable = { flower_mc_g4_c < 64 } } add_to_variable = { flower_mc_g4_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { check_variable = { flower_mc_g5 = t_sel } check_variable = { flower_mc_g5_c < 64 } } add_to_variable = { flower_mc_g5_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { flower_mc_has_workbench = yes check_variable = { flower_mc_g6 = t_sel } check_variable = { flower_mc_g6_c < 64 } } add_to_variable = { flower_mc_g6_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { flower_mc_has_workbench = yes check_variable = { flower_mc_g7 = t_sel } check_variable = { flower_mc_g7_c < 64 } } add_to_variable = { flower_mc_g7_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { flower_mc_has_workbench = yes check_variable = { flower_mc_g8 = t_sel } check_variable = { flower_mc_g8_c < 64 } } add_to_variable = { flower_mc_g8_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+			else_if = { limit = { flower_mc_has_workbench = yes check_variable = { flower_mc_g9 = t_sel } check_variable = { flower_mc_g9_c < 64 } } add_to_variable = { flower_mc_g9_c = 1 } subtract_from_variable = { flower_mc_inv^t_sel = 1 } set_temp_variable = { t_qp_done = 1 } }
+		}
+	}
+	if = { limit = { check_variable = { t_qp_done > 0 } } flower_mc_eval_crafting_grid = yes }
+	else = { flower_mc_sync_ui = yes }
 }
 
 flower_mc_eval_crafting_grid = {
@@ -591,6 +704,46 @@ flower_mc_match_shaped_recipes = {
 	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 2 } flower_mc_has_workbench = yes check_variable = { t_n1 = 2 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 2 } check_variable = { t_n4 = 2 } check_variable = { t_n5 = 2 } check_variable = { t_n6 = 2 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 135 } set_variable = { flower_mc_out_id = 192 } set_variable = { flower_mc_out_cnt = 1 } }
 	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 2 } flower_mc_has_workbench = yes check_variable = { t_n1 = 2 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 2 } check_variable = { t_n4 = 0 } check_variable = { t_n5 = 2 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 136 } set_variable = { flower_mc_out_id = 193 } set_variable = { flower_mc_out_cnt = 4 } }
 	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 1 } flower_mc_has_workbench = yes check_variable = { t_n1 = 35 } check_variable = { t_n2 = 35 } check_variable = { t_n3 = 35 } check_variable = { t_n4 = 0 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 137 } set_variable = { flower_mc_out_id = 194 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 2 } flower_mc_has_workbench = yes check_variable = { t_n1 = 31 } check_variable = { t_n2 = 31 } check_variable = { t_n3 = 31 } check_variable = { t_n4 = 31 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 31 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 139 } set_variable = { flower_mc_out_id = 201 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 31 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 31 } check_variable = { t_n4 = 31 } check_variable = { t_n5 = 31 } check_variable = { t_n6 = 31 } check_variable = { t_n7 = 31 } check_variable = { t_n8 = 31 } check_variable = { t_n9 = 31 } } set_variable = { flower_mc_out_recipe = 140 } set_variable = { flower_mc_out_id = 202 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 31 } check_variable = { t_n2 = 31 } check_variable = { t_n3 = 31 } check_variable = { t_n4 = 31 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 31 } check_variable = { t_n7 = 31 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 31 } } set_variable = { flower_mc_out_recipe = 141 } set_variable = { flower_mc_out_id = 203 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 2 } flower_mc_has_workbench = yes check_variable = { t_n1 = 31 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 31 } check_variable = { t_n4 = 31 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 31 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 142 } set_variable = { flower_mc_out_id = 204 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 2 } flower_mc_has_workbench = yes check_variable = { t_n1 = 19 } check_variable = { t_n2 = 19 } check_variable = { t_n3 = 19 } check_variable = { t_n4 = 19 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 19 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 143 } set_variable = { flower_mc_out_id = 205 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 19 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 19 } check_variable = { t_n4 = 19 } check_variable = { t_n5 = 19 } check_variable = { t_n6 = 19 } check_variable = { t_n7 = 19 } check_variable = { t_n8 = 19 } check_variable = { t_n9 = 19 } } set_variable = { flower_mc_out_recipe = 144 } set_variable = { flower_mc_out_id = 206 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 19 } check_variable = { t_n2 = 19 } check_variable = { t_n3 = 19 } check_variable = { t_n4 = 19 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 19 } check_variable = { t_n7 = 19 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 19 } } set_variable = { flower_mc_out_recipe = 145 } set_variable = { flower_mc_out_id = 207 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 2 } flower_mc_has_workbench = yes check_variable = { t_n1 = 19 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 19 } check_variable = { t_n4 = 19 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 19 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 146 } set_variable = { flower_mc_out_id = 208 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 19 } check_variable = { t_n2 = 19 } check_variable = { t_n3 = 19 } check_variable = { t_n4 = 0 } check_variable = { t_n5 = 3 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 3 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 147 } set_variable = { flower_mc_out_id = 209 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 1 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 19 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 19 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 3 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 148 } set_variable = { flower_mc_out_id = 210 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 2 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes OR = { AND = { check_variable = { t_n1 = 19 } check_variable = { t_n2 = 19 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 19 } check_variable = { t_n5 = 3 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 3 } check_variable = { t_n9 = 0 } } AND = { check_variable = { t_m1 = 19 } check_variable = { t_m2 = 19 } check_variable = { t_m3 = 0 } check_variable = { t_m4 = 19 } check_variable = { t_m5 = 3 } check_variable = { t_m6 = 0 } check_variable = { t_m7 = 0 } check_variable = { t_m8 = 3 } check_variable = { t_m9 = 0 } } } } set_variable = { flower_mc_out_recipe = 149 } set_variable = { flower_mc_out_id = 211 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 1 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 19 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 3 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 3 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 150 } set_variable = { flower_mc_out_id = 212 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 2 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes OR = { AND = { check_variable = { t_n1 = 19 } check_variable = { t_n2 = 19 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 0 } check_variable = { t_n5 = 3 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 3 } check_variable = { t_n9 = 0 } } AND = { check_variable = { t_m1 = 19 } check_variable = { t_m2 = 19 } check_variable = { t_m3 = 0 } check_variable = { t_m4 = 0 } check_variable = { t_m5 = 3 } check_variable = { t_m6 = 0 } check_variable = { t_m7 = 0 } check_variable = { t_m8 = 3 } check_variable = { t_m9 = 0 } } } } set_variable = { flower_mc_out_recipe = 151 } set_variable = { flower_mc_out_id = 213 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 24 } check_variable = { t_n2 = 24 } check_variable = { t_n3 = 24 } check_variable = { t_n4 = 24 } check_variable = { t_n5 = 24 } check_variable = { t_n6 = 24 } check_variable = { t_n7 = 24 } check_variable = { t_n8 = 24 } check_variable = { t_n9 = 24 } } set_variable = { flower_mc_out_recipe = 152 } set_variable = { flower_mc_out_id = 214 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 16 } check_variable = { t_n2 = 16 } check_variable = { t_n3 = 16 } check_variable = { t_n4 = 16 } check_variable = { t_n5 = 16 } check_variable = { t_n6 = 16 } check_variable = { t_n7 = 16 } check_variable = { t_n8 = 16 } check_variable = { t_n9 = 16 } } set_variable = { flower_mc_out_recipe = 154 } set_variable = { flower_mc_out_id = 215 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 18 } check_variable = { t_n2 = 18 } check_variable = { t_n3 = 18 } check_variable = { t_n4 = 18 } check_variable = { t_n5 = 18 } check_variable = { t_n6 = 18 } check_variable = { t_n7 = 18 } check_variable = { t_n8 = 18 } check_variable = { t_n9 = 18 } } set_variable = { flower_mc_out_recipe = 156 } set_variable = { flower_mc_out_id = 216 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 21 } check_variable = { t_n2 = 21 } check_variable = { t_n3 = 21 } check_variable = { t_n4 = 21 } check_variable = { t_n5 = 21 } check_variable = { t_n6 = 21 } check_variable = { t_n7 = 21 } check_variable = { t_n8 = 21 } check_variable = { t_n9 = 21 } } set_variable = { flower_mc_out_recipe = 158 } set_variable = { flower_mc_out_id = 217 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 41 } check_variable = { t_n2 = 41 } check_variable = { t_n3 = 41 } check_variable = { t_n4 = 41 } check_variable = { t_n5 = 41 } check_variable = { t_n6 = 41 } check_variable = { t_n7 = 41 } check_variable = { t_n8 = 41 } check_variable = { t_n9 = 41 } } set_variable = { flower_mc_out_recipe = 160 } set_variable = { flower_mc_out_id = 218 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 35 } check_variable = { t_n2 = 35 } check_variable = { t_n3 = 35 } check_variable = { t_n4 = 35 } check_variable = { t_n5 = 35 } check_variable = { t_n6 = 35 } check_variable = { t_n7 = 35 } check_variable = { t_n8 = 35 } check_variable = { t_n9 = 35 } } set_variable = { flower_mc_out_recipe = 162 } set_variable = { flower_mc_out_id = 219 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 2 } check_variable = { t_h = 2 } check_variable = { t_n1 = 48 } check_variable = { t_n2 = 48 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 48 } check_variable = { t_n5 = 48 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 164 } set_variable = { flower_mc_out_id = 220 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes OR = { AND = { check_variable = { t_n1 = 2 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 2 } check_variable = { t_n5 = 2 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 2 } check_variable = { t_n8 = 2 } check_variable = { t_n9 = 2 } } AND = { check_variable = { t_m1 = 2 } check_variable = { t_m2 = 0 } check_variable = { t_m3 = 0 } check_variable = { t_m4 = 2 } check_variable = { t_m5 = 2 } check_variable = { t_m6 = 0 } check_variable = { t_m7 = 2 } check_variable = { t_m8 = 2 } check_variable = { t_m9 = 2 } } } } set_variable = { flower_mc_out_recipe = 165 } set_variable = { flower_mc_out_id = 221 } set_variable = { flower_mc_out_cnt = 4 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes OR = { AND = { check_variable = { t_n1 = 4 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 4 } check_variable = { t_n5 = 4 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 4 } check_variable = { t_n8 = 4 } check_variable = { t_n9 = 4 } } AND = { check_variable = { t_m1 = 4 } check_variable = { t_m2 = 0 } check_variable = { t_m3 = 0 } check_variable = { t_m4 = 4 } check_variable = { t_m5 = 4 } check_variable = { t_m6 = 0 } check_variable = { t_m7 = 4 } check_variable = { t_m8 = 4 } check_variable = { t_m9 = 4 } } } } set_variable = { flower_mc_out_recipe = 166 } set_variable = { flower_mc_out_id = 222 } set_variable = { flower_mc_out_cnt = 4 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 2 } flower_mc_has_workbench = yes check_variable = { t_n1 = 2 } check_variable = { t_n2 = 2 } check_variable = { t_n3 = 2 } check_variable = { t_n4 = 2 } check_variable = { t_n5 = 2 } check_variable = { t_n6 = 2 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 167 } set_variable = { flower_mc_out_id = 223 } set_variable = { flower_mc_out_cnt = 2 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 2 } flower_mc_has_workbench = yes check_variable = { t_n1 = 3 } check_variable = { t_n2 = 2 } check_variable = { t_n3 = 3 } check_variable = { t_n4 = 3 } check_variable = { t_n5 = 2 } check_variable = { t_n6 = 3 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 168 } set_variable = { flower_mc_out_id = 224 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 2 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 17 } check_variable = { t_n2 = 17 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 17 } check_variable = { t_n5 = 17 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 17 } check_variable = { t_n8 = 17 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 169 } set_variable = { flower_mc_out_id = 225 } set_variable = { flower_mc_out_cnt = 3 } }
+	else_if = { limit = { check_variable = { t_w = 2 } check_variable = { t_h = 2 } check_variable = { t_n1 = 17 } check_variable = { t_n2 = 17 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 17 } check_variable = { t_n5 = 17 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 170 } set_variable = { flower_mc_out_id = 226 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 2 } flower_mc_has_workbench = yes check_variable = { t_n1 = 17 } check_variable = { t_n2 = 17 } check_variable = { t_n3 = 17 } check_variable = { t_n4 = 17 } check_variable = { t_n5 = 17 } check_variable = { t_n6 = 17 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 171 } set_variable = { flower_mc_out_id = 243 } set_variable = { flower_mc_out_cnt = 16 } }
+	else_if = { limit = { check_variable = { t_w = 1 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 185 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 17 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 185 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 172 } set_variable = { flower_mc_out_id = 244 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 1 } check_variable = { t_h = 2 } check_variable = { t_n1 = 3 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 4 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 173 } set_variable = { flower_mc_out_id = 227 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 2 } check_variable = { t_h = 1 } check_variable = { t_n1 = 2 } check_variable = { t_n2 = 2 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 0 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 176 } set_variable = { flower_mc_out_id = 230 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 0 } check_variable = { t_n2 = 23 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 23 } check_variable = { t_n5 = 51 } check_variable = { t_n6 = 23 } check_variable = { t_n7 = 0 } check_variable = { t_n8 = 23 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 177 } set_variable = { flower_mc_out_id = 231 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 2 } check_variable = { t_n2 = 2 } check_variable = { t_n3 = 2 } check_variable = { t_n4 = 2 } check_variable = { t_n5 = 23 } check_variable = { t_n6 = 2 } check_variable = { t_n7 = 2 } check_variable = { t_n8 = 2 } check_variable = { t_n9 = 2 } } set_variable = { flower_mc_out_recipe = 178 } set_variable = { flower_mc_out_id = 232 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 2 } check_variable = { t_n2 = 2 } check_variable = { t_n3 = 2 } check_variable = { t_n4 = 2 } check_variable = { t_n5 = 25 } check_variable = { t_n6 = 2 } check_variable = { t_n7 = 2 } check_variable = { t_n8 = 2 } check_variable = { t_n9 = 2 } } set_variable = { flower_mc_out_recipe = 179 } set_variable = { flower_mc_out_id = 233 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 1 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 14 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 3 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 66 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 183 } set_variable = { flower_mc_out_id = 237 } set_variable = { flower_mc_out_cnt = 4 } }
+	else_if = { limit = { check_variable = { t_w = 1 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 15 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 3 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 66 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 184 } set_variable = { flower_mc_out_id = 237 } set_variable = { flower_mc_out_cnt = 4 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 185 } check_variable = { t_n2 = 185 } check_variable = { t_n3 = 185 } check_variable = { t_n4 = 185 } check_variable = { t_n5 = 237 } check_variable = { t_n6 = 185 } check_variable = { t_n7 = 185 } check_variable = { t_n8 = 185 } check_variable = { t_n9 = 185 } } set_variable = { flower_mc_out_recipe = 185 } set_variable = { flower_mc_out_id = 238 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 0 } check_variable = { t_n2 = 3 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 3 } check_variable = { t_n5 = 66 } check_variable = { t_n6 = 3 } check_variable = { t_n7 = 1 } check_variable = { t_n8 = 1 } check_variable = { t_n9 = 1 } } set_variable = { flower_mc_out_recipe = 186 } set_variable = { flower_mc_out_id = 239 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 72 } check_variable = { t_n2 = 72 } check_variable = { t_n3 = 72 } check_variable = { t_n4 = 72 } check_variable = { t_n5 = 36 } check_variable = { t_n6 = 72 } check_variable = { t_n7 = 72 } check_variable = { t_n8 = 72 } check_variable = { t_n9 = 72 } } set_variable = { flower_mc_out_recipe = 187 } set_variable = { flower_mc_out_id = 240 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 1 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 200 } check_variable = { t_n2 = 0 } check_variable = { t_n3 = 0 } check_variable = { t_n4 = 22 } check_variable = { t_n5 = 0 } check_variable = { t_n6 = 0 } check_variable = { t_n7 = 22 } check_variable = { t_n8 = 0 } check_variable = { t_n9 = 0 } } set_variable = { flower_mc_out_recipe = 188 } set_variable = { flower_mc_out_id = 242 } set_variable = { flower_mc_out_cnt = 1 } }
+	else_if = { limit = { check_variable = { t_w = 3 } check_variable = { t_h = 3 } flower_mc_has_workbench = yes check_variable = { t_n1 = 80 } check_variable = { t_n2 = 80 } check_variable = { t_n3 = 80 } check_variable = { t_n4 = 44 } check_variable = { t_n5 = 199 } check_variable = { t_n6 = 44 } check_variable = { t_n7 = 35 } check_variable = { t_n8 = 35 } check_variable = { t_n9 = 35 } } set_variable = { flower_mc_out_recipe = 189 } set_variable = { flower_mc_out_id = 245 } set_variable = { flower_mc_out_cnt = 1 } }
 }
 
 flower_mc_match_shapeless_recipes = {
@@ -1055,6 +1208,212 @@ flower_mc_match_shapeless_recipes = {
 		if = { limit = { check_variable = { flower_mc_g8 = 197 } } add_to_temp_variable = { t_c3 = 1 } }
 		if = { limit = { check_variable = { flower_mc_g9 = 197 } } add_to_temp_variable = { t_c3 = 1 } }
 		if = { limit = { check_variable = { t_c1 = 1 } check_variable = { t_c2 = 1 } check_variable = { t_c3 = 1 } } set_variable = { flower_mc_out_recipe = 138 } set_variable = { flower_mc_out_id = 198 } set_variable = { flower_mc_out_cnt = 1 } }
+	}
+	if = { limit = { check_variable = { flower_mc_out_recipe = 0 } check_variable = { t_nonempty = 1 } }
+		set_temp_variable = { t_c1 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 214 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 214 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 214 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 214 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 214 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 214 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 214 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 214 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 214 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { t_c1 = 1 } } set_variable = { flower_mc_out_recipe = 153 } set_variable = { flower_mc_out_id = 24 } set_variable = { flower_mc_out_cnt = 9 } }
+	}
+	if = { limit = { check_variable = { flower_mc_out_recipe = 0 } check_variable = { t_nonempty = 1 } }
+		set_temp_variable = { t_c1 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 215 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 215 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 215 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 215 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 215 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 215 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 215 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 215 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 215 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { t_c1 = 1 } } set_variable = { flower_mc_out_recipe = 155 } set_variable = { flower_mc_out_id = 16 } set_variable = { flower_mc_out_cnt = 9 } }
+	}
+	if = { limit = { check_variable = { flower_mc_out_recipe = 0 } check_variable = { t_nonempty = 1 } }
+		set_temp_variable = { t_c1 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 216 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 216 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 216 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 216 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 216 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 216 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 216 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 216 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 216 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { t_c1 = 1 } } set_variable = { flower_mc_out_recipe = 157 } set_variable = { flower_mc_out_id = 18 } set_variable = { flower_mc_out_cnt = 9 } }
+	}
+	if = { limit = { check_variable = { flower_mc_out_recipe = 0 } check_variable = { t_nonempty = 1 } }
+		set_temp_variable = { t_c1 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 217 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 217 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 217 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 217 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 217 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 217 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 217 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 217 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 217 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { t_c1 = 1 } } set_variable = { flower_mc_out_recipe = 159 } set_variable = { flower_mc_out_id = 21 } set_variable = { flower_mc_out_cnt = 9 } }
+	}
+	if = { limit = { check_variable = { flower_mc_out_recipe = 0 } check_variable = { t_nonempty = 1 } }
+		set_temp_variable = { t_c1 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 218 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 218 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 218 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 218 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 218 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 218 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 218 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 218 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 218 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { t_c1 = 1 } } set_variable = { flower_mc_out_recipe = 161 } set_variable = { flower_mc_out_id = 41 } set_variable = { flower_mc_out_cnt = 9 } }
+	}
+	if = { limit = { check_variable = { flower_mc_out_recipe = 0 } check_variable = { t_nonempty = 1 } }
+		set_temp_variable = { t_c1 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 219 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 219 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 219 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 219 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 219 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 219 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 219 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 219 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 219 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { t_c1 = 1 } } set_variable = { flower_mc_out_recipe = 163 } set_variable = { flower_mc_out_id = 35 } set_variable = { flower_mc_out_cnt = 9 } }
+	}
+	if = { limit = { check_variable = { flower_mc_out_recipe = 0 } check_variable = { t_nonempty = 1 } }
+		set_temp_variable = { t_c1 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 5 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 5 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 5 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 5 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 5 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 5 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 5 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 5 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 5 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { t_c1 = 1 } } set_variable = { flower_mc_out_recipe = 174 } set_variable = { flower_mc_out_id = 228 } set_variable = { flower_mc_out_cnt = 1 } }
+	}
+	if = { limit = { check_variable = { flower_mc_out_recipe = 0 } check_variable = { t_nonempty = 1 } }
+		set_temp_variable = { t_c1 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 2 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 2 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 2 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 2 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 2 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 2 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 2 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 2 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 2 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { t_c1 = 1 } } set_variable = { flower_mc_out_recipe = 175 } set_variable = { flower_mc_out_id = 229 } set_variable = { flower_mc_out_cnt = 1 } }
+	}
+	if = { limit = { check_variable = { flower_mc_out_recipe = 0 } check_variable = { t_nonempty = 2 } }
+		set_temp_variable = { t_c1 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 92 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 92 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 92 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 92 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 92 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 92 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 92 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 92 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 92 } } add_to_temp_variable = { t_c1 = 1 } }
+		set_temp_variable = { t_c2 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { t_c1 = 1 } check_variable = { t_c2 = 1 } } set_variable = { flower_mc_out_recipe = 180 } set_variable = { flower_mc_out_id = 234 } set_variable = { flower_mc_out_cnt = 1 } }
+	}
+	if = { limit = { check_variable = { flower_mc_out_recipe = 0 } check_variable = { t_nonempty = 2 } }
+		set_temp_variable = { t_c1 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 129 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 129 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 129 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 129 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 129 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 129 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 129 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 129 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 129 } } add_to_temp_variable = { t_c1 = 1 } }
+		set_temp_variable = { t_c2 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { t_c1 = 1 } check_variable = { t_c2 = 1 } } set_variable = { flower_mc_out_recipe = 181 } set_variable = { flower_mc_out_id = 235 } set_variable = { flower_mc_out_cnt = 1 } }
+	}
+	if = { limit = { check_variable = { flower_mc_out_recipe = 0 } check_variable = { t_nonempty = 2 } }
+		set_temp_variable = { t_c1 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 82 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 82 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 82 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 82 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 82 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 82 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 82 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 82 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 82 } } add_to_temp_variable = { t_c1 = 1 } }
+		set_temp_variable = { t_c2 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 127 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { t_c1 = 1 } check_variable = { t_c2 = 1 } } set_variable = { flower_mc_out_recipe = 182 } set_variable = { flower_mc_out_id = 236 } set_variable = { flower_mc_out_cnt = 1 } }
+	}
+	if = { limit = { check_variable = { flower_mc_out_recipe = 0 } check_variable = { t_nonempty = 3 } }
+		set_temp_variable = { t_c1 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 39 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 39 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 39 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 39 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 39 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 39 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 39 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 39 } } add_to_temp_variable = { t_c1 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 39 } } add_to_temp_variable = { t_c1 = 1 } }
+		set_temp_variable = { t_c2 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 44 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 44 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 44 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 44 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 44 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 44 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 44 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 44 } } add_to_temp_variable = { t_c2 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 44 } } add_to_temp_variable = { t_c2 = 1 } }
+		set_temp_variable = { t_c3 = 0 }
+		if = { limit = { check_variable = { flower_mc_g1 = 199 } } add_to_temp_variable = { t_c3 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g2 = 199 } } add_to_temp_variable = { t_c3 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g3 = 199 } } add_to_temp_variable = { t_c3 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g4 = 199 } } add_to_temp_variable = { t_c3 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g5 = 199 } } add_to_temp_variable = { t_c3 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g6 = 199 } } add_to_temp_variable = { t_c3 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g7 = 199 } } add_to_temp_variable = { t_c3 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g8 = 199 } } add_to_temp_variable = { t_c3 = 1 } }
+		if = { limit = { check_variable = { flower_mc_g9 = 199 } } add_to_temp_variable = { t_c3 = 1 } }
+		if = { limit = { check_variable = { t_c1 = 1 } check_variable = { t_c2 = 1 } check_variable = { t_c3 = 1 } } set_variable = { flower_mc_out_recipe = 190 } set_variable = { flower_mc_out_id = 246 } set_variable = { flower_mc_out_cnt = 1 } }
 	}
 }
 
@@ -2468,6 +2827,522 @@ flower_mc_autofill_recipe_step = {
 				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
 			}
 		}
+			else_if = { limit = { check_variable = { t_rec_id = 139 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^31 < 5 } } }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g1 = 31 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g2 = 31 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g3 = 31 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g4 = 31 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g6 = 31 } add_to_variable = { flower_mc_g6_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 140 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^31 < 8 } } }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g1 = 31 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g3 = 31 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g4 = 31 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g5 = 31 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g6 = 31 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g7 = 31 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g8 = 31 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g9 = 31 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 141 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^31 < 7 } } }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g1 = 31 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g2 = 31 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g3 = 31 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g4 = 31 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g6 = 31 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g7 = 31 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g9 = 31 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 142 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^31 < 4 } } }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g1 = 31 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g3 = 31 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g4 = 31 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^31 = 1 } set_variable = { flower_mc_g6 = 31 } add_to_variable = { flower_mc_g6_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 143 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^19 < 5 } } }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g1 = 19 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g2 = 19 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g3 = 19 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g4 = 19 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g6 = 19 } add_to_variable = { flower_mc_g6_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 144 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^19 < 8 } } }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g1 = 19 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g3 = 19 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g4 = 19 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g5 = 19 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g6 = 19 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g7 = 19 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g8 = 19 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g9 = 19 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 145 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^19 < 7 } } }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g1 = 19 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g2 = 19 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g3 = 19 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g4 = 19 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g6 = 19 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g7 = 19 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g9 = 19 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 146 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^19 < 4 } } }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g1 = 19 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g3 = 19 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g4 = 19 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g6 = 19 } add_to_variable = { flower_mc_g6_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 147 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^19 < 3 } } NOT = { check_variable = { flower_mc_inv^3 < 2 } } }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g1 = 19 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g2 = 19 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g3 = 19 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g5 = 3 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g8 = 3 } add_to_variable = { flower_mc_g8_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 148 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^19 < 2 } } NOT = { check_variable = { flower_mc_inv^3 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g1 = 19 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g4 = 19 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g7 = 3 } add_to_variable = { flower_mc_g7_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 149 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^19 < 3 } } NOT = { check_variable = { flower_mc_inv^3 < 2 } } }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g1 = 19 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g2 = 19 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g4 = 19 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g5 = 3 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g8 = 3 } add_to_variable = { flower_mc_g8_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 150 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^19 < 1 } } NOT = { check_variable = { flower_mc_inv^3 < 2 } } }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g1 = 19 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g4 = 3 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g7 = 3 } add_to_variable = { flower_mc_g7_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 151 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^19 < 2 } } NOT = { check_variable = { flower_mc_inv^3 < 2 } } }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g1 = 19 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^19 = 1 } set_variable = { flower_mc_g2 = 19 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g5 = 3 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g8 = 3 } add_to_variable = { flower_mc_g8_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 152 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^24 < 9 } } }
+				subtract_from_variable = { flower_mc_inv^24 = 1 } set_variable = { flower_mc_g1 = 24 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^24 = 1 } set_variable = { flower_mc_g2 = 24 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^24 = 1 } set_variable = { flower_mc_g3 = 24 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^24 = 1 } set_variable = { flower_mc_g4 = 24 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^24 = 1 } set_variable = { flower_mc_g5 = 24 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^24 = 1 } set_variable = { flower_mc_g6 = 24 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^24 = 1 } set_variable = { flower_mc_g7 = 24 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^24 = 1 } set_variable = { flower_mc_g8 = 24 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^24 = 1 } set_variable = { flower_mc_g9 = 24 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 153 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^214 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^214 = 1 } set_variable = { flower_mc_g1 = 214 } add_to_variable = { flower_mc_g1_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 154 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^16 < 9 } } }
+				subtract_from_variable = { flower_mc_inv^16 = 1 } set_variable = { flower_mc_g1 = 16 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^16 = 1 } set_variable = { flower_mc_g2 = 16 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^16 = 1 } set_variable = { flower_mc_g3 = 16 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^16 = 1 } set_variable = { flower_mc_g4 = 16 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^16 = 1 } set_variable = { flower_mc_g5 = 16 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^16 = 1 } set_variable = { flower_mc_g6 = 16 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^16 = 1 } set_variable = { flower_mc_g7 = 16 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^16 = 1 } set_variable = { flower_mc_g8 = 16 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^16 = 1 } set_variable = { flower_mc_g9 = 16 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 155 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^215 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^215 = 1 } set_variable = { flower_mc_g1 = 215 } add_to_variable = { flower_mc_g1_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 156 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^18 < 9 } } }
+				subtract_from_variable = { flower_mc_inv^18 = 1 } set_variable = { flower_mc_g1 = 18 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^18 = 1 } set_variable = { flower_mc_g2 = 18 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^18 = 1 } set_variable = { flower_mc_g3 = 18 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^18 = 1 } set_variable = { flower_mc_g4 = 18 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^18 = 1 } set_variable = { flower_mc_g5 = 18 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^18 = 1 } set_variable = { flower_mc_g6 = 18 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^18 = 1 } set_variable = { flower_mc_g7 = 18 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^18 = 1 } set_variable = { flower_mc_g8 = 18 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^18 = 1 } set_variable = { flower_mc_g9 = 18 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 157 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^216 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^216 = 1 } set_variable = { flower_mc_g1 = 216 } add_to_variable = { flower_mc_g1_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 158 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^21 < 9 } } }
+				subtract_from_variable = { flower_mc_inv^21 = 1 } set_variable = { flower_mc_g1 = 21 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^21 = 1 } set_variable = { flower_mc_g2 = 21 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^21 = 1 } set_variable = { flower_mc_g3 = 21 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^21 = 1 } set_variable = { flower_mc_g4 = 21 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^21 = 1 } set_variable = { flower_mc_g5 = 21 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^21 = 1 } set_variable = { flower_mc_g6 = 21 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^21 = 1 } set_variable = { flower_mc_g7 = 21 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^21 = 1 } set_variable = { flower_mc_g8 = 21 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^21 = 1 } set_variable = { flower_mc_g9 = 21 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 159 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^217 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^217 = 1 } set_variable = { flower_mc_g1 = 217 } add_to_variable = { flower_mc_g1_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 160 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^41 < 9 } } }
+				subtract_from_variable = { flower_mc_inv^41 = 1 } set_variable = { flower_mc_g1 = 41 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^41 = 1 } set_variable = { flower_mc_g2 = 41 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^41 = 1 } set_variable = { flower_mc_g3 = 41 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^41 = 1 } set_variable = { flower_mc_g4 = 41 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^41 = 1 } set_variable = { flower_mc_g5 = 41 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^41 = 1 } set_variable = { flower_mc_g6 = 41 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^41 = 1 } set_variable = { flower_mc_g7 = 41 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^41 = 1 } set_variable = { flower_mc_g8 = 41 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^41 = 1 } set_variable = { flower_mc_g9 = 41 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 161 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^218 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^218 = 1 } set_variable = { flower_mc_g1 = 218 } add_to_variable = { flower_mc_g1_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 162 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^35 < 9 } } }
+				subtract_from_variable = { flower_mc_inv^35 = 1 } set_variable = { flower_mc_g1 = 35 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^35 = 1 } set_variable = { flower_mc_g2 = 35 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^35 = 1 } set_variable = { flower_mc_g3 = 35 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^35 = 1 } set_variable = { flower_mc_g4 = 35 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^35 = 1 } set_variable = { flower_mc_g5 = 35 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^35 = 1 } set_variable = { flower_mc_g6 = 35 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^35 = 1 } set_variable = { flower_mc_g7 = 35 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^35 = 1 } set_variable = { flower_mc_g8 = 35 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^35 = 1 } set_variable = { flower_mc_g9 = 35 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 163 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^219 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^219 = 1 } set_variable = { flower_mc_g1 = 219 } add_to_variable = { flower_mc_g1_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 164 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^48 < 4 } } }
+				subtract_from_variable = { flower_mc_inv^48 = 1 } set_variable = { flower_mc_g1 = 48 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^48 = 1 } set_variable = { flower_mc_g2 = 48 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^48 = 1 } set_variable = { flower_mc_g4 = 48 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^48 = 1 } set_variable = { flower_mc_g5 = 48 } add_to_variable = { flower_mc_g5_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 165 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^2 < 6 } } }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g1 = 2 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g4 = 2 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g5 = 2 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g7 = 2 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g8 = 2 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g9 = 2 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 166 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^4 < 6 } } }
+				subtract_from_variable = { flower_mc_inv^4 = 1 } set_variable = { flower_mc_g1 = 4 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^4 = 1 } set_variable = { flower_mc_g4 = 4 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^4 = 1 } set_variable = { flower_mc_g5 = 4 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^4 = 1 } set_variable = { flower_mc_g7 = 4 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^4 = 1 } set_variable = { flower_mc_g8 = 4 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^4 = 1 } set_variable = { flower_mc_g9 = 4 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 167 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^2 < 6 } } }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g1 = 2 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g2 = 2 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g3 = 2 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g4 = 2 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g5 = 2 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g6 = 2 } add_to_variable = { flower_mc_g6_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 168 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^3 < 4 } } NOT = { check_variable = { flower_mc_inv^2 < 2 } } }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g1 = 3 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g2 = 2 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g3 = 3 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g4 = 3 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g5 = 2 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g6 = 3 } add_to_variable = { flower_mc_g6_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 169 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^17 < 6 } } }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g1 = 17 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g2 = 17 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g4 = 17 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g5 = 17 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g7 = 17 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g8 = 17 } add_to_variable = { flower_mc_g8_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 170 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^17 < 4 } } }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g1 = 17 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g2 = 17 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g4 = 17 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g5 = 17 } add_to_variable = { flower_mc_g5_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 171 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^17 < 6 } } }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g1 = 17 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g2 = 17 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g3 = 17 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g4 = 17 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g5 = 17 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g6 = 17 } add_to_variable = { flower_mc_g6_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 172 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^185 < 2 } } NOT = { check_variable = { flower_mc_inv^17 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^185 = 1 } set_variable = { flower_mc_g1 = 185 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^17 = 1 } set_variable = { flower_mc_g4 = 17 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^185 = 1 } set_variable = { flower_mc_g7 = 185 } add_to_variable = { flower_mc_g7_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 173 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^3 < 1 } } NOT = { check_variable = { flower_mc_inv^4 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g1 = 3 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^4 = 1 } set_variable = { flower_mc_g4 = 4 } add_to_variable = { flower_mc_g4_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 174 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^5 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^5 = 1 } set_variable = { flower_mc_g1 = 5 } add_to_variable = { flower_mc_g1_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 175 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^2 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g1 = 2 } add_to_variable = { flower_mc_g1_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 176 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^2 < 2 } } }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g1 = 2 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g2 = 2 } add_to_variable = { flower_mc_g2_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 177 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^23 < 4 } } NOT = { check_variable = { flower_mc_inv^51 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^23 = 1 } set_variable = { flower_mc_g2 = 23 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^23 = 1 } set_variable = { flower_mc_g4 = 23 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^51 = 1 } set_variable = { flower_mc_g5 = 51 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^23 = 1 } set_variable = { flower_mc_g6 = 23 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^23 = 1 } set_variable = { flower_mc_g8 = 23 } add_to_variable = { flower_mc_g8_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 178 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^2 < 8 } } NOT = { check_variable = { flower_mc_inv^23 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g1 = 2 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g2 = 2 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g3 = 2 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g4 = 2 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^23 = 1 } set_variable = { flower_mc_g5 = 23 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g6 = 2 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g7 = 2 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g8 = 2 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g9 = 2 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 179 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^2 < 8 } } NOT = { check_variable = { flower_mc_inv^25 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g1 = 2 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g2 = 2 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g3 = 2 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g4 = 2 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^25 = 1 } set_variable = { flower_mc_g5 = 25 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g6 = 2 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g7 = 2 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g8 = 2 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^2 = 1 } set_variable = { flower_mc_g9 = 2 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 180 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^92 < 1 } } NOT = { check_variable = { flower_mc_inv^127 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^92 = 1 } set_variable = { flower_mc_g1 = 92 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^127 = 1 } set_variable = { flower_mc_g2 = 127 } add_to_variable = { flower_mc_g2_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 181 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^129 < 1 } } NOT = { check_variable = { flower_mc_inv^127 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^129 = 1 } set_variable = { flower_mc_g1 = 129 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^127 = 1 } set_variable = { flower_mc_g2 = 127 } add_to_variable = { flower_mc_g2_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 182 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^82 < 1 } } NOT = { check_variable = { flower_mc_inv^127 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^82 = 1 } set_variable = { flower_mc_g1 = 82 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^127 = 1 } set_variable = { flower_mc_g2 = 127 } add_to_variable = { flower_mc_g2_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 183 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^14 < 1 } } NOT = { check_variable = { flower_mc_inv^3 < 1 } } NOT = { check_variable = { flower_mc_inv^66 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^14 = 1 } set_variable = { flower_mc_g1 = 14 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g4 = 3 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^66 = 1 } set_variable = { flower_mc_g7 = 66 } add_to_variable = { flower_mc_g7_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 184 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^15 < 1 } } NOT = { check_variable = { flower_mc_inv^3 < 1 } } NOT = { check_variable = { flower_mc_inv^66 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^15 = 1 } set_variable = { flower_mc_g1 = 15 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g4 = 3 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^66 = 1 } set_variable = { flower_mc_g7 = 66 } add_to_variable = { flower_mc_g7_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 185 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^185 < 8 } } NOT = { check_variable = { flower_mc_inv^237 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^185 = 1 } set_variable = { flower_mc_g1 = 185 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^185 = 1 } set_variable = { flower_mc_g2 = 185 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^185 = 1 } set_variable = { flower_mc_g3 = 185 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^185 = 1 } set_variable = { flower_mc_g4 = 185 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^237 = 1 } set_variable = { flower_mc_g5 = 237 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^185 = 1 } set_variable = { flower_mc_g6 = 185 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^185 = 1 } set_variable = { flower_mc_g7 = 185 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^185 = 1 } set_variable = { flower_mc_g8 = 185 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^185 = 1 } set_variable = { flower_mc_g9 = 185 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 186 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^3 < 3 } } NOT = { check_variable = { flower_mc_inv^66 < 1 } } NOT = { check_variable = { flower_mc_inv^1 < 3 } } }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g2 = 3 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g4 = 3 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^66 = 1 } set_variable = { flower_mc_g5 = 66 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^3 = 1 } set_variable = { flower_mc_g6 = 3 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^1 = 1 } set_variable = { flower_mc_g7 = 1 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^1 = 1 } set_variable = { flower_mc_g8 = 1 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^1 = 1 } set_variable = { flower_mc_g9 = 1 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 187 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^72 < 8 } } NOT = { check_variable = { flower_mc_inv^36 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^72 = 1 } set_variable = { flower_mc_g1 = 72 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^72 = 1 } set_variable = { flower_mc_g2 = 72 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^72 = 1 } set_variable = { flower_mc_g3 = 72 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^72 = 1 } set_variable = { flower_mc_g4 = 72 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^36 = 1 } set_variable = { flower_mc_g5 = 36 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^72 = 1 } set_variable = { flower_mc_g6 = 72 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^72 = 1 } set_variable = { flower_mc_g7 = 72 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^72 = 1 } set_variable = { flower_mc_g8 = 72 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^72 = 1 } set_variable = { flower_mc_g9 = 72 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 188 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^200 < 1 } } NOT = { check_variable = { flower_mc_inv^22 < 2 } } }
+				subtract_from_variable = { flower_mc_inv^200 = 1 } set_variable = { flower_mc_g1 = 200 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^22 = 1 } set_variable = { flower_mc_g4 = 22 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^22 = 1 } set_variable = { flower_mc_g7 = 22 } add_to_variable = { flower_mc_g7_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 189 } }
+			if = { limit = { flower_mc_has_workbench = yes NOT = { check_variable = { flower_mc_inv^80 < 3 } } NOT = { check_variable = { flower_mc_inv^44 < 2 } } NOT = { check_variable = { flower_mc_inv^199 < 1 } } NOT = { check_variable = { flower_mc_inv^35 < 3 } } }
+				subtract_from_variable = { flower_mc_inv^80 = 1 } set_variable = { flower_mc_g1 = 80 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^80 = 1 } set_variable = { flower_mc_g2 = 80 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^80 = 1 } set_variable = { flower_mc_g3 = 80 } add_to_variable = { flower_mc_g3_c = 1 }
+				subtract_from_variable = { flower_mc_inv^44 = 1 } set_variable = { flower_mc_g4 = 44 } add_to_variable = { flower_mc_g4_c = 1 }
+				subtract_from_variable = { flower_mc_inv^199 = 1 } set_variable = { flower_mc_g5 = 199 } add_to_variable = { flower_mc_g5_c = 1 }
+				subtract_from_variable = { flower_mc_inv^44 = 1 } set_variable = { flower_mc_g6 = 44 } add_to_variable = { flower_mc_g6_c = 1 }
+				subtract_from_variable = { flower_mc_inv^35 = 1 } set_variable = { flower_mc_g7 = 35 } add_to_variable = { flower_mc_g7_c = 1 }
+				subtract_from_variable = { flower_mc_inv^35 = 1 } set_variable = { flower_mc_g8 = 35 } add_to_variable = { flower_mc_g8_c = 1 }
+				subtract_from_variable = { flower_mc_inv^35 = 1 } set_variable = { flower_mc_g9 = 35 } add_to_variable = { flower_mc_g9_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
+		else_if = { limit = { check_variable = { t_rec_id = 190 } }
+			if = { limit = { NOT = { check_variable = { flower_mc_inv^39 < 1 } } NOT = { check_variable = { flower_mc_inv^44 < 1 } } NOT = { check_variable = { flower_mc_inv^199 < 1 } } }
+				subtract_from_variable = { flower_mc_inv^39 = 1 } set_variable = { flower_mc_g1 = 39 } add_to_variable = { flower_mc_g1_c = 1 }
+				subtract_from_variable = { flower_mc_inv^44 = 1 } set_variable = { flower_mc_g2 = 44 } add_to_variable = { flower_mc_g2_c = 1 }
+				subtract_from_variable = { flower_mc_inv^199 = 1 } set_variable = { flower_mc_g4 = 199 } add_to_variable = { flower_mc_g4_c = 1 }
+				set_temp_variable = { t_autofill_ok = 1 } set_variable = { flower_mc_last_autofill_rec = t_rec_id }
+			}
+		}
 	}
 }
 
@@ -2495,6 +3370,27 @@ flower_mc_autofill_recipe_craft_one = {
 		limit = { check_variable = { t_autofill_ok > 0 } }
 		flower_mc_eval_crafting_grid = yes
 		flower_mc_craft_take_one = yes
+		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_craft" } }
+	}
+	else = {
+		flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_autofill_recipe_craft_all = {
+	flower_mc_clear_grid = yes
+	set_temp_variable = { t_af_break = 0 }
+	set_temp_variable = { t_af_any = 0 }
+	for_loop_effect = {
+		start = 0 end = 64 value = t_af_i break = t_af_break
+		flower_mc_autofill_recipe_step = yes
+		if = { limit = { check_variable = { t_autofill_ok > 0 } } set_temp_variable = { t_af_any = 1 } }
+		else = { set_temp_variable = { t_af_break = 1 } }
+	}
+	if = {
+		limit = { check_variable = { t_af_any > 0 } }
+		flower_mc_eval_crafting_grid = yes
+		flower_mc_craft_take_all = yes
 		if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_craft" } }
 	}
 	else = {

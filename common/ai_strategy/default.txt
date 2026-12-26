@@ -197,7 +197,7 @@ AI_force_build_armies_safe = {
         OR = {
             AND = {
                 is_major = yes
-                num_divisions < 220
+                num_divisions < 260
             }
             AND = {
                 is_major = no
@@ -1270,7 +1270,7 @@ Ifyouhavethemusethem3 = {
     ai_strategy = {
         type = template_prio
         id = infantry
-        value = 60
+        value = 80
     }
     ai_strategy = {
         type = role_ratio
@@ -1280,7 +1280,7 @@ Ifyouhavethemusethem3 = {
     ai_strategy = {
         type = build_army
         id = infantry
-        value = 60
+        value = 90
     }
 }
 
@@ -1606,7 +1606,7 @@ youhavethemusethemmofa = {
     ai_strategy = {
         type = role_ratio
         id = special_armor
-        value = 55
+        value = 35
     }
 }
 
@@ -1707,7 +1707,7 @@ more_division = {
         }
         NOT = { has_idea = mofa }
         OR = {
-            AND = { is_major = yes num_divisions < 220 }
+            AND = { is_major = yes num_divisions < 260 }
             AND = { is_major = no num_of_military_factories > 15 num_divisions < 85 }
             AND = { is_major = no num_of_military_factories < 16 num_divisions < 28 }
         }
@@ -1715,7 +1715,7 @@ more_division = {
     abort_when_not_enabled = yes
 
     ai_strategy = { type = build_army id = armor value = 160 }
-    ai_strategy = { type = build_army id = infantry value = 70 }
+    ai_strategy = { type = build_army id = infantry value = 110 }
 }
 
 #魔法国扩军
@@ -1751,7 +1751,7 @@ more_special_armor_division = {
         }
         has_idea = mofa
         OR = {
-            AND = { is_major = yes num_divisions < 220 }
+            AND = { is_major = yes num_divisions < 260 }
             AND = { is_major = no num_of_military_factories > 15 num_divisions < 85 }
             AND = { is_major = no num_of_military_factories < 16 num_divisions < 28 }
         }
@@ -1759,7 +1759,7 @@ more_special_armor_division = {
     abort_when_not_enabled = yes
 
     ai_strategy = { type = build_army id = armor value = 0 }
-    ai_strategy = { type = build_army id = infantry value = 60 }
+    ai_strategy = { type = build_army id = infantry value = 100 }
     ai_strategy = { type = build_army id = special_armor value = 200 }
 }
 
@@ -6033,17 +6033,62 @@ AI_strongest_template_shift_magic = {
         num_of_military_factories > 20
     }
     abort_when_not_enabled = yes
-    ai_strategy = { type = role_ratio id = infantry value = -50 }
+    ai_strategy = { type = role_ratio id = infantry value = -15 }
     ai_strategy = { type = role_ratio id = armor value = -60 }
-    ai_strategy = { type = role_ratio id = special_armor value = 75 }
+    ai_strategy = { type = role_ratio id = special_armor value = 55 }
     ai_strategy = { type = role_ratio id = magic_tank_armor value = 0 }
     ai_strategy = { type = template_prio id = special_armor value = 260 }
     ai_strategy = { type = template_prio id = magic_tank_armor value = 0 }
     ai_strategy = { type = build_army id = special_armor value = 220 }
     ai_strategy = { type = build_army id = magic_tank_armor value = 0 }
-    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_assault_equipment value = 8 }
-    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_tank_chassis value = 8 }
+    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_assault_equipment value = 4 }
+    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_tank_chassis value = 4 }
     ai_strategy = { type = equipment_variant_production_factor id = magic_tank_chassis value = 160 }
+}
+
+#魔法大国后期重编
+AI_strongest_template_shift_magic_late = {
+    allowed = {
+        NOT = {
+            OR = {
+                original_tag = DVL
+                original_tag = SHY
+                original_tag = RYU
+                original_tag = FRA
+                original_tag = PAO
+                original_tag = PAM
+                original_tag = ELF
+                original_tag = KNM
+                original_tag = KFL
+                original_tag = LHS
+                original_tag = PAU
+                original_tag = TAM
+                original_tag = XYK
+                original_tag = ZDW
+                original_tag = WL1
+                original_tag = EDW
+                original_tag = EFC
+                original_tag = ELG
+                original_tag = ELW
+                original_tag = EWW
+                original_tag = EBS
+                original_tag = YSS
+            }
+        }
+    }
+    enable = {
+        NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+        NOT = { flower_ai_has_roguelike_mainline_role = yes }
+        NOT = { has_country_flag = no_god }
+        has_tech = magic_weapons1
+        OR = {
+            has_tech = magic_tank_chassis
+            has_tech = basic_medium_tank_chassis
+        }
+        num_of_military_factories > 80
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = role_ratio id = special_armor value = 25 }
 }
 
 #全图灵装保底一档
@@ -6059,7 +6104,7 @@ AI_magic_assault_production_guarantee = {
     }
     abort_when_not_enabled = yes
     ai_strategy = { type = equipment_variant_production_factor id = magic_assault_equipment value = 220 }
-    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_assault_equipment value = 10 }
+    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_assault_equipment value = 5 }
 }
 
 #全图灵装保底二档
@@ -6074,7 +6119,7 @@ AI_magic_assault_production_guarantee_t2 = {
         num_of_military_factories > 80
     }
     abort_when_not_enabled = yes
-    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_assault_equipment value = 15 }
+    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_assault_equipment value = 8 }
 }
 
 #全图灵装保底三档
@@ -6089,7 +6134,7 @@ AI_magic_assault_production_guarantee_t3 = {
         num_of_military_factories > 180
     }
     abort_when_not_enabled = yes
-    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_assault_equipment value = 20 }
+    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_assault_equipment value = 12 }
 }
 
 #全图灵装缺口加权
@@ -6120,7 +6165,7 @@ AI_magic_tank_production_guarantee_major = {
         num_of_military_factories > 80
     }
     abort_when_not_enabled = yes
-    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_tank_chassis value = 12 }
+    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_tank_chassis value = 8 }
     ai_strategy = { type = equipment_variant_production_factor id = magic_tank_chassis value = 160 }
 }
 
@@ -6136,7 +6181,7 @@ AI_magic_tank_production_guarantee_super = {
         num_of_military_factories > 180
     }
     abort_when_not_enabled = yes
-    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_tank_chassis value = 12 }
+    ai_strategy = { type = equipment_production_min_factories_archetype id = magic_tank_chassis value = 8 }
 }
 
 #常规大国装甲倾斜
@@ -6179,12 +6224,55 @@ AI_strongest_template_shift_armor = {
         num_of_military_factories > 30
     }
     abort_when_not_enabled = yes
-    ai_strategy = { type = role_ratio id = infantry value = -50 }
-    ai_strategy = { type = role_ratio id = armor value = 45 }
+    ai_strategy = { type = role_ratio id = infantry value = -20 }
+    ai_strategy = { type = role_ratio id = armor value = 35 }
     ai_strategy = { type = template_prio id = armor value = 240 }
     ai_strategy = { type = build_army id = armor value = 220 }
     ai_strategy = { type = equipment_production_factor id = armor value = 120 }
     ai_strategy = { type = equipment_production_factor id = mechanized value = 100 }
+}
+
+#常规大国后期重编
+AI_strongest_template_shift_armor_late = {
+    allowed = {
+        NOT = {
+            OR = {
+                original_tag = DVL
+                original_tag = SHY
+                original_tag = RYU
+                original_tag = FRA
+                original_tag = PAO
+                original_tag = PAM
+                original_tag = ELF
+                original_tag = KNM
+                original_tag = KFL
+                original_tag = LHS
+                original_tag = PAU
+                original_tag = XYK
+                original_tag = ZDW
+                original_tag = WL1
+                original_tag = EDW
+                original_tag = EFC
+                original_tag = ELG
+                original_tag = ELW
+                original_tag = EWW
+                original_tag = EBS
+                original_tag = YSS
+            }
+        }
+    }
+    enable = {
+        NOT = { flower_ai_has_exclusive_mainline_tag = yes }
+        NOT = { flower_ai_has_roguelike_mainline_role = yes }
+        OR = {
+            has_country_flag = no_god
+            NOT = { has_tech = magic_weapons1 }
+        }
+        has_tech = basic_medium_tank_chassis
+        num_of_military_factories > 90
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = { type = role_ratio id = armor value = 25 }
 }
 
 #特雷森重装补给增强

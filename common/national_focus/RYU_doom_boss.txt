@@ -8,7 +8,7 @@ focus_tree = {
 	#塔菲维利亚立国
 	focus = {
 		id = RYU_doom_throne
-		icon = GFX_ryu_doom_throne
+		icon = GFX_RYU_doom_throne
 		cost = 4
 		x = 14
 		y = 0
@@ -21,7 +21,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_four_island_citadel
-		icon = GFX_ryu_doom_citadel
+		icon = GFX_RYU_four_island_citadel
 		cost = 5
 		prerequisite = { focus = RYU_doom_throne }
 		x = 11
@@ -44,7 +44,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_elementary_edict
-		icon = GFX_ROC_focus_universal_basic_education
+		icon = GFX_RYU_elementary_edict
 		cost = 4
 		prerequisite = { focus = RYU_doom_throne }
 		x = 17
@@ -56,8 +56,73 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = RYU_emerald_war_laws
+		icon = GFX_RYU_emerald_war_laws
+		cost = 4
+		prerequisite = { focus = RYU_four_island_citadel }
+		x = 11
+		y = 2
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			add_ideas = tot_economic_mobilisation
+			add_ideas = extensive_conscription
+			add_manpower = 500000
+			add_political_power = 100
+		}
+	}
+	focus = {
+		id = RYU_early_onm_strike
+		icon = GFX_RYU_early_onm_strike
+		cost = 3
+		prerequisite = { focus = RYU_elementary_edict }
+		x = 17
+		y = 2
+		bypass = {
+			OR = {
+				has_global_flag = RYU_invaded_onm
+				NOT = { country_exists = ONM }
+				ONM = {
+					OR = {
+						is_subject_of = RYU
+						is_in_faction_with = RYU
+						has_war_with = RYU
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 120 }
+		completion_reward = {
+			if = {
+				limit = {
+					ONM = {
+						exists = yes
+						is_ai = yes
+						NOT = { is_subject_of = RYU }
+						NOT = { is_in_faction_with = RYU }
+					}
+				}
+				RYU_invade_onm_effect = yes
+			}
+			else_if = {
+				limit = {
+					ONM = {
+						exists = yes
+						NOT = { is_subject_of = RYU }
+						NOT = { is_in_faction_with = RYU }
+						NOT = { has_war_with = RYU }
+					}
+				}
+				create_wargoal = { type = annex_everything target = ONM }
+				army_experience = 50
+			}
+			else = {
+				army_experience = 50
+			}
+		}
+	}
+	focus = {
 		id = RYU_claim_all_asia
-		icon = GFX_DVL_radio
+		icon = GFX_RYU_claim_all_asia
 		cost = 4
 		prerequisite = { focus = RYU_four_island_citadel }
 		prerequisite = { focus = RYU_elementary_edict }
@@ -81,7 +146,7 @@ focus_tree = {
 	#科学黑魔法纯灵装轴
 	focus = {
 		id = RYU_doombots_legion
-		icon = GFX_ryu_doom_bots
+		icon = GFX_RYU_doombots_legion
 		cost = 5
 		prerequisite = { focus = RYU_four_island_citadel }
 		x = 6
@@ -111,7 +176,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_providence_grimoire
-		icon = GFX_DVL_Expand_magic_force
+		icon = GFX_RYU_providence_grimoire
 		cost = 5
 		prerequisite = { focus = RYU_doombots_legion }
 		x = 4
@@ -124,7 +189,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_valeria_arcane_forge
-		icon = GFX_DVL_Armed_Wizard_troops
+		icon = GFX_RYU_valeria_arcane_forge
 		cost = 5
 		prerequisite = { focus = RYU_doombots_legion }
 		x = 8
@@ -146,7 +211,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_arcane_super_reactor
-		icon = GFX_ryu_doom_citadel
+		icon = GFX_RYU_arcane_super_reactor
 		cost = 5
 		prerequisite = { focus = RYU_providence_grimoire }
 		x = 4
@@ -168,7 +233,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_xiaofei_doombot_factory
-		icon = GFX_DVL_android_project
+		icon = GFX_RYU_xiaofei_doombot_factory
 		cost = 5
 		prerequisite = { focus = RYU_valeria_arcane_forge }
 		x = 8
@@ -191,7 +256,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_science_and_sorcery_apex
-		icon = GFX_DVL_Ministry_of_Magic
+		icon = GFX_RYU_science_and_sorcery_apex
 		cost = 5
 		prerequisite = { focus = RYU_arcane_super_reactor }
 		prerequisite = { focus = RYU_xiaofei_doombot_factory }
@@ -203,11 +268,31 @@ focus_tree = {
 			add_doctrine_cost_reduction = { name = RYU_land_doc cost_reduction = 0.50 uses = 2 category = land_doctrine }
 		}
 	}
+	focus = {
+		id = RYU_grand_arcanum_academy
+		icon = GFX_RYU_grand_arcanum_academy
+		cost = 5
+		prerequisite = { focus = RYU_science_and_sorcery_apex }
+		x = 6
+		y = 6
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			custom_effect_tooltip = RYU_sixth_slot_cap_tt
+			if = {
+				limit = { amount_research_slots < 6 }
+				add_research_slot = 1
+			}
+			else = {
+				add_political_power = 150
+			}
+			add_ideas = RYU_doom_sixth_academy
+		}
+	}
 
 	#黑魔法舰队与直播反谍轴
 	focus = {
 		id = RYU_black_magic_armada
-		icon = GFX_ryu_doom_fleet
+		icon = GFX_RYU_black_magic_armada
 		cost = 5
 		prerequisite = { focus = RYU_elementary_edict }
 		x = 22
@@ -229,7 +314,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_purge_maolei_network
-		icon = GFX_DVL_Protective_surveillance_of_nationals
+		icon = GFX_RYU_purge_maolei_network
 		cost = 4
 		prerequisite = { focus = RYU_black_magic_armada }
 		x = 20
@@ -241,7 +326,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_emerald_live_broadcast
-		icon = GFX_DVL_Popularization_of_electric_screens
+		icon = GFX_RYU_emerald_live_broadcast
 		cost = 4
 		prerequisite = { focus = RYU_black_magic_armada }
 		x = 24
@@ -253,7 +338,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_time_platform_airfleet
-		icon = GFX_DVL_Project_Skynet
+		icon = GFX_RYU_time_platform_airfleet
 		cost = 5
 		prerequisite = { focus = RYU_purge_maolei_network }
 		prerequisite = { focus = RYU_emerald_live_broadcast }
@@ -265,11 +350,75 @@ focus_tree = {
 			air_experience = 50
 		}
 	}
+	focus = {
+		id = RYU_flagship_doom_dreadnought
+		icon = GFX_RYU_flagship_doom_dreadnought
+		cost = 5
+		prerequisite = { focus = RYU_time_platform_airfleet }
+		x = 20
+		y = 5
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+				set_technology = { ship_hull_super_heavy = 1 popup = no }
+				create_equipment_variant = {
+					name = "毁灭神君级"
+					type = ship_hull_super_heavy_1
+					modules = {
+						fixed_ship_battery_slot = ship_super_heavy_battery_1
+						fixed_ship_anti_air_slot = ship_anti_air_2
+						fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+						fixed_ship_radar_slot = empty
+						fixed_ship_engine_slot = heavy_ship_engine_3
+						fixed_ship_secondaries_slot = ship_secondaries_2
+						fixed_ship_armor_slot = ship_armor_shbb
+						front_1_custom_slot = ship_super_heavy_battery_1
+						front_2_custom_slot = ship_anti_air_2
+						mid_1_custom_slot = ship_secondaries_2
+						mid_2_custom_slot = ship_secondaries_2
+						rear_1_custom_slot = ship_super_heavy_battery_1
+					}
+				}
+				create_ship = { name = "毁灭神君号" type = ship_hull_super_heavy_1 equipment_variant = "毁灭神君级" creator = RYU }
+			}
+			add_doctrine_cost_reduction = { name = RYU_flagship_nav_doc cost_reduction = 0.50 uses = 2 category = naval_doctrine }
+			add_ideas = RYU_doom_super_flagship
+			hidden_effect = {
+				every_country = {
+					limit = { is_ai = no }
+					news_event = { id = flower_ryu.115 days = 1 }
+				}
+			}
+		}
+	}
+	focus = {
+		id = RYU_stratospheric_rocket_wing
+		icon = GFX_RYU_stratospheric_rocket_wing
+		cost = 5
+		prerequisite = { focus = RYU_time_platform_airfleet }
+		x = 24
+		y = 5
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			add_tech_bonus = { name = RYU_rocket_bonus bonus = 1.0 uses = 2 category = rocketry }
+			add_tech_bonus = { name = RYU_air_eq_bonus bonus = 1.0 uses = 2 category = air_equipment }
+			if = {
+				limit = { 326 = { is_owned_and_controlled_by = RYU } }
+				326 = { add_building_construction = { type = air_base level = 4 instant_build = yes } }
+			}
+			if = {
+				limit = { 524 = { is_owned_and_controlled_by = RYU } }
+				524 = { add_building_construction = { type = air_base level = 4 instant_build = yes } }
+			}
+			add_ideas = RYU_doom_rocket_airwing
+		}
+	}
 
 	#毁灭之日与东亚征伐
 	focus = {
 		id = RYU_doomsday_begins
-		icon = GFX_ryu_doom_portal
+		icon = GFX_RYU_doomsday_begins
 		cost = 4
 		prerequisite = { focus = RYU_claim_all_asia }
 		x = 14
@@ -284,7 +433,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_crimson_portal_japan
-		icon = GFX_CHI_focus_Conquer_Japan
+		icon = GFX_RYU_crimson_portal_japan
 		cost = 4
 		prerequisite = { focus = RYU_doomsday_begins }
 		x = 12
@@ -312,7 +461,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_crimson_portal_china
-		icon = GFX_DVL_The_tide_of_wreckage
+		icon = GFX_RYU_crimson_portal_china
 		cost = 4
 		prerequisite = { focus = RYU_doomsday_begins }
 		x = 16
@@ -350,7 +499,7 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_east_asia_conquered
-		icon = GFX_ryu_doom_asia
+		icon = GFX_RYU_east_asia_conquered
 		cost = 4
 		prerequisite = { focus = RYU_crimson_portal_japan }
 		prerequisite = { focus = RYU_crimson_portal_china }
@@ -380,16 +529,67 @@ focus_tree = {
 		}
 	}
 
+	focus = {
+		id = RYU_east_asia_integration
+		icon = GFX_RYU_east_asia_integration
+		cost = 4
+		prerequisite = { focus = RYU_east_asia_conquered }
+		x = 14
+		y = 6
+		ai_will_do = { factor = 140 }
+		completion_reward = {
+			add_ideas = RYU_east_asia_war_economy
+			if = {
+				limit = { 608 = { is_controlled_by = RYU } }
+				608 = {
+					add_resource = { type = steel amount = 2 }
+					add_resource = { type = oil amount = 2 }
+					add_resource = { type = coal amount = 2 }
+				}
+			}
+			if = {
+				limit = { 613 = { is_controlled_by = RYU } }
+				613 = {
+					add_resource = { type = steel amount = 2 }
+					add_resource = { type = oil amount = 2 }
+					add_resource = { type = coal amount = 2 }
+				}
+			}
+			if = {
+				limit = { 592 = { is_controlled_by = RYU } }
+				592 = {
+					add_resource = { type = steel amount = 2 }
+					add_resource = { type = oil amount = 2 }
+					add_resource = { type = coal amount = 2 }
+				}
+			}
+			if = {
+				limit = { 531 = { is_controlled_by = RYU } }
+				531 = {
+					add_resource = { type = steel amount = 2 }
+					add_resource = { type = oil amount = 2 }
+					add_resource = { type = coal amount = 2 }
+				}
+			}
+		}
+	}
+
 	#欧亚霸权与翡翠斗界
 	focus = {
 		id = RYU_join_dvl_pact
-		icon = GFX_ryu_doom_dvl
+		icon = GFX_RYU_join_dvl_pact
 		cost = 4
-		prerequisite = { focus = RYU_east_asia_conquered }
-		mutually_exclusive = { focus = RYU_doom_supreme_alone }
-		x = 12
-		y = 6
+		prerequisite = { focus = RYU_east_asia_integration }
+		mutually_exclusive = { focus = RYU_shy_eden_pact focus = RYU_doom_supreme_alone }
+		x = 11
+		y = 7
 		available = {
+			DVL = {
+				exists = yes
+				has_capitulated = no
+				is_subject = no
+				NOT = { has_war_with = RYU }
+			}
 			OR = {
 				is_ai = no
 				RYU_rule_join_dvl_enabled = yes
@@ -401,17 +601,52 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = RYU_doom_supreme_alone
-		icon = GFX_DVL_In_name_of_emperor
+		id = RYU_shy_eden_pact
+		icon = GFX_RYU_shy_eden_pact
 		cost = 4
-		prerequisite = { focus = RYU_east_asia_conquered }
-		mutually_exclusive = { focus = RYU_join_dvl_pact }
-		x = 16
-		y = 6
+		prerequisite = { focus = RYU_east_asia_integration }
+		mutually_exclusive = { focus = RYU_join_dvl_pact focus = RYU_doom_supreme_alone }
+		x = 14
+		y = 7
+		bypass = {
+			has_global_flag = RYU_SHY_mutual_faction_formed
+			is_in_faction_with = SHY
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FLOWER_dvl_has_fallen_tt
+				FLOWER_dvl_has_fallen = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = RYU_can_ally_shy_tt
+				RYU_can_ally_shy_trigger = yes
+			}
+			OR = {
+				is_ai = no
+				RYU_rule_join_dvl_enabled = yes
+			}
+		}
+		ai_will_do = { factor = 350 }
+		completion_reward = {
+			RYU_request_shy_alliance_effect = yes
+		}
+	}
+	focus = {
+		id = RYU_doom_supreme_alone
+		icon = GFX_RYU_doom_supreme_alone
+		cost = 4
+		prerequisite = { focus = RYU_east_asia_integration }
+		mutually_exclusive = { focus = RYU_join_dvl_pact focus = RYU_shy_eden_pact }
+		x = 17
+		y = 7
 		available = {
 			OR = {
 				is_ai = no
 				NOT = { RYU_rule_join_dvl_enabled = yes }
+				AND = {
+					FLOWER_dvl_has_fallen = yes
+					NOT = { RYU_can_ally_shy_trigger = yes }
+				}
 			}
 		}
 		ai_will_do = { factor = 150 }
@@ -425,12 +660,46 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = RYU_joint_transpacific_arsenal
+		icon = GFX_RYU_joint_transpacific_arsenal
+		cost = 4
+		prerequisite = { focus = RYU_join_dvl_pact focus = RYU_shy_eden_pact }
+		x = 8
+		y = 8
+		ai_will_do = { factor = 120 }
+		completion_reward = {
+			add_ideas = RYU_allied_transoceanic_command
+			if = {
+				limit = {
+					SHY = {
+						exists = yes
+						is_in_faction_with = ROOT
+						NOT = { has_idea = RYU_allied_transoceanic_command }
+					}
+				}
+				SHY = { add_ideas = RYU_allied_transoceanic_command }
+			}
+			if = {
+				limit = {
+					DVL = {
+						exists = yes
+						is_in_faction_with = ROOT
+						NOT = { has_idea = RYU_allied_transoceanic_command }
+					}
+				}
+				DVL = { add_ideas = RYU_allied_transoceanic_command }
+			}
+			army_experience = 75
+			navy_experience = 75
+		}
+	}
+	focus = {
 		id = RYU_invade_india
-		icon = GFX_ryu_doom_asia
+		icon = GFX_RYU_invade_india
 		cost = 5
-		prerequisite = { focus = RYU_join_dvl_pact focus = RYU_doom_supreme_alone }
-		x = 10
-		y = 7
+		prerequisite = { focus = RYU_join_dvl_pact focus = RYU_shy_eden_pact focus = RYU_doom_supreme_alone }
+		x = 11
+		y = 8
 		ai_will_do = { factor = 110 }
 		completion_reward = {
 			if = {
@@ -460,11 +729,11 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_invade_soviet
-		icon = GFX_DVL_Massive_army_of_undead
+		icon = GFX_RYU_invade_soviet
 		cost = 5
-		prerequisite = { focus = RYU_join_dvl_pact focus = RYU_doom_supreme_alone }
+		prerequisite = { focus = RYU_join_dvl_pact focus = RYU_shy_eden_pact focus = RYU_doom_supreme_alone }
 		x = 14
-		y = 7
+		y = 8
 		ai_will_do = { factor = 110 }
 		completion_reward = {
 			add_ideas = RYU_doom_winter_magic
@@ -488,11 +757,11 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_nanyang_treasure_sweep
-		icon = GFX_GXC_C1_crown_jewel_of_empire
+		icon = GFX_RYU_nanyang_treasure_sweep
 		cost = 4
-		prerequisite = { focus = RYU_join_dvl_pact focus = RYU_doom_supreme_alone }
-		x = 18
-		y = 7
+		prerequisite = { focus = RYU_join_dvl_pact focus = RYU_shy_eden_pact focus = RYU_doom_supreme_alone }
+		x = 17
+		y = 8
 		ai_will_do = { factor = 100 }
 		completion_reward = {
 			326 = {
@@ -535,12 +804,59 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = RYU_crush_oceanic_rival
+		icon = GFX_RYU_crush_oceanic_rival
+		cost = 5
+		prerequisite = { focus = RYU_doom_supreme_alone }
+		x = 20
+		y = 8
+		ai_will_do = { factor = 120 }
+		completion_reward = {
+			add_ideas = RYU_pacific_rival_crusade
+			if = {
+				limit = {
+					SHY = {
+						exists = yes
+						NOT = { is_subject_of = RYU }
+						NOT = { is_in_faction_with = RYU }
+						NOT = { has_war_with = RYU }
+					}
+				}
+				create_wargoal = { type = annex_everything target = SHY }
+			}
+			else = {
+				if = {
+					limit = {
+						AST = {
+							exists = yes
+							NOT = { is_subject_of = RYU }
+							NOT = { is_in_faction_with = RYU }
+							NOT = { has_war_with = RYU }
+						}
+					}
+					create_wargoal = { type = annex_everything target = AST }
+				}
+				if = {
+					limit = {
+						NZL = {
+							exists = yes
+							NOT = { is_subject_of = RYU }
+							NOT = { is_in_faction_with = RYU }
+							NOT = { has_war_with = RYU }
+						}
+					}
+					create_wargoal = { type = annex_everything target = NZL }
+				}
+			}
+		}
+	}
+	focus = {
 		id = RYU_asian_god_emperor
-		icon = GFX_DVL_All_king_land
+		icon = GFX_RYU_asian_god_emperor
 		cost = 5
 		prerequisite = { focus = RYU_invade_india focus = RYU_invade_soviet focus = RYU_nanyang_treasure_sweep }
 		x = 14
-		y = 8
+		y = 9
 		ai_will_do = { factor = 130 }
 		completion_reward = {
 			add_political_power = 200
@@ -556,11 +872,11 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_revenge_on_grail
-		icon = GFX_CHI_focus_into_europa
+		icon = GFX_RYU_revenge_on_grail
 		cost = 5
 		prerequisite = { focus = RYU_asian_god_emperor }
-		x = 12
-		y = 9
+		x = 11
+		y = 10
 		ai_will_do = { factor = 120 }
 		completion_reward = {
 			add_ideas = RYU_doom_grail_reckoning
@@ -578,15 +894,69 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = RYU_steal_beyonder_power
-		icon = GFX_DVL_stinger_of_serpent_staff
+		id = RYU_transpacific_america_strike
+		icon = GFX_RYU_transpacific_america_strike
 		cost = 5
 		prerequisite = { focus = RYU_asian_god_emperor }
-		x = 16
-		y = 9
+		x = 14
+		y = 10
+		ai_will_do = { factor = 125 }
+		completion_reward = {
+			add_ideas = RYU_america_expedition_idea
+			if = {
+				limit = {
+					OR = {
+						USA = { exists = yes NOT = { is_subject_of = RYU } NOT = { is_in_faction_with = RYU } NOT = { has_war_with = RYU } }
+						NPT = { exists = yes NOT = { is_subject_of = RYU } NOT = { is_in_faction_with = RYU } NOT = { has_war_with = RYU } }
+						CAN = { exists = yes NOT = { is_subject_of = RYU } NOT = { is_in_faction_with = RYU } NOT = { has_war_with = RYU } }
+					}
+				}
+				if = {
+					limit = { USA = { exists = yes NOT = { is_subject_of = RYU } NOT = { is_in_faction_with = RYU } NOT = { has_war_with = RYU } } }
+					create_wargoal = { type = annex_everything target = USA }
+				}
+				if = {
+					limit = { NPT = { exists = yes NOT = { is_subject_of = RYU } NOT = { is_in_faction_with = RYU } NOT = { has_war_with = RYU } } }
+					create_wargoal = { type = annex_everything target = NPT }
+				}
+				if = {
+					limit = { CAN = { exists = yes NOT = { is_subject_of = RYU } NOT = { is_in_faction_with = RYU } NOT = { has_war_with = RYU } } }
+					create_wargoal = { type = annex_everything target = CAN }
+				}
+			}
+			else = {
+				if = {
+					limit = { FRA = { exists = yes NOT = { is_subject_of = RYU } NOT = { is_in_faction_with = RYU } NOT = { has_war_with = RYU } } }
+					create_wargoal = { type = annex_everything target = FRA }
+				}
+				if = {
+					limit = { GER = { exists = yes NOT = { is_subject_of = RYU } NOT = { is_in_faction_with = RYU } NOT = { has_war_with = RYU } } }
+					create_wargoal = { type = annex_everything target = GER }
+				}
+				if = {
+					limit = { ITA = { exists = yes NOT = { is_subject_of = RYU } NOT = { is_in_faction_with = RYU } NOT = { has_war_with = RYU } } }
+					create_wargoal = { type = annex_everything target = ITA }
+				}
+			}
+		}
+	}
+	focus = {
+		id = RYU_steal_beyonder_power
+		icon = GFX_RYU_steal_beyonder_power
+		cost = 5
+		prerequisite = { focus = RYU_asian_god_emperor }
+		x = 17
+		y = 10
 		ai_will_do = { factor = 130 }
 		completion_reward = {
-			add_research_slot = 1
+			custom_effect_tooltip = RYU_sixth_slot_cap_tt
+			if = {
+				limit = { amount_research_slots < 6 }
+				add_research_slot = 1
+			}
+			else = {
+				add_political_power = 150
+			}
 			add_tech_bonus = { name = RYU_beyonder_nuke bonus = 1.0 uses = 2 category = nuclear }
 			326 = { add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes } }
 			add_ideas = RYU_beyonder_power_idea
@@ -594,11 +964,11 @@ focus_tree = {
 	}
 	focus = {
 		id = RYU_emerald_battleworld
-		icon = GFX_DVL_Reign_supreme_in_world
+		icon = GFX_RYU_emerald_battleworld
 		cost = 5
-		prerequisite = { focus = RYU_revenge_on_grail focus = RYU_steal_beyonder_power }
+		prerequisite = { focus = RYU_revenge_on_grail focus = RYU_transpacific_america_strike focus = RYU_steal_beyonder_power }
 		x = 14
-		y = 10
+		y = 11
 		ai_will_do = { factor = 150 }
 		completion_reward = {
 			every_country = {
@@ -626,7 +996,7 @@ focus_tree = {
 	#终焉破防暴走分支
 	focus = {
 		id = RYU_subscribe_taffy_overdrive
-		icon = GFX_ryu_doom_p3
+		icon = GFX_RYU_subscribe_taffy_overdrive
 		cost = 3
 		x = 29
 		y = 0
@@ -639,14 +1009,20 @@ focus_tree = {
 		ai_will_do = { factor = 300 }
 		completion_reward = {
 			RYU_trigger_phase3_effect = yes
+			if = {
+				limit = { NOT = { has_country_flag = RYU_overdrive_bonus_given } }
+				set_country_flag = RYU_overdrive_bonus_given
+				add_command_power = 100
+				add_equipment_to_stockpile = { type = magic_assault_equipment_0 amount = 6000 producer = RYU }
+			}
 		}
 	}
 	focus = {
 		id = RYU_just_a_doombot_excuse
-		icon = GFX_DVL_Mastermind_Program
+		icon = GFX_RYU_just_a_doombot_excuse
 		cost = 3
 		prerequisite = { focus = RYU_subscribe_taffy_overdrive }
-		x = 29
+		x = 27
 		y = 1
 		ai_will_do = { factor = 250 }
 		completion_reward = {
@@ -666,11 +1042,69 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = RYU_four_island_scorched_fortress
+		icon = GFX_RYU_four_island_scorched_fortress
+		cost = 3
+		prerequisite = { focus = RYU_subscribe_taffy_overdrive }
+		x = 29
+		y = 1
+		ai_will_do = { factor = 250 }
+		completion_reward = {
+			if = {
+				limit = { 326 = { is_owned_and_controlled_by = RYU } }
+				326 = {
+					add_building_construction = { type = bunker level = 5 province = 10062 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 5 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { 524 = { is_owned_and_controlled_by = RYU } }
+				524 = {
+					add_building_construction = { type = bunker level = 5 province = 7186 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 5 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { 526 = { is_owned_and_controlled_by = RYU } }
+				526 = {
+					add_building_construction = { type = bunker level = 5 province = 11932 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 5 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { 729 = { is_owned_and_controlled_by = RYU } }
+				729 = {
+					add_building_construction = { type = bunker level = 5 province = 4189 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 5 instant_build = yes }
+				}
+			}
+			add_ideas = RYU_doom_island_fortress
+		}
+	}
+	focus = {
+		id = RYU_doomsday_nuclear_salvo
+		icon = GFX_RYU_doomsday_nuclear_salvo
+		cost = 4
+		prerequisite = { focus = RYU_subscribe_taffy_overdrive }
+		x = 31
+		y = 1
+		ai_will_do = { factor = 250 }
+		completion_reward = {
+			add_tech_bonus = { name = RYU_p3_nuke_bonus bonus = 1.0 uses = 2 category = nuclear }
+			if = {
+				limit = { 524 = { is_owned_and_controlled_by = RYU } }
+				524 = { add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes } }
+			}
+			add_ideas = RYU_doom_nuclear_salvo_idea
+		}
+	}
+	focus = {
 		id = RYU_red_temp_overclock
-		icon = GFX_Sunken_Iron_Crown
+		icon = GFX_RYU_red_temp_overclock
 		cost = 3
 		prerequisite = { focus = RYU_just_a_doombot_excuse }
-		x = 29
+		prerequisite = { focus = RYU_four_island_scorched_fortress }
+		x = 28
 		y = 2
 		ai_will_do = { factor = 300 }
 		completion_reward = {
@@ -679,6 +1113,30 @@ focus_tree = {
 				every_country = {
 					limit = { is_ai = no }
 					news_event = { id = flower_ryu.113 days = 1 }
+				}
+			}
+		}
+	}
+	focus = {
+		id = RYU_final_emerald_reckoning
+		icon = GFX_RYU_final_emerald_reckoning
+		cost = 4
+		prerequisite = { focus = RYU_four_island_scorched_fortress }
+		prerequisite = { focus = RYU_doomsday_nuclear_salvo }
+		x = 30
+		y = 2
+		ai_will_do = { factor = 300 }
+		completion_reward = {
+			add_ideas = RYU_doom_last_reckoning
+			custom_effect_tooltip = RYU_spawn_8_iron_guard_tt
+			hidden_effect = {
+				RYU_ensure_templates_effect = yes
+				capital_scope = {
+					create_unit = {
+						division = "name = \"终局毁灭铁卫\" division_template = \"雏草毁灭铁卫\" start_experience_factor = 0.9 start_equipment_factor = 1.0"
+						owner = RYU
+						count = 8
+					}
 				}
 			}
 		}

@@ -33,6 +33,7 @@ country_event = {
 			add_to_variable = { flower_mc_inv^23 = 10 }
 			add_to_variable = { flower_mc_inv^24 = 8 }
 			add_to_variable = { flower_mc_inv^25 = 3 }
+			add_to_variable = { flower_mc_inv^200 = 2 }
 			add_to_variable = { flower_mc_xp_lv = 5 }
 			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_mine" }
 			flower_mc_sync_ui = yes
@@ -49,11 +50,22 @@ country_event = {
 			add_to_variable = { flower_mc_inv^27 = 8 }
 			add_to_variable = { flower_mc_inv^23 = 8 }
 			add_to_variable = { flower_mc_inv^26 = 3 }
+			add_to_variable = { flower_mc_inv^200 = 4 }
 			add_to_variable = { flower_mc_xp_lv = 8 }
 			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_mine" }
 			flower_mc_sync_ui = yes
 		}
 		random_owned_controlled_state = { add_resource = { type = chromium amount = 2 } add_resource = { type = originium amount = 2 } }
+	}
+	option = {
+		name = FLWMC.1.z
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = FLWMC.1.z_tt
+		add_political_power = 15
+		hidden_effect = {
+			clr_country_flag = flower_mc_mine_expedition_dec_cd
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_click" }
+		}
 	}
 }
 
@@ -92,6 +104,26 @@ country_event = {
 			add_to_variable = { flower_mc_inv^27 = 4 }
 			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_bucket" }
 			flower_mc_sync_ui = yes
+		}
+	}
+	option = {
+		name = FLWMC.2.e
+		custom_effect_tooltip = FLWMC.2.e_tt
+		hidden_effect = {
+			subtract_from_variable = { flower_mc_inv^78 = 1 }
+			add_to_variable = { flower_mc_inv^241 = 1 }
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_bucket" }
+			flower_mc_sync_ui = yes
+		}
+	}
+	option = {
+		name = FLWMC.2.z
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = FLWMC.2.z_tt
+		add_political_power = 10
+		hidden_effect = {
+			clr_country_flag = flower_mc_bucket_fill_dec_cd
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_click" }
 		}
 	}
 }
@@ -165,7 +197,7 @@ country_event = {
 	}
 	option = {
 		name = FLWMC.3.h
-		trigger = { OR = { check_variable = { flower_mc_inv^196 > 0 } check_variable = { flower_mc_inv^198 > 0 } check_variable = { flower_mc_inv^194 > 0 } } }
+		trigger = { OR = { check_variable = { flower_mc_inv^196 > 0 } check_variable = { flower_mc_inv^198 > 0 } check_variable = { flower_mc_inv^194 > 0 } check_variable = { flower_mc_inv^246 > 0 } } }
 		custom_effect_tooltip = FLWMC.3.h_tt
 		hidden_effect = {
 			if = { limit = { check_variable = { flower_mc_inv^196 > 0 } } subtract_from_variable = { flower_mc_inv^196 = 1 } }
@@ -175,6 +207,28 @@ country_event = {
 			flower_mc_sync_ui = yes
 		}
 		add_timed_idea = { idea = flower_mc_food_ration_idea days = 45 }
+	}
+	option = {
+		name = FLWMC.3.i
+		trigger = { check_variable = { flower_mc_inv^240 > 0 } }
+		custom_effect_tooltip = FLWMC.3.i_tt
+		hidden_effect = {
+			subtract_from_variable = { flower_mc_inv^240 = 1 }
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_eat" }
+			flower_mc_sync_ui = yes
+		}
+		add_timed_idea = { idea = flower_mc_ench_gapple_idea days = 60 }
+	}
+	option = {
+		name = FLWMC.3.j
+		trigger = { check_variable = { flower_mc_inv^245 > 0 } }
+		custom_effect_tooltip = FLWMC.3.j_tt
+		hidden_effect = {
+			subtract_from_variable = { flower_mc_inv^245 = 1 }
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_eat" }
+			flower_mc_sync_ui = yes
+		}
+		add_timed_idea = { idea = flower_mc_cake_feast_idea days = 60 }
 	}
 	option = {
 		name = FLWMC.3.g
@@ -187,20 +241,13 @@ country_event = {
 	}
 	option = {
 		name = FLWMC.3.z
-		trigger = {
-			check_variable = { flower_mc_inv^155 < 1 }
-			check_variable = { flower_mc_inv^156 < 1 }
-			check_variable = { flower_mc_inv^157 < 1 }
-			check_variable = { flower_mc_inv^158 < 1 }
-			check_variable = { flower_mc_inv^122 < 1 }
-			check_variable = { flower_mc_inv^196 < 1 }
-			check_variable = { flower_mc_inv^198 < 1 }
-			check_variable = { flower_mc_inv^194 < 1 }
-			NOT = { AND = { check_variable = { flower_mc_inv^80 > 0 } flower_mc_milk_has_target = yes } }
-		}
+		ai_chance = { base = 0 }
 		custom_effect_tooltip = FLWMC.3.z_tt
 		add_political_power = 10
-		hidden_effect = { clr_country_flag = flower_mc_use_consumable_dec_cd }
+		hidden_effect = {
+			clr_country_flag = flower_mc_use_consumable_dec_cd
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_click" }
+		}
 	}
 }
 
@@ -305,6 +352,16 @@ country_event = {
 			flower_mc_sync_ui = yes
 		}
 	}
+	option = {
+		name = FLWMC.4.z
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = FLWMC.4.z_tt
+		add_political_power = 15
+		hidden_effect = {
+			clr_country_flag = flower_mc_villager_trade_dec_cd
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_click" }
+		}
+	}
 }
 
 #探险家地图副本
@@ -346,6 +403,18 @@ country_event = {
 			add_to_variable = { flower_mc_inv^70 = 2 }
 			add_to_variable = { flower_mc_inv^25 = 4 }
 			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_xp" }
+			flower_mc_sync_ui = yes
+		}
+	}
+	option = {
+		name = FLWMC.5.z
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = FLWMC.5.z_tt
+		add_political_power = 25
+		hidden_effect = {
+			add_to_variable = { flower_mc_inv^143 = 1 }
+			clr_country_flag = flower_mc_explorer_map_dec_cd
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_click" }
 			flower_mc_sync_ui = yes
 		}
 	}
@@ -399,6 +468,16 @@ country_event = {
 			if = { limit = { has_idea = flower_mc_pot_fire_idea } add_to_variable = { flower_mc_inv^57 = 4 } }
 			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_mine" }
 			flower_mc_sync_ui = yes
+		}
+	}
+	option = {
+		name = FLWMC.6.z
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = FLWMC.6.z_tt
+		add_political_power = 20
+		hidden_effect = {
+			clr_country_flag = flower_mc_nether_expedition_dec_cd
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_click" }
 		}
 	}
 }
@@ -465,6 +544,8 @@ country_event = {
 			add_to_variable = { flower_mc_inv^35 = 18 }
 			add_to_variable = { flower_mc_inv^194 = 6 }
 			add_to_variable = { flower_mc_inv^37 = 6 }
+			add_to_variable = { flower_mc_inv^199 = 4 }
+			add_to_variable = { flower_mc_inv^219 = 2 }
 			add_to_variable = { flower_mc_inv^26 = 2 }
 			add_to_variable = { flower_mc_xp_lv = 2 }
 			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_eat" }
@@ -498,6 +579,16 @@ country_event = {
 			add_to_variable = { flower_mc_inv^26 = 2 }
 			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_craft" }
 			flower_mc_sync_ui = yes
+		}
+	}
+	option = {
+		name = FLWMC.8.z
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = FLWMC.8.z_tt
+		add_political_power = 15
+		hidden_effect = {
+			clr_country_flag = flower_mc_explore_village_dec_cd
+			if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_click" }
 		}
 	}
 }

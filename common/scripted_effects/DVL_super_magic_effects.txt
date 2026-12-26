@@ -1,0 +1,2882 @@
+#魔导国超位魔法核心机制（落点评分、三维干扰、四档结算、黑山羊召唤、3D地图实体与AI自动巡检）
+
+#UBS储备余额同步（负余额转负债并刷新银行UI）
+DVL_sm_sync_ubs_ui = {
+	if = {
+		limit = { check_variable = { ubs_save < 0 } }
+		subtract_from_variable = {
+			var = ubs_load
+			value = ubs_save
+		}
+		set_variable = { ubs_save = 0 }
+	}
+	UBS_bank_icon_frames = yes
+}
+
+#联机安全右下角弹窗派发（通过隐藏事件切入各玩家ROOT作用域）
+DVL_sm_broadcast_alert_to_players = {
+	every_country = {
+		limit = { is_ai = no }
+		set_variable = { DVL_sm_pending_alert_id = temp_dvl_alert_id }
+		set_variable = { DVL_sm_pending_alert_tag1 = temp_dvl_alert_tag1 }
+		set_variable = { DVL_sm_pending_alert_tag2 = temp_dvl_alert_tag2 }
+		if = {
+			limit = { check_variable = { temp_dvl_alert_sfx = 1 } }
+			hidden_effect = { scoped_sound_effect = "DVL_sfx_fallen_down" }
+		}
+		else_if = {
+			limit = { check_variable = { temp_dvl_alert_sfx = 2 } }
+			hidden_effect = { scoped_sound_effect = "DVL_sfx_shub_niggurath" }
+		}
+		else_if = {
+			limit = { check_variable = { temp_dvl_alert_sfx = 3 } }
+			hidden_effect = { scoped_sound_effect = "DVL_sfx_counter_shatter" }
+		}
+		country_event = { id = DVL_super_magic.10 }
+	}
+}
+
+#魔导国超位魔法落点评分
+DVL_sm_pick_best_state = {
+	set_temp_variable = { t_dvl_best_score = -9999 }
+	set_temp_variable = { t_dvl_slot_mode = DVL_sm_slot_mode }
+	set_temp_variable = { t_dvl_desp_mode = DVL_sm_desp_mode }
+	set_temp_variable = { t_dvl_is_super = 0 }
+	if = {
+		limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+		set_temp_variable = { t_dvl_is_super = 1 }
+	}
+	clear_variable = DVL_sm_best_st_id
+	every_controlled_state = {
+		limit = {
+			NOT = { has_state_flag = DVL_sm_target_tmp }
+			impassable = no
+		}
+		set_temp_variable = { st_score = 1 }
+		if = {
+			limit = {
+				check_variable = { t_dvl_desp_mode = 2 }
+				DVL_is_homeland_state = yes
+			}
+			add_to_temp_variable = { st_score = 5000 }
+		}
+		#1.军用工厂权重
+		set_temp_variable = { t_af = building_level@arms_factory }
+		if = {
+			limit = { check_variable = { t_dvl_is_super = 1 } }
+			if = {
+				limit = { check_variable = { t_dvl_slot_mode = 2 } }
+				multiply_temp_variable = { t_af = 12 }
+			}
+			else = {
+				multiply_temp_variable = { t_af = 8 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { t_dvl_slot_mode = 2 } }
+			multiply_temp_variable = { t_af = 20 }
+		}
+		else = {
+			multiply_temp_variable = { t_af = 14 }
+		}
+		add_to_temp_variable = { st_score = t_af }
+		#2.民用工厂权重
+		set_temp_variable = { t_ic = building_level@industrial_complex }
+		if = {
+			limit = { check_variable = { t_dvl_is_super = 1 } }
+			multiply_temp_variable = { t_ic = 4 }
+		}
+		else = {
+			multiply_temp_variable = { t_ic = 8 }
+		}
+		add_to_temp_variable = { st_score = t_ic }
+		#3.空军基地权重
+		if = {
+			limit = { air_base > 0 }
+			add_to_temp_variable = { st_score = 12 }
+		}
+		if = {
+			limit = { air_base > 3 }
+			add_to_temp_variable = { st_score = 18 }
+			if = {
+				limit = { check_variable = { t_dvl_slot_mode = 2 } }
+				add_to_temp_variable = { st_score = 20 }
+			}
+		}
+		if = {
+			limit = { air_base > 6 }
+			add_to_temp_variable = { st_score = 24 }
+		}
+		#4.战略胜利点价值
+		set_temp_variable = { t_sv = state_strategic_value }
+		if = {
+			limit = { check_variable = { t_dvl_is_super = 1 } }
+			multiply_temp_variable = { t_sv = 0.8 }
+		}
+		else = {
+			multiply_temp_variable = { t_sv = 1.2 }
+		}
+		add_to_temp_variable = { st_score = t_sv }
+		#5.核反应堆与补给中心
+		if = {
+			limit = { non_damaged_building_level = { building = nuclear_reactor level > 0 } }
+			add_to_temp_variable = { st_score = 35 }
+			if = {
+				limit = { check_variable = { t_dvl_slot_mode = 2 } }
+				add_to_temp_variable = { st_score = 20 }
+			}
+		}
+		if = {
+			limit = { any_province_building_level = { province = { all_provinces = yes } building = supply_node level > 0 } }
+			if = {
+				limit = { check_variable = { t_dvl_is_super = 1 } }
+				add_to_temp_variable = { st_score = 75 }
+				if = {
+					limit = { check_variable = { t_dvl_slot_mode = 3 } }
+					add_to_temp_variable = { st_score = 35 }
+				}
+			}
+			else = {
+				add_to_temp_variable = { st_score = 22 }
+				if = {
+					limit = { check_variable = { t_dvl_slot_mode = 3 } }
+					add_to_temp_variable = { st_score = 22 }
+				}
+			}
+		}
+		#6.本土核心、直连区、欧洲战区与避开孤岛
+		if = {
+			limit = { is_core_of = PREV }
+			add_to_temp_variable = { st_score = 25 }
+		}
+		if = {
+			limit = { is_in_home_area = yes }
+			add_to_temp_variable = { st_score = 20 }
+		}
+		if = {
+			limit = { is_on_continent = europe }
+			add_to_temp_variable = { st_score = 15 }
+		}
+		if = {
+			limit = { is_island_state = yes }
+			add_to_temp_variable = { st_score = -40 }
+		}
+		#7.首都加权
+		if = {
+			limit = { is_capital = yes }
+			if = {
+				limit = {
+					check_variable = { t_dvl_is_super = 0 }
+					check_variable = { t_dvl_slot_mode = 1 }
+					check_variable = { t_dvl_desp_mode = 0 }
+				}
+				add_to_temp_variable = { st_score = 45 }
+			}
+			else = {
+				add_to_temp_variable = { st_score = 20 }
+			}
+		}
+		#8.实时重兵集群侦测
+		if = {
+			limit = { controller = { divisions_in_state = { state = PREV size > 2 } } }
+			if = {
+				limit = { check_variable = { t_dvl_is_super = 1 } }
+				add_to_temp_variable = { st_score = 60 }
+			}
+			else = {
+				add_to_temp_variable = { st_score = 30 }
+				if = {
+					limit = { check_variable = { t_dvl_desp_mode > 0 } }
+					add_to_temp_variable = { st_score = 15 }
+				}
+			}
+		}
+		if = {
+			limit = { controller = { divisions_in_state = { state = PREV size > 6 } } }
+			if = {
+				limit = { check_variable = { t_dvl_is_super = 1 } }
+				add_to_temp_variable = { st_score = 110 }
+			}
+			else = {
+				add_to_temp_variable = { st_score = 45 }
+				if = {
+					limit = { check_variable = { t_dvl_desp_mode > 0 } }
+					add_to_temp_variable = { st_score = 25 }
+				}
+			}
+		}
+		if = {
+			limit = { controller = { divisions_in_state = { state = PREV size > 12 } } }
+			if = {
+				limit = { check_variable = { t_dvl_is_super = 1 } }
+				add_to_temp_variable = { st_score = 160 }
+				if = {
+					limit = { check_variable = { t_dvl_slot_mode = 1 } }
+					add_to_temp_variable = { st_score = 40 }
+				}
+			}
+			else = {
+				add_to_temp_variable = { st_score = 70 }
+				if = {
+					limit = { check_variable = { t_dvl_desp_mode > 0 } }
+					add_to_temp_variable = { st_score = 45 }
+				}
+			}
+		}
+		#9.交战一线与二线纵深加权
+		if = {
+			limit = {
+				any_neighbor_state = {
+					controller = {
+						OR = {
+							tag = DVL
+							is_in_faction_with = DVL
+						}
+					}
+				}
+			}
+			if = {
+				limit = { check_variable = { t_dvl_is_super = 1 } }
+				if = {
+					limit = {
+						OR = {
+							check_variable = { t_dvl_slot_mode = 1 }
+							check_variable = { t_dvl_desp_mode > 0 }
+						}
+					}
+					add_to_temp_variable = { st_score = 180 }
+				}
+				else = {
+					add_to_temp_variable = { st_score = 110 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { t_dvl_desp_mode > 0 } }
+				add_to_temp_variable = { st_score = 110 }
+			}
+			else = {
+				add_to_temp_variable = { st_score = 55 }
+			}
+			if = {
+				limit = { check_variable = { t_dvl_slot_mode = 3 } }
+				add_to_temp_variable = { st_score = 25 }
+			}
+		}
+		else_if = {
+			limit = {
+				any_neighbor_state = {
+					any_neighbor_state = {
+						controller = {
+							OR = {
+								tag = DVL
+								is_in_faction_with = DVL
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = { check_variable = { t_dvl_is_super = 1 } }
+				add_to_temp_variable = { st_score = 45 }
+			}
+			else = {
+				add_to_temp_variable = { st_score = 18 }
+			}
+		}
+		if = {
+			limit = { check_variable = { st_score > t_dvl_best_score } }
+			set_temp_variable = { t_dvl_best_score = st_score }
+			set_variable = { PREV.DVL_sm_best_st_id = THIS.id }
+		}
+	}
+	if = {
+		limit = { NOT = { has_variable = DVL_sm_best_st_id } }
+		if = {
+			limit = { any_controlled_state = { NOT = { has_state_flag = DVL_sm_target_tmp } } }
+			random_controlled_state = {
+				limit = { NOT = { has_state_flag = DVL_sm_target_tmp } }
+				set_variable = { PREV.DVL_sm_best_st_id = THIS.id }
+			}
+		}
+		else_if = {
+			limit = { any_controlled_state = { always = yes } }
+			random_controlled_state = {
+				set_variable = { PREV.DVL_sm_best_st_id = THIS.id }
+			}
+		}
+	}
+}
+
+#三维干扰度重算（达100%立即完美打断并触发反噬）
+DVL_sm_recalc_disrupt = {
+	if = {
+		limit = {
+			has_country_flag = DVL_super_magic_warning_active
+			has_country_flag = DVL_sm_homeland_uncounterable
+		}
+		set_variable = { DVL_sm_disrupt_passive = 0 }
+		set_variable = { DVL_sm_disrupt_front = 0 }
+		set_variable = { DVL_sm_disrupt_ops = 0 }
+		set_variable = { DVL_sm_disrupt = 0 }
+	}
+	else_if = {
+		limit = { has_country_flag = DVL_super_magic_warning_active }
+		set_variable = { DVL_sm_disrupt_passive = 0 }
+		if = {
+			limit = { has_variable = DVL_sm_warn_st_1 NOT = { check_variable = { DVL_sm_warn_st_1 = 0 } } }
+			var:DVL_sm_warn_st_1 = {
+				if = { limit = { anti_air_building > 1 } PREV = { add_to_variable = { DVL_sm_disrupt_passive = 3 } } }
+				if = { limit = { radar_station > 0 } PREV = { add_to_variable = { DVL_sm_disrupt_passive = 3 } } }
+			}
+		}
+		if = {
+			limit = {
+				has_variable = DVL_sm_warn_st_2
+				NOT = { check_variable = { DVL_sm_warn_st_2 = 0 } }
+				NOT = { check_variable = { DVL_sm_warn_st_2 = DVL_sm_warn_st_1 } }
+			}
+			var:DVL_sm_warn_st_2 = {
+				if = { limit = { anti_air_building > 1 } PREV = { add_to_variable = { DVL_sm_disrupt_passive = 3 } } }
+				if = { limit = { radar_station > 0 } PREV = { add_to_variable = { DVL_sm_disrupt_passive = 3 } } }
+			}
+		}
+		if = {
+			limit = {
+				has_variable = DVL_sm_warn_st_3
+				NOT = { check_variable = { DVL_sm_warn_st_3 = 0 } }
+				NOT = { check_variable = { DVL_sm_warn_st_3 = DVL_sm_warn_st_1 } }
+				NOT = { check_variable = { DVL_sm_warn_st_3 = DVL_sm_warn_st_2 } }
+			}
+			var:DVL_sm_warn_st_3 = {
+				if = { limit = { anti_air_building > 1 } PREV = { add_to_variable = { DVL_sm_disrupt_passive = 3 } } }
+				if = { limit = { radar_station > 0 } PREV = { add_to_variable = { DVL_sm_disrupt_passive = 3 } } }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_tech = magic_weapons2
+					has_tech = atomic_research
+				}
+			}
+			add_to_variable = { DVL_sm_disrupt_passive = 8 }
+		}
+		if = {
+			limit = { has_intelligence_agency = yes }
+			add_to_variable = { DVL_sm_disrupt_passive = 5 }
+		}
+		if = {
+			limit = { has_deployed_air_force_size = { size > 2000 } }
+			add_to_variable = { DVL_sm_disrupt_passive = 10 }
+		}
+		else_if = {
+			limit = { has_deployed_air_force_size = { size > 1000 } }
+			add_to_variable = { DVL_sm_disrupt_passive = 5 }
+		}
+		if = {
+			limit = { is_ai = yes tag = SOV has_country_flag = flower_super_sov_enabled }
+			if = {
+				limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+				add_to_variable = { DVL_sm_disrupt_passive = 10 }
+			}
+			else = {
+				add_to_variable = { DVL_sm_disrupt_passive = 25 }
+			}
+		}
+		if = {
+			limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+			clamp_variable = { var = DVL_sm_disrupt_passive min = 0 max = 15 }
+		}
+		else = {
+			clamp_variable = { var = DVL_sm_disrupt_passive min = 0 max = 35 }
+		}
+
+		set_variable = { DVL_sm_disrupt = DVL_sm_disrupt_passive }
+		add_to_variable = { DVL_sm_disrupt = DVL_sm_disrupt_front }
+		add_to_variable = { DVL_sm_disrupt = DVL_sm_disrupt_ops }
+		if = {
+			limit = {
+				DVL = { is_ai = yes has_idea = red_super_gutou_phase3 }
+				NOT = { check_variable = { DVL_sm_disrupt_front > 99 } }
+			}
+			clamp_variable = { var = DVL_sm_disrupt min = 0 max = 85 }
+		}
+		else = {
+			clamp_variable = { var = DVL_sm_disrupt min = 0 max = 100 }
+		}
+		if = {
+			limit = {
+				has_country_flag = DVL_sm_homeland_uncounterable
+				DVL_enemy_occupies_homeland = yes
+			}
+			set_variable = { DVL_sm_disrupt = 0 }
+		}
+
+		if = {
+			limit = {
+				check_variable = { DVL_sm_disrupt > 99 }
+				NOT = { has_country_flag = DVL_sm_resolving_strike }
+			}
+			DVL_sm_trigger_perfect_break = yes
+		}
+	}
+}
+
+#反制1：假信标电磁干扰
+DVL_sm_op_jamming = {
+	if = {
+		limit = {
+			has_country_flag = DVL_super_magic_warning_active
+			NOT = { has_country_flag = DVL_sm_op_jam_done }
+			NOT = { has_country_flag = DVL_sm_homeland_uncounterable }
+		}
+		if = {
+			limit = {
+				command_power > 39.99
+				has_air_experience > 34.99
+			}
+			add_command_power = -40
+			air_experience = -35
+			set_country_flag = DVL_sm_op_jam_done
+			if = {
+				limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+				add_to_variable = { DVL_sm_disrupt_ops = 10 }
+			}
+			else = {
+				add_to_variable = { DVL_sm_disrupt_ops = 15 }
+			}
+			DVL_sm_recalc_disrupt = yes
+		}
+		else_if = {
+			limit = {
+				command_power > 49.99
+				NOT = { check_variable = { ubs_save < 350 } }
+			}
+			add_command_power = -50
+			add_to_variable = { ubs_save = -350 }
+			DVL_sm_sync_ubs_ui = yes
+			set_country_flag = DVL_sm_op_jam_done
+			if = {
+				limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+				add_to_variable = { DVL_sm_disrupt_ops = 10 }
+			}
+			else = {
+				add_to_variable = { DVL_sm_disrupt_ops = 15 }
+			}
+			DVL_sm_recalc_disrupt = yes
+		}
+	}
+}
+
+#反制2：突袭魔力增幅塔
+DVL_sm_op_commando = {
+	if = {
+		limit = {
+			has_country_flag = DVL_super_magic_warning_active
+			NOT = { has_country_flag = DVL_sm_op_cmd_done }
+			NOT = { has_country_flag = DVL_sm_homeland_uncounterable }
+			command_power > 44.99
+			OR = {
+				AND = {
+					OR = {
+						has_template_containing_unit = paratrooper
+						has_template_containing_unit = mountaineers
+						has_template_containing_unit = marine
+						has_template_containing_unit = magic_assault
+					}
+					has_manpower > 3999
+					has_equipment = { infantry_equipment > 1199 }
+				}
+				AND = {
+					has_manpower > 7999
+					has_equipment = { infantry_equipment > 2399 }
+				}
+			}
+		}
+		add_command_power = -45
+		if = {
+			limit = {
+				OR = {
+					has_template_containing_unit = paratrooper
+					has_template_containing_unit = mountaineers
+					has_template_containing_unit = marine
+					has_template_containing_unit = magic_assault
+				}
+			}
+			add_manpower = -4000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -1200 }
+		}
+		else = {
+			add_manpower = -8000
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -2400 }
+		}
+		set_country_flag = DVL_sm_op_cmd_done
+		if = {
+			limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+			add_to_variable = { DVL_sm_disrupt_ops = 10 }
+		}
+		else = {
+			add_to_variable = { DVL_sm_disrupt_ops = 15 }
+		}
+		DVL_sm_recalc_disrupt = yes
+	}
+}
+
+#反制3：逆向破魔结界
+DVL_sm_op_arcane = {
+	if = {
+		limit = {
+			has_country_flag = DVL_super_magic_warning_active
+			NOT = { has_country_flag = DVL_sm_op_arc_done }
+			NOT = { has_country_flag = DVL_sm_homeland_uncounterable }
+			has_political_power > 59.99
+			NOT = { check_variable = { ubs_save < 400 } }
+		}
+		add_political_power = -60
+		add_to_variable = { ubs_save = -400 }
+		DVL_sm_sync_ubs_ui = yes
+		set_country_flag = DVL_sm_op_arc_done
+		if = {
+			limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+			if = {
+				limit = {
+					OR = {
+						has_tech = magic_weapons1
+						has_intelligence_agency = yes
+					}
+				}
+				add_to_variable = { DVL_sm_disrupt_ops = 15 }
+			}
+			else = {
+				add_to_variable = { DVL_sm_disrupt_ops = 10 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						has_tech = magic_weapons1
+						has_intelligence_agency = yes
+					}
+				}
+				add_to_variable = { DVL_sm_disrupt_ops = 20 }
+			}
+			else = {
+				add_to_variable = { DVL_sm_disrupt_ops = 15 }
+			}
+		}
+		DVL_sm_recalc_disrupt = yes
+	}
+}
+
+#反制4：紧急民防疏散
+DVL_sm_op_civil = {
+	if = {
+		limit = {
+			has_country_flag = DVL_super_magic_warning_active
+			NOT = { has_country_flag = DVL_sm_op_civ_done }
+			NOT = { has_country_flag = DVL_sm_homeland_uncounterable }
+			has_political_power > 49.99
+		}
+		add_political_power = -50
+		hidden_effect = { if = { limit = { has_idea = DVL_sm_civil_evac_idea } remove_ideas = DVL_sm_civil_evac_idea } }
+		add_timed_idea = { idea = DVL_sm_civil_evac_idea days = 60 }
+		set_country_flag = DVL_sm_op_civ_done
+		if = {
+			limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+			add_to_variable = { DVL_sm_disrupt_ops = 5 }
+		}
+		else = {
+			add_to_variable = { DVL_sm_disrupt_ops = 10 }
+		}
+		DVL_sm_recalc_disrupt = yes
+	}
+}
+
+#地图3D咏唱法阵生成
+DVL_sm_spawn_chant_rings = {
+	DVL_sm_clear_chant_rings = yes
+	if = {
+		limit = { has_variable = DVL_sm_warn_st_1 NOT = { check_variable = { DVL_sm_warn_st_1 = 0 } } }
+		if = {
+			limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+			var:DVL_sm_warn_st_1 = {
+				set_temp_variable = { t_dvl_fx_state = THIS }
+				create_entity = {
+					entity = DVL_sm_chant_void_entity
+					id = 90411
+					state = var:t_dvl_fx_state
+					z = 1
+					scale = 0.72
+					min_zoom = 1500.0
+				}
+			}
+		}
+		else = {
+			var:DVL_sm_warn_st_1 = {
+				set_temp_variable = { t_dvl_fx_state = THIS }
+				create_entity = {
+					entity = DVL_sm_chant_gold_entity
+					id = 90411
+					state = var:t_dvl_fx_state
+					z = 1
+					scale = 0.72
+					min_zoom = 1500.0
+				}
+			}
+		}
+		set_global_flag = DVL_sm_chant_fx_1_on
+		set_global_flag = DVL_sm_any_fx_active
+	}
+	if = {
+		limit = {
+			has_variable = DVL_sm_warn_st_2
+			NOT = { check_variable = { DVL_sm_warn_st_2 = 0 } }
+			NOT = { check_variable = { DVL_sm_warn_st_2 = DVL_sm_warn_st_1 } }
+		}
+		if = {
+			limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+			var:DVL_sm_warn_st_2 = {
+				set_temp_variable = { t_dvl_fx_state = THIS }
+				create_entity = {
+					entity = DVL_sm_chant_void_entity
+					id = 90412
+					state = var:t_dvl_fx_state
+					z = 1
+					scale = 0.72
+					min_zoom = 1500.0
+				}
+			}
+		}
+		else = {
+			var:DVL_sm_warn_st_2 = {
+				set_temp_variable = { t_dvl_fx_state = THIS }
+				create_entity = {
+					entity = DVL_sm_chant_gold_entity
+					id = 90412
+					state = var:t_dvl_fx_state
+					z = 1
+					scale = 0.72
+					min_zoom = 1500.0
+				}
+			}
+		}
+		set_global_flag = DVL_sm_chant_fx_2_on
+		set_global_flag = DVL_sm_any_fx_active
+	}
+	if = {
+		limit = {
+			has_variable = DVL_sm_warn_st_3
+			NOT = { check_variable = { DVL_sm_warn_st_3 = 0 } }
+			NOT = { check_variable = { DVL_sm_warn_st_3 = DVL_sm_warn_st_1 } }
+			NOT = { check_variable = { DVL_sm_warn_st_3 = DVL_sm_warn_st_2 } }
+		}
+		if = {
+			limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+			var:DVL_sm_warn_st_3 = {
+				set_temp_variable = { t_dvl_fx_state = THIS }
+				create_entity = {
+					entity = DVL_sm_chant_void_entity
+					id = 90413
+					state = var:t_dvl_fx_state
+					z = 1
+					scale = 0.72
+					min_zoom = 1500.0
+				}
+			}
+		}
+		else = {
+			var:DVL_sm_warn_st_3 = {
+				set_temp_variable = { t_dvl_fx_state = THIS }
+				create_entity = {
+					entity = DVL_sm_chant_gold_entity
+					id = 90413
+					state = var:t_dvl_fx_state
+					z = 1
+					scale = 0.72
+					min_zoom = 1500.0
+				}
+			}
+		}
+		set_global_flag = DVL_sm_chant_fx_3_on
+		set_global_flag = DVL_sm_any_fx_active
+	}
+}
+
+#地图3D咏唱法阵清理
+DVL_sm_clear_chant_rings = {
+	if = { limit = { has_global_flag = DVL_sm_chant_fx_1_on } destroy_entity = 90411 clr_global_flag = DVL_sm_chant_fx_1_on }
+	if = { limit = { has_global_flag = DVL_sm_chant_fx_2_on } destroy_entity = 90412 clr_global_flag = DVL_sm_chant_fx_2_on }
+	if = { limit = { has_global_flag = DVL_sm_chant_fx_3_on } destroy_entity = 90413 clr_global_flag = DVL_sm_chant_fx_3_on }
+}
+
+#地图3D爆发实体回收
+DVL_sm_clear_strike_entities = {
+	if = { limit = { has_global_flag = DVL_sm_maginot_chant_on } destroy_entity = 90448 clr_global_flag = DVL_sm_maginot_chant_on }
+	if = { limit = { has_global_flag = DVL_sm_strike_fx_1_on } destroy_entity = 90421 clr_global_flag = DVL_sm_strike_fx_1_on }
+	if = { limit = { has_global_flag = DVL_sm_strike_fx_2_on } destroy_entity = 90422 clr_global_flag = DVL_sm_strike_fx_2_on }
+	if = { limit = { has_global_flag = DVL_sm_strike_fx_3_on } destroy_entity = 90423 clr_global_flag = DVL_sm_strike_fx_3_on }
+	if = {
+		limit = { has_global_flag = DVL_sm_maginot_fx_on }
+		destroy_entity = 90431
+		destroy_entity = 90432
+		destroy_entity = 90433
+		destroy_entity = 90434
+		destroy_entity = 90435
+		destroy_entity = 90436
+		destroy_entity = 90437
+		destroy_entity = 90438
+		destroy_entity = 90439
+		clr_global_flag = DVL_sm_maginot_fx_on
+	}
+	clr_global_flag = DVL_sm_strike_fx_ttl
+}
+
+#博丽大结界超位蓄力预约
+DVL_sm_schedule_maginot_strike = {
+	set_global_flag = DVL_maginot_super_magic_used
+	28 = {
+		controller = {
+			set_variable = { global.DVL_sm_maginot_victim = THIS.id }
+			set_country_flag = { flag = DVL_super_magic_fallen_cd days = 30 value = 1 }
+		}
+		if = { limit = { has_global_flag = DVL_sm_maginot_chant_on } destroy_entity = 90448 }
+		set_global_flag = DVL_sm_maginot_chant_on
+		set_global_flag = DVL_sm_any_fx_active
+		set_temp_variable = { t_dvl_fx_state = THIS }
+		create_entity = {
+			entity = DVL_sm_chant_gold_entity
+			id = 90448
+			state = var:t_dvl_fx_state
+			z = 1
+			scale = 0.95
+			min_zoom = 1500.0
+		}
+	}
+	every_country = {
+		limit = { is_ai = no }
+		hidden_effect = { scoped_sound_effect = "DVL_sfx_super_magic_chant" }
+	}
+	DVL = { country_event = { id = DVL_super_magic.6 days = 1 } }
+}
+
+#博丽大结界超位隔日引爆
+DVL_sm_execute_maginot_strike = {
+	if = {
+		limit = { has_global_flag = DVL_sm_maginot_chant_on }
+		destroy_entity = 90448
+		clr_global_flag = DVL_sm_maginot_chant_on
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = global.DVL_sm_maginot_victim }
+		}
+		28 = {
+			controller = {
+				set_variable = { global.DVL_sm_maginot_victim = THIS.id }
+			}
+		}
+	}
+	if = {
+		limit = {
+			DVL_super_magic_barrier_enabled = yes
+			DVL = { exists = yes }
+			OR = {
+				var:global.DVL_sm_maginot_victim = {
+					exists = yes
+					has_war_with = DVL
+				}
+				28 = {
+					controller = {
+						NOT = { tag = DVL }
+						NOT = { is_in_faction_with = DVL }
+						has_war_with = DVL
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				var:global.DVL_sm_maginot_victim = {
+					OR = {
+						exists = no
+						NOT = { has_war_with = DVL }
+					}
+				}
+			}
+			28 = {
+				controller = {
+					set_variable = { global.DVL_sm_maginot_victim = THIS.id }
+				}
+			}
+		}
+		every_country = {
+			limit = {
+				is_ai = no
+				OR = {
+					has_war = no
+					tag = DVL
+					tag = var:global.DVL_sm_maginot_victim
+				}
+			}
+			goto_state = 28
+		}
+		set_temp_variable = { temp_dvl_alert_id = 24 }
+		set_temp_variable = { temp_dvl_alert_tag1 = DVL }
+		set_temp_variable = { temp_dvl_alert_tag2 = global.DVL_sm_maginot_victim }
+		set_temp_variable = { temp_dvl_alert_sfx = 1 }
+		DVL_sm_broadcast_alert_to_players = yes
+		var:global.DVL_sm_maginot_victim = {
+			add_war_support = -0.25
+			add_stability = -0.10
+			add_manpower = -50000
+			hidden_effect = { if = { limit = { has_idea = DVL_sm_fallen_down_shock_idea } remove_ideas = DVL_sm_fallen_down_shock_idea } }
+			add_timed_idea = { idea = DVL_sm_fallen_down_shock_idea days = 90 }
+		}
+		28 = {
+			if = { limit = { infrastructure > 0 } damage_building = { type = infrastructure damage = 5 } }
+			if = { limit = { arms_factory > 0 } damage_building = { type = arms_factory damage = 5 } }
+			if = { limit = { industrial_complex > 0 } damage_building = { type = industrial_complex damage = 5 } }
+			if = { limit = { air_base > 0 } damage_building = { type = air_base damage = 5 } }
+			if = { limit = { anti_air_building > 0 } damage_building = { type = anti_air_building damage = 5 } }
+			if = { limit = { radar_station > 0 } damage_building = { type = radar_station damage = 4 } }
+			damage_units = { state = THIS limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.65 str_damage = 0.45 ratio = yes army = yes }
+			set_state_flag = { flag = DVL_sm_scar_active days = 180 value = 1 }
+			if = { limit = { NOT = { has_dynamic_modifier = { modifier = DVL_sm_fallen_down_scar_mod } } } add_dynamic_modifier = { modifier = DVL_sm_fallen_down_scar_mod } }
+			if = { limit = { has_global_flag = DVL_sm_scar_fx_4_on } destroy_entity = 90444 }
+			set_global_flag = DVL_sm_scar_fx_4_on
+			set_global_flag = DVL_sm_any_fx_active
+			set_variable = { global.DVL_sm_scar_st_4 = 28 }
+			set_temp_variable = { t_dvl_fx_state = THIS }
+			create_entity = { entity = DVL_sm_scar_lingering_entity id = 90444 state = var:t_dvl_fx_state z = 1 scale = 0.85 min_zoom = 1600.0 }
+			controller = { country_event = { id = DVL_super_magic.5 days = 181 } }
+		}
+		DVL = {
+			if = {
+				limit = { has_global_flag = DVL_sm_maginot_fx_on }
+				destroy_entity = 90431
+				destroy_entity = 90432
+				destroy_entity = 90433
+				destroy_entity = 90434
+				destroy_entity = 90435
+				destroy_entity = 90436
+				destroy_entity = 90437
+				destroy_entity = 90438
+				destroy_entity = 90439
+			}
+			set_global_flag = DVL_sm_maginot_fx_on
+			set_global_flag = DVL_sm_any_fx_active
+			set_global_flag = { flag = DVL_sm_strike_fx_ttl days = 20 value = 1 }
+			create_entity = { entity = DVL_sm_fallen_down_entity id = 90431 province = 15850 z = 1 scale = 0.80 min_zoom = 1800.0 }
+			create_entity = { entity = DVL_sm_fallen_sub_pillar_entity id = 90432 province = 9559 z = 1 scale = 0.52 min_zoom = 1800.0 }
+			create_entity = { entity = DVL_sm_fallen_sub_pillar_entity id = 90433 province = 549 z = 1 scale = 0.52 min_zoom = 1800.0 }
+			create_entity = { entity = DVL_sm_fallen_sub_pillar_entity id = 90434 province = 678 z = 1 scale = 0.52 min_zoom = 1800.0 }
+			damage_units = { province = 9559 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.95 str_damage = 0.85 ratio = yes army = yes }
+			damage_units = { province = 11502 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.95 str_damage = 0.85 ratio = yes army = yes }
+			damage_units = { province = 3629 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.95 str_damage = 0.85 ratio = yes army = yes }
+			damage_units = { province = 1346 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.95 str_damage = 0.85 ratio = yes army = yes }
+			damage_units = { province = 549 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.95 str_damage = 0.85 ratio = yes army = yes }
+			damage_units = { province = 9503 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.95 str_damage = 0.85 ratio = yes army = yes }
+			damage_units = { province = 6529 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.95 str_damage = 0.85 ratio = yes army = yes }
+			damage_units = { province = 678 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.95 str_damage = 0.85 ratio = yes army = yes }
+			damage_units = { province = 15850 limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } } org_damage = 0.95 str_damage = 0.85 ratio = yes army = yes }
+			28 = {
+				damage_building = { type = bunker province = 9559 damage = 10 }
+				damage_building = { type = bunker province = 11502 damage = 10 }
+				damage_building = { type = bunker province = 3629 damage = 10 }
+				damage_building = { type = bunker province = 1346 damage = 10 }
+				damage_building = { type = bunker province = 549 damage = 10 }
+				damage_building = { type = bunker province = 9503 damage = 10 }
+				damage_building = { type = bunker province = 6529 damage = 10 }
+				damage_building = { type = bunker province = 678 damage = 10 }
+			}
+			country_event = { id = DVL_super_magic.4 days = 20 }
+		}
+	}
+}
+
+#超位地块残留同步回收
+DVL_sm_sync_lingering_fx = {
+	if = {
+		limit = {
+			OR = {
+				has_global_flag = DVL_sm_chant_fx_1_on
+				has_global_flag = DVL_sm_chant_fx_2_on
+				has_global_flag = DVL_sm_chant_fx_3_on
+			}
+			NOT = { any_country = { has_country_flag = DVL_super_magic_warning_active } }
+		}
+		DVL_sm_clear_chant_rings = yes
+	}
+	if = {
+		limit = {
+			has_global_flag = DVL_sm_maginot_chant_on
+			OR = {
+				DVL = { exists = no }
+				NOT = { DVL = { has_war_with = FRA } }
+			}
+		}
+		destroy_entity = 90448
+		clr_global_flag = DVL_sm_maginot_chant_on
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = DVL_sm_strike_fx_ttl }
+			OR = {
+				has_global_flag = DVL_sm_strike_fx_1_on
+				has_global_flag = DVL_sm_strike_fx_2_on
+				has_global_flag = DVL_sm_strike_fx_3_on
+				has_global_flag = DVL_sm_maginot_fx_on
+			}
+		}
+		DVL_sm_clear_strike_entities = yes
+	}
+	if = {
+		limit = { has_global_flag = DVL_sm_scar_fx_1_on }
+		set_temp_variable = { t_dvl_chk_st = global.DVL_sm_scar_st_1 }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { t_dvl_chk_st = 0 }
+					var:t_dvl_chk_st = { NOT = { has_state_flag = DVL_sm_scar_active } }
+				}
+			}
+			destroy_entity = 90441
+			clr_global_flag = DVL_sm_scar_fx_1_on
+			clear_variable = global.DVL_sm_scar_st_1
+		}
+	}
+	if = {
+		limit = { has_global_flag = DVL_sm_scar_fx_2_on }
+		set_temp_variable = { t_dvl_chk_st = global.DVL_sm_scar_st_2 }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { t_dvl_chk_st = 0 }
+					var:t_dvl_chk_st = { NOT = { has_state_flag = DVL_sm_scar_active } }
+				}
+			}
+			destroy_entity = 90442
+			clr_global_flag = DVL_sm_scar_fx_2_on
+			clear_variable = global.DVL_sm_scar_st_2
+		}
+	}
+	if = {
+		limit = { has_global_flag = DVL_sm_scar_fx_3_on }
+		set_temp_variable = { t_dvl_chk_st = global.DVL_sm_scar_st_3 }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { t_dvl_chk_st = 0 }
+					var:t_dvl_chk_st = { NOT = { has_state_flag = DVL_sm_scar_active } }
+				}
+			}
+			destroy_entity = 90443
+			clr_global_flag = DVL_sm_scar_fx_3_on
+			clear_variable = global.DVL_sm_scar_st_3
+		}
+	}
+	if = {
+		limit = { has_global_flag = DVL_sm_scar_fx_4_on }
+		set_temp_variable = { t_dvl_chk_st = global.DVL_sm_scar_st_4 }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { t_dvl_chk_st = 0 }
+					var:t_dvl_chk_st = { NOT = { has_state_flag = DVL_sm_scar_active } }
+				}
+			}
+			destroy_entity = 90444
+			clr_global_flag = DVL_sm_scar_fx_4_on
+			clear_variable = global.DVL_sm_scar_st_4
+		}
+	}
+	if = {
+		limit = { has_global_flag = DVL_sm_blight_fx_1_on }
+		set_temp_variable = { t_dvl_chk_st = global.DVL_sm_blight_st_1 }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { t_dvl_chk_st = 0 }
+					var:t_dvl_chk_st = { NOT = { has_state_flag = DVL_sm_blight_active } }
+				}
+			}
+			destroy_entity = 90445
+			clr_global_flag = DVL_sm_blight_fx_1_on
+			clear_variable = global.DVL_sm_blight_st_1
+		}
+	}
+	if = {
+		limit = { has_global_flag = DVL_sm_blight_fx_2_on }
+		set_temp_variable = { t_dvl_chk_st = global.DVL_sm_blight_st_2 }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { t_dvl_chk_st = 0 }
+					var:t_dvl_chk_st = { NOT = { has_state_flag = DVL_sm_blight_active } }
+				}
+			}
+			destroy_entity = 90446
+			clr_global_flag = DVL_sm_blight_fx_2_on
+			clear_variable = global.DVL_sm_blight_st_2
+		}
+	}
+	if = {
+		limit = { has_global_flag = DVL_sm_blight_fx_3_on }
+		set_temp_variable = { t_dvl_chk_st = global.DVL_sm_blight_st_3 }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { t_dvl_chk_st = 0 }
+					var:t_dvl_chk_st = { NOT = { has_state_flag = DVL_sm_blight_active } }
+				}
+			}
+			destroy_entity = 90447
+			clr_global_flag = DVL_sm_blight_fx_3_on
+			clear_variable = global.DVL_sm_blight_st_3
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				OR = {
+					has_global_flag = DVL_sm_strike_fx_1_on
+					has_global_flag = DVL_sm_strike_fx_2_on
+					has_global_flag = DVL_sm_strike_fx_3_on
+					has_global_flag = DVL_sm_maginot_fx_on
+					has_global_flag = DVL_sm_maginot_chant_on
+					has_global_flag = DVL_sm_chant_fx_1_on
+					has_global_flag = DVL_sm_chant_fx_2_on
+					has_global_flag = DVL_sm_chant_fx_3_on
+					has_global_flag = DVL_sm_scar_fx_1_on
+					has_global_flag = DVL_sm_scar_fx_2_on
+					has_global_flag = DVL_sm_scar_fx_3_on
+					has_global_flag = DVL_sm_scar_fx_4_on
+					has_global_flag = DVL_sm_blight_fx_1_on
+					has_global_flag = DVL_sm_blight_fx_2_on
+					has_global_flag = DVL_sm_blight_fx_3_on
+				}
+			}
+		}
+		clr_global_flag = DVL_sm_any_fx_active
+	}
+}
+
+#清理超位预警状态
+DVL_sm_clear_warning_state = {
+	DVL_sm_clear_chant_rings = yes
+	if = {
+		limit = { has_active_mission = DVL_super_magic_fallen_mission }
+		remove_mission = DVL_super_magic_fallen_mission
+	}
+	if = {
+		limit = { has_active_mission = DVL_super_magic_shub_mission }
+		remove_mission = DVL_super_magic_shub_mission
+	}
+	if = {
+		limit = { has_active_mission = DVL_super_magic_homeland_mission }
+		remove_mission = DVL_super_magic_homeland_mission
+	}
+	if = {
+		limit = { has_active_mission = flower_dvl_super_fallen_mission }
+		remove_mission = flower_dvl_super_fallen_mission
+	}
+	if = {
+		limit = { has_active_mission = flower_dvl_super_shub_mission }
+		remove_mission = flower_dvl_super_shub_mission
+	}
+	if = {
+		limit = { has_active_mission = flower_dvl_super_homeland_mission }
+		remove_mission = flower_dvl_super_homeland_mission
+	}
+	if = {
+		limit = { is_in_array = { global.DVL_sm_warning_targets = THIS } }
+		remove_from_array = { global.DVL_sm_warning_targets = THIS }
+	}
+	clr_country_flag = DVL_sm_homeland_uncounterable
+	clr_country_flag = DVL_super_magic_warning_active
+	clr_country_flag = DVL_sm_op_jam_done
+	clr_country_flag = DVL_sm_op_cmd_done
+	clr_country_flag = DVL_sm_op_arc_done
+	clr_country_flag = DVL_sm_op_civ_done
+	clr_country_flag = DVL_sm_resolving_strike
+	clear_variable = DVL_sm_desp_mode
+	clear_variable = DVL_sm_enemy_cap_st
+	set_variable = { DVL_sm_disrupt = 0 }
+	set_variable = { DVL_sm_disrupt_passive = 0 }
+	set_variable = { DVL_sm_disrupt_front = 0 }
+	set_variable = { DVL_sm_disrupt_ops = 0 }
+}
+
+#100%完美打断并触发反噬
+DVL_sm_trigger_perfect_break = {
+	if = {
+		limit = { NOT = { has_country_flag = DVL_sm_homeland_uncounterable } }
+		set_country_flag = DVL_sm_resolving_strike
+		if = {
+			limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+			if = {
+				limit = { DVL = { exists = yes } }
+				if = {
+					limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+					DVL = {
+						hidden_effect = { if = { limit = { has_idea = flower_dvl_super_backlash_idea } remove_ideas = flower_dvl_super_backlash_idea } }
+						add_timed_idea = { idea = flower_dvl_super_backlash_idea days = 15 }
+						clr_country_flag = DVL_shub_cast_cd
+						set_country_flag = { flag = DVL_shub_cast_cd days = 35 value = 1 }
+					}
+				}
+				else = {
+					DVL = {
+						hidden_effect = { if = { limit = { has_idea = flower_dvl_super_backlash_idea } remove_ideas = flower_dvl_super_backlash_idea } }
+						add_timed_idea = { idea = flower_dvl_super_backlash_idea days = 15 }
+					}
+					clr_country_flag = DVL_super_magic_fallen_cd
+					set_country_flag = { flag = DVL_super_magic_fallen_cd days = 25 value = 1 }
+				}
+			}
+			hidden_effect = { if = { limit = { has_idea = flower_dvl_super_triumph_idea } remove_ideas = flower_dvl_super_triumph_idea } }
+			add_timed_idea = { idea = flower_dvl_super_triumph_idea days = 30 }
+			if = {
+				limit = { has_country_flag = DVL_sm_op_civ_done }
+				hidden_effect = { if = { limit = { has_idea = DVL_sm_ward_shield_idea } remove_ideas = DVL_sm_ward_shield_idea } }
+				add_timed_idea = { idea = DVL_sm_ward_shield_idea days = 45 }
+			}
+		}
+		else = {
+			if = {
+				limit = { DVL = { exists = yes } }
+				DVL = {
+					hidden_effect = { if = { limit = { has_idea = DVL_sm_magic_backlash_idea } remove_ideas = DVL_sm_magic_backlash_idea } }
+					add_timed_idea = { idea = DVL_sm_magic_backlash_idea days = 45 }
+				}
+			}
+			hidden_effect = { if = { limit = { has_idea = DVL_sm_magic_triumph_idea } remove_ideas = DVL_sm_magic_triumph_idea } }
+			add_timed_idea = { idea = DVL_sm_magic_triumph_idea days = 90 }
+			if = {
+				limit = { has_country_flag = DVL_sm_op_civ_done }
+				hidden_effect = { if = { limit = { has_idea = DVL_sm_ward_shield_idea } remove_ideas = DVL_sm_ward_shield_idea } }
+				add_timed_idea = { idea = DVL_sm_ward_shield_idea days = 90 }
+			}
+		}
+		set_temp_variable = { temp_dvl_alert_id = 26 }
+		set_temp_variable = { temp_dvl_alert_tag1 = THIS.id }
+		set_temp_variable = { temp_dvl_alert_tag2 = DVL }
+		set_temp_variable = { temp_dvl_alert_sfx = 3 }
+		DVL_sm_broadcast_alert_to_players = yes
+		DVL_sm_clear_warning_state = yes
+	}
+}
+
+#启动超位魔法预警（需预置 temp_dvl_sm_target 与 temp_dvl_sm_mode: 0=天空坠落, 1=黑山羊, 2=课金沙漏）
+DVL_sm_start_warning = {
+	if = {
+		limit = {
+			DVL_super_magic_system_enabled = yes
+			var:temp_dvl_sm_target = {
+				DVL_sm_is_valid_target = yes
+				NOT = { has_country_flag = DVL_super_magic_warning_active }
+			}
+		}
+		var:temp_dvl_sm_target = {
+			if = {
+				limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+				if = {
+					limit = { check_variable = { temp_dvl_sm_mode > 1 } }
+					set_country_flag = { flag = DVL_super_magic_warning_active days = 10 value = 1 }
+				}
+				else_if = {
+					limit = { check_variable = { temp_dvl_sm_mode > 0 } }
+					set_country_flag = { flag = DVL_super_magic_warning_active days = 15 value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = DVL_super_magic_warning_active days = 18 value = 1 }
+				}
+			}
+			else = {
+				set_country_flag = { flag = DVL_super_magic_warning_active days = 25 value = 1 }
+			}
+			if = {
+				limit = { NOT = { is_in_array = { global.DVL_sm_warning_targets = THIS } } }
+				add_to_array = { global.DVL_sm_warning_targets = THIS }
+			}
+			clr_country_flag = DVL_sm_op_jam_done
+			clr_country_flag = DVL_sm_op_cmd_done
+			clr_country_flag = DVL_sm_op_arc_done
+			clr_country_flag = DVL_sm_op_civ_done
+			clr_country_flag = DVL_sm_resolving_strike
+			set_variable = { DVL_sm_disrupt = 0 }
+			set_variable = { DVL_sm_disrupt_passive = 0 }
+			set_variable = { DVL_sm_disrupt_front = 0 }
+			set_variable = { DVL_sm_disrupt_ops = 0 }
+			clear_variable = DVL_sm_warn_st_1
+			clear_variable = DVL_sm_warn_st_2
+			clear_variable = DVL_sm_warn_st_3
+			clear_variable = DVL_sm_enemy_cap_st
+			DVL = { capital_scope = { set_variable = { PREV.PREV.DVL_sm_enemy_cap_st = THIS.id } } }
+			clr_country_flag = DVL_sm_homeland_uncounterable
+			set_variable = { DVL_sm_desp_mode = temp_dvl_sm_mode }
+			if = {
+				limit = {
+					check_variable = { temp_dvl_sm_mode > 1 }
+					DVL_enemy_occupies_homeland = yes
+				}
+				set_country_flag = { flag = DVL_sm_homeland_uncounterable days = 15 value = 1 }
+				set_variable = { DVL_sm_desp_mode = 2 }
+			}
+			#锁定落点1
+			set_variable = { DVL_sm_slot_mode = 1 }
+			DVL_sm_pick_best_state = yes
+			if = {
+				limit = { has_variable = DVL_sm_best_st_id }
+				set_variable = { DVL_sm_warn_st_1 = DVL_sm_best_st_id }
+				var:DVL_sm_warn_st_1 = {
+					set_state_flag = DVL_sm_target_tmp
+					save_event_target_as = DVL_sm_target_st_1
+				}
+			}
+			#锁定落点2
+			set_variable = { DVL_sm_slot_mode = 2 }
+			DVL_sm_pick_best_state = yes
+			if = {
+				limit = { has_variable = DVL_sm_best_st_id }
+				set_variable = { DVL_sm_warn_st_2 = DVL_sm_best_st_id }
+				var:DVL_sm_warn_st_2 = {
+					set_state_flag = DVL_sm_target_tmp
+					save_event_target_as = DVL_sm_target_st_2
+				}
+			}
+			#锁定落点3
+			set_variable = { DVL_sm_slot_mode = 3 }
+			DVL_sm_pick_best_state = yes
+			if = {
+				limit = { has_variable = DVL_sm_best_st_id }
+				set_variable = { DVL_sm_warn_st_3 = DVL_sm_best_st_id }
+				var:DVL_sm_warn_st_3 = {
+					set_state_flag = DVL_sm_target_tmp
+					save_event_target_as = DVL_sm_target_st_3
+				}
+			}
+			clear_variable = DVL_sm_slot_mode
+			clear_variable = DVL_sm_best_st_id
+			every_controlled_state = {
+				limit = { has_state_flag = DVL_sm_target_tmp }
+				clr_state_flag = DVL_sm_target_tmp
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = DVL_sm_warn_st_2 }
+					has_variable = DVL_sm_warn_st_1
+				}
+				set_variable = { DVL_sm_warn_st_2 = DVL_sm_warn_st_1 }
+				var:DVL_sm_warn_st_1 = { save_event_target_as = DVL_sm_target_st_2 }
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = DVL_sm_warn_st_3 }
+					has_variable = DVL_sm_warn_st_1
+				}
+				set_variable = { DVL_sm_warn_st_3 = DVL_sm_warn_st_1 }
+				var:DVL_sm_warn_st_1 = { save_event_target_as = DVL_sm_target_st_3 }
+			}
+			DVL_sm_spawn_chant_rings = yes
+			#若DVL为玩家，播放咏唱音效
+			DVL = {
+				if = {
+					limit = { is_ai = no }
+					hidden_effect = { scoped_sound_effect = "DVL_sfx_super_magic_chant" }
+				}
+			}
+			if = {
+				limit = { has_country_flag = DVL_sm_homeland_uncounterable }
+				if = {
+					limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+					if = {
+						limit = { NOT = { has_active_mission = flower_dvl_super_homeland_mission } }
+						activate_mission = flower_dvl_super_homeland_mission
+					}
+					DVL_sm_recalc_disrupt = yes
+					country_event = { id = FLWAI.964 }
+				}
+				else = {
+					if = {
+						limit = { NOT = { has_active_mission = DVL_super_magic_homeland_mission } }
+						activate_mission = DVL_super_magic_homeland_mission
+					}
+					DVL_sm_recalc_disrupt = yes
+					country_event = { id = DVL_super_magic.3 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+				if = {
+					limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+					if = {
+						limit = { NOT = { has_active_mission = flower_dvl_super_shub_mission } }
+						activate_mission = flower_dvl_super_shub_mission
+					}
+					DVL_sm_recalc_disrupt = yes
+					country_event = { id = FLWAI.963 }
+				}
+				else = {
+					if = {
+						limit = { NOT = { has_active_mission = DVL_super_magic_shub_mission } }
+						activate_mission = DVL_super_magic_shub_mission
+					}
+					DVL_sm_recalc_disrupt = yes
+					country_event = { id = DVL_super_magic.2 }
+				}
+			}
+			else = {
+				if = {
+					limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+					if = {
+						limit = { DVL = { has_idea = red_super_gutou_phase3 } }
+						set_country_flag = { flag = DVL_super_magic_fallen_cd days = 30 value = 1 }
+					}
+					else = {
+						set_country_flag = { flag = DVL_super_magic_fallen_cd days = 45 value = 1 }
+					}
+					if = {
+						limit = { NOT = { has_active_mission = flower_dvl_super_fallen_mission } }
+						activate_mission = flower_dvl_super_fallen_mission
+					}
+					DVL_sm_recalc_disrupt = yes
+					country_event = { id = FLWAI.962 }
+				}
+				else = {
+					set_country_flag = { flag = DVL_super_magic_fallen_cd days = 75 value = 1 }
+					if = {
+						limit = { NOT = { has_active_mission = DVL_super_magic_fallen_mission } }
+						activate_mission = DVL_super_magic_fallen_mission
+					}
+					DVL_sm_recalc_disrupt = yes
+					country_event = { id = DVL_super_magic.1 }
+				}
+			}
+		}
+	}
+}
+
+#单州落弹爆发与3D实体生成
+DVL_sm_fire_nuke_at_hit_state = {
+	if = {
+		limit = { has_variable = DVL_sm_hit_st_id }
+		if = {
+			limit = { NOT = { has_variable = DVL_sm_camera_st_id } }
+			set_variable = { DVL_sm_camera_st_id = DVL_sm_hit_st_id }
+		}
+		add_to_temp_variable = { temp_dvl_fx_slot = 1 }
+		set_global_flag = DVL_sm_any_fx_active
+		if = {
+			limit = { check_variable = { temp_dvl_fx_slot = 1 } }
+			if = { limit = { has_global_flag = DVL_sm_strike_fx_1_on } destroy_entity = 90421 }
+			set_global_flag = DVL_sm_strike_fx_1_on
+			if = {
+				limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+				if = { limit = { has_global_flag = DVL_sm_blight_fx_1_on } destroy_entity = 90445 }
+				set_global_flag = DVL_sm_blight_fx_1_on
+				var:DVL_sm_hit_st_id = {
+					set_temp_variable = { t_dvl_fx_state = THIS }
+					set_variable = { global.DVL_sm_blight_st_1 = THIS.id }
+					create_entity = { entity = DVL_sm_shub_entity id = 90421 state = var:t_dvl_fx_state z = 1 scale = 0.90 min_zoom = 1800.0 }
+					create_entity = { entity = DVL_sm_blight_lingering_entity id = 90445 state = var:t_dvl_fx_state z = 1 scale = 0.85 min_zoom = 1600.0 }
+				}
+			}
+			else = {
+				if = { limit = { has_global_flag = DVL_sm_scar_fx_1_on } destroy_entity = 90441 }
+				set_global_flag = DVL_sm_scar_fx_1_on
+				var:DVL_sm_hit_st_id = {
+					set_temp_variable = { t_dvl_fx_state = THIS }
+					set_variable = { global.DVL_sm_scar_st_1 = THIS.id }
+					create_entity = { entity = DVL_sm_fallen_down_entity id = 90421 state = var:t_dvl_fx_state z = 1 scale = 0.90 min_zoom = 1800.0 }
+					create_entity = { entity = DVL_sm_scar_lingering_entity id = 90441 state = var:t_dvl_fx_state z = 1 scale = 0.85 min_zoom = 1600.0 }
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { temp_dvl_fx_slot = 2 } }
+			if = { limit = { has_global_flag = DVL_sm_strike_fx_2_on } destroy_entity = 90422 }
+			set_global_flag = DVL_sm_strike_fx_2_on
+			if = {
+				limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+				if = { limit = { has_global_flag = DVL_sm_blight_fx_2_on } destroy_entity = 90446 }
+				set_global_flag = DVL_sm_blight_fx_2_on
+				var:DVL_sm_hit_st_id = {
+					set_temp_variable = { t_dvl_fx_state = THIS }
+					set_variable = { global.DVL_sm_blight_st_2 = THIS.id }
+					create_entity = { entity = DVL_sm_shub_entity id = 90422 state = var:t_dvl_fx_state z = 1 scale = 0.90 min_zoom = 1800.0 }
+					create_entity = { entity = DVL_sm_blight_lingering_entity id = 90446 state = var:t_dvl_fx_state z = 1 scale = 0.85 min_zoom = 1600.0 }
+				}
+			}
+			else = {
+				if = { limit = { has_global_flag = DVL_sm_scar_fx_2_on } destroy_entity = 90442 }
+				set_global_flag = DVL_sm_scar_fx_2_on
+				var:DVL_sm_hit_st_id = {
+					set_temp_variable = { t_dvl_fx_state = THIS }
+					set_variable = { global.DVL_sm_scar_st_2 = THIS.id }
+					create_entity = { entity = DVL_sm_fallen_down_entity id = 90422 state = var:t_dvl_fx_state z = 1 scale = 0.90 min_zoom = 1800.0 }
+					create_entity = { entity = DVL_sm_scar_lingering_entity id = 90442 state = var:t_dvl_fx_state z = 1 scale = 0.85 min_zoom = 1600.0 }
+				}
+			}
+		}
+		else = {
+			if = { limit = { has_global_flag = DVL_sm_strike_fx_3_on } destroy_entity = 90423 }
+			set_global_flag = DVL_sm_strike_fx_3_on
+			if = {
+				limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+				if = { limit = { has_global_flag = DVL_sm_blight_fx_3_on } destroy_entity = 90447 }
+				set_global_flag = DVL_sm_blight_fx_3_on
+				var:DVL_sm_hit_st_id = {
+					set_temp_variable = { t_dvl_fx_state = THIS }
+					set_variable = { global.DVL_sm_blight_st_3 = THIS.id }
+					create_entity = { entity = DVL_sm_shub_entity id = 90423 state = var:t_dvl_fx_state z = 1 scale = 0.90 min_zoom = 1800.0 }
+					create_entity = { entity = DVL_sm_blight_lingering_entity id = 90447 state = var:t_dvl_fx_state z = 1 scale = 0.85 min_zoom = 1600.0 }
+				}
+			}
+			else = {
+				if = { limit = { has_global_flag = DVL_sm_scar_fx_3_on } destroy_entity = 90443 }
+				set_global_flag = DVL_sm_scar_fx_3_on
+				var:DVL_sm_hit_st_id = {
+					set_temp_variable = { t_dvl_fx_state = THIS }
+					set_variable = { global.DVL_sm_scar_st_3 = THIS.id }
+					create_entity = { entity = DVL_sm_fallen_down_entity id = 90423 state = var:t_dvl_fx_state z = 1 scale = 0.90 min_zoom = 1800.0 }
+					create_entity = { entity = DVL_sm_scar_lingering_entity id = 90443 state = var:t_dvl_fx_state z = 1 scale = 0.85 min_zoom = 1600.0 }
+				}
+			}
+		}
+		if = {
+			limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+			if = {
+				limit = { has_country_flag = DVL_sm_op_civ_done }
+				var:DVL_sm_hit_st_id = {
+					damage_units = {
+						state = THIS
+						limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } }
+						org_damage = 0.75
+						str_damage = 0.60
+						ratio = yes
+						army = yes
+					}
+				}
+			}
+			else = {
+				var:DVL_sm_hit_st_id = {
+					damage_units = {
+						state = THIS
+						limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } }
+						org_damage = 0.95
+						str_damage = 0.85
+						ratio = yes
+						army = yes
+					}
+				}
+			}
+			set_variable = { DVL_sm_last_hit_st = DVL_sm_hit_st_id }
+		}
+		else_if = {
+			limit = { has_country_flag = DVL_sm_op_civ_done }
+			var:DVL_sm_hit_st_id = {
+				damage_units = {
+					state = THIS
+					limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } }
+					org_damage = 0.75
+					str_damage = 0.55
+					ratio = yes
+					army = yes
+				}
+			}
+		}
+		else = {
+			var:DVL_sm_hit_st_id = {
+				damage_units = {
+					state = THIS
+					limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } }
+					org_damage = 0.95
+					str_damage = 0.80
+					ratio = yes
+					army = yes
+				}
+			}
+		}
+		add_war_support = -0.10
+		add_stability = -0.05
+		if = {
+			limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+			add_manpower = -45000
+		}
+		else = {
+			add_manpower = -25000
+		}
+		var:DVL_sm_hit_st_id = {
+			if = { limit = { infrastructure > 0 } damage_building = { type = infrastructure damage = 5 } }
+			if = { limit = { industrial_complex > 0 } damage_building = { type = industrial_complex damage = 5 } }
+			if = { limit = { arms_factory > 0 } damage_building = { type = arms_factory damage = 5 } }
+			if = { limit = { air_base > 0 } damage_building = { type = air_base damage = 5 } }
+			if = { limit = { anti_air_building > 0 } damage_building = { type = anti_air_building damage = 5 } }
+			if = { limit = { radar_station > 0 } damage_building = { type = radar_station damage = 4 } }
+			if = { limit = { dockyard > 0 } damage_building = { type = dockyard damage = 5 } }
+			if = { limit = { synthetic_refinery > 0 } damage_building = { type = synthetic_refinery damage = 3 } }
+			if = { limit = { fuel_silo > 0 } damage_building = { type = fuel_silo damage = 3 } }
+			if = { limit = { nuclear_reactor > 0 } damage_building = { type = nuclear_reactor damage = 3 } }
+			if = {
+				limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+				damage_building = { type = rail_way damage = 5 }
+				damage_building = { type = supply_node damage = 3 }
+			}
+			if = {
+				limit = { ROOT = { check_variable = { DVL_sm_desp_mode > 0 } } }
+				set_state_flag = { flag = DVL_sm_blight_active days = 180 value = 1 }
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = DVL_sm_shub_blight_mod } } }
+					add_dynamic_modifier = { modifier = DVL_sm_shub_blight_mod }
+				}
+			}
+			else = {
+				set_state_flag = { flag = DVL_sm_scar_active days = 180 value = 1 }
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = DVL_sm_fallen_down_scar_mod } } }
+					add_dynamic_modifier = { modifier = DVL_sm_fallen_down_scar_mod }
+				}
+			}
+		}
+		clear_variable = DVL_sm_hit_st_id
+	}
+}
+
+#黑山羊幼崽召唤（全军上限 < 125 营）
+DVL_sm_summon_dark_young = {
+	if = {
+		limit = {
+			check_variable = { temp_goat_count > 0 }
+			DVL = {
+				exists = yes
+				any_controlled_state = { always = yes }
+			}
+		}
+		DVL = {
+			if = { limit = { NOT = { has_tech = DVL_dark_young_tech } } set_technology = { DVL_dark_young_tech = 1 popup = no } }
+			if = { limit = { NOT = { has_tech = tech_support } } set_technology = { tech_support = 1 popup = no } }
+			if = { limit = { NOT = { has_tech = tech_engineers } } set_technology = { tech_engineers = 1 popup = no } }
+			if = { limit = { NOT = { has_tech = tech_recon } } set_technology = { tech_recon = 1 popup = no } }
+			if = { limit = { NOT = { has_tech = tech_trucks } } set_technology = { tech_trucks = 1 popup = no } }
+			if = { limit = { NOT = { has_tech = tech_logistics_company } } set_technology = { tech_logistics_company = 1 popup = no } }
+			if = { limit = { NOT = { has_tech = tech_signal_company } } set_technology = { tech_signal_company = 1 popup = no } }
+			if = { limit = { NOT = { has_tech = tech_maintenance_company } } set_technology = { tech_maintenance_company = 1 popup = no } }
+			if = {
+				limit = { NOT = { has_country_flag = DVL_sm_dark_young_tpl_created } }
+				set_country_flag = DVL_sm_dark_young_tpl_created
+				division_template = {
+					name = "黑山羊幼崽"
+					is_locked = yes
+					regiments = {
+						DVL_dark_young = { x = 0 y = 0 }
+						DVL_dark_young = { x = 0 y = 1 }
+						DVL_dark_young = { x = 0 y = 2 }
+						DVL_dark_young = { x = 0 y = 3 }
+						DVL_dark_young = { x = 0 y = 4 }
+						DVL_dark_young = { x = 1 y = 0 }
+						DVL_dark_young = { x = 1 y = 1 }
+						DVL_dark_young = { x = 1 y = 2 }
+						DVL_dark_young = { x = 1 y = 3 }
+						DVL_dark_young = { x = 1 y = 4 }
+						DVL_dark_young = { x = 2 y = 0 }
+						DVL_dark_young = { x = 2 y = 1 }
+						DVL_dark_young = { x = 2 y = 2 }
+						DVL_dark_young = { x = 2 y = 3 }
+						DVL_dark_young = { x = 2 y = 4 }
+						DVL_dark_young = { x = 3 y = 0 }
+						DVL_dark_young = { x = 3 y = 1 }
+						DVL_dark_young = { x = 3 y = 2 }
+						DVL_dark_young = { x = 3 y = 3 }
+						DVL_dark_young = { x = 3 y = 4 }
+						DVL_dark_young = { x = 4 y = 0 }
+						DVL_dark_young = { x = 4 y = 1 }
+						DVL_dark_young = { x = 4 y = 2 }
+						DVL_dark_young = { x = 4 y = 3 }
+						DVL_dark_young = { x = 4 y = 4 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						mot_recon = { x = 0 y = 1 }
+						logistics_company = { x = 0 y = 2 }
+						signal_company = { x = 0 y = 3 }
+						maintenance_company = { x = 0 y = 4 }
+					}
+				}
+			}
+			set_temp_variable = { temp_dy_cap = 125 }
+			if = {
+				limit = { is_ai = yes flower_dvl_has_super_gutou = yes }
+				add_equipment_to_stockpile = { type = DVL_dark_young_equipment_0 amount = 300 producer = DVL }
+				if = {
+					limit = { has_idea = red_super_gutou_phase3 }
+					set_temp_variable = { temp_dy_cap = 300 }
+				}
+				else = {
+					set_temp_variable = { temp_dy_cap = 200 }
+				}
+			}
+			set_temp_variable = { temp_dy_left = temp_goat_count }
+			while_loop_effect = {
+				limit = {
+					check_variable = { temp_dy_left > 0 }
+					DVL = { check_variable = { num_battalions_with_type@DVL_dark_young < temp_dy_cap } }
+				}
+				add_manpower = 5000
+				add_equipment_to_stockpile = { type = DVL_dark_young_equipment_0 amount = 250 }
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 }
+				add_equipment_to_stockpile = { type = motorized_equipment amount = 30 }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 100 }
+				if = {
+					limit = {
+						is_ai = yes
+						flower_dvl_has_super_gutou = yes
+						ROOT = { has_variable = DVL_sm_last_hit_st }
+						any_controlled_state = {
+							impassable = no
+							any_neighbor_state = { check_variable = { THIS.id = ROOT.DVL_sm_last_hit_st } }
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							impassable = no
+							any_neighbor_state = { check_variable = { THIS.id = ROOT.DVL_sm_last_hit_st } }
+						}
+						create_unit = {
+							division = "name = \"黑山羊幼崽\" division_template = \"黑山羊幼崽\" start_experience_factor = 1.0 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							count = 1
+							owner = DVL
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_controlled_state = {
+							impassable = no
+							any_neighbor_state = { is_controlled_by = ROOT }
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							impassable = no
+							any_neighbor_state = { is_controlled_by = ROOT }
+						}
+						create_unit = {
+							division = "name = \"黑山羊幼崽\" division_template = \"黑山羊幼崽\" start_experience_factor = 1.0 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							count = 1
+							owner = DVL
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_controlled_state = {
+							impassable = no
+						}
+					}
+					random_controlled_state = {
+						limit = { impassable = no }
+						create_unit = {
+							division = "name = \"黑山羊幼崽\" division_template = \"黑山羊幼崽\" start_experience_factor = 1.0 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							count = 1
+							owner = DVL
+						}
+					}
+				}
+				else = {
+					capital_scope = {
+						create_unit = {
+							division = "name = \"黑山羊幼崽\" division_template = \"黑山羊幼崽\" start_experience_factor = 1.0 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							count = 1
+							owner = DVL
+						}
+					}
+				}
+				subtract_from_temp_variable = { temp_dy_left = 1 }
+			}
+		}
+	}
+}
+
+#超位打击四档结算（在受击目标国作用域执行）
+DVL_sm_execute_strike = {
+	if = {
+		limit = {
+			DVL = {
+				exists = yes
+				has_war_with = ROOT
+			}
+			NOT = { has_country_flag = DVL_sm_resolving_strike }
+		}
+		set_country_flag = DVL_sm_resolving_strike
+		if = {
+			limit = { has_country_flag = DVL_sm_homeland_uncounterable }
+			set_variable = { DVL_sm_disrupt_passive = 0 }
+			set_variable = { DVL_sm_disrupt_front = 0 }
+			set_variable = { DVL_sm_disrupt_ops = 0 }
+			set_variable = { DVL_sm_disrupt = 0 }
+		}
+		else = {
+			set_variable = { DVL_sm_disrupt_passive = 0 }
+			if = {
+				limit = { has_variable = DVL_sm_warn_st_1 NOT = { check_variable = { DVL_sm_warn_st_1 = 0 } } }
+				var:DVL_sm_warn_st_1 = {
+					if = { limit = { anti_air_building > 1 } PREV = { add_to_variable = { DVL_sm_disrupt_passive = 3 } } }
+					if = { limit = { radar_station > 0 } PREV = { add_to_variable = { DVL_sm_disrupt_passive = 3 } } }
+				}
+			}
+			if = {
+				limit = {
+					has_variable = DVL_sm_warn_st_2
+					NOT = { check_variable = { DVL_sm_warn_st_2 = 0 } }
+					NOT = { check_variable = { DVL_sm_warn_st_2 = DVL_sm_warn_st_1 } }
+				}
+				var:DVL_sm_warn_st_2 = {
+					if = { limit = { anti_air_building > 1 } PREV = { add_to_variable = { DVL_sm_disrupt_passive = 3 } } }
+					if = { limit = { radar_station > 0 } PREV = { add_to_variable = { DVL_sm_disrupt_passive = 3 } } }
+				}
+			}
+			if = {
+				limit = {
+					has_variable = DVL_sm_warn_st_3
+					NOT = { check_variable = { DVL_sm_warn_st_3 = 0 } }
+					NOT = { check_variable = { DVL_sm_warn_st_3 = DVL_sm_warn_st_1 } }
+					NOT = { check_variable = { DVL_sm_warn_st_3 = DVL_sm_warn_st_2 } }
+				}
+				var:DVL_sm_warn_st_3 = {
+					if = { limit = { anti_air_building > 1 } PREV = { add_to_variable = { DVL_sm_disrupt_passive = 3 } } }
+					if = { limit = { radar_station > 0 } PREV = { add_to_variable = { DVL_sm_disrupt_passive = 3 } } }
+				}
+			}
+			if = {
+				limit = { OR = { has_tech = magic_weapons2 has_tech = atomic_research } }
+				add_to_variable = { DVL_sm_disrupt_passive = 8 }
+			}
+			if = {
+				limit = { has_intelligence_agency = yes }
+				add_to_variable = { DVL_sm_disrupt_passive = 5 }
+			}
+			if = {
+				limit = { has_deployed_air_force_size = { size > 2000 } }
+				add_to_variable = { DVL_sm_disrupt_passive = 10 }
+			}
+			else_if = {
+				limit = { has_deployed_air_force_size = { size > 1000 } }
+				add_to_variable = { DVL_sm_disrupt_passive = 5 }
+			}
+			if = {
+				limit = { is_ai = yes tag = SOV has_country_flag = flower_super_sov_enabled }
+				if = {
+					limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+					add_to_variable = { DVL_sm_disrupt_passive = 10 }
+				}
+				else = {
+					add_to_variable = { DVL_sm_disrupt_passive = 25 }
+				}
+			}
+			if = {
+				limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+				clamp_variable = { var = DVL_sm_disrupt_passive min = 0 max = 15 }
+			}
+			else = {
+				clamp_variable = { var = DVL_sm_disrupt_passive min = 0 max = 35 }
+			}
+			set_variable = { DVL_sm_disrupt = DVL_sm_disrupt_passive }
+			add_to_variable = { DVL_sm_disrupt = DVL_sm_disrupt_front }
+			add_to_variable = { DVL_sm_disrupt = DVL_sm_disrupt_ops }
+			if = {
+				limit = {
+					DVL = { is_ai = yes has_idea = red_super_gutou_phase3 }
+					NOT = { check_variable = { DVL_sm_disrupt_front > 99 } }
+				}
+				clamp_variable = { var = DVL_sm_disrupt min = 0 max = 85 }
+			}
+			else = {
+				clamp_variable = { var = DVL_sm_disrupt min = 0 max = 100 }
+			}
+		}
+
+		#档位4：100%完美破阵
+		if = {
+			limit = { check_variable = { DVL_sm_disrupt > 99 } }
+			DVL_sm_trigger_perfect_break = yes
+		}
+		else = {
+			set_temp_variable = { temp_dvl_did_strike = 0 }
+			set_temp_variable = { temp_dvl_fx_slot = 0 }
+			set_temp_variable = { temp_goat_count = 0 }
+			clear_variable = DVL_sm_camera_st_id
+
+			#档位3：80%-99%（1发）
+			if = {
+				limit = { check_variable = { DVL_sm_disrupt > 79 } }
+				if = {
+					limit = {
+						has_variable = DVL_sm_warn_st_3
+						NOT = { check_variable = { DVL_sm_warn_st_3 = 0 } }
+						var:DVL_sm_warn_st_3 = { controller = { has_war_with = DVL } }
+					}
+					set_variable = { DVL_sm_hit_st_id = DVL_sm_warn_st_3 }
+					set_temp_variable = { temp_dvl_did_strike = 1 }
+					DVL_sm_fire_nuke_at_hit_state = yes
+				}
+				else = {
+					set_variable = { DVL_sm_slot_mode = 3 }
+					DVL_sm_pick_best_state = yes
+					if = {
+						limit = { has_variable = DVL_sm_best_st_id }
+						set_variable = { DVL_sm_hit_st_id = DVL_sm_best_st_id }
+						set_temp_variable = { temp_dvl_did_strike = 1 }
+						DVL_sm_fire_nuke_at_hit_state = yes
+					}
+					clear_variable = DVL_sm_slot_mode
+					clear_variable = DVL_sm_best_st_id
+				}
+				if = {
+					limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+					set_country_flag = { flag = flower_dvl_recent_sm_hit days = 180 value = 1 }
+					if = {
+						limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+						set_temp_variable = { temp_goat_count = 2 }
+						DVL_sm_summon_dark_young = yes
+						hidden_effect = { if = { limit = { has_idea = flower_dvl_super_shub_panic_idea } remove_ideas = flower_dvl_super_shub_panic_idea } }
+						add_timed_idea = { idea = flower_dvl_super_shub_panic_idea days = 60 }
+						DVL = {
+							hidden_effect = { if = { limit = { has_idea = flower_dvl_super_goat_frenzy_idea } remove_ideas = flower_dvl_super_goat_frenzy_idea } }
+							if = {
+								limit = { has_idea = red_super_gutou_phase3 }
+								add_timed_idea = { idea = flower_dvl_super_goat_frenzy_idea days = 75 }
+							}
+							else = {
+								add_timed_idea = { idea = flower_dvl_super_goat_frenzy_idea days = 60 }
+							}
+						}
+					}
+					else = {
+						hidden_effect = { if = { limit = { has_idea = flower_dvl_super_fallen_shock_idea } remove_ideas = flower_dvl_super_fallen_shock_idea } }
+						add_timed_idea = { idea = flower_dvl_super_fallen_shock_idea days = 60 }
+						DVL = {
+							hidden_effect = { if = { limit = { has_idea = flower_dvl_super_overlord_surge_idea } remove_ideas = flower_dvl_super_overlord_surge_idea } }
+							add_timed_idea = { idea = flower_dvl_super_overlord_surge_idea days = 45 }
+						}
+					}
+					if = {
+						limit = { has_country_flag = DVL_sm_op_civ_done }
+						hidden_effect = { if = { limit = { has_idea = DVL_sm_ward_shield_idea } remove_ideas = DVL_sm_ward_shield_idea } }
+						add_timed_idea = { idea = DVL_sm_ward_shield_idea days = 45 }
+					}
+				}
+				else = {
+					if = {
+						limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+						set_temp_variable = { temp_goat_count = 1 }
+						DVL_sm_summon_dark_young = yes
+						hidden_effect = { if = { limit = { has_idea = DVL_sm_shub_panic_idea } remove_ideas = DVL_sm_shub_panic_idea } }
+						add_timed_idea = { idea = DVL_sm_shub_panic_idea days = 60 }
+					}
+					else = {
+						hidden_effect = { if = { limit = { has_idea = DVL_sm_fallen_down_shock_idea } remove_ideas = DVL_sm_fallen_down_shock_idea } }
+						add_timed_idea = { idea = DVL_sm_fallen_down_shock_idea days = 60 }
+					}
+					if = {
+						limit = { has_country_flag = DVL_sm_op_civ_done }
+						hidden_effect = { if = { limit = { has_idea = DVL_sm_ward_shield_idea } remove_ideas = DVL_sm_ward_shield_idea } }
+						add_timed_idea = { idea = DVL_sm_ward_shield_idea days = 45 }
+					}
+				}
+			}
+			#档位2：45%-79%（2发）
+			else_if = {
+				limit = { check_variable = { DVL_sm_disrupt > 44 } }
+				if = {
+					limit = {
+						has_variable = DVL_sm_warn_st_2
+						NOT = { check_variable = { DVL_sm_warn_st_2 = 0 } }
+						var:DVL_sm_warn_st_2 = { controller = { has_war_with = DVL } }
+					}
+					var:DVL_sm_warn_st_2 = { set_state_flag = DVL_sm_target_tmp }
+					set_variable = { DVL_sm_hit_st_id = DVL_sm_warn_st_2 }
+					set_temp_variable = { temp_dvl_did_strike = 1 }
+					DVL_sm_fire_nuke_at_hit_state = yes
+				}
+				else = {
+					set_variable = { DVL_sm_slot_mode = 2 }
+					DVL_sm_pick_best_state = yes
+					if = {
+						limit = { has_variable = DVL_sm_best_st_id }
+						var:DVL_sm_best_st_id = { set_state_flag = DVL_sm_target_tmp }
+						set_variable = { DVL_sm_hit_st_id = DVL_sm_best_st_id }
+						set_temp_variable = { temp_dvl_did_strike = 1 }
+						DVL_sm_fire_nuke_at_hit_state = yes
+					}
+				}
+				if = {
+					limit = {
+						has_variable = DVL_sm_warn_st_3
+						NOT = { check_variable = { DVL_sm_warn_st_3 = 0 } }
+						var:DVL_sm_warn_st_3 = {
+							NOT = { has_state_flag = DVL_sm_target_tmp }
+							controller = { has_war_with = DVL }
+						}
+					}
+					var:DVL_sm_warn_st_3 = { set_state_flag = DVL_sm_target_tmp }
+					set_variable = { DVL_sm_hit_st_id = DVL_sm_warn_st_3 }
+					set_temp_variable = { temp_dvl_did_strike = 1 }
+					DVL_sm_fire_nuke_at_hit_state = yes
+				}
+				else = {
+					set_variable = { DVL_sm_slot_mode = 3 }
+					DVL_sm_pick_best_state = yes
+					if = {
+						limit = { has_variable = DVL_sm_best_st_id }
+						var:DVL_sm_best_st_id = { set_state_flag = DVL_sm_target_tmp }
+						set_variable = { DVL_sm_hit_st_id = DVL_sm_best_st_id }
+						set_temp_variable = { temp_dvl_did_strike = 1 }
+						DVL_sm_fire_nuke_at_hit_state = yes
+					}
+				}
+				every_controlled_state = {
+					limit = { has_state_flag = DVL_sm_target_tmp }
+					clr_state_flag = DVL_sm_target_tmp
+				}
+				if = { limit = { has_variable = DVL_sm_warn_st_1 NOT = { check_variable = { DVL_sm_warn_st_1 = 0 } } } var:DVL_sm_warn_st_1 = { clr_state_flag = DVL_sm_target_tmp } }
+				if = { limit = { has_variable = DVL_sm_warn_st_2 NOT = { check_variable = { DVL_sm_warn_st_2 = 0 } } } var:DVL_sm_warn_st_2 = { clr_state_flag = DVL_sm_target_tmp } }
+				if = { limit = { has_variable = DVL_sm_warn_st_3 NOT = { check_variable = { DVL_sm_warn_st_3 = 0 } } } var:DVL_sm_warn_st_3 = { clr_state_flag = DVL_sm_target_tmp } }
+				clear_variable = DVL_sm_slot_mode
+				clear_variable = DVL_sm_best_st_id
+				if = {
+					limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+					set_country_flag = { flag = flower_dvl_recent_sm_hit days = 180 value = 1 }
+					if = {
+						limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+						set_temp_variable = { temp_goat_count = 4 }
+						DVL_sm_summon_dark_young = yes
+						hidden_effect = { if = { limit = { has_idea = flower_dvl_super_shub_panic_idea } remove_ideas = flower_dvl_super_shub_panic_idea } }
+						add_timed_idea = { idea = flower_dvl_super_shub_panic_idea days = 90 }
+						DVL = {
+							hidden_effect = { if = { limit = { has_idea = flower_dvl_super_goat_frenzy_idea } remove_ideas = flower_dvl_super_goat_frenzy_idea } }
+							if = {
+								limit = { has_idea = red_super_gutou_phase3 }
+								add_timed_idea = { idea = flower_dvl_super_goat_frenzy_idea days = 75 }
+							}
+							else = {
+								add_timed_idea = { idea = flower_dvl_super_goat_frenzy_idea days = 60 }
+							}
+						}
+					}
+					else = {
+						hidden_effect = { if = { limit = { has_idea = flower_dvl_super_fallen_shock_idea } remove_ideas = flower_dvl_super_fallen_shock_idea } }
+						add_timed_idea = { idea = flower_dvl_super_fallen_shock_idea days = 90 }
+						DVL = {
+							hidden_effect = { if = { limit = { has_idea = flower_dvl_super_overlord_surge_idea } remove_ideas = flower_dvl_super_overlord_surge_idea } }
+							add_timed_idea = { idea = flower_dvl_super_overlord_surge_idea days = 45 }
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+						set_temp_variable = { temp_goat_count = 3 }
+						DVL_sm_summon_dark_young = yes
+						hidden_effect = { if = { limit = { has_idea = DVL_sm_shub_panic_idea } remove_ideas = DVL_sm_shub_panic_idea } }
+						add_timed_idea = { idea = DVL_sm_shub_panic_idea days = 90 }
+					}
+					else = {
+						hidden_effect = { if = { limit = { has_idea = DVL_sm_fallen_down_shock_idea } remove_ideas = DVL_sm_fallen_down_shock_idea } }
+						add_timed_idea = { idea = DVL_sm_fallen_down_shock_idea days = 90 }
+					}
+				}
+			}
+			#档位1：0%-44%或课金沙漏（3发满额）
+			else = {
+				if = {
+					limit = {
+						has_variable = DVL_sm_warn_st_1
+						NOT = { check_variable = { DVL_sm_warn_st_1 = 0 } }
+						var:DVL_sm_warn_st_1 = { controller = { has_war_with = DVL } }
+					}
+					var:DVL_sm_warn_st_1 = { set_state_flag = DVL_sm_target_tmp }
+					set_variable = { DVL_sm_hit_st_id = DVL_sm_warn_st_1 }
+					set_temp_variable = { temp_dvl_did_strike = 1 }
+					DVL_sm_fire_nuke_at_hit_state = yes
+				}
+				else = {
+					set_variable = { DVL_sm_slot_mode = 1 }
+					DVL_sm_pick_best_state = yes
+					if = {
+						limit = { has_variable = DVL_sm_best_st_id }
+						var:DVL_sm_best_st_id = { set_state_flag = DVL_sm_target_tmp }
+						set_variable = { DVL_sm_hit_st_id = DVL_sm_best_st_id }
+						set_temp_variable = { temp_dvl_did_strike = 1 }
+						DVL_sm_fire_nuke_at_hit_state = yes
+					}
+				}
+				if = {
+					limit = {
+						has_variable = DVL_sm_warn_st_2
+						NOT = { check_variable = { DVL_sm_warn_st_2 = 0 } }
+						var:DVL_sm_warn_st_2 = {
+							NOT = { has_state_flag = DVL_sm_target_tmp }
+							controller = { has_war_with = DVL }
+						}
+					}
+					var:DVL_sm_warn_st_2 = { set_state_flag = DVL_sm_target_tmp }
+					set_variable = { DVL_sm_hit_st_id = DVL_sm_warn_st_2 }
+					set_temp_variable = { temp_dvl_did_strike = 1 }
+					DVL_sm_fire_nuke_at_hit_state = yes
+				}
+				else = {
+					set_variable = { DVL_sm_slot_mode = 2 }
+					DVL_sm_pick_best_state = yes
+					if = {
+						limit = { has_variable = DVL_sm_best_st_id }
+						var:DVL_sm_best_st_id = { set_state_flag = DVL_sm_target_tmp }
+						set_variable = { DVL_sm_hit_st_id = DVL_sm_best_st_id }
+						set_temp_variable = { temp_dvl_did_strike = 1 }
+						DVL_sm_fire_nuke_at_hit_state = yes
+					}
+				}
+				if = {
+					limit = {
+						has_variable = DVL_sm_warn_st_3
+						NOT = { check_variable = { DVL_sm_warn_st_3 = 0 } }
+						var:DVL_sm_warn_st_3 = {
+							NOT = { has_state_flag = DVL_sm_target_tmp }
+							controller = { has_war_with = DVL }
+						}
+					}
+					var:DVL_sm_warn_st_3 = { set_state_flag = DVL_sm_target_tmp }
+					set_variable = { DVL_sm_hit_st_id = DVL_sm_warn_st_3 }
+					set_temp_variable = { temp_dvl_did_strike = 1 }
+					DVL_sm_fire_nuke_at_hit_state = yes
+				}
+				else = {
+					set_variable = { DVL_sm_slot_mode = 3 }
+					DVL_sm_pick_best_state = yes
+					if = {
+						limit = { has_variable = DVL_sm_best_st_id }
+						var:DVL_sm_best_st_id = { set_state_flag = DVL_sm_target_tmp }
+						set_variable = { DVL_sm_hit_st_id = DVL_sm_best_st_id }
+						set_temp_variable = { temp_dvl_did_strike = 1 }
+						DVL_sm_fire_nuke_at_hit_state = yes
+					}
+				}
+				every_controlled_state = {
+					limit = { has_state_flag = DVL_sm_target_tmp }
+					clr_state_flag = DVL_sm_target_tmp
+				}
+				if = { limit = { has_variable = DVL_sm_warn_st_1 NOT = { check_variable = { DVL_sm_warn_st_1 = 0 } } } var:DVL_sm_warn_st_1 = { clr_state_flag = DVL_sm_target_tmp } }
+				if = { limit = { has_variable = DVL_sm_warn_st_2 NOT = { check_variable = { DVL_sm_warn_st_2 = 0 } } } var:DVL_sm_warn_st_2 = { clr_state_flag = DVL_sm_target_tmp } }
+				if = { limit = { has_variable = DVL_sm_warn_st_3 NOT = { check_variable = { DVL_sm_warn_st_3 = 0 } } } var:DVL_sm_warn_st_3 = { clr_state_flag = DVL_sm_target_tmp } }
+				clear_variable = DVL_sm_slot_mode
+				clear_variable = DVL_sm_best_st_id
+				if = {
+					limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+					set_country_flag = { flag = flower_dvl_recent_sm_hit days = 180 value = 1 }
+					if = {
+						limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+						set_temp_variable = { temp_goat_count = 6 }
+						DVL_sm_summon_dark_young = yes
+						hidden_effect = { if = { limit = { has_idea = flower_dvl_super_shub_panic_idea } remove_ideas = flower_dvl_super_shub_panic_idea } }
+						add_timed_idea = { idea = flower_dvl_super_shub_panic_idea days = 120 }
+						DVL = {
+							hidden_effect = { if = { limit = { has_idea = flower_dvl_super_goat_frenzy_idea } remove_ideas = flower_dvl_super_goat_frenzy_idea } }
+							if = {
+								limit = { has_idea = red_super_gutou_phase3 }
+								add_timed_idea = { idea = flower_dvl_super_goat_frenzy_idea days = 75 }
+							}
+							else = {
+								add_timed_idea = { idea = flower_dvl_super_goat_frenzy_idea days = 60 }
+							}
+						}
+					}
+					else = {
+						hidden_effect = { if = { limit = { has_idea = flower_dvl_super_fallen_shock_idea } remove_ideas = flower_dvl_super_fallen_shock_idea } }
+						add_timed_idea = { idea = flower_dvl_super_fallen_shock_idea days = 120 }
+						DVL = {
+							hidden_effect = { if = { limit = { has_idea = flower_dvl_super_overlord_surge_idea } remove_ideas = flower_dvl_super_overlord_surge_idea } }
+							add_timed_idea = { idea = flower_dvl_super_overlord_surge_idea days = 45 }
+						}
+					}
+				}
+				else = {
+					if = {
+						limit = { check_variable = { DVL_sm_desp_mode > 0 } }
+						set_temp_variable = { temp_goat_count = 5 }
+						DVL_sm_summon_dark_young = yes
+						hidden_effect = { if = { limit = { has_idea = DVL_sm_shub_panic_idea } remove_ideas = DVL_sm_shub_panic_idea } }
+						add_timed_idea = { idea = DVL_sm_shub_panic_idea days = 120 }
+					}
+					else = {
+						hidden_effect = { if = { limit = { has_idea = DVL_sm_fallen_down_shock_idea } remove_ideas = DVL_sm_fallen_down_shock_idea } }
+						add_timed_idea = { idea = DVL_sm_fallen_down_shock_idea days = 120 }
+					}
+				}
+			}
+
+			#特效回收预约与全玩家战报
+			if = {
+				limit = { check_variable = { temp_dvl_did_strike > 0 } }
+				set_country_flag = { flag = DVL_sm_nuke_actually_landed days = 730 value = 1 }
+				set_temp_variable = { temp_victim_dvl = THIS.id }
+				set_temp_variable = { temp_was_shub = DVL_sm_desp_mode }
+				if = {
+					limit = { has_variable = DVL_sm_camera_st_id }
+					if = {
+						limit = { is_ai = no has_war = no }
+						goto_state = var:DVL_sm_camera_st_id
+					}
+					set_variable = { DVL.DVL_sm_last_cam_st = DVL_sm_camera_st_id }
+					DVL = {
+						if = {
+							limit = { is_ai = no has_variable = DVL_sm_last_cam_st }
+							goto_state = var:DVL_sm_last_cam_st
+						}
+						clear_variable = DVL_sm_last_cam_st
+					}
+				}
+				set_global_flag = { flag = DVL_sm_strike_fx_ttl days = 20 value = 1 }
+				if = {
+					limit = { DVL = { exists = yes } }
+					DVL = { country_event = { id = DVL_super_magic.4 days = 20 } }
+				}
+				country_event = { id = DVL_super_magic.5 days = 181 }
+				clear_variable = DVL_sm_camera_st_id
+				if = {
+					limit = { check_variable = { temp_was_shub > 0 } }
+					set_temp_variable = { temp_dvl_alert_id = 27 }
+					set_temp_variable = { temp_dvl_alert_sfx = 2 }
+				}
+				else = {
+					set_temp_variable = { temp_dvl_alert_id = 25 }
+					set_temp_variable = { temp_dvl_alert_sfx = 1 }
+				}
+				set_temp_variable = { temp_dvl_alert_tag1 = DVL }
+				set_temp_variable = { temp_dvl_alert_tag2 = temp_victim_dvl }
+				DVL_sm_broadcast_alert_to_players = yes
+				if = {
+					limit = { DVL = { is_ai = yes has_idea = red_super_gutou_phase3 } }
+					if = {
+						limit = { check_variable = { temp_was_shub = 0 } }
+						if = {
+							limit = { DVL = { has_country_flag = DVL_shub_cast_cd } }
+							DVL = {
+								clr_country_flag = DVL_shub_cast_cd
+								set_country_flag = { flag = DVL_shub_cast_cd days = 15 value = 1 }
+							}
+						}
+					}
+					else = {
+						clr_country_flag = DVL_super_magic_fallen_cd
+						set_country_flag = { flag = DVL_super_magic_fallen_cd days = 15 value = 1 }
+					}
+					every_country = {
+						limit = { is_ai = no }
+						set_temp_variable = { temp_alert_id = 950 }
+						set_temp_variable = { temp_tag = DVL }
+						set_temp_variable = { temp_tag2 = temp_victim_dvl }
+						flower_ai_push_bottom_right_alert = yes
+					}
+				}
+			}
+			DVL_sm_clear_warning_state = yes
+		}
+	}
+	else = {
+		DVL_sm_clear_warning_state = yes
+	}
+}
+
+#AI黑山羊与本土瞬发巡检
+DVL_sm_check_ai_desperate_cast = {
+	if = {
+		limit = {
+			tag = DVL
+			is_ai = yes
+			has_war = yes
+			DVL_super_magic_system_enabled = yes
+		}
+		#本土入侵优先强断常规预警并瞬发3天课金沙漏
+		if = {
+			limit = {
+				DVL_homeland_invaded = yes
+				NOT = { any_enemy_country = { has_country_flag = DVL_sm_homeland_uncounterable } }
+				OR = {
+					NOT = { has_country_flag = DVL_homeland_emergency_used }
+					NOT = { has_country_flag = DVL_homeland_cast_cd }
+				}
+			}
+			every_enemy_country = {
+				limit = {
+					has_country_flag = DVL_super_magic_warning_active
+					NOT = { has_country_flag = DVL_sm_homeland_uncounterable }
+				}
+				DVL_sm_clear_warning_state = yes
+			}
+			if = {
+				limit = {
+					any_enemy_country = {
+						is_ai = no
+						NOT = { has_country_flag = DVL_super_magic_warning_active }
+						DVL_enemy_occupies_homeland = yes
+					}
+				}
+				set_country_flag = DVL_homeland_emergency_used
+				if = {
+					limit = { flower_dvl_has_super_gutou = yes }
+					set_country_flag = { flag = DVL_homeland_cast_cd days = 50 value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = DVL_homeland_cast_cd days = 90 value = 1 }
+				}
+				random_enemy_country = {
+					limit = {
+						is_ai = no
+						NOT = { has_country_flag = DVL_super_magic_warning_active }
+						DVL_enemy_occupies_homeland = yes
+					}
+					set_temp_variable = { temp_dvl_sm_target = THIS.id }
+					set_temp_variable = { temp_dvl_sm_mode = 2 }
+					DVL_sm_start_warning = yes
+				}
+			}
+			else_if = {
+				limit = {
+					any_enemy_country = {
+						NOT = { has_country_flag = DVL_super_magic_warning_active }
+						DVL_enemy_occupies_homeland = yes
+					}
+				}
+				set_country_flag = DVL_homeland_emergency_used
+				if = {
+					limit = { flower_dvl_has_super_gutou = yes }
+					set_country_flag = { flag = DVL_homeland_cast_cd days = 50 value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = DVL_homeland_cast_cd days = 90 value = 1 }
+				}
+				random_enemy_country = {
+					limit = {
+						NOT = { has_country_flag = DVL_super_magic_warning_active }
+						DVL_enemy_occupies_homeland = yes
+					}
+					set_temp_variable = { temp_dvl_sm_target = THIS.id }
+					set_temp_variable = { temp_dvl_sm_mode = 2 }
+					DVL_sm_start_warning = yes
+				}
+			}
+		}
+		#黑山羊前线僵持施法
+		else_if = {
+			limit = {
+				NOT = { has_idea = DVL_sm_magic_backlash_idea }
+				NOT = { has_idea = flower_dvl_super_backlash_idea }
+				NOT = { any_enemy_country = { has_country_flag = DVL_super_magic_warning_active } }
+				DVL_sm_shub_ai_phase_ready = yes
+				NOT = { has_country_flag = DVL_shub_cast_cd }
+				any_enemy_country = {
+					DVL_sm_is_valid_target = yes
+					OR = {
+						is_ai = no
+						is_major = yes
+						num_divisions > 10
+						num_of_factories > 15
+					}
+					is_neighbor_of = DVL
+					OR = {
+						check_variable = { DVL_front_war_weeks > 3 }
+						AND = {
+							DVL = { flower_dvl_has_super_gutou = yes }
+							check_variable = { DVL_front_war_weeks > 1 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					any_enemy_country = {
+						DVL_sm_is_valid_target = yes
+						is_ai = no
+						is_neighbor_of = DVL
+						OR = {
+							check_variable = { DVL_front_war_weeks > 3 }
+							AND = {
+								DVL = { flower_dvl_has_super_gutou = yes }
+								check_variable = { DVL_front_war_weeks > 1 }
+							}
+						}
+					}
+				}
+				if = {
+					limit = { has_idea = red_super_gutou_phase3 }
+					set_country_flag = { flag = DVL_shub_cast_cd days = 45 value = 1 }
+				}
+				else_if = {
+					limit = { flower_dvl_has_super_gutou = yes }
+					set_country_flag = { flag = DVL_shub_cast_cd days = 65 value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = DVL_shub_cast_cd days = 120 value = 1 }
+				}
+				random_enemy_country = {
+					limit = {
+						DVL_sm_is_valid_target = yes
+						is_ai = no
+						is_neighbor_of = DVL
+						OR = {
+							check_variable = { DVL_front_war_weeks > 3 }
+							AND = {
+								DVL = { flower_dvl_has_super_gutou = yes }
+								check_variable = { DVL_front_war_weeks > 1 }
+							}
+						}
+					}
+					set_temp_variable = { temp_dvl_sm_target = THIS.id }
+					set_temp_variable = { temp_dvl_sm_mode = 1 }
+					DVL_sm_start_warning = yes
+				}
+			}
+			else_if = {
+				limit = {
+					any_enemy_country = {
+						DVL_sm_is_valid_target = yes
+						tag = SOV
+						is_neighbor_of = DVL
+						OR = {
+							check_variable = { DVL_front_war_weeks > 3 }
+							AND = {
+								DVL = { flower_dvl_has_super_gutou = yes }
+								check_variable = { DVL_front_war_weeks > 1 }
+							}
+						}
+					}
+				}
+				if = {
+					limit = { has_idea = red_super_gutou_phase3 }
+					set_country_flag = { flag = DVL_shub_cast_cd days = 45 value = 1 }
+				}
+				else_if = {
+					limit = { flower_dvl_has_super_gutou = yes }
+					set_country_flag = { flag = DVL_shub_cast_cd days = 65 value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = DVL_shub_cast_cd days = 120 value = 1 }
+				}
+				SOV = {
+					set_temp_variable = { temp_dvl_sm_target = THIS.id }
+					set_temp_variable = { temp_dvl_sm_mode = 1 }
+					DVL_sm_start_warning = yes
+				}
+			}
+			else_if = {
+				limit = {
+					any_enemy_country = {
+						DVL_sm_is_valid_target = yes
+						is_major = yes
+						is_neighbor_of = DVL
+						OR = {
+							check_variable = { DVL_front_war_weeks > 3 }
+							AND = {
+								DVL = { flower_dvl_has_super_gutou = yes }
+								check_variable = { DVL_front_war_weeks > 1 }
+							}
+						}
+					}
+				}
+				if = {
+					limit = { has_idea = red_super_gutou_phase3 }
+					set_country_flag = { flag = DVL_shub_cast_cd days = 45 value = 1 }
+				}
+				else_if = {
+					limit = { flower_dvl_has_super_gutou = yes }
+					set_country_flag = { flag = DVL_shub_cast_cd days = 65 value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = DVL_shub_cast_cd days = 120 value = 1 }
+				}
+				random_enemy_country = {
+					limit = {
+						DVL_sm_is_valid_target = yes
+						is_major = yes
+						is_neighbor_of = DVL
+						OR = {
+							check_variable = { DVL_front_war_weeks > 3 }
+							AND = {
+								DVL = { flower_dvl_has_super_gutou = yes }
+								check_variable = { DVL_front_war_weeks > 1 }
+							}
+						}
+					}
+					set_temp_variable = { temp_dvl_sm_target = THIS.id }
+					set_temp_variable = { temp_dvl_sm_mode = 1 }
+					DVL_sm_start_warning = yes
+				}
+			}
+			else_if = {
+				limit = {
+					any_enemy_country = {
+						DVL_sm_is_valid_target = yes
+						is_neighbor_of = DVL
+						OR = { num_divisions > 10 num_of_factories > 15 }
+						OR = {
+							check_variable = { DVL_front_war_weeks > 3 }
+							AND = {
+								DVL = { flower_dvl_has_super_gutou = yes }
+								check_variable = { DVL_front_war_weeks > 1 }
+							}
+						}
+					}
+				}
+				if = {
+					limit = { has_idea = red_super_gutou_phase3 }
+					set_country_flag = { flag = DVL_shub_cast_cd days = 45 value = 1 }
+				}
+				else_if = {
+					limit = { flower_dvl_has_super_gutou = yes }
+					set_country_flag = { flag = DVL_shub_cast_cd days = 65 value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = DVL_shub_cast_cd days = 120 value = 1 }
+				}
+				random_enemy_country = {
+					limit = {
+						DVL_sm_is_valid_target = yes
+						is_neighbor_of = DVL
+						OR = { num_divisions > 10 num_of_factories > 15 }
+						OR = {
+							check_variable = { DVL_front_war_weeks > 3 }
+							AND = {
+								DVL = { flower_dvl_has_super_gutou = yes }
+								check_variable = { DVL_front_war_weeks > 1 }
+							}
+						}
+					}
+					set_temp_variable = { temp_dvl_sm_target = THIS.id }
+					set_temp_variable = { temp_dvl_sm_mode = 1 }
+					DVL_sm_start_warning = yes
+				}
+			}
+		}
+	}
+}
+
+#AI天空坠落巡检
+DVL_sm_check_ai_war_warning = {
+	if = {
+		limit = {
+			tag = DVL
+			is_ai = yes
+			has_war = yes
+			DVL_super_magic_system_enabled = yes
+			NOT = { has_idea = DVL_sm_magic_backlash_idea }
+			NOT = { has_idea = flower_dvl_super_backlash_idea }
+		}
+		every_enemy_country = {
+			limit = {
+				has_country_flag = DVL_super_magic_warning_active
+				NOT = { has_active_mission = DVL_super_magic_fallen_mission }
+				NOT = { has_active_mission = DVL_super_magic_shub_mission }
+				NOT = { has_active_mission = DVL_super_magic_homeland_mission }
+				NOT = { has_active_mission = flower_dvl_super_fallen_mission }
+				NOT = { has_active_mission = flower_dvl_super_shub_mission }
+				NOT = { has_active_mission = flower_dvl_super_homeland_mission }
+			}
+			DVL_sm_clear_warning_state = yes
+		}
+		if = {
+			limit = {
+				NOT = { any_enemy_country = { has_country_flag = DVL_super_magic_warning_active } }
+			}
+		every_enemy_country = {
+			limit = {
+				has_country_flag = DVL_super_magic_fallen_cd
+				NOT = { has_country_flag = DVL_sm_nuke_actually_landed }
+				NOT = { has_country_flag = DVL_super_magic_warning_active }
+				OR = {
+					NOT = { has_variable = DVL_sm_warn_st_1 }
+					check_variable = { DVL_sm_warn_st_1 = 0 }
+				}
+			}
+			clr_country_flag = DVL_super_magic_fallen_cd
+		}
+		if = {
+			limit = {
+				any_enemy_country = {
+					is_ai = no
+					DVL_is_frontline_engaged_target = yes
+					NOT = { has_country_flag = DVL_super_magic_fallen_cd }
+					NOT = { has_country_flag = DVL_super_magic_warning_active }
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					is_ai = no
+					DVL_is_frontline_engaged_target = yes
+					NOT = { has_country_flag = DVL_super_magic_fallen_cd }
+					NOT = { has_country_flag = DVL_super_magic_warning_active }
+				}
+				set_temp_variable = { temp_dvl_sm_target = THIS.id }
+				set_temp_variable = { temp_dvl_sm_mode = 0 }
+				DVL_sm_start_warning = yes
+			}
+		}
+		else_if = {
+			limit = {
+				any_enemy_country = {
+					is_major = yes
+					DVL_is_frontline_engaged_target = yes
+					NOT = { has_country_flag = DVL_super_magic_fallen_cd }
+					NOT = { has_country_flag = DVL_super_magic_warning_active }
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					is_major = yes
+					DVL_is_frontline_engaged_target = yes
+					NOT = { has_country_flag = DVL_super_magic_fallen_cd }
+					NOT = { has_country_flag = DVL_super_magic_warning_active }
+				}
+				set_temp_variable = { temp_dvl_sm_target = THIS.id }
+				set_temp_variable = { temp_dvl_sm_mode = 0 }
+				DVL_sm_start_warning = yes
+			}
+		}
+		else_if = {
+			limit = {
+				any_enemy_country = {
+					is_neighbor_of = DVL
+					OR = { num_divisions > 10 num_of_factories > 15 }
+					DVL_is_frontline_engaged_target = yes
+					NOT = { has_country_flag = DVL_super_magic_fallen_cd }
+					NOT = { has_country_flag = DVL_super_magic_warning_active }
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					is_neighbor_of = DVL
+					OR = { num_divisions > 10 num_of_factories > 15 }
+					DVL_is_frontline_engaged_target = yes
+					NOT = { has_country_flag = DVL_super_magic_fallen_cd }
+					NOT = { has_country_flag = DVL_super_magic_warning_active }
+				}
+				set_temp_variable = { temp_dvl_sm_target = THIS.id }
+				set_temp_variable = { temp_dvl_sm_mode = 0 }
+				DVL_sm_start_warning = yes
+			}
+		}
+		}
+	}
+}
+
+#纳萨力克绝望灵气
+flower_ai_dvl_sync_despair_aura = {
+	if = {
+		limit = {
+			tag = DVL
+			is_ai = yes
+			has_war = yes
+			OR = {
+				has_idea = red_super_gutou_phase2
+				has_idea = red_super_gutou_phase3
+			}
+		}
+		every_enemy_country = {
+			limit = {
+				OR = {
+					is_neighbor_of = DVL
+					any_controlled_state = { is_core_of = DVL }
+					DVL = { any_controlled_state = { is_core_of = PREV.PREV } }
+				}
+			}
+			set_temp_variable = { t_aura_tier = 1 }
+			if = {
+				limit = { DVL = { has_idea = red_super_gutou_phase3 } }
+				add_to_temp_variable = { t_aura_tier = 1 }
+			}
+			if = {
+				limit = { has_country_flag = flower_dvl_recent_sm_hit }
+				add_to_temp_variable = { t_aura_tier = 1 }
+			}
+			if = {
+				limit = {
+					OR = {
+						DVL_enemy_occupies_homeland = yes
+						has_idea = flower_dvl_super_triumph_idea
+					}
+				}
+				subtract_from_temp_variable = { t_aura_tier = 1 }
+			}
+			if = {
+				limit = { check_variable = { t_aura_tier < 1 } }
+				set_temp_variable = { t_aura_tier = 1 }
+			}
+			if = {
+				limit = { check_variable = { t_aura_tier > 3 } }
+				set_temp_variable = { t_aura_tier = 3 }
+			}
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = flower_dvl_despair_aura_dm } } }
+				add_dynamic_modifier = { modifier = flower_dvl_despair_aura_dm }
+			}
+			if = {
+				limit = { check_variable = { t_aura_tier = 3 } }
+				set_variable = { flower_dvl_aura_org_var = -0.20 }
+				set_variable = { flower_dvl_aura_pln_var = -0.35 }
+				set_variable = { flower_dvl_aura_cp_var = -0.35 }
+				set_variable = { flower_dvl_aura_def_var = -0.15 }
+				set_variable = { flower_dvl_aura_atk_var = -0.10 }
+			}
+			else_if = {
+				limit = { check_variable = { t_aura_tier = 2 } }
+				set_variable = { flower_dvl_aura_org_var = -0.15 }
+				set_variable = { flower_dvl_aura_pln_var = -0.25 }
+				set_variable = { flower_dvl_aura_cp_var = -0.25 }
+				set_variable = { flower_dvl_aura_def_var = -0.10 }
+				set_variable = { flower_dvl_aura_atk_var = 0 }
+			}
+			else = {
+				set_variable = { flower_dvl_aura_org_var = -0.10 }
+				set_variable = { flower_dvl_aura_pln_var = -0.15 }
+				set_variable = { flower_dvl_aura_cp_var = -0.15 }
+				set_variable = { flower_dvl_aura_def_var = 0 }
+				set_variable = { flower_dvl_aura_atk_var = 0 }
+			}
+		}
+	}
+	else = {
+		every_country = {
+			limit = { has_dynamic_modifier = { modifier = flower_dvl_despair_aura_dm } }
+			remove_dynamic_modifier = { modifier = flower_dvl_despair_aura_dm }
+			clear_variable = flower_dvl_aura_org_var
+			clear_variable = flower_dvl_aura_pln_var
+			clear_variable = flower_dvl_aura_cp_var
+			clear_variable = flower_dvl_aura_def_var
+			clear_variable = flower_dvl_aura_atk_var
+		}
+	}
+}
+
+#世界级道具绝死封锁
+flower_ai_dvl_tick_world_item_strike = {
+	if = {
+		limit = {
+			tag = DVL
+			is_ai = yes
+			has_war = yes
+			OR = {
+				has_idea = red_super_gutou_phase2
+				has_idea = red_super_gutou_phase3
+			}
+			NOT = { has_country_flag = flower_dvl_world_item_cd }
+			any_enemy_country = {
+				exists = yes
+				is_neighbor_of = DVL
+				any_controlled_state = {
+					impassable = no
+					any_neighbor_state = {
+						controller = {
+							OR = {
+								tag = DVL
+								is_in_faction_with = DVL
+								is_subject_of = DVL
+							}
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { has_idea = red_super_gutou_phase3 }
+			set_country_flag = { flag = flower_dvl_world_item_cd days = 50 value = 1 }
+			set_temp_variable = { temp_wi_hits = 2 }
+		}
+		else = {
+			set_country_flag = { flag = flower_dvl_world_item_cd days = 70 value = 1 }
+			set_temp_variable = { temp_wi_hits = 1 }
+		}
+		clear_variable = flower_dvl_wi_target
+		if = {
+			limit = {
+				any_enemy_country = {
+					is_ai = no
+					is_neighbor_of = DVL
+					any_controlled_state = {
+						impassable = no
+						any_neighbor_state = {
+							controller = {
+								OR = { tag = DVL is_in_faction_with = DVL is_subject_of = DVL }
+							}
+						}
+					}
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					is_ai = no
+					is_neighbor_of = DVL
+					any_controlled_state = {
+						impassable = no
+						any_neighbor_state = {
+							controller = {
+								OR = { tag = DVL is_in_faction_with = DVL is_subject_of = DVL }
+							}
+						}
+					}
+				}
+				set_variable = { DVL.flower_dvl_wi_target = THIS.id }
+			}
+		}
+		else_if = {
+			limit = {
+				any_enemy_country = {
+					tag = SOV
+					is_neighbor_of = DVL
+					any_controlled_state = {
+						impassable = no
+						any_neighbor_state = {
+							controller = {
+								OR = { tag = DVL is_in_faction_with = DVL is_subject_of = DVL }
+							}
+						}
+					}
+				}
+			}
+			SOV = { set_variable = { DVL.flower_dvl_wi_target = THIS.id } }
+		}
+		else_if = {
+			limit = {
+				any_enemy_country = {
+					is_major = yes
+					is_neighbor_of = DVL
+					any_controlled_state = {
+						impassable = no
+						any_neighbor_state = {
+							controller = {
+								OR = { tag = DVL is_in_faction_with = DVL is_subject_of = DVL }
+							}
+						}
+					}
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					is_major = yes
+					is_neighbor_of = DVL
+					any_controlled_state = {
+						impassable = no
+						any_neighbor_state = {
+							controller = {
+								OR = { tag = DVL is_in_faction_with = DVL is_subject_of = DVL }
+							}
+						}
+					}
+				}
+				set_variable = { DVL.flower_dvl_wi_target = THIS.id }
+			}
+		}
+		else = {
+			random_enemy_country = {
+				limit = {
+					is_neighbor_of = DVL
+					any_controlled_state = {
+						impassable = no
+						any_neighbor_state = {
+							controller = {
+								OR = { tag = DVL is_in_faction_with = DVL is_subject_of = DVL }
+							}
+						}
+					}
+				}
+				set_variable = { DVL.flower_dvl_wi_target = THIS.id }
+			}
+		}
+		if = {
+			limit = { has_variable = flower_dvl_wi_target }
+			var:flower_dvl_wi_target = {
+				add_command_power = -35
+				hidden_effect = { if = { limit = { has_idea = flower_dvl_world_item_seal_idea } remove_ideas = flower_dvl_world_item_seal_idea } }
+				add_timed_idea = { idea = flower_dvl_world_item_seal_idea days = 30 }
+				set_temp_variable = { temp_wi_left = temp_wi_hits }
+				while_loop_effect = {
+					limit = { check_variable = { temp_wi_left > 0 } }
+					set_temp_variable = { t_wi_best = -1 }
+					clear_variable = flower_dvl_wi_st
+					every_controlled_state = {
+						limit = {
+							impassable = no
+							NOT = { has_state_flag = flower_dvl_wi_picked_tmp }
+							any_neighbor_state = {
+								controller = {
+									OR = { tag = DVL is_in_faction_with = DVL is_subject_of = DVL }
+								}
+							}
+						}
+						set_temp_variable = { t_wi_sc = 10 }
+						if = { limit = { controller = { divisions_in_state = { state = PREV size > 2 } } } add_to_temp_variable = { t_wi_sc = 40 } }
+						if = { limit = { controller = { divisions_in_state = { state = PREV size > 6 } } } add_to_temp_variable = { t_wi_sc = 60 } }
+						if = { limit = { controller = { divisions_in_state = { state = PREV size > 12 } } } add_to_temp_variable = { t_wi_sc = 80 } }
+						if = {
+							limit = { check_variable = { t_wi_sc > t_wi_best } }
+							set_temp_variable = { t_wi_best = t_wi_sc }
+							set_variable = { PREV.flower_dvl_wi_st = THIS.id }
+						}
+					}
+					if = {
+						limit = { has_variable = flower_dvl_wi_st }
+						var:flower_dvl_wi_st = {
+							set_state_flag = flower_dvl_wi_picked_tmp
+							set_state_flag = { flag = flower_dvl_death_domain_active days = 30 value = 1 }
+							if = {
+								limit = { NOT = { has_dynamic_modifier = { modifier = flower_dvl_death_domain_mod } } }
+								add_dynamic_modifier = { modifier = flower_dvl_death_domain_mod }
+							}
+							damage_units = {
+								state = THIS
+								limit = { NOT = { tag = DVL } NOT = { is_in_faction_with = DVL } }
+								org_damage = 0.40
+								str_damage = 0.15
+								ratio = yes
+								army = yes
+							}
+						}
+						clear_variable = flower_dvl_wi_st
+					}
+					subtract_from_temp_variable = { temp_wi_left = 1 }
+				}
+				every_controlled_state = {
+					limit = { has_state_flag = flower_dvl_wi_picked_tmp }
+					clr_state_flag = flower_dvl_wi_picked_tmp
+				}
+			}
+			if = {
+				limit = { has_tech = magic_weapons5 }
+				add_equipment_to_stockpile = { type = magic_assault_equipment_2 amount = 400 producer = DVL }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = magic_assault_equipment_1 amount = 400 producer = DVL }
+			}
+			if = {
+				limit = { has_tech = magic_artillery3 }
+				add_equipment_to_stockpile = { type = magic_artillery_equipment_2 amount = 200 producer = DVL }
+			}
+			else_if = {
+				limit = { has_tech = magic_artillery2 }
+				add_equipment_to_stockpile = { type = magic_artillery_equipment_1 amount = 200 producer = DVL }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = DVL }
+			}
+			set_temp_variable = { temp_wi_victim = flower_dvl_wi_target }
+			clear_variable = flower_dvl_wi_target
+			every_country = {
+				limit = { is_ai = no }
+				hidden_effect = { scoped_sound_effect = "DVL_sfx_super_magic_chant" }
+				set_temp_variable = { temp_alert_id = 949 }
+				set_temp_variable = { temp_tag = DVL }
+				set_temp_variable = { temp_tag2 = temp_wi_victim }
+				flower_ai_push_bottom_right_alert = yes
+			}
+		}
+	}
+}

@@ -11,7 +11,7 @@ flower_mc_has_furnace = { check_variable = { flower_mc_inv^82 > 0 } }
 flower_mc_has_blast_furnace = { check_variable = { flower_mc_inv^83 > 0 } }
 flower_mc_has_any_furnace = { OR = { flower_mc_has_furnace = yes flower_mc_has_blast_furnace = yes } }
 flower_mc_has_smoker = { check_variable = { flower_mc_inv^84 > 0 } }
-flower_mc_has_campfire = { check_variable = { flower_mc_inv^188 > 0 } }
+flower_mc_has_campfire = { OR = { check_variable = { flower_mc_inv^188 > 0 } check_variable = { flower_mc_inv^239 > 0 } } }
 flower_mc_has_stonecutter = { check_variable = { flower_mc_inv^85 > 0 } }
 flower_mc_has_grindstone = { check_variable = { flower_mc_inv^86 > 0 } }
 flower_mc_has_smithing_table = { check_variable = { flower_mc_inv^87 > 0 } }
@@ -150,5 +150,35 @@ flower_mc_milk_has_target = {
 		has_idea = flower_anom10_snapped_idea
 		has_idea = flower_anom10_antman_flushed_idea
 		has_idea = flower_anom10_antman_boom_idea
+	}
+}
+
+flower_mc_can_fill_grid = {
+	check_variable = { flower_mc_sel_item > 0 }
+	check_variable = { flower_mc_sel_cnt > 0 }
+	OR = {
+		check_variable = { flower_mc_g1 = 0 }
+		check_variable = { flower_mc_g2 = 0 }
+		check_variable = { flower_mc_g4 = 0 }
+		check_variable = { flower_mc_g5 = 0 }
+		AND = { check_variable = { flower_mc_g1 = flower_mc_sel_item } check_variable = { flower_mc_g1_c < 64 } }
+		AND = { check_variable = { flower_mc_g2 = flower_mc_sel_item } check_variable = { flower_mc_g2_c < 64 } }
+		AND = { check_variable = { flower_mc_g4 = flower_mc_sel_item } check_variable = { flower_mc_g4_c < 64 } }
+		AND = { check_variable = { flower_mc_g5 = flower_mc_sel_item } check_variable = { flower_mc_g5_c < 64 } }
+		AND = {
+			flower_mc_has_workbench = yes
+			OR = {
+				check_variable = { flower_mc_g3 = 0 }
+				check_variable = { flower_mc_g6 = 0 }
+				check_variable = { flower_mc_g7 = 0 }
+				check_variable = { flower_mc_g8 = 0 }
+				check_variable = { flower_mc_g9 = 0 }
+				AND = { check_variable = { flower_mc_g3 = flower_mc_sel_item } check_variable = { flower_mc_g3_c < 64 } }
+				AND = { check_variable = { flower_mc_g6 = flower_mc_sel_item } check_variable = { flower_mc_g6_c < 64 } }
+				AND = { check_variable = { flower_mc_g7 = flower_mc_sel_item } check_variable = { flower_mc_g7_c < 64 } }
+				AND = { check_variable = { flower_mc_g8 = flower_mc_sel_item } check_variable = { flower_mc_g8_c < 64 } }
+				AND = { check_variable = { flower_mc_g9 = flower_mc_sel_item } check_variable = { flower_mc_g9_c < 64 } }
+			}
+		}
 	}
 }

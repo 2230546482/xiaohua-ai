@@ -561,6 +561,117 @@ RYU_recruit_doom_generals_effect = {
 			}
 		}
 	}
+	RYU_recruit_xiaofei_generals_effect = yes
+}
+
+#小菲一号至十号
+RYU_recruit_xiaofei_generals_effect = {
+	if = {
+		limit = { NOT = { has_global_flag = RYU_xiaofei_generals_recruited } }
+		set_global_flag = RYU_xiaofei_generals_recruited
+		RYU = {
+			create_corps_commander = {
+				name = "RYU_doom_xiaofei_1"
+				gfx = "GFX_portrait_AH_RYU_xiaofei"
+				traits = { infantry_officer naval_invader commando }
+				skill = 4
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 4
+			}
+			create_corps_commander = {
+				name = "RYU_doom_xiaofei_2"
+				gfx = "GFX_portrait_AH_RYU_xiaofei"
+				traits = { infantry_officer fortress_buster trait_engineer }
+				skill = 4
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 4
+				logistics_skill = 3
+			}
+			create_corps_commander = {
+				name = "RYU_doom_xiaofei_3"
+				gfx = "GFX_portrait_AH_RYU_xiaofei"
+				traits = { infantry_officer organizer skilled_staffer }
+				skill = 4
+				attack_skill = 3
+				defense_skill = 4
+				planning_skill = 4
+				logistics_skill = 4
+			}
+			create_corps_commander = {
+				name = "RYU_doom_xiaofei_4"
+				gfx = "GFX_portrait_AH_RYU_xiaofei"
+				traits = { career_officer hill_fighter trait_mountaineer }
+				skill = 3
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 3
+			}
+			create_corps_commander = {
+				name = "RYU_doom_xiaofei_5"
+				gfx = "GFX_portrait_AH_RYU_xiaofei"
+				traits = { commando jungle_rat }
+				skill = 3
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 4
+			}
+			create_corps_commander = {
+				name = "RYU_doom_xiaofei_6"
+				gfx = "GFX_portrait_AH_RYU_xiaofei"
+				traits = { trickster urban_assault_specialist }
+				skill = 3
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 4
+				logistics_skill = 3
+			}
+			create_corps_commander = {
+				name = "RYU_doom_xiaofei_7"
+				gfx = "GFX_portrait_AH_RYU_xiaofei"
+				traits = { winter_specialist ranger }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 4
+				planning_skill = 3
+				logistics_skill = 4
+			}
+			create_corps_commander = {
+				name = "RYU_doom_xiaofei_8"
+				gfx = "GFX_portrait_AH_RYU_xiaofei"
+				traits = { inflexible_strategist trait_engineer }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 4
+				planning_skill = 4
+				logistics_skill = 3
+			}
+			create_corps_commander = {
+				name = "RYU_doom_xiaofei_9"
+				gfx = "GFX_portrait_AH_RYU_xiaofei"
+				traits = { brilliant_strategist naval_invader }
+				skill = 3
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 3
+			}
+			create_corps_commander = {
+				name = "RYU_doom_xiaofei_10"
+				gfx = "GFX_portrait_AH_RYU_xiaofei"
+				traits = { panzer_leader organizer }
+				skill = 3
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 4
+			}
+		}
+	}
 }
 
 # 提前突袭 AI 平安京（ONM）并在 327 投送黑魔法陆战先锋
@@ -1316,6 +1427,194 @@ RYU_join_dvl_faction_effect = {
 	}
 }
 
+#塔菲发起翡翠白银合盟
+RYU_SHY_form_mutual_faction_from_ryu_effect = {
+	if = {
+		limit = { NOT = { RYU = { is_in_faction_with = SHY } } }
+		RYU = {
+			if = {
+				limit = {
+					is_in_faction = yes
+					is_faction_leader = no
+				}
+				leave_faction = yes
+			}
+			if = {
+				limit = { is_in_faction = no }
+				set_rule = { can_create_factions = yes }
+				create_faction = RYU_SHY_JADE_SILVER_FACTION
+			}
+			else = {
+				set_faction_name = RYU_SHY_JADE_SILVER_FACTION
+			}
+		}
+		if = {
+			limit = { SHY = { is_faction_leader = yes } }
+			every_other_country = {
+				limit = {
+					is_in_faction_with = SHY
+					NOT = { tag = RYU }
+					NOT = { has_war_with = RYU }
+				}
+				set_country_flag = RYU_SHY_merge_member
+			}
+			SHY = { dismantle_faction = yes }
+		}
+		else_if = {
+			limit = { SHY = { is_in_faction = yes } }
+			SHY = { leave_faction = yes }
+		}
+		RYU = { add_to_faction = SHY }
+		every_country = {
+			limit = {
+				OR = {
+					has_country_flag = RYU_SHY_merge_member
+					is_subject_of = SHY
+				}
+				NOT = { tag = RYU }
+				NOT = { tag = SHY }
+				NOT = { has_war_with = RYU }
+				NOT = { is_in_faction_with = RYU }
+			}
+			clr_country_flag = RYU_SHY_merge_member
+			RYU = { add_to_faction = PREV }
+		}
+		every_country = {
+			limit = { has_country_flag = RYU_SHY_merge_member }
+			clr_country_flag = RYU_SHY_merge_member
+		}
+	}
+	if = {
+		limit = { RYU = { NOT = { has_idea = RYU_SHY_jade_silver_pact } } }
+		RYU = { add_ideas = RYU_SHY_jade_silver_pact }
+	}
+	if = {
+		limit = { SHY = { NOT = { has_idea = RYU_SHY_jade_silver_pact } } }
+		SHY = { add_ideas = RYU_SHY_jade_silver_pact }
+	}
+	set_global_flag = RYU_SHY_mutual_faction_formed
+	if = {
+		limit = { NOT = { has_global_flag = RYU_SHY_alliance_news_fired } }
+		set_global_flag = RYU_SHY_alliance_news_fired
+		hidden_effect = {
+			every_country = {
+				limit = { is_ai = no }
+				news_event = { id = flower_ryu.114 days = 1 }
+			}
+		}
+	}
+}
+
+#世羽发起翡翠白银合盟
+RYU_SHY_form_mutual_faction_from_shy_effect = {
+	if = {
+		limit = { NOT = { SHY = { is_in_faction_with = RYU } } }
+		SHY = {
+			if = {
+				limit = {
+					is_in_faction = yes
+					is_faction_leader = no
+				}
+				leave_faction = yes
+			}
+			if = {
+				limit = { is_in_faction = no }
+				set_rule = { can_create_factions = yes }
+				create_faction = RYU_SHY_JADE_SILVER_FACTION
+			}
+			else = {
+				set_faction_name = RYU_SHY_JADE_SILVER_FACTION
+			}
+		}
+		if = {
+			limit = { RYU = { is_faction_leader = yes } }
+			every_other_country = {
+				limit = {
+					is_in_faction_with = RYU
+					NOT = { tag = SHY }
+					NOT = { has_war_with = SHY }
+				}
+				set_country_flag = RYU_SHY_merge_member
+			}
+			RYU = { dismantle_faction = yes }
+		}
+		else_if = {
+			limit = { RYU = { is_in_faction = yes } }
+			RYU = { leave_faction = yes }
+		}
+		SHY = { add_to_faction = RYU }
+		every_country = {
+			limit = {
+				OR = {
+					has_country_flag = RYU_SHY_merge_member
+					is_subject_of = RYU
+				}
+				NOT = { tag = SHY }
+				NOT = { tag = RYU }
+				NOT = { has_war_with = SHY }
+				NOT = { is_in_faction_with = SHY }
+			}
+			clr_country_flag = RYU_SHY_merge_member
+			SHY = { add_to_faction = PREV }
+		}
+		every_country = {
+			limit = { has_country_flag = RYU_SHY_merge_member }
+			clr_country_flag = RYU_SHY_merge_member
+		}
+	}
+	if = {
+		limit = { SHY = { NOT = { has_idea = RYU_SHY_jade_silver_pact } } }
+		SHY = { add_ideas = RYU_SHY_jade_silver_pact }
+	}
+	if = {
+		limit = { RYU = { NOT = { has_idea = RYU_SHY_jade_silver_pact } } }
+		RYU = { add_ideas = RYU_SHY_jade_silver_pact }
+	}
+	set_global_flag = RYU_SHY_mutual_faction_formed
+	if = {
+		limit = { NOT = { has_global_flag = RYU_SHY_alliance_news_fired } }
+		set_global_flag = RYU_SHY_alliance_news_fired
+		hidden_effect = {
+			every_country = {
+				limit = { is_ai = no }
+				news_event = { id = flower_shy.112 days = 1 }
+			}
+		}
+	}
+}
+
+#塔菲请求与世羽结盟
+RYU_request_shy_alliance_effect = {
+	custom_effect_tooltip = RYU_shy_eden_pact_tt
+	show_ideas_tooltip = RYU_SHY_jade_silver_pact
+	hidden_effect = {
+		if = {
+			limit = { RYU = { is_in_faction_with = SHY } }
+			RYU_SHY_form_mutual_faction_from_ryu_effect = yes
+		}
+		else_if = {
+			limit = { RYU_can_ally_shy_trigger = yes }
+			if = {
+				limit = { SHY = { is_ai = no } }
+				SHY = { country_event = { id = flower_shy.301 days = 1 } }
+			}
+			else = {
+				RYU_SHY_form_mutual_faction_from_ryu_effect = yes
+			}
+		}
+		else = {
+			RYU = {
+				add_ideas = RYU_doom_lone_emperor
+				if = {
+					limit = { is_in_faction = no }
+					set_rule = { can_create_factions = yes }
+					create_faction = RYU_DOOM_LONE_FACTION
+				}
+			}
+		}
+	}
+}
+
 # 触发 P3 终焉暴走
 RYU_trigger_phase3_effect = {
 	if = {
@@ -1339,6 +1638,10 @@ RYU_trigger_phase3_effect = {
 						owner = RYU
 						count = 12
 					}
+				}
+				if = {
+					limit = { NOT = { has_completed_focus = RYU_subscribe_taffy_overdrive } }
+					complete_national_focus = RYU_subscribe_taffy_overdrive
 				}
 			}
 			every_country = {
@@ -1404,6 +1707,10 @@ RYU_periodic_boss_check_effect = {
 	if = {
 		limit = { has_global_flag = RYU_taffyveria_active }
 		RYU_guard_focus_tree_effect = yes
+		if = {
+			limit = { NOT = { has_global_flag = RYU_xiaofei_generals_recruited } }
+			RYU_recruit_xiaofei_generals_effect = yes
+		}
 		# 防止主模组 event_JAP.txt 篡改国名或和平移交琉球(526)
 		RYU = {
 			if = {

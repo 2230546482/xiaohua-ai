@@ -1194,9 +1194,9 @@ flower_ai_dvl_boost_progression = {
 				date > 1940.1.1
 				NOT = { has_country_flag = flower_dvl_quarterly_supply_cd }
 			}
-			set_country_flag = { flag = flower_dvl_quarterly_supply_cd days = 90 value = 1 }
-			add_equipment_to_stockpile = { type = magic_assault_equipment_1 amount = 500 producer = DVL }
-			add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = DVL }
+			set_country_flag = { flag = flower_dvl_quarterly_supply_cd days = 45 value = 1 }
+			add_equipment_to_stockpile = { type = magic_assault_equipment_1 amount = 600 producer = DVL }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 350 producer = DVL }
 			if = {
 				limit = { has_tech = magic_tank_2 }
 				flower_ai_maintain_magic_tank_variants = yes
@@ -1209,11 +1209,11 @@ flower_ai_dvl_boost_progression = {
 			}
 			if = {
 				limit = { has_idea = red_super_gutou_phase3 }
-				add_equipment_to_stockpile = { type = DVL_dark_young_equipment_0 amount = 40 producer = DVL }
+				add_equipment_to_stockpile = { type = DVL_dark_young_equipment_0 amount = 350 producer = DVL }
 			}
 			else_if = {
 				limit = { has_idea = red_super_gutou_phase2 }
-				add_equipment_to_stockpile = { type = DVL_dark_young_equipment_0 amount = 20 producer = DVL }
+				add_equipment_to_stockpile = { type = DVL_dark_young_equipment_0 amount = 200 producer = DVL }
 			}
 		}
 	}
@@ -1242,43 +1242,50 @@ flower_ai_sov_pick_best_state = {
 		set_temp_variable = { t_af = building_level@arms_factory }
 		if = {
 			limit = { check_variable = { t_sov_slot_mode = 2 } }
-			multiply_temp_variable = { t_af = 20 }
+			multiply_temp_variable = { t_af = 12 }
 		}
 		else = {
-			multiply_temp_variable = { t_af = 14 }
+			multiply_temp_variable = { t_af = 8 }
 		}
 		add_to_temp_variable = { st_score = t_af }
 		set_temp_variable = { t_ic = building_level@industrial_complex }
-		multiply_temp_variable = { t_ic = 8 }
+		multiply_temp_variable = { t_ic = 4 }
 		add_to_temp_variable = { st_score = t_ic }
 		if = { limit = { air_base > 0 } add_to_temp_variable = { st_score = 12 } }
 		if = { limit = { air_base > 3 } add_to_temp_variable = { st_score = 18 } }
+		if = {
+			limit = { any_province_building_level = { province = { all_provinces = yes } building = supply_node level > 0 } }
+			add_to_temp_variable = { st_score = 75 }
+			if = {
+				limit = { check_variable = { t_sov_slot_mode = 2 } }
+				add_to_temp_variable = { st_score = 35 }
+			}
+		}
 		set_temp_variable = { t_sv = state_strategic_value }
-		multiply_temp_variable = { t_sv = 1.2 }
+		multiply_temp_variable = { t_sv = 0.8 }
 		add_to_temp_variable = { st_score = t_sv }
-		if = { limit = { is_core_of = PREV } add_to_temp_variable = { st_score = 25 } }
-		if = { limit = { is_in_home_area = yes } add_to_temp_variable = { st_score = 20 } }
-		if = { limit = { is_island_state = yes } add_to_temp_variable = { st_score = -35 } }
+		if = { limit = { is_core_of = PREV } add_to_temp_variable = { st_score = 20 } }
+		if = { limit = { is_in_home_area = yes } add_to_temp_variable = { st_score = 15 } }
+		if = { limit = { is_island_state = yes } add_to_temp_variable = { st_score = -40 } }
 		if = {
 			limit = { is_capital = yes }
-			if = {
-				limit = {
-					check_variable = { t_sov_slot_mode = 1 }
-					check_variable = { t_sov_desp_mode = 0 }
-				}
-				add_to_temp_variable = { st_score = 45 }
-			}
-			else = {
-				add_to_temp_variable = { st_score = 15 }
-			}
+			add_to_temp_variable = { st_score = 25 }
 		}
 		if = {
 			limit = { controller = { divisions_in_state = { state = PREV size > 2 } } }
-			add_to_temp_variable = { st_score = 30 }
+			add_to_temp_variable = { st_score = 60 }
 		}
 		if = {
 			limit = { controller = { divisions_in_state = { state = PREV size > 6 } } }
-			add_to_temp_variable = { st_score = 45 }
+			add_to_temp_variable = { st_score = 110 }
+		}
+		if = {
+			limit = { controller = { divisions_in_state = { state = PREV size > 12 } } }
+			add_to_temp_variable = { st_score = 160 }
+			if = {
+				limit = { check_variable = { t_sov_slot_mode = 1 } }
+				add_to_temp_variable = { st_score = 40 }
+			}
 		}
 		if = {
 			limit = {
@@ -1292,12 +1299,32 @@ flower_ai_sov_pick_best_state = {
 				}
 			}
 			if = {
-				limit = { check_variable = { t_sov_desp_mode > 0 } }
-				add_to_temp_variable = { st_score = 110 }
+				limit = {
+					OR = {
+						check_variable = { t_sov_slot_mode = 1 }
+						check_variable = { t_sov_desp_mode > 0 }
+					}
+				}
+				add_to_temp_variable = { st_score = 180 }
 			}
 			else = {
-				add_to_temp_variable = { st_score = 55 }
+				add_to_temp_variable = { st_score = 110 }
 			}
+		}
+		else_if = {
+			limit = {
+				any_neighbor_state = {
+					any_neighbor_state = {
+						controller = {
+							OR = {
+								tag = SOV
+								is_in_faction_with = SOV
+							}
+						}
+					}
+				}
+			}
+			add_to_temp_variable = { st_score = 45 }
 		}
 		if = {
 			limit = { check_variable = { st_score > t_sov_best_score } }
@@ -1385,13 +1412,22 @@ flower_ai_recalc_sov_disrupt = {
 		}
 		if = {
 			limit = { is_ai = yes tag = DVL flower_dvl_has_super_gutou = yes }
-			add_to_variable = { flower_sov_disrupt_passive = 25 }
+			add_to_variable = { flower_sov_disrupt_passive = 10 }
 		}
-		clamp_variable = { var = flower_sov_disrupt_passive min = 0 max = 20 }
+		clamp_variable = { var = flower_sov_disrupt_passive min = 0 max = 15 }
 		set_variable = { flower_sov_disrupt = flower_sov_disrupt_passive }
 		add_to_variable = { flower_sov_disrupt = flower_sov_disrupt_front }
 		add_to_variable = { flower_sov_disrupt = flower_sov_disrupt_ops }
-		clamp_variable = { var = flower_sov_disrupt min = 0 max = 100 }
+		if = {
+			limit = {
+				SOV = { has_idea = red_super_sov_phase3 }
+				NOT = { check_variable = { flower_sov_disrupt_front > 99 } }
+			}
+			clamp_variable = { var = flower_sov_disrupt min = 0 max = 85 }
+		}
+		else = {
+			clamp_variable = { var = flower_sov_disrupt min = 0 max = 100 }
+		}
 		if = {
 			limit = {
 				check_variable = { flower_sov_disrupt > 99 }
@@ -1417,7 +1453,7 @@ flower_ai_sov_op_rail = {
 			add_command_power = -40
 			air_experience = -35
 			set_country_flag = flower_sov_op_rail_done
-			add_to_variable = { flower_sov_disrupt_ops = 15 }
+			add_to_variable = { flower_sov_disrupt_ops = 10 }
 			flower_ai_recalc_sov_disrupt = yes
 		}
 		else_if = {
@@ -1429,7 +1465,7 @@ flower_ai_sov_op_rail = {
 			add_to_variable = { ubs_save = -350 }
 			flower_ai_sync_hcp_ui = yes
 			set_country_flag = flower_sov_op_rail_done
-			add_to_variable = { flower_sov_disrupt_ops = 15 }
+			add_to_variable = { flower_sov_disrupt_ops = 10 }
 			flower_ai_recalc_sov_disrupt = yes
 		}
 	}
@@ -1463,7 +1499,7 @@ flower_ai_sov_op_arty = {
 			add_equipment_to_stockpile = { type = infantry_equipment amount = -2400 }
 		}
 		set_country_flag = flower_sov_op_arty_done
-		add_to_variable = { flower_sov_disrupt_ops = 15 }
+		add_to_variable = { flower_sov_disrupt_ops = 10 }
 		flower_ai_recalc_sov_disrupt = yes
 	}
 }
@@ -1483,10 +1519,10 @@ flower_ai_sov_op_comms = {
 		set_country_flag = flower_sov_op_comms_done
 		if = {
 			limit = { has_intelligence_agency = yes }
-			add_to_variable = { flower_sov_disrupt_ops = 20 }
+			add_to_variable = { flower_sov_disrupt_ops = 15 }
 		}
 		else = {
-			add_to_variable = { flower_sov_disrupt_ops = 15 }
+			add_to_variable = { flower_sov_disrupt_ops = 10 }
 		}
 		flower_ai_recalc_sov_disrupt = yes
 	}
@@ -1504,7 +1540,7 @@ flower_ai_sov_op_line = {
 		hidden_effect = { if = { limit = { has_idea = flower_sov_at_fort_prep_idea } remove_ideas = flower_sov_at_fort_prep_idea } }
 		add_timed_idea = { idea = flower_sov_at_fort_prep_idea days = 60 }
 		set_country_flag = flower_sov_op_line_done
-		add_to_variable = { flower_sov_disrupt_ops = 10 }
+		add_to_variable = { flower_sov_disrupt_ops = 5 }
 		flower_ai_recalc_sov_disrupt = yes
 	}
 }
@@ -1747,22 +1783,26 @@ flower_ai_sov_trigger_perfect_break = {
 				limit = { check_variable = { flower_sov_desp_mode > 0 } }
 				SOV = {
 					hidden_effect = { if = { limit = { has_idea = flower_sov_iron_curtain_backlash_idea } remove_ideas = flower_sov_iron_curtain_backlash_idea } }
-					add_timed_idea = { idea = flower_sov_iron_curtain_backlash_idea days = 20 }
+					add_timed_idea = { idea = flower_sov_iron_curtain_backlash_idea days = 15 }
+					clr_country_flag = flower_sov_iron_curtain_cd
+					set_country_flag = { flag = flower_sov_iron_curtain_cd days = 35 value = 1 }
 				}
 			}
 			else = {
 				SOV = {
 					hidden_effect = { if = { limit = { has_idea = flower_sov_offensive_backlash_idea } remove_ideas = flower_sov_offensive_backlash_idea } }
-					add_timed_idea = { idea = flower_sov_offensive_backlash_idea days = 20 }
+					add_timed_idea = { idea = flower_sov_offensive_backlash_idea days = 15 }
 				}
+				clr_country_flag = flower_sov_kirov_struck
+				set_country_flag = { flag = flower_sov_kirov_struck days = 25 value = 1 }
 			}
 		}
 		hidden_effect = { if = { limit = { has_idea = flower_sov_offensive_triumph_idea } remove_ideas = flower_sov_offensive_triumph_idea } }
-		add_timed_idea = { idea = flower_sov_offensive_triumph_idea days = 45 }
+		add_timed_idea = { idea = flower_sov_offensive_triumph_idea days = 30 }
 		if = {
 			limit = { has_country_flag = flower_sov_op_line_done }
 			hidden_effect = { if = { limit = { has_idea = flower_sov_at_fort_shield_idea } remove_ideas = flower_sov_at_fort_shield_idea } }
-			add_timed_idea = { idea = flower_sov_at_fort_shield_idea days = 90 }
+			add_timed_idea = { idea = flower_sov_at_fort_shield_idea days = 45 }
 		}
 		if = {
 			limit = { is_ai = no }
@@ -1791,7 +1831,17 @@ flower_ai_start_sov_strike_warning = {
 			}
 		}
 		var:flower_sov_strike_target = {
-			set_country_flag = { flag = flower_sov_warning_active days = 25 value = 1 }
+			if = {
+				limit = { check_variable = { flower_sov_is_desperate > 1 } }
+				set_country_flag = { flag = flower_sov_warning_active days = 10 value = 1 }
+			}
+			else_if = {
+				limit = { check_variable = { flower_sov_is_desperate > 0 } }
+				set_country_flag = { flag = flower_sov_warning_active days = 15 value = 1 }
+			}
+			else = {
+				set_country_flag = { flag = flower_sov_warning_active days = 18 value = 1 }
+			}
 			clr_country_flag = flower_sov_op_rail_done
 			clr_country_flag = flower_sov_op_arty_done
 			clr_country_flag = flower_sov_op_comms_done
@@ -1882,7 +1932,13 @@ flower_ai_start_sov_strike_warning = {
 				country_event = { id = FLWAI.952 }
 			}
 			else = {
-				set_country_flag = { flag = flower_sov_kirov_struck days = 75 value = 1 }
+				if = {
+					limit = { SOV = { has_idea = red_super_sov_phase3 } }
+					set_country_flag = { flag = flower_sov_kirov_struck days = 30 value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = flower_sov_kirov_struck days = 45 value = 1 }
+				}
 				if = {
 					limit = { NOT = { has_active_mission = flower_sov_kirov_warning_mission } }
 					activate_mission = flower_sov_kirov_warning_mission
@@ -1986,8 +2042,8 @@ flower_ai_sov_fire_strike_at_hit_state = {
 				damage_units = {
 					state = THIS
 					limit = { NOT = { tag = SOV } NOT = { is_in_faction_with = SOV } }
-					org_damage = 0.70
-					str_damage = 0.50
+					org_damage = 0.75
+					str_damage = 0.55
 					ratio = yes
 					army = yes
 				}
@@ -1998,13 +2054,14 @@ flower_ai_sov_fire_strike_at_hit_state = {
 				damage_units = {
 					state = THIS
 					limit = { NOT = { tag = SOV } NOT = { is_in_faction_with = SOV } }
-					org_damage = 0.90
-					str_damage = 0.75
+					org_damage = 0.95
+					str_damage = 0.80
 					ratio = yes
 					army = yes
 				}
 			}
 		}
+		set_variable = { flower_sov_last_hit_st = flower_sov_hit_st_id }
 		add_war_support = -0.10
 		add_stability = -0.05
 		if = {
@@ -2016,11 +2073,13 @@ flower_ai_sov_fire_strike_at_hit_state = {
 		}
 		var:flower_sov_hit_st_id = {
 			if = { limit = { infrastructure > 0 } damage_building = { type = infrastructure damage = 5 } }
-			if = { limit = { industrial_complex > 0 } damage_building = { type = industrial_complex damage = 4 } }
-			if = { limit = { arms_factory > 0 } damage_building = { type = arms_factory damage = 4 } }
-			if = { limit = { air_base > 0 } damage_building = { type = air_base damage = 4 } }
-			if = { limit = { anti_air_building > 0 } damage_building = { type = anti_air_building damage = 4 } }
-			if = { limit = { radar_station > 0 } damage_building = { type = radar_station damage = 3 } }
+			if = { limit = { industrial_complex > 0 } damage_building = { type = industrial_complex damage = 5 } }
+			if = { limit = { arms_factory > 0 } damage_building = { type = arms_factory damage = 5 } }
+			if = { limit = { air_base > 0 } damage_building = { type = air_base damage = 5 } }
+			if = { limit = { anti_air_building > 0 } damage_building = { type = anti_air_building damage = 5 } }
+			if = { limit = { radar_station > 0 } damage_building = { type = radar_station damage = 4 } }
+			damage_building = { type = rail_way damage = 5 }
+			damage_building = { type = supply_node damage = 3 }
 			if = {
 				limit = { ROOT = { check_variable = { flower_sov_desp_mode > 0 } } }
 				set_state_flag = { flag = flower_sov_field_active days = 180 value = 1 }
@@ -2096,11 +2155,25 @@ flower_ai_sov_summon_apocalypse_tanks = {
 					}
 				}
 			}
+			add_equipment_to_stockpile = { type = apocalypse_guard_equipment_0 amount = 400 }
+			if = {
+				limit = { has_tech = mechanised_infantry2 }
+				add_equipment_to_stockpile = { type = mechanized_equipment_2 amount = 1200 producer = SOV }
+			}
+			else_if = {
+				limit = { has_tech = mechanised_infantry }
+				add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 1200 producer = SOV }
+			}
+			set_temp_variable = { temp_apoc_cap = 160 }
+			if = {
+				limit = { has_idea = red_super_sov_phase3 }
+				set_temp_variable = { temp_apoc_cap = 240 }
+			}
 			set_temp_variable = { temp_apoc_left = temp_apoc_count }
 			while_loop_effect = {
 				limit = {
 					check_variable = { temp_apoc_left > 0 }
-					SOV = { check_variable = { num_battalions_with_type@flower_apocalypse_guard < 100 } }
+					SOV = { check_variable = { num_battalions_with_type@flower_apocalypse_guard < temp_apoc_cap } }
 				}
 				add_manpower = 12000
 				add_equipment_to_stockpile = { type = apocalypse_guard_equipment_0 amount = 400 }
@@ -2108,6 +2181,26 @@ flower_ai_sov_summon_apocalypse_tanks = {
 				add_equipment_to_stockpile = { type = motorized_equipment amount = 30 }
 				add_equipment_to_stockpile = { type = infantry_equipment amount = 100 }
 				if = {
+					limit = {
+						ROOT = { has_variable = flower_sov_last_hit_st }
+						any_controlled_state = {
+							impassable = no
+							any_neighbor_state = { check_variable = { THIS.id = ROOT.flower_sov_last_hit_st } }
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							impassable = no
+							any_neighbor_state = { check_variable = { THIS.id = ROOT.flower_sov_last_hit_st } }
+						}
+						create_unit = {
+							division = "name = \"近卫天启重坦师\" division_template = \"天启坦克\" start_experience_factor = 1.0 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
+							count = 1
+							owner = SOV
+						}
+					}
+				}
+				else_if = {
 					limit = {
 						any_controlled_state = {
 							impassable = no
@@ -2126,8 +2219,10 @@ flower_ai_sov_summon_apocalypse_tanks = {
 						}
 					}
 				}
-				else = {
-					capital_scope = {
+				else_if = {
+					limit = { any_controlled_state = { impassable = no } }
+					random_controlled_state = {
+						limit = { impassable = no }
 						create_unit = {
 							division = "name = \"近卫天启重坦师\" division_template = \"天启坦克\" start_experience_factor = 1.0 start_equipment_factor = 1.0 start_manpower_factor = 1.0"
 							count = 1
@@ -2200,13 +2295,22 @@ flower_ai_execute_sov_strike = {
 		}
 		if = {
 			limit = { is_ai = yes tag = DVL flower_dvl_has_super_gutou = yes }
-			add_to_variable = { flower_sov_disrupt_passive = 25 }
+			add_to_variable = { flower_sov_disrupt_passive = 10 }
 		}
-		clamp_variable = { var = flower_sov_disrupt_passive min = 0 max = 20 }
+		clamp_variable = { var = flower_sov_disrupt_passive min = 0 max = 15 }
 		set_variable = { flower_sov_disrupt = flower_sov_disrupt_passive }
 		add_to_variable = { flower_sov_disrupt = flower_sov_disrupt_front }
 		add_to_variable = { flower_sov_disrupt = flower_sov_disrupt_ops }
-		clamp_variable = { var = flower_sov_disrupt min = 0 max = 100 }
+		if = {
+			limit = {
+				SOV = { has_idea = red_super_sov_phase3 }
+				NOT = { check_variable = { flower_sov_disrupt_front > 99 } }
+			}
+			clamp_variable = { var = flower_sov_disrupt min = 0 max = 85 }
+		}
+		else = {
+			clamp_variable = { var = flower_sov_disrupt min = 0 max = 100 }
+		}
 		if = {
 			limit = { has_country_flag = flower_sov_homeland_uncounterable }
 			set_variable = { flower_sov_disrupt = 0 }
@@ -2248,18 +2352,28 @@ flower_ai_execute_sov_strike = {
 				}
 				if = {
 					limit = { check_variable = { flower_sov_desp_mode > 0 } }
-					set_temp_variable = { temp_apoc_count = 1 }
+					set_temp_variable = { temp_apoc_count = 2 }
 					flower_ai_sov_summon_apocalypse_tanks = yes
 					hidden_effect = { if = { limit = { has_idea = flower_sov_iron_curtain_panic_idea } remove_ideas = flower_sov_iron_curtain_panic_idea } }
 					add_timed_idea = { idea = flower_sov_iron_curtain_panic_idea days = 60 }
 					SOV = {
 						hidden_effect = { if = { limit = { has_idea = flower_sov_iron_curtain_armor_idea } remove_ideas = flower_sov_iron_curtain_armor_idea } }
-						add_timed_idea = { idea = flower_sov_iron_curtain_armor_idea days = 60 }
+						if = {
+							limit = { has_idea = red_super_sov_phase3 }
+							add_timed_idea = { idea = flower_sov_iron_curtain_armor_idea days = 75 }
+						}
+						else = {
+							add_timed_idea = { idea = flower_sov_iron_curtain_armor_idea days = 60 }
+						}
 					}
 				}
 				else = {
 					hidden_effect = { if = { limit = { has_idea = flower_sov_kirov_shock_idea } remove_ideas = flower_sov_kirov_shock_idea } }
 					add_timed_idea = { idea = flower_sov_kirov_shock_idea days = 60 }
+					SOV = {
+						hidden_effect = { if = { limit = { has_idea = flower_sov_kirov_push_idea } remove_ideas = flower_sov_kirov_push_idea } }
+						add_timed_idea = { idea = flower_sov_kirov_push_idea days = 45 }
+					}
 				}
 				if = {
 					limit = { has_country_flag = flower_sov_op_line_done }
@@ -2324,18 +2438,28 @@ flower_ai_execute_sov_strike = {
 				clear_variable = flower_sov_best_st_id
 				if = {
 					limit = { check_variable = { flower_sov_desp_mode > 0 } }
-					set_temp_variable = { temp_apoc_count = 3 }
+					set_temp_variable = { temp_apoc_count = 4 }
 					flower_ai_sov_summon_apocalypse_tanks = yes
 					hidden_effect = { if = { limit = { has_idea = flower_sov_iron_curtain_panic_idea } remove_ideas = flower_sov_iron_curtain_panic_idea } }
 					add_timed_idea = { idea = flower_sov_iron_curtain_panic_idea days = 90 }
 					SOV = {
 						hidden_effect = { if = { limit = { has_idea = flower_sov_iron_curtain_armor_idea } remove_ideas = flower_sov_iron_curtain_armor_idea } }
-						add_timed_idea = { idea = flower_sov_iron_curtain_armor_idea days = 60 }
+						if = {
+							limit = { has_idea = red_super_sov_phase3 }
+							add_timed_idea = { idea = flower_sov_iron_curtain_armor_idea days = 75 }
+						}
+						else = {
+							add_timed_idea = { idea = flower_sov_iron_curtain_armor_idea days = 60 }
+						}
 					}
 				}
 				else = {
 					hidden_effect = { if = { limit = { has_idea = flower_sov_kirov_shock_idea } remove_ideas = flower_sov_kirov_shock_idea } }
 					add_timed_idea = { idea = flower_sov_kirov_shock_idea days = 90 }
+					SOV = {
+						hidden_effect = { if = { limit = { has_idea = flower_sov_kirov_push_idea } remove_ideas = flower_sov_kirov_push_idea } }
+						add_timed_idea = { idea = flower_sov_kirov_push_idea days = 45 }
+					}
 				}
 			}
 			else = {
@@ -2419,13 +2543,19 @@ flower_ai_execute_sov_strike = {
 				clear_variable = flower_sov_best_st_id
 				if = {
 					limit = { check_variable = { flower_sov_desp_mode > 0 } }
-					set_temp_variable = { temp_apoc_count = 5 }
+					set_temp_variable = { temp_apoc_count = 6 }
 					flower_ai_sov_summon_apocalypse_tanks = yes
 					hidden_effect = { if = { limit = { has_idea = flower_sov_iron_curtain_panic_idea } remove_ideas = flower_sov_iron_curtain_panic_idea } }
 					add_timed_idea = { idea = flower_sov_iron_curtain_panic_idea days = 120 }
 					SOV = {
 						hidden_effect = { if = { limit = { has_idea = flower_sov_iron_curtain_armor_idea } remove_ideas = flower_sov_iron_curtain_armor_idea } }
-						add_timed_idea = { idea = flower_sov_iron_curtain_armor_idea days = 60 }
+						if = {
+							limit = { has_idea = red_super_sov_phase3 }
+							add_timed_idea = { idea = flower_sov_iron_curtain_armor_idea days = 75 }
+						}
+						else = {
+							add_timed_idea = { idea = flower_sov_iron_curtain_armor_idea days = 60 }
+						}
 					}
 					if = {
 						limit = { check_variable = { flower_sov_desp_mode = 2 } }
@@ -2446,6 +2576,10 @@ flower_ai_execute_sov_strike = {
 				else = {
 					hidden_effect = { if = { limit = { has_idea = flower_sov_kirov_shock_idea } remove_ideas = flower_sov_kirov_shock_idea } }
 					add_timed_idea = { idea = flower_sov_kirov_shock_idea days = 120 }
+					SOV = {
+						hidden_effect = { if = { limit = { has_idea = flower_sov_kirov_push_idea } remove_ideas = flower_sov_kirov_push_idea } }
+						add_timed_idea = { idea = flower_sov_kirov_push_idea days = 45 }
+					}
 				}
 			}
 
@@ -2526,7 +2660,7 @@ flower_ai_check_sov_desperate_cast = {
 					}
 				}
 				set_country_flag = flower_sov_desperate_emergency_used
-				set_country_flag = { flag = flower_sov_homeland_cast_cd days = 90 value = 1 }
+				set_country_flag = { flag = flower_sov_homeland_cast_cd days = 50 value = 1 }
 				random_enemy_country = {
 					limit = {
 						is_ai = no
@@ -2546,7 +2680,7 @@ flower_ai_check_sov_desperate_cast = {
 					}
 				}
 				set_country_flag = flower_sov_desperate_emergency_used
-				set_country_flag = { flag = flower_sov_homeland_cast_cd days = 90 value = 1 }
+				set_country_flag = { flag = flower_sov_homeland_cast_cd days = 50 value = 1 }
 				random_enemy_country = {
 					limit = {
 						NOT = { has_country_flag = flower_sov_warning_active }
@@ -2573,7 +2707,7 @@ flower_ai_check_sov_desperate_cast = {
 						num_of_factories > 15
 					}
 					is_neighbor_of = SOV
-					check_variable = { flower_sov_front_war_weeks > 3 }
+					check_variable = { flower_sov_front_war_weeks > 1 }
 				}
 			}
 			if = {
@@ -2581,15 +2715,21 @@ flower_ai_check_sov_desperate_cast = {
 					any_enemy_country = {
 						is_ai = no
 						is_neighbor_of = SOV
-						check_variable = { flower_sov_front_war_weeks > 3 }
+						check_variable = { flower_sov_front_war_weeks > 1 }
 					}
 				}
-				set_country_flag = { flag = flower_sov_iron_curtain_cd days = 120 value = 1 }
+				if = {
+					limit = { has_idea = red_super_sov_phase3 }
+					set_country_flag = { flag = flower_sov_iron_curtain_cd days = 45 value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = flower_sov_iron_curtain_cd days = 65 value = 1 }
+				}
 				random_enemy_country = {
 					limit = {
 						is_ai = no
 						is_neighbor_of = SOV
-						check_variable = { flower_sov_front_war_weeks > 3 }
+						check_variable = { flower_sov_front_war_weeks > 1 }
 					}
 					set_temp_variable = { flower_sov_strike_target = THIS.id }
 					set_temp_variable = { flower_sov_is_desperate = 1 }
@@ -2601,10 +2741,16 @@ flower_ai_check_sov_desperate_cast = {
 					any_enemy_country = {
 						tag = DVL
 						is_neighbor_of = SOV
-						check_variable = { flower_sov_front_war_weeks > 3 }
+						check_variable = { flower_sov_front_war_weeks > 1 }
 					}
 				}
-				set_country_flag = { flag = flower_sov_iron_curtain_cd days = 120 value = 1 }
+				if = {
+					limit = { has_idea = red_super_sov_phase3 }
+					set_country_flag = { flag = flower_sov_iron_curtain_cd days = 45 value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = flower_sov_iron_curtain_cd days = 65 value = 1 }
+				}
 				DVL = {
 					set_temp_variable = { flower_sov_strike_target = THIS.id }
 					set_temp_variable = { flower_sov_is_desperate = 1 }
@@ -2616,15 +2762,21 @@ flower_ai_check_sov_desperate_cast = {
 					any_enemy_country = {
 						is_major = yes
 						is_neighbor_of = SOV
-						check_variable = { flower_sov_front_war_weeks > 3 }
+						check_variable = { flower_sov_front_war_weeks > 1 }
 					}
 				}
-				set_country_flag = { flag = flower_sov_iron_curtain_cd days = 120 value = 1 }
+				if = {
+					limit = { has_idea = red_super_sov_phase3 }
+					set_country_flag = { flag = flower_sov_iron_curtain_cd days = 45 value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = flower_sov_iron_curtain_cd days = 65 value = 1 }
+				}
 				random_enemy_country = {
 					limit = {
 						is_major = yes
 						is_neighbor_of = SOV
-						check_variable = { flower_sov_front_war_weeks > 3 }
+						check_variable = { flower_sov_front_war_weeks > 1 }
 					}
 					set_temp_variable = { flower_sov_strike_target = THIS.id }
 					set_temp_variable = { flower_sov_is_desperate = 1 }
@@ -2636,15 +2788,21 @@ flower_ai_check_sov_desperate_cast = {
 					any_enemy_country = {
 						is_neighbor_of = SOV
 						OR = { num_divisions > 10 num_of_factories > 15 }
-						check_variable = { flower_sov_front_war_weeks > 3 }
+						check_variable = { flower_sov_front_war_weeks > 1 }
 					}
 				}
-				set_country_flag = { flag = flower_sov_iron_curtain_cd days = 120 value = 1 }
+				if = {
+					limit = { has_idea = red_super_sov_phase3 }
+					set_country_flag = { flag = flower_sov_iron_curtain_cd days = 45 value = 1 }
+				}
+				else = {
+					set_country_flag = { flag = flower_sov_iron_curtain_cd days = 65 value = 1 }
+				}
 				random_enemy_country = {
 					limit = {
 						is_neighbor_of = SOV
 						OR = { num_divisions > 10 num_of_factories > 15 }
-						check_variable = { flower_sov_front_war_weeks > 3 }
+						check_variable = { flower_sov_front_war_weeks > 1 }
 					}
 					set_temp_variable = { flower_sov_strike_target = THIS.id }
 					set_temp_variable = { flower_sov_is_desperate = 1 }
@@ -3132,15 +3290,15 @@ flower_ai_sov_boost_progression = {
 				date > 1940.1.1
 				NOT = { has_country_flag = flower_sov_quarterly_supply_cd }
 			}
-			set_country_flag = { flag = flower_sov_quarterly_supply_cd days = 90 value = 1 }
-			add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = SOV }
+			set_country_flag = { flag = flower_sov_quarterly_supply_cd days = 45 value = 1 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 350 producer = SOV }
 			if = {
 				limit = { has_tech = mechanised_infantry2 }
-				add_equipment_to_stockpile = { type = mechanized_equipment_2 amount = 500 producer = SOV }
+				add_equipment_to_stockpile = { type = mechanized_equipment_2 amount = 600 producer = SOV }
 			}
 			else_if = {
 				limit = { has_tech = mechanised_infantry }
-				add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 400 producer = SOV }
+				add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 500 producer = SOV }
 			}
 			if = {
 				limit = { has_tech = advanced_heavy_tank_chassis }
@@ -3160,11 +3318,256 @@ flower_ai_sov_boost_progression = {
 			}
 			if = {
 				limit = { has_idea = red_super_sov_phase3 }
-				add_equipment_to_stockpile = { type = apocalypse_guard_equipment_0 amount = 40 producer = SOV }
+				add_equipment_to_stockpile = { type = apocalypse_guard_equipment_0 amount = 400 producer = SOV }
 			}
 			else_if = {
 				limit = { has_idea = red_super_sov_phase2 }
-				add_equipment_to_stockpile = { type = apocalypse_guard_equipment_0 amount = 20 producer = SOV }
+				add_equipment_to_stockpile = { type = apocalypse_guard_equipment_0 amount = 200 producer = SOV }
+			}
+		}
+	}
+}
+
+#大纵深钢铁风暴
+flower_ai_sov_tick_deep_battle_storm = {
+	if = {
+		limit = {
+			tag = SOV
+			is_ai = yes
+			has_war = yes
+			OR = {
+				has_idea = red_super_sov_phase2
+				has_idea = red_super_sov_phase3
+			}
+			NOT = { has_country_flag = flower_sov_deep_battle_cd }
+			any_enemy_country = {
+				exists = yes
+				is_neighbor_of = SOV
+				any_controlled_state = {
+					impassable = no
+					any_neighbor_state = {
+						controller = {
+							OR = {
+								tag = SOV
+								is_in_faction_with = SOV
+								is_subject_of = SOV
+							}
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { has_idea = red_super_sov_phase3 }
+			set_country_flag = { flag = flower_sov_deep_battle_cd days = 55 value = 1 }
+			set_temp_variable = { temp_sov_db_hits = 3 }
+		}
+		else = {
+			set_country_flag = { flag = flower_sov_deep_battle_cd days = 75 value = 1 }
+			set_temp_variable = { temp_sov_db_hits = 2 }
+		}
+		clear_variable = flower_sov_db_target
+		if = {
+			limit = {
+				any_enemy_country = {
+					is_ai = no
+					is_neighbor_of = SOV
+					any_controlled_state = {
+						impassable = no
+						any_neighbor_state = {
+							controller = {
+								OR = { tag = SOV is_in_faction_with = SOV is_subject_of = SOV }
+							}
+						}
+					}
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					is_ai = no
+					is_neighbor_of = SOV
+					any_controlled_state = {
+						impassable = no
+						any_neighbor_state = {
+							controller = {
+								OR = { tag = SOV is_in_faction_with = SOV is_subject_of = SOV }
+							}
+						}
+					}
+				}
+				set_variable = { SOV.flower_sov_db_target = THIS.id }
+			}
+		}
+		else_if = {
+			limit = {
+				any_enemy_country = {
+					tag = DVL
+					is_neighbor_of = SOV
+					any_controlled_state = {
+						impassable = no
+						any_neighbor_state = {
+							controller = {
+								OR = { tag = SOV is_in_faction_with = SOV is_subject_of = SOV }
+							}
+						}
+					}
+				}
+			}
+			DVL = { set_variable = { SOV.flower_sov_db_target = THIS.id } }
+		}
+		else_if = {
+			limit = {
+				any_enemy_country = {
+					is_major = yes
+					is_neighbor_of = SOV
+					any_controlled_state = {
+						impassable = no
+						any_neighbor_state = {
+							controller = {
+								OR = { tag = SOV is_in_faction_with = SOV is_subject_of = SOV }
+							}
+						}
+					}
+				}
+			}
+			random_enemy_country = {
+				limit = {
+					is_major = yes
+					is_neighbor_of = SOV
+					any_controlled_state = {
+						impassable = no
+						any_neighbor_state = {
+							controller = {
+								OR = { tag = SOV is_in_faction_with = SOV is_subject_of = SOV }
+							}
+						}
+					}
+				}
+				set_variable = { SOV.flower_sov_db_target = THIS.id }
+			}
+		}
+		else = {
+			random_enemy_country = {
+				limit = {
+					is_neighbor_of = SOV
+					any_controlled_state = {
+						impassable = no
+						any_neighbor_state = {
+							controller = {
+								OR = { tag = SOV is_in_faction_with = SOV is_subject_of = SOV }
+							}
+						}
+					}
+				}
+				set_variable = { SOV.flower_sov_db_target = THIS.id }
+			}
+		}
+		if = {
+			limit = { has_variable = flower_sov_db_target }
+			var:flower_sov_db_target = {
+				set_temp_variable = { temp_db_left = temp_sov_db_hits }
+				while_loop_effect = {
+					limit = { check_variable = { temp_db_left > 0 } }
+					set_temp_variable = { t_db_best = -1 }
+					clear_variable = flower_sov_db_st
+					every_controlled_state = {
+						limit = {
+							impassable = no
+							NOT = { has_state_flag = flower_sov_db_picked_tmp }
+							any_neighbor_state = {
+								controller = {
+									OR = { tag = SOV is_in_faction_with = SOV is_subject_of = SOV }
+								}
+							}
+						}
+						set_temp_variable = { t_db_sc = 10 }
+						if = { limit = { controller = { divisions_in_state = { state = PREV size > 2 } } } add_to_temp_variable = { t_db_sc = 40 } }
+						if = { limit = { controller = { divisions_in_state = { state = PREV size > 6 } } } add_to_temp_variable = { t_db_sc = 60 } }
+						if = { limit = { controller = { divisions_in_state = { state = PREV size > 12 } } } add_to_temp_variable = { t_db_sc = 80 } }
+						if = { limit = { any_province_building_level = { province = { all_provinces = yes } building = supply_node level > 0 } } add_to_temp_variable = { t_db_sc = 35 } }
+						if = {
+							limit = { check_variable = { t_db_sc > t_db_best } }
+							set_temp_variable = { t_db_best = t_db_sc }
+							set_variable = { PREV.flower_sov_db_st = THIS.id }
+						}
+					}
+					if = {
+						limit = { has_variable = flower_sov_db_st }
+						var:flower_sov_db_st = {
+							set_state_flag = flower_sov_db_picked_tmp
+							set_state_flag = { flag = flower_sov_barrage_active days = 30 value = 1 }
+							if = {
+								limit = { NOT = { has_dynamic_modifier = { modifier = flower_sov_deep_battle_barrage_mod } } }
+								add_dynamic_modifier = { modifier = flower_sov_deep_battle_barrage_mod }
+							}
+							damage_units = {
+								state = THIS
+								limit = { NOT = { tag = SOV } NOT = { is_in_faction_with = SOV } }
+								org_damage = 0.35
+								str_damage = 0.15
+								ratio = yes
+								army = yes
+							}
+							damage_building = { type = rail_way damage = 3 }
+							if = { limit = { infrastructure > 0 } damage_building = { type = infrastructure damage = 2 } }
+						}
+						clear_variable = flower_sov_db_st
+					}
+					subtract_from_temp_variable = { temp_db_left = 1 }
+				}
+				every_controlled_state = {
+					limit = { has_state_flag = flower_sov_db_picked_tmp }
+					clr_state_flag = flower_sov_db_picked_tmp
+				}
+				if = {
+					limit = {
+						any_controlled_state = {
+							is_core_of = SOV
+							NOT = { has_state_flag = flower_sov_partisan_active }
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							is_core_of = SOV
+							NOT = { has_state_flag = flower_sov_partisan_active }
+						}
+						set_state_flag = { flag = flower_sov_partisan_active days = 120 value = 1 }
+						if = {
+							limit = { NOT = { has_dynamic_modifier = { modifier = flower_sov_partisan_scorch_mod } } }
+							add_dynamic_modifier = { modifier = flower_sov_partisan_scorch_mod }
+						}
+					}
+				}
+			}
+			hidden_effect = { if = { limit = { has_idea = flower_sov_deep_battle_push_idea } remove_ideas = flower_sov_deep_battle_push_idea } }
+			add_timed_idea = { idea = flower_sov_deep_battle_push_idea days = 30 }
+			if = {
+				limit = { has_tech = rocket_artillery }
+				add_equipment_to_stockpile = { type = rocket_artillery_equipment amount = 300 producer = SOV }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = SOV }
+			}
+			if = {
+				limit = { has_tech = mechanised_infantry2 }
+				add_equipment_to_stockpile = { type = mechanized_equipment_2 amount = 600 producer = SOV }
+			}
+			else_if = {
+				limit = { has_tech = mechanised_infantry }
+				add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 600 producer = SOV }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = motorized_equipment amount = 600 producer = SOV }
+			}
+			set_temp_variable = { temp_db_victim = flower_sov_db_target }
+			clear_variable = flower_sov_db_target
+			every_country = {
+				limit = { is_ai = no }
+				hidden_effect = { scoped_sound_effect = "flower_sfx_meme_bugle" }
+				set_temp_variable = { temp_alert_id = 948 }
+				set_temp_variable = { temp_tag = SOV }
+				set_temp_variable = { temp_tag2 = temp_db_victim }
+				flower_ai_push_bottom_right_alert = yes
 			}
 		}
 	}

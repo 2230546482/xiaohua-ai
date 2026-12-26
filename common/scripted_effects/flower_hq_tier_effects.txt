@@ -1250,8 +1250,19 @@ flower_hq_apply_new_card_by_id = {
 			random_enemy_country = { limit = { NOT = { tag = ZDW } NOT = { tag = WL1 } has_capitulated = no NOT = { has_country_flag = flower_enemy_sabotage_cd } } set_country_flag = { flag = flower_enemy_sabotage_cd days = 180 value = 1 } add_timed_idea = { idea = flower_hq_debuff_71_idea days = 60 } }
 		}
 		else = { flower_hq_apply_hostile_sabotage_fallback = yes }
-		if = { limit = { has_country_flag = DVL_super_magic_warning_active NOT = { has_country_flag = DVL_sm_homeland_uncounterable } NOT = { has_country_flag = flower_dvl_hq71_used } } set_country_flag = { flag = flower_dvl_hq71_used days = 30 value = 1 } add_to_variable = { DVL_sm_disrupt_ops = 20 } DVL_sm_recalc_disrupt = yes }
-		if = { limit = { has_country_flag = flower_sov_warning_active NOT = { has_country_flag = flower_sov_homeland_uncounterable } NOT = { has_country_flag = flower_sov_hq71_used } } set_country_flag = { flag = flower_sov_hq71_used days = 30 value = 1 } add_to_variable = { flower_sov_disrupt_ops = 20 } flower_ai_recalc_sov_disrupt = yes }
+		if = {
+			limit = { has_country_flag = DVL_super_magic_warning_active NOT = { has_country_flag = DVL_sm_homeland_uncounterable } NOT = { has_country_flag = flower_dvl_hq71_used } }
+			set_country_flag = { flag = flower_dvl_hq71_used days = 30 value = 1 }
+			if = {
+				limit = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+				add_to_variable = { DVL_sm_disrupt_ops = 10 }
+			}
+			else = {
+				add_to_variable = { DVL_sm_disrupt_ops = 20 }
+			}
+			DVL_sm_recalc_disrupt = yes
+		}
+		if = { limit = { has_country_flag = flower_sov_warning_active NOT = { has_country_flag = flower_sov_homeland_uncounterable } NOT = { has_country_flag = flower_sov_hq71_used } } set_country_flag = { flag = flower_sov_hq71_used days = 30 value = 1 } add_to_variable = { flower_sov_disrupt_ops = 10 } flower_ai_recalc_sov_disrupt = yes }
 	}
 	else_if = {
 		limit = { check_variable = { temp_grant_card_id = 72 } }

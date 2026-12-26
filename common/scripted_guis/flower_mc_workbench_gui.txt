@@ -124,7 +124,7 @@ scripted_gui = {
 			flower_mc_out_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_RECIPE check_variable = { flower_mc_out_recipe > 0 } } }
 			flower_mc_craft_one_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_RECIPE check_variable = { flower_mc_out_recipe > 0 } } }
 			flower_mc_craft_all_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_RECIPE check_variable = { flower_mc_out_recipe > 0 } } }
-			flower_mc_fill_grid_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_SEL_ITEM check_variable = { flower_mc_sel_item > 0 } check_variable = { flower_mc_sel_cnt > 0 } } }
+			flower_mc_fill_grid_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_FILL_GRID flower_mc_can_fill_grid = yes } }
 			flower_mc_t2_hdr_visible = { check_variable = { flower_mc_panel_tab = 2 } }
 			flower_mc_t2_cut_hdr_visible = { check_variable = { flower_mc_panel_tab = 2 } }
 			flower_mc_t2_smith_hdr_visible = { check_variable = { flower_mc_panel_tab = 2 } }
@@ -273,7 +273,7 @@ scripted_gui = {
 			flower_mc_t4_farm_iron_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_FARM_IRON NOT = { has_country_flag = flower_mc_farm_iron_built } check_variable = { flower_mc_inv^94 > 2 } check_variable = { flower_mc_inv^129 > 1 } check_variable = { flower_mc_inv^79 > 0 } } }
 			flower_mc_t4_farm_mob_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_FARM_MOB NOT = { has_country_flag = flower_mc_farm_mob_built } check_variable = { flower_mc_inv^136 > 0 } check_variable = { flower_mc_inv^137 > 0 } check_variable = { flower_mc_inv^129 > 1 } } }
 			flower_mc_t4_farm_gold_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_FARM_GOLD flower_mc_has_nether_access = yes NOT = { has_country_flag = flower_mc_farm_gold_built } check_variable = { flower_mc_inv^138 > 0 } check_variable = { flower_mc_inv^124 > 5 } check_variable = { flower_mc_inv^27 > 3 } } }
-			flower_mc_t4_golem_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_GOLEM any_controlled_state = { always = yes } check_variable = { flower_mc_inv^71 > 3 } check_variable = { flower_mc_inv^39 > 0 } check_variable = { flower_mc_golem_summoned < 6 } } }
+			flower_mc_t4_golem_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_GOLEM any_controlled_state = { impassable = no } check_variable = { flower_mc_inv^71 > 3 } check_variable = { flower_mc_inv^39 > 0 } check_variable = { flower_mc_golem_summoned < 6 } } }
 			flower_mc_t4_milk_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_MILK check_variable = { flower_mc_inv^80 > 0 } flower_mc_milk_has_target = yes } }
 			flower_mc_t4_golem_rep_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_GOLEM_REP has_template = "铁傀儡卫队" check_variable = { flower_mc_golem_summoned > 0 } check_variable = { flower_mc_inv^17 > 0 } } }
 			flower_mc_t4_golem_disband_btn_click_enabled = { custom_trigger_tooltip = { tooltip = FLOWER_MC_REQ_GOLEM_DISBAND OR = { has_template = "铁傀儡卫队" check_variable = { flower_mc_golem_summoned > 0 } } } }
@@ -357,11 +357,16 @@ scripted_gui = {
 			flower_mc_g9_btn_shift_right_click = { flower_mc_slot_9_take_all = yes }
 			flower_mc_g9_btn_control_click = { flower_mc_slot_9_pick_item = yes }
 			flower_mc_out_btn_click = { flower_mc_craft_take_one = yes }
+			flower_mc_out_btn_right_click = { flower_mc_craft_take_5 = yes }
 			flower_mc_out_btn_shift_click = { flower_mc_craft_take_all = yes }
 			flower_mc_craft_one_btn_click = { flower_mc_craft_take_one = yes }
+			flower_mc_craft_one_btn_right_click = { flower_mc_craft_take_5 = yes }
+			flower_mc_craft_one_btn_shift_click = { flower_mc_craft_take_all = yes }
 			flower_mc_craft_all_btn_click = { flower_mc_craft_take_all = yes }
 			flower_mc_clear_grid_btn_click = { flower_mc_clear_grid = yes }
 			flower_mc_fill_grid_btn_click = { flower_mc_fill_empty_slots = yes }
+			flower_mc_fill_grid_btn_right_click = { flower_mc_fill_empty_slots_5 = yes }
+			flower_mc_fill_grid_btn_shift_click = { flower_mc_fill_empty_slots_all = yes }
 			flower_mc_t2_fuel_coal_btn_click = { flower_mc_fuel_add_coal = yes }
 			flower_mc_t2_fuel_coal_btn_right_click = { flower_mc_fuel_add_coal_5 = yes }
 			flower_mc_t2_fuel_coal_btn_shift_click = { flower_mc_fuel_add_coal_all = yes }
@@ -413,8 +418,11 @@ scripted_gui = {
 			flower_mc_t2_smith_pick_btn_click = { flower_mc_smith_netherite_pick = yes }
 			flower_mc_t2_smith_sword_btn_click = { flower_mc_smith_netherite_sword = yes }
 			flower_mc_t2_smith_armor_btn_click = { flower_mc_smith_netherite_armor = yes }
+			flower_mc_t2_smith_armor_btn_shift_click = { flower_mc_smith_netherite_armor_all = yes }
 			flower_mc_t2_smith_tool_btn_click = { flower_mc_smith_netherite_tool = yes }
+			flower_mc_t2_smith_tool_btn_shift_click = { flower_mc_smith_netherite_tool_all = yes }
 			flower_mc_t3_anvil_btn_click = { flower_mc_anvil_boost = yes }
+			flower_mc_t3_anvil_btn_shift_click = { flower_mc_anvil_boost_all = yes }
 			flower_mc_t3_grind_btn_click = { flower_mc_grindstone_disenchant = yes }
 			flower_mc_t3_brew_fuel_btn_click = { flower_mc_brew_add_fuel = yes }
 			flower_mc_t3_brew_fuel_btn_right_click = { flower_mc_brew_add_fuel_5 = yes }
@@ -443,15 +451,24 @@ scripted_gui = {
 			flower_mc_t4_farm_mob_btn_click = { flower_mc_build_mob_farm = yes }
 			flower_mc_t4_farm_gold_btn_click = { flower_mc_build_gold_farm = yes }
 			flower_mc_t4_golem_btn_click = { flower_mc_summon_iron_golem = yes }
+			flower_mc_t4_golem_btn_shift_click = { flower_mc_summon_iron_golem_all = yes }
 			flower_mc_t4_milk_btn_click = { flower_mc_drink_milk = yes }
 			flower_mc_t4_golem_rep_btn_click = { flower_mc_repair_golems = yes }
+			flower_mc_t4_golem_rep_btn_right_click = { flower_mc_repair_golems_5 = yes }
+			flower_mc_t4_golem_rep_btn_shift_click = { flower_mc_repair_golems_all = yes }
 			flower_mc_t4_golem_disband_btn_click = { flower_mc_disband_golems = yes }
 			flower_mc_t3_enc_1_btn_click = { set_temp_variable = { t_enc_kind = 1 } flower_mc_apply_enchant = yes }
+			flower_mc_t3_enc_1_btn_shift_click = { set_temp_variable = { t_enc_kind = 1 } flower_mc_apply_enchant_all = yes }
 			flower_mc_t3_enc_2_btn_click = { set_temp_variable = { t_enc_kind = 2 } flower_mc_apply_enchant = yes }
+			flower_mc_t3_enc_2_btn_shift_click = { set_temp_variable = { t_enc_kind = 2 } flower_mc_apply_enchant_all = yes }
 			flower_mc_t3_enc_3_btn_click = { set_temp_variable = { t_enc_kind = 3 } flower_mc_apply_enchant = yes }
+			flower_mc_t3_enc_3_btn_shift_click = { set_temp_variable = { t_enc_kind = 3 } flower_mc_apply_enchant_all = yes }
 			flower_mc_t3_enc_4_btn_click = { set_temp_variable = { t_enc_kind = 4 } flower_mc_apply_enchant = yes }
+			flower_mc_t3_enc_4_btn_shift_click = { set_temp_variable = { t_enc_kind = 4 } flower_mc_apply_enchant_all = yes }
 			flower_mc_t3_enc_5_btn_click = { set_temp_variable = { t_enc_kind = 5 } flower_mc_apply_enchant = yes }
+			flower_mc_t3_enc_5_btn_shift_click = { set_temp_variable = { t_enc_kind = 5 } flower_mc_apply_enchant_all = yes }
 			flower_mc_t3_enc_6_btn_click = { set_temp_variable = { t_enc_kind = 6 } flower_mc_apply_enchant = yes }
+			flower_mc_t3_enc_6_btn_shift_click = { set_temp_variable = { t_enc_kind = 6 } flower_mc_apply_enchant_all = yes }
 			flower_mc_t5_b1_btn_click = { set_temp_variable = { t_bmode = 1 } flower_mc_set_beacon_mode = yes }
 			flower_mc_t5_b2_btn_click = { set_temp_variable = { t_bmode = 2 } flower_mc_set_beacon_mode = yes }
 			flower_mc_t5_b3_btn_click = { set_temp_variable = { t_bmode = 3 } flower_mc_set_beacon_mode = yes }
@@ -480,10 +497,14 @@ scripted_gui = {
 		}
 		effects = {
 			flower_mc_book_row_btn_click = { set_temp_variable = { t_rec_id = v } flower_mc_autofill_recipe_by_var = yes }
+			flower_mc_book_row_btn_right_click = { set_temp_variable = { t_rec_id = v } flower_mc_autofill_recipe_craft_one = yes }
 			flower_mc_book_row_btn_shift_click = { set_temp_variable = { t_rec_id = v } flower_mc_autofill_recipe_shift = yes }
+			flower_mc_book_row_btn_shift_right_click = { set_temp_variable = { t_rec_id = v } flower_mc_autofill_recipe_craft_all = yes }
 			flower_mc_book_row_btn_control_click = { set_temp_variable = { t_rec_id = v } flower_mc_autofill_recipe_craft_one = yes }
 			flower_mc_book_row_ok_btn_click = { set_temp_variable = { t_rec_id = v } flower_mc_autofill_recipe_by_var = yes }
+			flower_mc_book_row_ok_btn_right_click = { set_temp_variable = { t_rec_id = v } flower_mc_autofill_recipe_craft_one = yes }
 			flower_mc_book_row_ok_btn_shift_click = { set_temp_variable = { t_rec_id = v } flower_mc_autofill_recipe_shift = yes }
+			flower_mc_book_row_ok_btn_shift_right_click = { set_temp_variable = { t_rec_id = v } flower_mc_autofill_recipe_craft_all = yes }
 			flower_mc_book_row_ok_btn_control_click = { set_temp_variable = { t_rec_id = v } flower_mc_autofill_recipe_craft_one = yes }
 		}
 	}
@@ -506,7 +527,11 @@ scripted_gui = {
 		}
 		effects = {
 			flower_mc_inv_slot_btn_click = { set_variable = { flower_mc_sel_item = v } flower_mc_sync_ui = yes }
+			flower_mc_inv_slot_btn_right_click = { set_variable = { flower_mc_sel_item = v } flower_mc_quick_put_one = yes }
+			flower_mc_inv_slot_btn_shift_click = { set_variable = { flower_mc_sel_item = v } flower_mc_fill_empty_slots = yes }
 			flower_mc_inv_slot_sel_btn_click = { set_variable = { flower_mc_sel_item = v } flower_mc_sync_ui = yes }
+			flower_mc_inv_slot_sel_btn_right_click = { set_variable = { flower_mc_sel_item = v } flower_mc_quick_put_one = yes }
+			flower_mc_inv_slot_sel_btn_shift_click = { set_variable = { flower_mc_sel_item = v } flower_mc_fill_empty_slots = yes }
 		}
 	}
 }

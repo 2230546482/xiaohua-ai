@@ -2016,11 +2016,11 @@ on_actions = {
                     else_if = {
                         limit = { FROM.FROM = { is_core_of = SOV } }
                         add_to_variable = { flower_sov_disrupt_front = 25 }
-                        clamp_variable = { var = flower_sov_disrupt_front min = 0 max = 50 }
+                        clamp_variable = { var = flower_sov_disrupt_front min = 0 max = 55 }
                     }
                     else = {
                         add_to_variable = { flower_sov_disrupt_front = 15 }
-                        clamp_variable = { var = flower_sov_disrupt_front min = 0 max = 50 }
+                        clamp_variable = { var = flower_sov_disrupt_front min = 0 max = 55 }
                     }
                     flower_ai_recalc_sov_disrupt = yes
                 }
@@ -2042,24 +2042,6 @@ on_actions = {
                                 is_subject_of = SOV
                             }
                         }
-                    }
-                }
-                if = {
-                    limit = {
-                        FROM = {
-                            has_country_flag = flower_sov_homeland_uncounterable
-                            NOT = { flower_enemy_occupies_sov_homeland = yes }
-                        }
-                    }
-                    FROM = {
-                        clr_country_flag = flower_sov_homeland_uncounterable
-                        set_variable = { flower_sov_desp_mode = 1 }
-                        if = {
-                            limit = { has_active_mission = flower_sov_homeland_parade_mission }
-                            remove_mission = flower_sov_homeland_parade_mission
-                            activate_mission = flower_sov_iron_curtain_warning_mission
-                        }
-                        flower_ai_recalc_sov_disrupt = yes
                     }
                 }
                 SOV = {
@@ -2208,11 +2190,30 @@ on_actions = {
                     limit = { is_ai = yes }
                     flower_ai_dvl_boost_progression = yes
                     flower_ai_sync_super_boss_late_dm = yes
+                    flower_ai_dvl_sync_despair_aura = yes
+                    flower_ai_dvl_tick_world_item_strike = yes
                 }
                 if = {
                     limit = { NOT = { has_global_flag = flower_dvl_europe_conquered_fired } }
                     flower_ai_trigger_dvl_europe_phase3 = yes
                 }
+            }
+            if = {
+                limit = {
+                    has_dynamic_modifier = { modifier = flower_dvl_despair_aura_dm }
+                    OR = {
+                        NOT = { has_war_with = DVL }
+                        DVL = { exists = no }
+                        DVL = { has_capitulated = yes }
+                        NOT = { DVL = { is_ai = yes flower_dvl_has_super_gutou = yes } }
+                    }
+                }
+                remove_dynamic_modifier = { modifier = flower_dvl_despair_aura_dm }
+                clear_variable = flower_dvl_aura_org_var
+                clear_variable = flower_dvl_aura_pln_var
+                clear_variable = flower_dvl_aura_cp_var
+                clear_variable = flower_dvl_aura_def_var
+                clear_variable = flower_dvl_aura_atk_var
             }
             #超级苏联每周预警刷新、特效回收与攻势巡检
             if = {
@@ -2274,6 +2275,7 @@ on_actions = {
                     flower_ai_sync_super_boss_late_dm = yes
                     flower_ai_check_sov_desperate_cast = yes
                     flower_ai_sov_check_player_war_warning = yes
+                    flower_ai_sov_tick_deep_battle_storm = yes
                 }
                 if = {
                     limit = { NOT = { has_global_flag = flower_sov_europe_conquered_fired } }

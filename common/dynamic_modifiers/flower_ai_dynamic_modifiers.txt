@@ -231,11 +231,11 @@ flower_sov_kirov_ruin_mod = {
 	remove_trigger = {
 		NOT = { has_state_flag = flower_sov_ruin_active }
 	}
-	local_supplies = -0.50
-	state_production_speed_buildings_factor = -0.50
-	local_org_regain = -0.35
-	attrition = 0.20
-	army_speed_factor_for_controller = -0.20
+	local_supplies = -0.60
+	state_production_speed_buildings_factor = -0.60
+	local_org_regain = -0.45
+	attrition = 0.25
+	army_speed_factor_for_controller = -0.25
 }
 
 #铁幕磁场干扰修正
@@ -245,10 +245,10 @@ flower_sov_iron_curtain_field_mod = {
 	remove_trigger = {
 		NOT = { has_state_flag = flower_sov_field_active }
 	}
-	attrition = 0.30
-	army_speed_factor_for_controller = -0.25
-	local_org_regain = -0.35
-	local_supplies = -0.40
+	attrition = 0.35
+	army_speed_factor_for_controller = -0.30
+	local_org_regain = -0.45
+	local_supplies = -0.50
 }
 
 #苏联核心州敌后焦土游击修正
@@ -261,10 +261,55 @@ flower_sov_partisan_scorch_mod = {
 			is_controlled_by = SOV
 		}
 	}
+	attrition = 0.30
+	local_supplies = -0.50
+	army_speed_factor_for_controller = -0.30
+	resistance_growth = 0.45
+}
+
+#大纵深钢铁风暴炮火覆盖修正
+flower_sov_deep_battle_barrage_mod = {
+	icon = GFX_modifiers_flower_sov_kirov_ruin
+	enable = { always = yes }
+	remove_trigger = {
+		NOT = { has_state_flag = flower_sov_barrage_active }
+	}
+	local_org_regain = -0.50
+	local_supplies = -0.50
 	attrition = 0.25
-	local_supplies = -0.40
 	army_speed_factor_for_controller = -0.25
-	resistance_growth = 0.35
+	local_intel_to_enemies = 0.30
+}
+
+#纳萨力克绝望灵气
+flower_dvl_despair_aura_dm = {
+	icon = GFX_idea_DVL_sm_shub_blight
+	enable = {
+		has_war_with = DVL
+		DVL = {
+			is_ai = yes
+			flower_dvl_has_super_gutou = yes
+		}
+	}
+	army_org_regain = flower_dvl_aura_org_var
+	planning_speed = flower_dvl_aura_pln_var
+	command_power_gain_mult = flower_dvl_aura_cp_var
+	army_defence_factor = flower_dvl_aura_def_var
+	army_attack_factor = flower_dvl_aura_atk_var
+}
+
+#世界级道具绝死死域
+flower_dvl_death_domain_mod = {
+	icon = GFX_modifiers_DVL_sm_shub_blight
+	enable = { always = yes }
+	remove_trigger = {
+		NOT = { has_state_flag = flower_dvl_death_domain_active }
+	}
+	local_org_regain = -0.45
+	local_supplies = -0.45
+	attrition = 0.30
+	army_speed_factor_for_controller = -0.30
+	local_intel_to_enemies = 0.30
 }
 
 #后期全面动员

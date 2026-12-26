@@ -147,7 +147,7 @@ flower_mc_ops_cat = {
 		visible = { has_global_flag = flower_anomaly_13_active }
 		available = {
 			NOT = { has_country_flag = flower_mc_place_torch_dec_cd }
-			custom_trigger_tooltip = { tooltip = flower_mc_need_torch_4_tt check_variable = { flower_mc_inv^95 > 3 } }
+			custom_trigger_tooltip = { tooltip = flower_mc_need_torch_4_tt OR = { check_variable = { flower_mc_inv^95 > 3 } check_variable = { flower_mc_inv^237 > 3 } } }
 			custom_trigger_tooltip = { tooltip = flower_mc_need_unlit_state_tt any_controlled_state = { NOT = { has_state_flag = flower_mc_state_lit } } }
 		}
 		cost = 10
@@ -156,7 +156,8 @@ flower_mc_ops_cat = {
 			custom_effect_tooltip = flower_mc_place_torch_tt
 			hidden_effect = {
 				set_country_flag = { flag = flower_mc_place_torch_dec_cd days = 45 value = 1 }
-				subtract_from_variable = { flower_mc_inv^95 = 4 }
+				if = { limit = { check_variable = { flower_mc_inv^95 > 3 } } subtract_from_variable = { flower_mc_inv^95 = 4 } }
+				else = { subtract_from_variable = { flower_mc_inv^237 = 4 } }
 				if = {
 					limit = { any_controlled_state = { NOT = { has_state_flag = flower_mc_state_lit } any_neighbor_state = { controller = { has_war_with = ROOT } } } }
 					random_controlled_state = {
@@ -165,8 +166,9 @@ flower_mc_ops_cat = {
 						if = { limit = { NOT = { has_dynamic_modifier = { modifier = flower_mc_state_lit_mod } } } add_dynamic_modifier = { modifier = flower_mc_state_lit_mod } }
 					}
 					if = {
-						limit = { check_variable = { flower_mc_inv^95 > 3 } any_controlled_state = { NOT = { has_state_flag = flower_mc_state_lit } any_neighbor_state = { controller = { has_war_with = ROOT } } } }
-						subtract_from_variable = { flower_mc_inv^95 = 4 }
+						limit = { OR = { check_variable = { flower_mc_inv^95 > 3 } check_variable = { flower_mc_inv^237 > 3 } } any_controlled_state = { NOT = { has_state_flag = flower_mc_state_lit } any_neighbor_state = { controller = { has_war_with = ROOT } } } }
+						if = { limit = { check_variable = { flower_mc_inv^95 > 3 } } subtract_from_variable = { flower_mc_inv^95 = 4 } }
+						else = { subtract_from_variable = { flower_mc_inv^237 = 4 } }
 						random_controlled_state = {
 							limit = { NOT = { has_state_flag = flower_mc_state_lit } any_neighbor_state = { controller = { has_war_with = ROOT } } }
 							set_state_flag = { flag = flower_mc_state_lit days = 180 value = 1 }
@@ -272,6 +274,9 @@ flower_mc_ops_cat = {
 				check_variable = { flower_mc_inv^194 > 0 }
 				check_variable = { flower_mc_inv^196 > 0 }
 				check_variable = { flower_mc_inv^198 > 0 }
+				check_variable = { flower_mc_inv^240 > 0 }
+				check_variable = { flower_mc_inv^245 > 0 }
+				check_variable = { flower_mc_inv^246 > 0 }
 			}
 		}
 		available = {
