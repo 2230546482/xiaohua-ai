@@ -1,0 +1,401 @@
+#星露谷脚本触发器
+
+flower_sdv_is_active_country = {
+	has_global_flag = flower_anomaly_14_active
+	NOT = { tag = ZDW }
+	NOT = { tag = WL1 }
+	NOT = { tag = WRQ }
+}
+
+flower_sdv_panel_no_conflict = {
+	NOT = { has_country_flag = flower_roguelike_gui_open }
+	NOT = { has_country_flag = flower_history_gui_open }
+	NOT = { has_country_flag = flower_stock_gui_open }
+	NOT = { has_country_flag = flower_badge_hub_open }
+	NOT = { has_country_flag = flower_anomaly_panel_open }
+	NOT = { has_country_flag = flower_mc_gui_open }
+	NOT = { has_country_flag = flower_anom6_cutscene_open }
+	NOT = { has_country_flag = flower_anom6_trio_ui_open }
+	NOT = { has_country_flag = flower_shy_gui_open }
+	NOT = { has_country_flag = flower_mv_cutscene_open }
+	NOT = { has_country_flag = flower_mv_vote_ui_open }
+	NOT = { has_country_flag = flower_sdv_fish_ui_open }
+}
+
+flower_sdv_fish_panel_no_conflict = {
+	NOT = { has_country_flag = flower_roguelike_gui_open }
+	NOT = { has_country_flag = flower_history_gui_open }
+	NOT = { has_country_flag = flower_stock_gui_open }
+	NOT = { has_country_flag = flower_badge_hub_open }
+	NOT = { has_country_flag = flower_anomaly_panel_open }
+	NOT = { has_country_flag = flower_mc_gui_open }
+	NOT = { has_country_flag = flower_anom6_cutscene_open }
+	NOT = { has_country_flag = flower_anom6_trio_ui_open }
+	NOT = { has_country_flag = flower_shy_gui_open }
+	NOT = { has_country_flag = flower_mv_cutscene_open }
+	NOT = { has_country_flag = flower_mv_vote_ui_open }
+}
+
+flower_sdv_is_rainy = {
+	OR = {
+		check_variable = { global.flower_sdv_weather = 2 }
+		check_variable = { global.flower_sdv_weather = 3 }
+		has_country_flag = flower_sdv_rain_totem_active
+	}
+}
+
+flower_sdv_sel_item_giftable = {
+	OR = {
+		check_variable = { flower_sdv_sel_item < 115 }
+		check_variable = { flower_sdv_sel_item = 125 }
+		check_variable = { flower_sdv_sel_item = 127 }
+		check_variable = { flower_sdv_sel_item = 128 }
+	}
+}
+
+flower_sdv_can_buy_pendant = {
+	flower_sdv_is_rainy = yes
+	check_variable = { flower_sdv_house_lv > 1 }
+	NOT = { check_variable = { flower_sdv_gold < 5000 } }
+	check_variable = { flower_sdv_inv^126 < 3 }
+}
+
+flower_sdv_can_upgrade_house = {
+	OR = {
+		AND = {
+			check_variable = { flower_sdv_house_lv = 1 }
+			NOT = { check_variable = { flower_sdv_gold < 5000 } }
+			NOT = { check_variable = { flower_sdv_inv^67 < 10 } }
+		}
+		AND = {
+			check_variable = { flower_sdv_house_lv = 2 }
+			NOT = { check_variable = { flower_sdv_gold < 15000 } }
+			NOT = { check_variable = { flower_sdv_inv^68 < 5 } }
+		}
+		AND = {
+			check_variable = { flower_sdv_house_lv = 3 }
+			NOT = { check_variable = { flower_sdv_gold < 30000 } }
+			NOT = { check_variable = { flower_sdv_inv^78 < 5 } }
+		}
+	}
+}
+
+flower_sdv_house_supports_next_spouse = {
+	OR = {
+		AND = {
+			check_variable = { flower_sdv_spouses^num < 1 }
+			check_variable = { flower_sdv_house_lv > 1 }
+		}
+		AND = {
+			check_variable = { flower_sdv_spouses^num < 3 }
+			check_variable = { flower_sdv_house_lv > 2 }
+		}
+		AND = {
+			check_variable = { flower_sdv_spouses^num < 6 }
+			check_variable = { flower_sdv_house_lv > 3 }
+		}
+	}
+}
+
+flower_sdv_can_plant_any = {
+	OR = {
+		AND = {
+			NOT = { check_variable = { flower_sdv_gold < 40 } }
+			OR = {
+				AND = { check_variable = { flower_sdv_farm_plots > 0 } check_variable = { flower_sdv_plot_crop^1 < 1 } }
+				AND = { check_variable = { flower_sdv_farm_plots > 1 } check_variable = { flower_sdv_plot_crop^2 < 1 } }
+				AND = { check_variable = { flower_sdv_farm_plots > 2 } check_variable = { flower_sdv_plot_crop^3 < 1 } }
+				AND = { check_variable = { flower_sdv_farm_plots > 3 } check_variable = { flower_sdv_plot_crop^4 < 1 } }
+				AND = { check_variable = { flower_sdv_farm_plots > 4 } check_variable = { flower_sdv_plot_crop^5 < 1 } }
+				AND = { check_variable = { flower_sdv_farm_plots > 5 } check_variable = { flower_sdv_plot_crop^6 < 1 } }
+				AND = { check_variable = { flower_sdv_farm_plots > 6 } check_variable = { flower_sdv_plot_crop^7 < 1 } }
+				AND = { check_variable = { flower_sdv_farm_plots > 7 } check_variable = { flower_sdv_plot_crop^8 < 1 } }
+				AND = { check_variable = { flower_sdv_farm_plots > 8 } check_variable = { flower_sdv_plot_crop^9 < 1 } }
+				AND = { check_variable = { flower_sdv_farm_plots > 9 } check_variable = { flower_sdv_plot_crop^10 < 1 } }
+				AND = { check_variable = { flower_sdv_farm_plots > 10 } check_variable = { flower_sdv_plot_crop^11 < 1 } }
+				AND = { check_variable = { flower_sdv_farm_plots > 11 } check_variable = { flower_sdv_plot_crop^12 < 1 } }
+			}
+		}
+		AND = {
+			has_country_flag = flower_sdv_greenhouse_unlocked
+			NOT = { check_variable = { flower_sdv_gold < 200 } }
+			OR = {
+				check_variable = { flower_sdv_gh_crop^1 < 1 }
+				check_variable = { flower_sdv_gh_crop^2 < 1 }
+				check_variable = { flower_sdv_gh_crop^3 < 1 }
+				check_variable = { flower_sdv_gh_crop^4 < 1 }
+				check_variable = { flower_sdv_gh_crop^5 < 1 }
+				check_variable = { flower_sdv_gh_crop^6 < 1 }
+			}
+		}
+	}
+}
+
+flower_sdv_can_water_any = {
+	NOT = { check_variable = { flower_sdv_stamina < 10 } }
+	OR = {
+		AND = { check_variable = { flower_sdv_farm_plots > 0 } check_variable = { flower_sdv_plot_crop^1 > 0 } check_variable = { flower_sdv_plot_stage^1 < 2 } check_variable = { flower_sdv_plot_water^1 < 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 1 } check_variable = { flower_sdv_plot_crop^2 > 0 } check_variable = { flower_sdv_plot_stage^2 < 2 } check_variable = { flower_sdv_plot_water^2 < 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 2 } check_variable = { flower_sdv_plot_crop^3 > 0 } check_variable = { flower_sdv_plot_stage^3 < 2 } check_variable = { flower_sdv_plot_water^3 < 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 3 } check_variable = { flower_sdv_plot_crop^4 > 0 } check_variable = { flower_sdv_plot_stage^4 < 2 } check_variable = { flower_sdv_plot_water^4 < 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 4 } check_variable = { flower_sdv_plot_crop^5 > 0 } check_variable = { flower_sdv_plot_stage^5 < 2 } check_variable = { flower_sdv_plot_water^5 < 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 5 } check_variable = { flower_sdv_plot_crop^6 > 0 } check_variable = { flower_sdv_plot_stage^6 < 2 } check_variable = { flower_sdv_plot_water^6 < 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 6 } check_variable = { flower_sdv_plot_crop^7 > 0 } check_variable = { flower_sdv_plot_stage^7 < 2 } check_variable = { flower_sdv_plot_water^7 < 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 7 } check_variable = { flower_sdv_plot_crop^8 > 0 } check_variable = { flower_sdv_plot_stage^8 < 2 } check_variable = { flower_sdv_plot_water^8 < 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 8 } check_variable = { flower_sdv_plot_crop^9 > 0 } check_variable = { flower_sdv_plot_stage^9 < 2 } check_variable = { flower_sdv_plot_water^9 < 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 9 } check_variable = { flower_sdv_plot_crop^10 > 0 } check_variable = { flower_sdv_plot_stage^10 < 2 } check_variable = { flower_sdv_plot_water^10 < 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 10 } check_variable = { flower_sdv_plot_crop^11 > 0 } check_variable = { flower_sdv_plot_stage^11 < 2 } check_variable = { flower_sdv_plot_water^11 < 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 11 } check_variable = { flower_sdv_plot_crop^12 > 0 } check_variable = { flower_sdv_plot_stage^12 < 2 } check_variable = { flower_sdv_plot_water^12 < 1 } }
+	}
+}
+
+flower_sdv_can_harvest_any = {
+	OR = {
+		AND = { check_variable = { flower_sdv_farm_plots > 0 } check_variable = { flower_sdv_plot_crop^1 > 0 } check_variable = { flower_sdv_plot_stage^1 > 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 1 } check_variable = { flower_sdv_plot_crop^2 > 0 } check_variable = { flower_sdv_plot_stage^2 > 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 2 } check_variable = { flower_sdv_plot_crop^3 > 0 } check_variable = { flower_sdv_plot_stage^3 > 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 3 } check_variable = { flower_sdv_plot_crop^4 > 0 } check_variable = { flower_sdv_plot_stage^4 > 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 4 } check_variable = { flower_sdv_plot_crop^5 > 0 } check_variable = { flower_sdv_plot_stage^5 > 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 5 } check_variable = { flower_sdv_plot_crop^6 > 0 } check_variable = { flower_sdv_plot_stage^6 > 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 6 } check_variable = { flower_sdv_plot_crop^7 > 0 } check_variable = { flower_sdv_plot_stage^7 > 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 7 } check_variable = { flower_sdv_plot_crop^8 > 0 } check_variable = { flower_sdv_plot_stage^8 > 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 8 } check_variable = { flower_sdv_plot_crop^9 > 0 } check_variable = { flower_sdv_plot_stage^9 > 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 9 } check_variable = { flower_sdv_plot_crop^10 > 0 } check_variable = { flower_sdv_plot_stage^10 > 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 10 } check_variable = { flower_sdv_plot_crop^11 > 0 } check_variable = { flower_sdv_plot_stage^11 > 1 } }
+		AND = { check_variable = { flower_sdv_farm_plots > 11 } check_variable = { flower_sdv_plot_crop^12 > 0 } check_variable = { flower_sdv_plot_stage^12 > 1 } }
+		AND = {
+			has_country_flag = flower_sdv_greenhouse_unlocked
+			OR = {
+				AND = { check_variable = { flower_sdv_gh_crop^1 > 0 } check_variable = { flower_sdv_gh_stage^1 > 1 } }
+				AND = { check_variable = { flower_sdv_gh_crop^2 > 0 } check_variable = { flower_sdv_gh_stage^2 > 1 } }
+				AND = { check_variable = { flower_sdv_gh_crop^3 > 0 } check_variable = { flower_sdv_gh_stage^3 > 1 } }
+				AND = { check_variable = { flower_sdv_gh_crop^4 > 0 } check_variable = { flower_sdv_gh_stage^4 > 1 } }
+				AND = { check_variable = { flower_sdv_gh_crop^5 > 0 } check_variable = { flower_sdv_gh_stage^5 > 1 } }
+				AND = { check_variable = { flower_sdv_gh_crop^6 > 0 } check_variable = { flower_sdv_gh_stage^6 > 1 } }
+			}
+		}
+	}
+}
+
+flower_sdv_can_chat_sel = {
+	check_variable = { flower_sdv_sel_target > 0 }
+	var:flower_sdv_sel_target = {
+		exists = yes
+		NOT = { has_war_with = ROOT }
+		NOT = { has_country_flag = flower_sdv_ex_by_@ROOT }
+	}
+	NOT = {
+		var:flower_sdv_sel_target = {
+			has_country_flag = flower_sdv_chatted_m_by_@ROOT
+		}
+	}
+}
+
+flower_sdv_can_gift_sel = {
+	check_variable = { flower_sdv_sel_target > 0 }
+	check_variable = { flower_sdv_sel_item > 0 }
+	check_variable = { flower_sdv_sel_cnt > 0 }
+	flower_sdv_sel_item_giftable = yes
+	NOT = { has_country_flag = flower_sdv_group_cold_war }
+	var:flower_sdv_sel_target = {
+		exists = yes
+		NOT = { has_war_with = ROOT }
+		NOT = { has_country_flag = flower_sdv_ex_by_@ROOT }
+	}
+	OR = {
+		var:flower_sdv_sel_target = { has_country_flag = flower_sdv_married_by_@ROOT }
+		check_variable = { flower_sdv_sel_target_gifts_left > 0 }
+	}
+}
+
+flower_sdv_can_bouquet_sel = {
+	check_variable = { flower_sdv_sel_target > 0 }
+	check_variable = { flower_sdv_inv^124 > 0 }
+	check_variable = { flower_sdv_sel_target_pts > 799 }
+	var:flower_sdv_sel_target = {
+		exists = yes
+		NOT = { has_war_with = ROOT }
+		NOT = { has_country_flag = flower_sdv_ex_by_@ROOT }
+		NOT = { has_country_flag = flower_sdv_dating_by_@ROOT }
+		NOT = { has_country_flag = flower_sdv_married_by_@ROOT }
+		NOT = { has_country_flag = flower_sdv_bouquet_pending_from_@ROOT }
+	}
+}
+
+flower_sdv_can_propose_sel = {
+	check_variable = { flower_sdv_sel_target > 0 }
+	check_variable = { flower_sdv_inv^126 > 0 }
+	check_variable = { flower_sdv_sel_target_pts > 999 }
+	NOT = { has_country_flag = flower_sdv_wedding_in_progress }
+	flower_sdv_house_supports_next_spouse = yes
+	var:flower_sdv_sel_target = {
+		exists = yes
+		NOT = { has_war_with = ROOT }
+		has_country_flag = flower_sdv_dating_by_@ROOT
+		NOT = { has_country_flag = flower_sdv_married_by_@ROOT }
+		NOT = { has_country_flag = flower_sdv_proposal_pending_from_@ROOT }
+	}
+}
+
+flower_sdv_can_divorce_sel = {
+	check_variable = { flower_sdv_sel_target > 0 }
+	var:flower_sdv_sel_target = {
+		exists = yes
+		has_country_flag = flower_sdv_married_by_@ROOT
+	}
+	OR = {
+		NOT = { check_variable = { flower_sdv_gold < 25000 } }
+		NOT = { check_variable = { ubs_save < 250 } }
+	}
+}
+
+flower_sdv_has_any_ex_spouse = {
+	any_country = {
+		has_country_flag = flower_sdv_ex_by_@ROOT
+	}
+}
+
+flower_sdv_can_witch_erase = {
+	has_country_flag = flower_sdv_witch_unlocked
+	NOT = { check_variable = { flower_sdv_gold < 15000 } }
+}
+
+flower_sdv_can_enter_skull_cave = {
+	has_country_flag = flower_sdv_bus_repaired
+	NOT = { check_variable = { flower_sdv_stamina < 30 } }
+}
+
+flower_sdv_can_ship_sel = {
+	check_variable = { flower_sdv_sel_item > 0 }
+	check_variable = { flower_sdv_sel_item < 115 }
+	check_variable = { flower_sdv_sel_cnt > 0 }
+}
+
+flower_sdv_cc_bundle_1_ready = {
+	NOT = { has_country_flag = flower_sdv_joja_route }
+	NOT = { has_country_flag = flower_sdv_cc_b1_done }
+	check_variable = { flower_sdv_inv^67 > 4 }
+	check_variable = { flower_sdv_inv^69 > 4 }
+	check_variable = { flower_sdv_inv^31 > 0 }
+	check_variable = { flower_sdv_inv^32 > 0 }
+}
+
+flower_sdv_cc_bundle_2_ready = {
+	NOT = { has_country_flag = flower_sdv_joja_route }
+	NOT = { has_country_flag = flower_sdv_cc_b2_done }
+	check_variable = { flower_sdv_inv^1 > 0 }
+	check_variable = { flower_sdv_inv^8 > 0 }
+	check_variable = { flower_sdv_inv^14 > 0 }
+	check_variable = { flower_sdv_inv^37 > 0 }
+}
+
+flower_sdv_cc_bundle_3_ready = {
+	NOT = { has_country_flag = flower_sdv_joja_route }
+	NOT = { has_country_flag = flower_sdv_cc_b3_done }
+	check_variable = { flower_sdv_inv^85 > 0 }
+	check_variable = { flower_sdv_inv^87 > 0 }
+	check_variable = { flower_sdv_inv^91 > 0 }
+	check_variable = { flower_sdv_inv^93 > 0 }
+}
+
+flower_sdv_cc_bundle_4_ready = {
+	NOT = { has_country_flag = flower_sdv_joja_route }
+	NOT = { has_country_flag = flower_sdv_cc_b4_done }
+	check_variable = { flower_sdv_inv^75 > 0 }
+	check_variable = { flower_sdv_inv^76 > 0 }
+	check_variable = { flower_sdv_inv^77 > 0 }
+	check_variable = { flower_sdv_inv^79 > 0 }
+}
+
+flower_sdv_cc_bundle_5_ready = {
+	NOT = { has_country_flag = flower_sdv_joja_route }
+	NOT = { has_country_flag = flower_sdv_cc_b5_done }
+	check_variable = { flower_sdv_inv^25 > 0 }
+	check_variable = { flower_sdv_inv^43 > 0 }
+	check_variable = { flower_sdv_inv^44 > 0 }
+	check_variable = { flower_sdv_inv^56 > 0 }
+}
+
+flower_sdv_cc_bundle_6_ready = {
+	NOT = { has_country_flag = flower_sdv_joja_route }
+	NOT = { has_country_flag = flower_sdv_cc_b6_done }
+	NOT = { check_variable = { flower_sdv_gold < 25000 } }
+}
+
+flower_sdv_can_join_joja = {
+	NOT = { has_country_flag = flower_sdv_joja_route }
+	check_variable = { flower_sdv_cc_done_cnt < 6 }
+	NOT = { check_variable = { flower_sdv_gold < 5000 } }
+}
+
+flower_sdv_can_buy_joja_dev = {
+	has_country_flag = flower_sdv_joja_route
+	NOT = { has_country_flag = flower_sdv_all_fac_done }
+	OR = {
+		AND = {
+			OR = {
+				NOT = { has_country_flag = flower_sdv_cc_b1_done }
+				NOT = { has_country_flag = flower_sdv_cc_b2_done }
+				NOT = { has_country_flag = flower_sdv_cc_b3_done }
+				NOT = { has_country_flag = flower_sdv_cc_b4_done }
+				NOT = { has_country_flag = flower_sdv_cc_b5_done }
+			}
+			NOT = { check_variable = { flower_sdv_gold < 15000 } }
+		}
+		AND = {
+			has_country_flag = flower_sdv_cc_b1_done
+			has_country_flag = flower_sdv_cc_b2_done
+			has_country_flag = flower_sdv_cc_b3_done
+			has_country_flag = flower_sdv_cc_b4_done
+			has_country_flag = flower_sdv_cc_b5_done
+			NOT = { has_country_flag = flower_sdv_cc_b6_done }
+			NOT = { check_variable = { flower_sdv_gold < 25000 } }
+		}
+	}
+}
+
+flower_sdv_can_select_lava_spot = {
+	check_variable = { flower_sdv_mine_floor > 79 }
+}
+
+flower_sdv_can_cast_fish = {
+	check_variable = { flower_sdv_fish_active < 1 }
+	OR = {
+		NOT = { check_variable = { flower_sdv_stamina < 15 } }
+		AND = {
+			check_variable = { flower_sdv_prof_fish_10 = 22 }
+			NOT = { check_variable = { flower_sdv_stamina < 10 } }
+		}
+		AND = {
+			check_variable = { flower_sdv_rod_lv > 1 }
+			check_variable = { flower_sdv_bait_cnt > 0 }
+			NOT = { check_variable = { flower_sdv_stamina < 10 } }
+		}
+	}
+	OR = {
+		NOT = { check_variable = { flower_sdv_fish_spot = 4 } }
+		check_variable = { flower_sdv_mine_floor > 79 }
+	}
+}
+
+flower_sdv_can_upgrade_rod = {
+	OR = {
+		AND = {
+			check_variable = { flower_sdv_rod_lv = 1 }
+			NOT = { check_variable = { flower_sdv_gold < 1800 } }
+		}
+		AND = {
+			check_variable = { flower_sdv_rod_lv = 2 }
+			NOT = { check_variable = { flower_sdv_gold < 6000 } }
+		}
+		AND = {
+			check_variable = { flower_sdv_rod_lv = 3 }
+			NOT = { check_variable = { flower_sdv_gold < 12000 } }
+			NOT = { check_variable = { flower_sdv_inv^78 < 2 } }
+		}
+	}
+}
+
+flower_sdv_can_equip_tackle = {
+	check_variable = { flower_sdv_rod_lv > 2 }
+}

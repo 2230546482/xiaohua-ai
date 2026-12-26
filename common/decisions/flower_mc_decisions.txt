@@ -71,7 +71,9 @@ flower_mc_ops_cat = {
 			hidden_effect = {
 				clr_country_flag = flower_mc_creeper_active
 				add_to_variable = { flower_mc_inv^40 = 4 }
-				add_to_variable = { flower_mc_xp_lv = 2 }
+				add_to_variable = { flower_mc_xp_lv = 1 }
+				if = { limit = { check_variable = { flower_mc_enc_knock > 0 } } add_to_variable = { flower_mc_inv^40 = 2 } set_temp_variable = { t_xp_pts = 4 } flower_mc_add_xp_pts = yes }
+				set_temp_variable = { t_bounty_add = 1 } flower_mc_advance_xp_bounty = yes
 				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_cat_hiss" }
 				flower_mc_sync_ui = yes
 			}
@@ -107,10 +109,33 @@ flower_mc_ops_cat = {
 		ai_will_do = { base = 0 }
 		complete_effect = {
 			custom_effect_tooltip = flower_mc_shear_sheep_tt
+			random_list = {
+				55 = {
+					custom_effect_tooltip = flower_mc_shear_normal_tt
+					hidden_effect = {
+						add_to_variable = { flower_mc_inv^46 = 5 }
+						add_to_variable = { flower_mc_inv^29 = 2 }
+					}
+				}
+				30 = {
+					custom_effect_tooltip = flower_mc_shear_rich_tt
+					hidden_effect = {
+						add_to_variable = { flower_mc_inv^46 = 9 }
+						add_to_variable = { flower_mc_inv^29 = 3 }
+					}
+				}
+				15 = {
+					custom_effect_tooltip = flower_mc_shear_gold_tt
+					hidden_effect = {
+						add_to_variable = { flower_mc_inv^46 = 8 }
+						add_to_variable = { flower_mc_inv^29 = 4 }
+						add_to_variable = { flower_mc_inv^19 = 1 }
+						set_temp_variable = { t_xp_pts = 5 } flower_mc_add_xp_pts = yes
+					}
+				}
+			}
 			hidden_effect = {
 				set_country_flag = { flag = flower_mc_shear_sheep_dec_cd days = 45 value = 1 }
-				add_to_variable = { flower_mc_inv^46 = 6 }
-				add_to_variable = { flower_mc_inv^29 = 2 }
 				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_shear" }
 				flower_mc_sync_ui = yes
 			}
@@ -129,15 +154,249 @@ flower_mc_ops_cat = {
 		ai_will_do = { base = 0 }
 		complete_effect = {
 			custom_effect_tooltip = flower_mc_fishing_tt
+			random_list = {
+				55 = {
+					custom_effect_tooltip = flower_mc_fishing_normal_tt
+					hidden_effect = {
+						add_to_variable = { flower_mc_inv^29 = 4 }
+						add_to_variable = { flower_mc_inv^196 = 2 }
+						add_to_variable = { flower_mc_xp_lv = 1 }
+						if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_fishing" }
+					}
+				}
+				15 = {
+					modifier = { factor = 0.6 check_variable = { flower_mc_enc_luck_sea > 0 } }
+					modifier = { factor = 0.5 check_variable = { flower_mc_enc_luck_sea > 1 } }
+					modifier = { factor = 0.4 check_variable = { flower_mc_enc_luck_sea > 2 } }
+					modifier = { factor = 0.5 check_variable = { flower_mc_enc_rod_mend > 0 } }
+					custom_effect_tooltip = flower_mc_fishing_junk_tt
+					hidden_effect = {
+						add_to_variable = { flower_mc_inv^31 = 3 }
+						add_to_variable = { flower_mc_inv^3 = 4 }
+						add_to_variable = { flower_mc_inv^193 = 2 }
+						set_temp_variable = { t_xp_pts = 4 } flower_mc_add_xp_pts = yes
+						if = { limit = { check_variable = { flower_mc_enc_rod_mend > 0 } } add_to_variable = { flower_mc_xp_lv = 1 } }
+						if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_pop" }
+					}
+				}
+				25 = {
+					modifier = { factor = 1.4 check_variable = { flower_mc_enc_luck_sea > 0 } }
+					modifier = { factor = 1.4 check_variable = { flower_mc_enc_luck_sea > 1 } }
+					modifier = { factor = 1.3 check_variable = { flower_mc_enc_luck_sea > 2 } }
+					custom_effect_tooltip = flower_mc_fishing_treasure_tt
+					hidden_effect = {
+						add_to_variable = { flower_mc_inv^67 = 2 }
+						add_to_variable = { flower_mc_inv^34 = 2 }
+						add_to_variable = { flower_mc_inv^26 = 2 }
+						add_to_variable = { flower_mc_xp_lv = 2 }
+						if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_enchant" }
+					}
+				}
+				5 = {
+					modifier = { factor = 1.6 check_variable = { flower_mc_enc_luck_sea > 0 } }
+					modifier = { factor = 1.6 check_variable = { flower_mc_enc_luck_sea > 1 } }
+					modifier = { factor = 1.5 check_variable = { flower_mc_enc_luck_sea > 2 } }
+					custom_effect_tooltip = flower_mc_fishing_legend_tt
+					hidden_effect = {
+						add_to_variable = { flower_mc_inv^67 = 2 }
+						add_to_variable = { flower_mc_inv^240 = 1 }
+						add_to_variable = { flower_mc_inv^25 = 2 }
+						add_to_variable = { flower_mc_xp_lv = 4 }
+						if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_totem" }
+					}
+				}
+			}
 			hidden_effect = {
-				set_country_flag = { flag = flower_mc_fishing_dec_cd days = 45 value = 1 }
-				add_to_variable = { flower_mc_inv^29 = 4 }
-				add_to_variable = { flower_mc_inv^67 = 1 }
-				add_to_variable = { flower_mc_inv^34 = 1 }
-				add_to_variable = { flower_mc_xp_lv = 3 }
-				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_xp" }
+				if = { limit = { check_variable = { flower_mc_enc_lure > 2 } } set_country_flag = { flag = flower_mc_fishing_dec_cd days = 15 value = 1 } set_temp_variable = { t_xp_pts = 12 } flower_mc_add_xp_pts = yes add_to_variable = { flower_mc_inv^196 = 1 } }
+				else_if = { limit = { check_variable = { flower_mc_enc_lure > 1 } } set_country_flag = { flag = flower_mc_fishing_dec_cd days = 25 value = 1 } set_temp_variable = { t_xp_pts = 8 } flower_mc_add_xp_pts = yes add_to_variable = { flower_mc_inv^196 = 1 } }
+				else_if = { limit = { check_variable = { flower_mc_enc_lure > 0 } } set_country_flag = { flag = flower_mc_fishing_dec_cd days = 35 value = 1 } set_temp_variable = { t_xp_pts = 4 } flower_mc_add_xp_pts = yes }
+				else = { set_country_flag = { flag = flower_mc_fishing_dec_cd days = 45 value = 1 } }
+				if = { limit = { check_variable = { flower_mc_enc_rod_mend > 0 } } set_temp_variable = { t_xp_pts = 8 } flower_mc_add_xp_pts = yes }
+				if = {
+					limit = { check_variable = { flower_mc_enc_rod_unbreak > 2 } }
+					add_political_power = 10
+					random_list = {
+						75 = { add_to_variable = { flower_mc_xp_lv = 1 } add_to_variable = { flower_mc_inv^29 = 2 } add_to_variable = { flower_mc_inv^67 = 1 } add_to_variable = { flower_mc_inv^34 = 1 } }
+						25 = {}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { flower_mc_enc_rod_unbreak > 1 } }
+					add_political_power = 10
+					random_list = {
+						50 = { add_to_variable = { flower_mc_xp_lv = 1 } add_to_variable = { flower_mc_inv^29 = 2 } add_to_variable = { flower_mc_inv^67 = 1 } }
+						50 = {}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { flower_mc_enc_rod_unbreak > 0 } }
+					add_political_power = 5
+					random_list = {
+						25 = { add_to_variable = { flower_mc_xp_lv = 1 } add_to_variable = { flower_mc_inv^29 = 2 } add_to_variable = { flower_mc_inv^67 = 1 } }
+						75 = {}
+					}
+				}
 				flower_mc_sync_ui = yes
 			}
+		}
+	}
+
+	#夜间出城打怪刷经验
+	flower_mc_mob_hunt_dec = {
+		icon = flower_dec_mc_golem
+		visible = { has_global_flag = flower_anomaly_13_active }
+		available = {
+			NOT = { has_country_flag = flower_mc_mob_hunt_dec_cd }
+			custom_trigger_tooltip = { tooltip = flower_mc_need_any_weapon_tt check_variable = { flower_mc_weapon_tier > 0 } }
+		}
+		cost = 10
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			hidden_effect = { set_country_flag = { flag = flower_mc_mob_hunt_dec_cd days = 45 value = 1 } }
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_creeper" } }
+			country_event = { id = FLWMC.9 }
+		}
+	}
+
+	#接取打怪历练悬赏
+	flower_mc_xp_bounty_dec = {
+		icon = flower_dec_mc_craft
+		visible = { has_global_flag = flower_anomaly_13_active NOT = { has_country_flag = flower_mc_xp_bounty_active } }
+		available = {
+			NOT = { has_country_flag = flower_mc_xp_bounty_cd }
+		}
+		cost = 5
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			custom_effect_tooltip = flower_mc_xp_bounty_tt
+			hidden_effect = {
+				set_country_flag = flower_mc_xp_bounty_active
+				set_variable = { flower_mc_xp_bounty_prog = 0 }
+				activate_mission = flower_mc_xp_bounty_mission
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_bell" }
+				flower_mc_sync_ui = yes
+			}
+		}
+	}
+
+	#打怪历练悬赏倒计时
+	flower_mc_xp_bounty_mission = {
+		icon = flower_dec_mc_golem
+		allowed = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = flower_mc_xp_bounty_done_tt
+				check_variable = { flower_mc_xp_bounty_prog > 2 }
+			}
+		}
+		days_mission_timeout = 120
+		is_good = no
+		fire_only_once = no
+		selectable_mission = no
+		complete_effect = {
+			custom_effect_tooltip = flower_mc_xp_bounty_reward_tt
+			hidden_effect = {
+				clr_country_flag = flower_mc_xp_bounty_active
+				set_variable = { flower_mc_xp_bounty_prog = 0 }
+				set_country_flag = { flag = flower_mc_xp_bounty_cd days = 60 value = 1 }
+				add_to_variable = { flower_mc_xp_lv = 10 }
+				add_to_variable = { flower_mc_inv^24 = 9 }
+				add_to_variable = { flower_mc_inv^26 = 4 }
+				add_to_variable = { flower_mc_inv^34 = 2 }
+			}
+			random_list = {
+				55 = {
+					custom_effect_tooltip = flower_mc_xp_bounty_r1_tt
+					hidden_effect = {
+						add_to_variable = { flower_mc_inv^40 = 4 }
+						add_to_variable = { flower_mc_inv^61 = 4 }
+						if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_levelup" }
+					}
+				}
+				30 = {
+					custom_effect_tooltip = flower_mc_xp_bounty_r2_tt
+					hidden_effect = {
+						add_to_variable = { flower_mc_xp_lv = 4 }
+						add_to_variable = { flower_mc_inv^24 = 6 }
+						add_to_variable = { flower_mc_inv^25 = 2 }
+						if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_enchant" }
+					}
+				}
+				15 = {
+					custom_effect_tooltip = flower_mc_xp_bounty_r3_tt
+					hidden_effect = {
+						add_to_variable = { flower_mc_xp_lv = 6 }
+						add_to_variable = { flower_mc_inv^25 = 3 }
+						add_to_variable = { flower_mc_inv^122 = 1 }
+						if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_totem" }
+					}
+				}
+			}
+			hidden_effect = { flower_mc_sync_ui = yes }
+		}
+		timeout_effect = {
+			custom_effect_tooltip = flower_mc_xp_bounty_timeout_tt
+			hidden_effect = {
+				clr_country_flag = flower_mc_xp_bounty_active
+				set_variable = { flower_mc_xp_bounty_prog = 0 }
+				set_country_flag = { flag = flower_mc_xp_bounty_cd days = 30 value = 1 }
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_pop" }
+				flower_mc_sync_ui = yes
+			}
+		}
+	}
+
+	#刷怪塔一刀清怪收经验
+	flower_mc_mob_farm_harvest_dec = {
+		icon = flower_dec_mc_tnt
+		visible = { has_global_flag = flower_anomaly_13_active has_country_flag = flower_mc_farm_mob_built }
+		available = {
+			NOT = { has_country_flag = flower_mc_mob_farm_harvest_dec_cd }
+			custom_trigger_tooltip = { tooltip = flower_mc_need_any_weapon_tt check_variable = { flower_mc_weapon_tier > 0 } }
+		}
+		cost = 5
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			custom_effect_tooltip = flower_mc_mob_farm_harvest_tt
+			hidden_effect = {
+				set_country_flag = { flag = flower_mc_mob_farm_harvest_dec_cd days = 45 value = 1 }
+				add_to_variable = { flower_mc_xp_lv = 4 }
+				add_to_variable = { flower_mc_inv^40 = 5 }
+				add_to_variable = { flower_mc_inv^29 = 4 }
+				add_to_variable = { flower_mc_inv^114 = 2 }
+				set_temp_variable = { t_bounty_add = 1 } flower_mc_advance_xp_bounty = yes
+				if = { limit = { check_variable = { flower_mc_enc_loot_lv > 0 } } add_to_variable = { flower_mc_xp_lv = 1 } add_to_variable = { flower_mc_inv^40 = 2 } }
+				if = { limit = { check_variable = { flower_mc_enc_loot_lv > 1 } } add_to_variable = { flower_mc_xp_lv = 1 } add_to_variable = { flower_mc_inv^26 = 1 } }
+				if = { limit = { check_variable = { flower_mc_enc_loot_lv > 2 } } add_to_variable = { flower_mc_xp_lv = 1 } add_to_variable = { flower_mc_inv^41 = 2 } }
+				if = { limit = { check_variable = { flower_mc_enc_fire > 0 } } set_temp_variable = { t_xp_pts = 5 } flower_mc_add_xp_pts = yes add_to_variable = { flower_mc_inv^196 = 2 } }
+				if = { limit = { check_variable = { flower_mc_enc_sweep > 0 } } add_to_variable = { flower_mc_xp_lv = flower_mc_enc_sweep } add_to_variable = { flower_mc_inv^40 = 2 } }
+				if = { limit = { check_variable = { flower_mc_enc_smite > 0 } } set_temp_variable = { t_xp_pts = 5 } flower_mc_add_xp_pts = yes add_to_variable = { flower_mc_inv^114 = 2 } }
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_sweep" }
+			}
+			random_list = {
+				60 = {
+					custom_effect_tooltip = flower_mc_mob_farm_harvest_r1_tt
+				}
+				25 = {
+					custom_effect_tooltip = flower_mc_mob_farm_harvest_r2_tt
+					hidden_effect = {
+						add_to_variable = { flower_mc_xp_lv = 2 }
+						add_to_variable = { flower_mc_inv^23 = 2 }
+						add_to_variable = { flower_mc_inv^50 = 2 }
+						add_to_variable = { flower_mc_inv^153 = 3 }
+					}
+				}
+				15 = {
+					custom_effect_tooltip = flower_mc_mob_farm_harvest_r3_tt
+					hidden_effect = {
+						add_to_variable = { flower_mc_xp_lv = 3 }
+						add_to_variable = { flower_mc_inv^17 = 2 }
+						add_to_variable = { flower_mc_inv^19 = 1 }
+						add_to_variable = { flower_mc_inv^34 = 2 }
+					}
+				}
+			}
+			hidden_effect = { flower_mc_sync_ui = yes }
 		}
 	}
 
@@ -252,7 +511,7 @@ flower_mc_ops_cat = {
 					limit = { free_building_slots = { building = infrastructure size > 0 include_locked = no } }
 					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 				}
-				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_anvil" }
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_minecart" }
 				flower_mc_sync_ui = yes
 			}
 			add_timed_idea = { idea = flower_mc_nether_iceway_idea days = 60 }
@@ -285,7 +544,10 @@ flower_mc_ops_cat = {
 		cost = 10
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			hidden_effect = { set_country_flag = { flag = flower_mc_use_consumable_dec_cd days = 30 value = 1 } }
+			hidden_effect = {
+				set_country_flag = { flag = flower_mc_use_consumable_dec_cd days = 30 value = 1 }
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_chest" }
+			}
 			country_event = { id = FLWMC.3 }
 		}
 	}
@@ -326,7 +588,7 @@ flower_mc_ops_cat = {
 					}
 					add_timed_idea = { idea = flower_mc_pot_weak_enemy_idea days = 45 }
 				}
-				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_brew" }
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_splash_potion" }
 				flower_mc_sync_ui = yes
 			}
 		}
@@ -360,7 +622,7 @@ flower_mc_ops_cat = {
 			custom_trigger_tooltip = {
 				tooltip = flower_mc_need_emerald_or_cure_tt
 				OR = {
-					check_variable = { flower_mc_inv^26 > 2 }
+					check_variable = { flower_mc_inv^26 > 1 }
 					AND = { has_country_flag = flower_mc_villager_cured check_variable = { flower_mc_inv^26 > 0 } }
 					check_variable = { flower_mc_inv^35 > 15 }
 					NOT = { check_variable = { ubs_save < 120 } }
@@ -392,6 +654,7 @@ flower_mc_ops_cat = {
 			hidden_effect = {
 				set_country_flag = { flag = flower_mc_explorer_map_dec_cd days = 150 value = 1 }
 				subtract_from_variable = { flower_mc_inv^143 = 1 }
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_map" }
 				flower_mc_sync_ui = yes
 			}
 			country_event = { id = FLWMC.5 }
@@ -433,7 +696,10 @@ flower_mc_ops_cat = {
 		cost = 20
 		ai_will_do = { base = 0 }
 		complete_effect = {
-			hidden_effect = { set_country_flag = { flag = flower_mc_nether_expedition_dec_cd days = 75 value = 1 } }
+			hidden_effect = {
+				set_country_flag = { flag = flower_mc_nether_expedition_dec_cd days = 75 value = 1 }
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_portal" }
+			}
 			country_event = { id = FLWMC.6 }
 		}
 	}
@@ -459,8 +725,8 @@ flower_mc_ops_cat = {
 				flower_mc_blast_enemy_front_state = yes
 				if = {
 					limit = { is_ai = no }
-					scoped_sound_effect = "flower_sfx_mc_tnt"
 					set_temp_variable = { temp_alert_id = 946 }
+					set_temp_variable = { temp_broadcast_sfx_id = 3 }
 					set_temp_variable = { temp_tag = THIS.id }
 					set_temp_variable = { temp_tag2 = THIS.id }
 					flower_ai_broadcast_bottom_right_alert = yes
@@ -488,7 +754,16 @@ flower_mc_ops_cat = {
 				subtract_from_variable = { flower_mc_inv^65 = 3 }
 				add_to_variable = { flower_mc_inv^64 = 1 }
 				add_to_variable = { flower_mc_xp_lv = 15 }
-				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_wither" }
+				if = { limit = { check_variable = { flower_mc_enc_smite > 0 } } add_to_variable = { flower_mc_xp_lv = 3 } add_to_variable = { flower_mc_inv^26 = 2 } }
+				set_temp_variable = { t_bounty_add = 3 } flower_mc_advance_xp_bounty = yes
+				if = {
+					limit = { is_ai = no }
+					set_temp_variable = { temp_alert_id = 961 }
+					set_temp_variable = { temp_broadcast_sfx_id = 2 }
+					set_temp_variable = { temp_tag = THIS.id }
+					set_temp_variable = { temp_tag2 = THIS.id }
+					flower_ai_broadcast_bottom_right_alert = yes
+				}
 				flower_mc_sync_ui = yes
 			}
 		}
@@ -505,6 +780,7 @@ flower_mc_ops_cat = {
 		complete_effect = {
 			hidden_effect = {
 				subtract_from_variable = { flower_mc_inv^62 = 12 }
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_end_portal" }
 				flower_mc_sync_ui = yes
 			}
 			country_event = { id = FLWMC.7 }

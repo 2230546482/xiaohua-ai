@@ -225,7 +225,14 @@ flower_mc_monthly_tick = {
 			if = { limit = { check_variable = { flower_mc_shovel_tier > 0 } } add_to_variable = { flower_mc_inv^12 = flower_mc_shovel_tier } add_to_variable = { flower_mc_inv^28 = 1 } }
 			#剪刀与钓鱼竿月产
 			if = { limit = { check_variable = { flower_mc_inv^174 > 0 } } add_to_variable = { flower_mc_inv^46 = 3 } }
-			if = { limit = { check_variable = { flower_mc_inv^175 > 0 } } add_to_variable = { flower_mc_inv^29 = 2 } add_to_variable = { flower_mc_inv^32 = 1 } add_to_variable = { flower_mc_xp_lv = 1 } }
+			if = { limit = { check_variable = { flower_mc_inv^175 > 0 } }
+				add_to_variable = { flower_mc_inv^29 = 2 } add_to_variable = { flower_mc_inv^32 = 1 }
+				set_temp_variable = { t_xp_pts = 2 }
+				if = { limit = { check_variable = { flower_mc_enc_lure > 0 } } add_to_temp_variable = { t_xp_pts = 2 } }
+				flower_mc_add_xp_pts = yes
+				if = { limit = { check_variable = { flower_mc_enc_luck_sea > 1 } } add_to_variable = { flower_mc_inv^67 = 1 } add_to_variable = { flower_mc_inv^24 = 1 } }
+			}
+			if = { limit = { check_variable = { flower_mc_enc_infinity > 0 } } add_to_variable = { flower_mc_inv^114 = 6 } }
 			#沿海特产
 			if = {
 				limit = { any_controlled_state = { is_coastal = yes } }
@@ -235,9 +242,9 @@ flower_mc_monthly_tick = {
 			#战时掉落
 			if = {
 				limit = { has_war = yes }
-				add_to_variable = { flower_mc_xp_lv = 2 } add_to_variable = { flower_mc_inv^40 = 2 } add_to_variable = { flower_mc_inv^29 = 2 } add_to_variable = { flower_mc_inv^42 = 1 } add_to_variable = { flower_mc_inv^41 = 1 } add_to_variable = { flower_mc_inv^61 = 1 }
+				set_temp_variable = { t_xp_pts = 5 } flower_mc_add_xp_pts = yes add_to_variable = { flower_mc_inv^40 = 2 } add_to_variable = { flower_mc_inv^29 = 2 } add_to_variable = { flower_mc_inv^42 = 1 } add_to_variable = { flower_mc_inv^41 = 1 } add_to_variable = { flower_mc_inv^61 = 1 }
 			}
-			else = { add_to_variable = { flower_mc_xp_lv = 1 } }
+			else = { set_temp_variable = { t_xp_pts = 2 } flower_mc_add_xp_pts = yes }
 			#生电产线月产
 			if = { limit = { has_country_flag = flower_mc_farm_cobble_built } add_to_variable = { flower_mc_inv^4 = 12 } add_to_variable = { flower_mc_inv^5 = 4 } }
 			if = {
@@ -250,8 +257,8 @@ flower_mc_monthly_tick = {
 					else = { random_controlled_state = { add_resource = { type = steel amount = 2 } } }
 				}
 			}
-			if = { limit = { has_country_flag = flower_mc_farm_mob_built } add_to_variable = { flower_mc_inv^40 = 6 } add_to_variable = { flower_mc_inv^29 = 4 } add_to_variable = { flower_mc_inv^41 = 2 } add_to_variable = { flower_mc_xp_lv = 2 } }
-			if = { limit = { has_country_flag = flower_mc_farm_gold_built } add_to_variable = { flower_mc_inv^19 = 6 } add_to_variable = { flower_mc_inv^20 = 18 } add_to_variable = { flower_mc_xp_lv = 3 } hidden_effect = { add_to_variable = { ubs_save = 40 } flower_ai_sync_hcp_ui = yes } }
+			if = { limit = { has_country_flag = flower_mc_farm_mob_built } add_to_variable = { flower_mc_inv^40 = 6 } add_to_variable = { flower_mc_inv^29 = 4 } add_to_variable = { flower_mc_inv^41 = 2 } add_to_variable = { flower_mc_xp_lv = 1 } }
+			if = { limit = { has_country_flag = flower_mc_farm_gold_built } add_to_variable = { flower_mc_inv^19 = 6 } add_to_variable = { flower_mc_inv^20 = 18 } add_to_variable = { flower_mc_xp_lv = 2 } hidden_effect = { add_to_variable = { ubs_save = 40 } flower_ai_sync_hcp_ui = yes } }
 			#苦力怕袭击
 			if = {
 				limit = { has_war = yes NOT = { has_country_flag = flower_mc_creeper_warn_cd } any_controlled_state = { NOT = { has_state_flag = flower_mc_state_lit } NOT = { has_state_flag = flower_mc_state_blast_cd } any_neighbor_state = { controller = { has_war_with = ROOT } } } }
@@ -402,9 +409,40 @@ flower_mc_on_state_control_changed = {
 				limit = { flower_mc_is_active_country = yes is_ai = no NOT = { has_country_flag = flower_mc_loot_cd } }
 				flower_mc_init_country = yes
 				set_country_flag = { flag = flower_mc_loot_cd days = 20 value = 1 }
-				add_to_variable = { flower_mc_xp_lv = 2 } add_to_variable = { flower_mc_inv^26 = 1 }
-				if = { limit = { check_variable = { flower_mc_enc_loot_lv > 0 } } add_to_variable = { flower_mc_inv^26 = 1 } add_to_variable = { flower_mc_inv^40 = 2 } }
-				if = { limit = { FROM.FROM = { is_capital = yes } } add_to_variable = { flower_mc_inv^25 = 3 } add_to_variable = { flower_mc_inv^61 = 2 } }
+				add_to_variable = { flower_mc_xp_lv = 1 }
+				set_temp_variable = { t_xp_pts = 4 } flower_mc_add_xp_pts = yes
+				add_to_variable = { flower_mc_inv^26 = 1 }
+				set_temp_variable = { t_bounty_add = 1 } flower_mc_advance_xp_bounty = yes
+				random_list = {
+					45 = {
+						add_to_variable = { flower_mc_inv^40 = 2 }
+						add_to_variable = { flower_mc_inv^17 = 2 }
+					}
+					30 = {
+						modifier = { factor = 1.3 check_variable = { flower_mc_enc_loot_lv > 0 } }
+						add_to_variable = { flower_mc_inv^17 = 3 }
+						add_to_variable = { flower_mc_inv^19 = 2 }
+						add_to_variable = { flower_mc_inv^26 = 1 }
+						set_temp_variable = { t_xp_pts = 5 } flower_mc_add_xp_pts = yes
+					}
+					15 = {
+						modifier = { factor = 1.4 check_variable = { flower_mc_enc_loot_lv > 0 } }
+						modifier = { factor = 1.3 check_variable = { flower_mc_enc_loot_lv > 1 } }
+						add_to_variable = { flower_mc_inv^24 = 4 }
+						add_to_variable = { flower_mc_inv^61 = 2 }
+						add_to_variable = { flower_mc_inv^26 = 1 }
+						add_to_variable = { flower_mc_xp_lv = 1 }
+					}
+					10 = {
+						modifier = { factor = 1.5 check_variable = { flower_mc_enc_loot_lv > 1 } }
+						modifier = { factor = 1.4 check_variable = { flower_mc_enc_loot_lv > 2 } }
+						add_to_variable = { flower_mc_inv^25 = 2 }
+						add_to_variable = { flower_mc_inv^122 = 1 }
+						add_to_variable = { flower_mc_inv^26 = 2 }
+						add_to_variable = { flower_mc_xp_lv = 2 }
+					}
+				}
+				if = { limit = { FROM.FROM = { is_capital = yes } } add_to_variable = { flower_mc_inv^25 = 3 } add_to_variable = { flower_mc_inv^61 = 2 } add_to_variable = { flower_mc_xp_lv = 2 } }
 				flower_mc_sync_ui = yes
 			}
 		}
@@ -420,10 +458,10 @@ flower_mc_on_state_control_changed = {
 					add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
 					add_equipment_to_stockpile = { type = support_equipment_1 amount = 200 }
 					if = { limit = { has_idea = flower_mc_creeper_shock_idea } remove_ideas = flower_mc_creeper_shock_idea }
-					if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_totem" } }
 					if = {
 						limit = { OR = { is_ai = no ROOT = { is_ai = no } } }
 						set_temp_variable = { temp_alert_id = 945 }
+						set_temp_variable = { temp_broadcast_sfx_id = 4 }
 						set_temp_variable = { temp_tag = THIS.id }
 						set_temp_variable = { temp_tag2 = ROOT.id }
 						flower_ai_broadcast_bottom_right_alert = yes

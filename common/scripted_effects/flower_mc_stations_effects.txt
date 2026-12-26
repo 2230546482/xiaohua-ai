@@ -269,7 +269,7 @@ flower_mc_smelt_iron_step = {
 	if = { limit = { flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^16 > 0 } }
 		set_temp_variable = { t_n = 1 }
 		if = { limit = { flower_mc_has_blast_furnace = yes check_variable = { flower_mc_inv^16 > 1 } } set_temp_variable = { t_n = 2 } }
-		subtract_from_variable = { flower_mc_inv^16 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^17 = t_n } add_to_variable = { flower_mc_xp_lv = 1 } set_temp_variable = { t_did = 1 }
+		subtract_from_variable = { flower_mc_inv^16 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^17 = t_n } set_temp_variable = { t_xp_pts = 1 } flower_mc_add_xp_pts = yes set_temp_variable = { t_did = 1 }
 	}
 }
 flower_mc_smelt_iron = {
@@ -305,7 +305,7 @@ flower_mc_smelt_gold_step = {
 	if = { limit = { flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^18 > 0 } }
 		set_temp_variable = { t_n = 1 }
 		if = { limit = { flower_mc_has_blast_furnace = yes check_variable = { flower_mc_inv^18 > 1 } } set_temp_variable = { t_n = 2 } }
-		subtract_from_variable = { flower_mc_inv^18 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^19 = t_n } add_to_variable = { flower_mc_xp_lv = 1 } set_temp_variable = { t_did = 1 }
+		subtract_from_variable = { flower_mc_inv^18 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^19 = t_n } set_temp_variable = { t_xp_pts = 2 } flower_mc_add_xp_pts = yes set_temp_variable = { t_did = 1 }
 	}
 }
 flower_mc_smelt_gold = {
@@ -377,7 +377,7 @@ flower_mc_smelt_debris_step = {
 	if = { limit = { flower_mc_has_any_furnace = yes check_variable = { flower_mc_fuel_charge > 0 } check_variable = { flower_mc_inv^57 > 0 } }
 		set_temp_variable = { t_n = 1 }
 		if = { limit = { flower_mc_has_blast_furnace = yes check_variable = { flower_mc_inv^57 > 1 } } set_temp_variable = { t_n = 2 } }
-		subtract_from_variable = { flower_mc_inv^57 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^58 = t_n } add_to_variable = { flower_mc_xp_lv = 2 } set_temp_variable = { t_did = 1 }
+		subtract_from_variable = { flower_mc_inv^57 = t_n } subtract_from_variable = { flower_mc_fuel_charge = 1 } add_to_variable = { flower_mc_inv^58 = t_n } set_temp_variable = { t_xp_pts = 4 } flower_mc_add_xp_pts = yes set_temp_variable = { t_did = 1 }
 	}
 }
 flower_mc_smelt_debris = {
@@ -426,7 +426,8 @@ flower_mc_smoke_beef_step = {
 			subtract_from_variable = { flower_mc_inv^195 = t_n }
 			subtract_from_variable = { flower_mc_fuel_charge = 1 }
 			add_to_variable = { flower_mc_inv^196 = t_n }
-			add_to_variable = { flower_mc_xp_lv = 1 }
+			set_temp_variable = { t_xp_pts = 1 }
+			flower_mc_add_xp_pts = yes
 		}
 		else_if = {
 			limit = { flower_mc_has_campfire = yes }
@@ -881,15 +882,199 @@ flower_mc_brew_healing = {
 
 flower_mc_apply_enchant_step = {
 	set_temp_variable = { t_did = 0 }
-	if = { limit = { check_variable = { t_enc_kind = 1 } flower_mc_can_enc_sharp = yes } add_to_variable = { flower_mc_enc_sharp = 1 } set_temp_variable = { t_did = 1 } }
-	else_if = { limit = { check_variable = { t_enc_kind = 2 } flower_mc_can_enc_prot = yes } add_to_variable = { flower_mc_enc_prot = 1 } set_temp_variable = { t_did = 1 } }
-	else_if = { limit = { check_variable = { t_enc_kind = 3 } flower_mc_can_enc_eff = yes } add_to_variable = { flower_mc_enc_eff = 1 } set_temp_variable = { t_did = 1 } }
-	else_if = { limit = { check_variable = { t_enc_kind = 4 } flower_mc_can_enc_mend = yes } add_to_variable = { flower_mc_enc_mend = 1 } set_temp_variable = { t_did = 1 } }
-	else_if = { limit = { check_variable = { t_enc_kind = 5 } flower_mc_can_enc_loot = yes } add_to_variable = { flower_mc_enc_loot_lv = 1 } set_temp_variable = { t_did = 1 } }
-	else_if = { limit = { check_variable = { t_enc_kind = 6 } flower_mc_can_enc_frost = yes } add_to_variable = { flower_mc_enc_frost = 1 } set_temp_variable = { t_did = 1 } }
+	set_temp_variable = { t_new_lv = 0 }
+	set_temp_variable = { t_pool = 0 }
+	set_temp_variable = { t_cost = 0 }
+	if = { limit = { check_variable = { t_enc_kind = 1 } flower_mc_can_enc_sharp = yes } add_to_variable = { flower_mc_enc_sharp = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_sharp } set_temp_variable = { t_pool = 1 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 2 } flower_mc_can_enc_prot = yes } add_to_variable = { flower_mc_enc_prot = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_prot } set_temp_variable = { t_pool = 3 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 3 } flower_mc_can_enc_eff = yes } add_to_variable = { flower_mc_enc_eff = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_eff } set_temp_variable = { t_pool = 4 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 4 } flower_mc_can_enc_mend = yes } add_to_variable = { flower_mc_enc_mend = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_mend } set_temp_variable = { t_pool = 4 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 5 } flower_mc_can_enc_loot = yes } add_to_variable = { flower_mc_enc_loot_lv = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_loot_lv } set_temp_variable = { t_pool = 1 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 6 } flower_mc_can_enc_frost = yes } add_to_variable = { flower_mc_enc_frost = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_frost } set_temp_variable = { t_pool = 4 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 7 } flower_mc_can_enc_fortune = yes } add_to_variable = { flower_mc_enc_fortune = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_fortune } set_temp_variable = { t_pool = 4 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 8 } flower_mc_can_enc_fire = yes } add_to_variable = { flower_mc_enc_fire = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_fire } set_temp_variable = { t_pool = 1 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 9 } flower_mc_can_enc_thorns = yes } add_to_variable = { flower_mc_enc_thorns = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_thorns } set_temp_variable = { t_pool = 3 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 10 } flower_mc_can_enc_feather = yes } add_to_variable = { flower_mc_enc_feather = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_feather } set_temp_variable = { t_pool = 4 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 11 } flower_mc_can_enc_luck_sea = yes } add_to_variable = { flower_mc_enc_luck_sea = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_luck_sea } set_temp_variable = { t_pool = 5 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 12 } flower_mc_can_enc_lure = yes } add_to_variable = { flower_mc_enc_lure = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_lure } set_temp_variable = { t_pool = 5 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 13 } flower_mc_can_enc_rod_unbreak = yes } add_to_variable = { flower_mc_enc_rod_unbreak = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_rod_unbreak } set_temp_variable = { t_pool = 5 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 14 } flower_mc_can_enc_smite = yes } add_to_variable = { flower_mc_enc_smite = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_smite } set_temp_variable = { t_pool = 1 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 15 } flower_mc_can_enc_bane = yes } add_to_variable = { flower_mc_enc_bane = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_bane } set_temp_variable = { t_pool = 1 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 16 } flower_mc_can_enc_sweep = yes } add_to_variable = { flower_mc_enc_sweep = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_sweep } set_temp_variable = { t_pool = 1 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 17 } flower_mc_can_enc_knock = yes } add_to_variable = { flower_mc_enc_knock = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_knock } set_temp_variable = { t_pool = 1 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 18 } flower_mc_can_enc_breach = yes } add_to_variable = { flower_mc_enc_breach = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_breach } set_temp_variable = { t_pool = 1 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 19 } flower_mc_can_enc_power = yes } add_to_variable = { flower_mc_enc_power = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_power } set_temp_variable = { t_pool = 2 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 20 } flower_mc_can_enc_punch = yes } add_to_variable = { flower_mc_enc_punch = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_punch } set_temp_variable = { t_pool = 2 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 21 } flower_mc_can_enc_flame = yes } add_to_variable = { flower_mc_enc_flame = 1 } set_temp_variable = { t_cost = 5 } set_temp_variable = { t_pool = 2 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 22 } flower_mc_can_enc_infinity = yes } add_to_variable = { flower_mc_enc_infinity = 1 } set_temp_variable = { t_cost = 8 } set_temp_variable = { t_pool = 2 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 23 } flower_mc_can_enc_multishot = yes } add_to_variable = { flower_mc_enc_multishot = 1 } set_temp_variable = { t_cost = 5 } set_temp_variable = { t_pool = 2 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 24 } flower_mc_can_enc_pierce = yes } add_to_variable = { flower_mc_enc_pierce = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_pierce } set_temp_variable = { t_pool = 2 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 25 } flower_mc_can_enc_qcharge = yes } add_to_variable = { flower_mc_enc_qcharge = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_qcharge } set_temp_variable = { t_pool = 2 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 26 } flower_mc_can_enc_trident = yes } add_to_variable = { flower_mc_enc_trident = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_trident } set_temp_variable = { t_pool = 2 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 27 } flower_mc_can_enc_fprot = yes } add_to_variable = { flower_mc_enc_fprot = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_fprot } set_temp_variable = { t_pool = 3 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 28 } flower_mc_can_enc_bprot = yes } add_to_variable = { flower_mc_enc_bprot = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_bprot } set_temp_variable = { t_pool = 3 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 29 } flower_mc_can_enc_pprot = yes } add_to_variable = { flower_mc_enc_pprot = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_pprot } set_temp_variable = { t_pool = 3 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 30 } flower_mc_can_enc_resp = yes } add_to_variable = { flower_mc_enc_resp = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_resp } set_temp_variable = { t_pool = 3 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 31 } flower_mc_can_enc_sneak = yes } add_to_variable = { flower_mc_enc_sneak = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_sneak } set_temp_variable = { t_pool = 3 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 32 } flower_mc_can_enc_soulspeed = yes } add_to_variable = { flower_mc_enc_soulspeed = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_soulspeed } set_temp_variable = { t_pool = 3 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 33 } flower_mc_can_enc_silk = yes } add_to_variable = { flower_mc_enc_silk = 1 } set_temp_variable = { t_cost = 5 } set_temp_variable = { t_pool = 4 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 34 } flower_mc_can_enc_unbreak = yes } add_to_variable = { flower_mc_enc_unbreak = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_unbreak } set_temp_variable = { t_pool = 4 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 35 } flower_mc_can_enc_aqua = yes } add_to_variable = { flower_mc_enc_aqua = 1 } set_temp_variable = { t_new_lv = flower_mc_enc_aqua } set_temp_variable = { t_pool = 4 } set_temp_variable = { t_did = 1 } }
+	else_if = { limit = { check_variable = { t_enc_kind = 36 } flower_mc_can_enc_rod_mend = yes } add_to_variable = { flower_mc_enc_rod_mend = 1 } set_temp_variable = { t_cost = 5 } set_temp_variable = { t_pool = 5 } set_temp_variable = { t_did = 1 } }
 	if = {
 		limit = { check_variable = { t_did > 0 } }
-		subtract_from_variable = { flower_mc_inv^24 = 3 } subtract_from_variable = { flower_mc_xp_lv = 3 }
+		subtract_from_variable = { flower_mc_inv^24 = 3 }
+		if = { limit = { check_variable = { t_cost > 0 } } subtract_from_variable = { flower_mc_xp_lv = t_cost } }
+		else_if = { limit = { check_variable = { t_new_lv > 2 } } subtract_from_variable = { flower_mc_xp_lv = 8 } }
+		else_if = { limit = { check_variable = { t_new_lv > 1 } } subtract_from_variable = { flower_mc_xp_lv = 5 } }
+		else = { subtract_from_variable = { flower_mc_xp_lv = 3 } }
+		#五池独立副附魔暴击
+		if = {
+			limit = { check_variable = { t_pool = 1 } }
+			set_temp_variable = { t_crit_ok = 0 }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 1 } } check_variable = { flower_mc_enc_sharp < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 5 } } check_variable = { flower_mc_enc_loot_lv < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 8 } } check_variable = { flower_mc_enc_fire < 2 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 14 } } check_variable = { flower_mc_enc_smite < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 15 } } check_variable = { flower_mc_enc_bane < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 16 } } check_variable = { flower_mc_enc_sweep < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 17 } } check_variable = { flower_mc_enc_knock < 2 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 18 } } check_variable = { flower_mc_enc_breach < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = {
+				limit = { check_variable = { t_crit_ok > 0 } }
+				random_list = {
+					75 = { modifier = { factor = 0.62 NOT = { check_variable = { flower_mc_inv^89 < 15 } } } }
+					25 = {
+						if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_xp" } }
+						random_list = {
+							12 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 1 } check_variable = { flower_mc_enc_sharp > 2 } } } add_to_variable = { flower_mc_enc_sharp = 1 } }
+							12 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 5 } check_variable = { flower_mc_enc_loot_lv > 2 } } } add_to_variable = { flower_mc_enc_loot_lv = 1 } }
+							12 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 8 } check_variable = { flower_mc_enc_fire > 1 } } } add_to_variable = { flower_mc_enc_fire = 1 } }
+							13 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 14 } check_variable = { flower_mc_enc_smite > 2 } } } add_to_variable = { flower_mc_enc_smite = 1 } }
+							13 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 15 } check_variable = { flower_mc_enc_bane > 2 } } } add_to_variable = { flower_mc_enc_bane = 1 } }
+							13 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 16 } check_variable = { flower_mc_enc_sweep > 2 } } } add_to_variable = { flower_mc_enc_sweep = 1 } }
+							12 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 17 } check_variable = { flower_mc_enc_knock > 1 } } } add_to_variable = { flower_mc_enc_knock = 1 } }
+							13 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 18 } check_variable = { flower_mc_enc_breach > 2 } } } add_to_variable = { flower_mc_enc_breach = 1 } }
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { t_pool = 2 } }
+			set_temp_variable = { t_crit_ok = 0 }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 19 } } check_variable = { flower_mc_enc_power < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 20 } } check_variable = { flower_mc_enc_punch < 2 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 21 } } check_variable = { flower_mc_enc_flame < 1 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 22 } } check_variable = { flower_mc_enc_infinity < 1 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 23 } } check_variable = { flower_mc_enc_multishot < 1 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 24 } } check_variable = { flower_mc_enc_pierce < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 25 } } check_variable = { flower_mc_enc_qcharge < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 26 } } check_variable = { flower_mc_enc_trident < 2 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = {
+				limit = { check_variable = { t_crit_ok > 0 } }
+				random_list = {
+					75 = { modifier = { factor = 0.62 NOT = { check_variable = { flower_mc_inv^89 < 15 } } } }
+					25 = {
+						if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_xp" } }
+						random_list = {
+							15 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 19 } check_variable = { flower_mc_enc_power > 2 } } } add_to_variable = { flower_mc_enc_power = 1 } }
+							14 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 20 } check_variable = { flower_mc_enc_punch > 1 } } } add_to_variable = { flower_mc_enc_punch = 1 } }
+							10 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 21 } check_variable = { flower_mc_enc_flame > 0 } } } add_to_variable = { flower_mc_enc_flame = 1 } }
+							8 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 22 } check_variable = { flower_mc_enc_infinity > 0 } } } add_to_variable = { flower_mc_enc_infinity = 1 } }
+							10 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 23 } check_variable = { flower_mc_enc_multishot > 0 } } } add_to_variable = { flower_mc_enc_multishot = 1 } }
+							15 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 24 } check_variable = { flower_mc_enc_pierce > 2 } } } add_to_variable = { flower_mc_enc_pierce = 1 } }
+							14 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 25 } check_variable = { flower_mc_enc_qcharge > 2 } } } add_to_variable = { flower_mc_enc_qcharge = 1 } }
+							14 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 26 } check_variable = { flower_mc_enc_trident > 1 } } } add_to_variable = { flower_mc_enc_trident = 1 } }
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { t_pool = 3 } }
+			set_temp_variable = { t_crit_ok = 0 }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 2 } } check_variable = { flower_mc_enc_prot < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 9 } } check_variable = { flower_mc_enc_thorns < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 27 } } check_variable = { flower_mc_enc_fprot < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 28 } } check_variable = { flower_mc_enc_bprot < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 29 } } check_variable = { flower_mc_enc_pprot < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 30 } } check_variable = { flower_mc_enc_resp < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 31 } } check_variable = { flower_mc_enc_sneak < 2 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 32 } } check_variable = { flower_mc_enc_soulspeed < 2 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = {
+				limit = { check_variable = { t_crit_ok > 0 } }
+				random_list = {
+					75 = { modifier = { factor = 0.62 NOT = { check_variable = { flower_mc_inv^89 < 15 } } } }
+					25 = {
+						if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_xp" } }
+						random_list = {
+							13 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 2 } check_variable = { flower_mc_enc_prot > 2 } } } add_to_variable = { flower_mc_enc_prot = 1 } }
+							13 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 9 } check_variable = { flower_mc_enc_thorns > 2 } } } add_to_variable = { flower_mc_enc_thorns = 1 } }
+							13 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 27 } check_variable = { flower_mc_enc_fprot > 2 } } } add_to_variable = { flower_mc_enc_fprot = 1 } }
+							13 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 28 } check_variable = { flower_mc_enc_bprot > 2 } } } add_to_variable = { flower_mc_enc_bprot = 1 } }
+							13 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 29 } check_variable = { flower_mc_enc_pprot > 2 } } } add_to_variable = { flower_mc_enc_pprot = 1 } }
+							12 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 30 } check_variable = { flower_mc_enc_resp > 2 } } } add_to_variable = { flower_mc_enc_resp = 1 } }
+							12 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 31 } check_variable = { flower_mc_enc_sneak > 1 } } } add_to_variable = { flower_mc_enc_sneak = 1 } }
+							11 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 32 } check_variable = { flower_mc_enc_soulspeed > 1 } } } add_to_variable = { flower_mc_enc_soulspeed = 1 } }
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { t_pool = 4 } }
+			set_temp_variable = { t_crit_ok = 0 }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 3 } } check_variable = { flower_mc_enc_eff < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 4 } } check_variable = { flower_mc_enc_mend < 2 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 6 } } check_variable = { flower_mc_enc_frost < 2 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 7 } } check_variable = { flower_mc_enc_fortune < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 10 } } check_variable = { flower_mc_enc_feather < 2 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 33 } } check_variable = { flower_mc_enc_silk < 1 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 34 } } check_variable = { flower_mc_enc_unbreak < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 35 } } check_variable = { flower_mc_enc_aqua < 3 } } set_temp_variable = { t_crit_ok = 1 } }
+			if = {
+				limit = { check_variable = { t_crit_ok > 0 } }
+				random_list = {
+					75 = { modifier = { factor = 0.62 NOT = { check_variable = { flower_mc_inv^89 < 15 } } } }
+					25 = {
+						if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_xp" } }
+						random_list = {
+							14 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 3 } check_variable = { flower_mc_enc_eff > 2 } } } add_to_variable = { flower_mc_enc_eff = 1 } }
+							12 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 4 } check_variable = { flower_mc_enc_mend > 1 } } } add_to_variable = { flower_mc_enc_mend = 1 } }
+							12 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 6 } check_variable = { flower_mc_enc_frost > 1 } } } add_to_variable = { flower_mc_enc_frost = 1 } }
+							14 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 7 } check_variable = { flower_mc_enc_fortune > 2 } } } add_to_variable = { flower_mc_enc_fortune = 1 } }
+							12 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 10 } check_variable = { flower_mc_enc_feather > 1 } } } add_to_variable = { flower_mc_enc_feather = 1 } }
+							10 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 33 } check_variable = { flower_mc_enc_silk > 0 } } } add_to_variable = { flower_mc_enc_silk = 1 } }
+							13 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 34 } check_variable = { flower_mc_enc_unbreak > 2 } } } add_to_variable = { flower_mc_enc_unbreak = 1 } }
+							13 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 35 } check_variable = { flower_mc_enc_aqua > 2 } } } add_to_variable = { flower_mc_enc_aqua = 1 } }
+						}
+					}
+				}
+			}
+		}
+		else = {
+			set_temp_variable = { t_rcrit_ok = 0 }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 11 } } check_variable = { flower_mc_enc_luck_sea < 3 } } set_temp_variable = { t_rcrit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 12 } } check_variable = { flower_mc_enc_lure < 3 } } set_temp_variable = { t_rcrit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 13 } } check_variable = { flower_mc_enc_rod_unbreak < 3 } } set_temp_variable = { t_rcrit_ok = 1 } }
+			if = { limit = { NOT = { check_variable = { t_enc_kind = 36 } } check_variable = { flower_mc_enc_rod_mend < 1 } } set_temp_variable = { t_rcrit_ok = 1 } }
+			if = {
+				limit = { check_variable = { t_rcrit_ok > 0 } }
+				random_list = {
+					75 = { modifier = { factor = 0.62 NOT = { check_variable = { flower_mc_inv^89 < 15 } } } }
+					25 = {
+						if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_xp" } }
+						random_list = {
+							28 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 11 } check_variable = { flower_mc_enc_luck_sea > 2 } } } add_to_variable = { flower_mc_enc_luck_sea = 1 } }
+							28 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 12 } check_variable = { flower_mc_enc_lure > 2 } } } add_to_variable = { flower_mc_enc_lure = 1 } }
+							28 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 13 } check_variable = { flower_mc_enc_rod_unbreak > 2 } } } add_to_variable = { flower_mc_enc_rod_unbreak = 1 } }
+							16 = { modifier = { factor = 0 OR = { check_variable = { t_enc_kind = 36 } check_variable = { flower_mc_enc_rod_mend > 0 } } } add_to_variable = { flower_mc_enc_rod_mend = 1 } }
+						}
+					}
+				}
+			}
+		}
 	}
 }
 
@@ -919,10 +1104,87 @@ flower_mc_apply_enchant_all = {
 flower_mc_anvil_boost_step = {
 	set_temp_variable = { t_did = 0 }
 	if = { limit = { flower_mc_can_anvil_boost = yes }
-		subtract_from_variable = { flower_mc_inv^34 = 1 } subtract_from_variable = { flower_mc_xp_lv = 10 } add_to_variable = { flower_mc_anvil_penalty = 1 }
-		if = { limit = { check_variable = { flower_mc_enc_sharp < 3 } } add_to_variable = { flower_mc_enc_sharp = 1 } }
-		else_if = { limit = { check_variable = { flower_mc_enc_prot < 3 } } add_to_variable = { flower_mc_enc_prot = 1 } }
-		else_if = { limit = { check_variable = { flower_mc_enc_eff < 3 } } add_to_variable = { flower_mc_enc_eff = 1 } }
+		subtract_from_variable = { flower_mc_inv^34 = 1 } subtract_from_variable = { flower_mc_xp_lv = 10 }
+		random_list = {
+			70 = { add_to_variable = { flower_mc_anvil_penalty = 1 } }
+			30 = {
+				if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_xp" } }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { flower_mc_enc_tab = 1 }
+				OR = { check_variable = { flower_mc_enc_sharp < 3 } check_variable = { flower_mc_enc_loot_lv < 3 } check_variable = { flower_mc_enc_smite < 3 } check_variable = { flower_mc_enc_bane < 3 } check_variable = { flower_mc_enc_sweep < 3 } check_variable = { flower_mc_enc_breach < 3 } }
+			}
+			random_list = {
+				17 = { modifier = { factor = 0 check_variable = { flower_mc_enc_sharp > 2 } } add_to_variable = { flower_mc_enc_sharp = 1 } }
+				17 = { modifier = { factor = 0 check_variable = { flower_mc_enc_loot_lv > 2 } } add_to_variable = { flower_mc_enc_loot_lv = 1 } }
+				17 = { modifier = { factor = 0 check_variable = { flower_mc_enc_smite > 2 } } add_to_variable = { flower_mc_enc_smite = 1 } }
+				16 = { modifier = { factor = 0 check_variable = { flower_mc_enc_bane > 2 } } add_to_variable = { flower_mc_enc_bane = 1 } }
+				16 = { modifier = { factor = 0 check_variable = { flower_mc_enc_sweep > 2 } } add_to_variable = { flower_mc_enc_sweep = 1 } }
+				17 = { modifier = { factor = 0 check_variable = { flower_mc_enc_breach > 2 } } add_to_variable = { flower_mc_enc_breach = 1 } }
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { flower_mc_enc_tab = 2 }
+				OR = { check_variable = { flower_mc_enc_power < 3 } check_variable = { flower_mc_enc_pierce < 3 } check_variable = { flower_mc_enc_qcharge < 3 } }
+			}
+			random_list = {
+				34 = { modifier = { factor = 0 check_variable = { flower_mc_enc_power > 2 } } add_to_variable = { flower_mc_enc_power = 1 } }
+				33 = { modifier = { factor = 0 check_variable = { flower_mc_enc_pierce > 2 } } add_to_variable = { flower_mc_enc_pierce = 1 } }
+				33 = { modifier = { factor = 0 check_variable = { flower_mc_enc_qcharge > 2 } } add_to_variable = { flower_mc_enc_qcharge = 1 } }
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { flower_mc_enc_tab = 3 }
+				OR = { check_variable = { flower_mc_enc_prot < 3 } check_variable = { flower_mc_enc_thorns < 3 } check_variable = { flower_mc_enc_fprot < 3 } check_variable = { flower_mc_enc_bprot < 3 } check_variable = { flower_mc_enc_pprot < 3 } check_variable = { flower_mc_enc_resp < 3 } }
+			}
+			random_list = {
+				17 = { modifier = { factor = 0 check_variable = { flower_mc_enc_prot > 2 } } add_to_variable = { flower_mc_enc_prot = 1 } }
+				17 = { modifier = { factor = 0 check_variable = { flower_mc_enc_thorns > 2 } } add_to_variable = { flower_mc_enc_thorns = 1 } }
+				17 = { modifier = { factor = 0 check_variable = { flower_mc_enc_fprot > 2 } } add_to_variable = { flower_mc_enc_fprot = 1 } }
+				16 = { modifier = { factor = 0 check_variable = { flower_mc_enc_bprot > 2 } } add_to_variable = { flower_mc_enc_bprot = 1 } }
+				16 = { modifier = { factor = 0 check_variable = { flower_mc_enc_pprot > 2 } } add_to_variable = { flower_mc_enc_pprot = 1 } }
+				17 = { modifier = { factor = 0 check_variable = { flower_mc_enc_resp > 2 } } add_to_variable = { flower_mc_enc_resp = 1 } }
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { flower_mc_enc_tab = 4 }
+				OR = { check_variable = { flower_mc_enc_eff < 3 } check_variable = { flower_mc_enc_fortune < 3 } check_variable = { flower_mc_enc_unbreak < 3 } check_variable = { flower_mc_enc_aqua < 3 } }
+			}
+			random_list = {
+				25 = { modifier = { factor = 0 check_variable = { flower_mc_enc_eff > 2 } } add_to_variable = { flower_mc_enc_eff = 1 } }
+				25 = { modifier = { factor = 0 check_variable = { flower_mc_enc_fortune > 2 } } add_to_variable = { flower_mc_enc_fortune = 1 } }
+				25 = { modifier = { factor = 0 check_variable = { flower_mc_enc_unbreak > 2 } } add_to_variable = { flower_mc_enc_unbreak = 1 } }
+				25 = { modifier = { factor = 0 check_variable = { flower_mc_enc_aqua > 2 } } add_to_variable = { flower_mc_enc_aqua = 1 } }
+			}
+		}
+		else = {
+			random_list = {
+				6 = { modifier = { factor = 0 check_variable = { flower_mc_enc_sharp > 2 } } add_to_variable = { flower_mc_enc_sharp = 1 } }
+				5 = { modifier = { factor = 0 check_variable = { flower_mc_enc_loot_lv > 2 } } add_to_variable = { flower_mc_enc_loot_lv = 1 } }
+				5 = { modifier = { factor = 0 check_variable = { flower_mc_enc_smite > 2 } } add_to_variable = { flower_mc_enc_smite = 1 } }
+				5 = { modifier = { factor = 0 check_variable = { flower_mc_enc_bane > 2 } } add_to_variable = { flower_mc_enc_bane = 1 } }
+				5 = { modifier = { factor = 0 check_variable = { flower_mc_enc_sweep > 2 } } add_to_variable = { flower_mc_enc_sweep = 1 } }
+				5 = { modifier = { factor = 0 check_variable = { flower_mc_enc_breach > 2 } } add_to_variable = { flower_mc_enc_breach = 1 } }
+				5 = { modifier = { factor = 0 check_variable = { flower_mc_enc_power > 2 } } add_to_variable = { flower_mc_enc_power = 1 } }
+				5 = { modifier = { factor = 0 check_variable = { flower_mc_enc_pierce > 2 } } add_to_variable = { flower_mc_enc_pierce = 1 } }
+				5 = { modifier = { factor = 0 check_variable = { flower_mc_enc_qcharge > 2 } } add_to_variable = { flower_mc_enc_qcharge = 1 } }
+				6 = { modifier = { factor = 0 check_variable = { flower_mc_enc_prot > 2 } } add_to_variable = { flower_mc_enc_prot = 1 } }
+				5 = { modifier = { factor = 0 check_variable = { flower_mc_enc_thorns > 2 } } add_to_variable = { flower_mc_enc_thorns = 1 } }
+				5 = { modifier = { factor = 0 check_variable = { flower_mc_enc_fprot > 2 } } add_to_variable = { flower_mc_enc_fprot = 1 } }
+				5 = { modifier = { factor = 0 check_variable = { flower_mc_enc_bprot > 2 } } add_to_variable = { flower_mc_enc_bprot = 1 } }
+				5 = { modifier = { factor = 0 check_variable = { flower_mc_enc_pprot > 2 } } add_to_variable = { flower_mc_enc_pprot = 1 } }
+				5 = { modifier = { factor = 0 check_variable = { flower_mc_enc_resp > 2 } } add_to_variable = { flower_mc_enc_resp = 1 } }
+				6 = { modifier = { factor = 0 check_variable = { flower_mc_enc_eff > 2 } } add_to_variable = { flower_mc_enc_eff = 1 } }
+				6 = { modifier = { factor = 0 check_variable = { flower_mc_enc_fortune > 2 } } add_to_variable = { flower_mc_enc_fortune = 1 } }
+				5 = { modifier = { factor = 0 check_variable = { flower_mc_enc_unbreak > 2 } } add_to_variable = { flower_mc_enc_unbreak = 1 } }
+				6 = { modifier = { factor = 0 check_variable = { flower_mc_enc_aqua > 2 } } add_to_variable = { flower_mc_enc_aqua = 1 } }
+			}
+		}
 		set_temp_variable = { t_did = 1 }
 	}
 }
@@ -952,11 +1214,24 @@ flower_mc_anvil_boost_all = {
 
 flower_mc_grindstone_disenchant = {
 	if = {
-		limit = { flower_mc_has_grindstone = yes OR = { check_variable = { flower_mc_enc_sharp > 0 } check_variable = { flower_mc_enc_prot > 0 } check_variable = { flower_mc_enc_eff > 0 } check_variable = { flower_mc_enc_mend > 0 } check_variable = { flower_mc_enc_loot_lv > 0 } check_variable = { flower_mc_enc_frost > 0 } } }
-		set_temp_variable = { t_ref = flower_mc_enc_sharp } add_to_temp_variable = { t_ref = flower_mc_enc_prot } add_to_temp_variable = { t_ref = flower_mc_enc_eff } add_to_temp_variable = { t_ref = flower_mc_enc_mend } add_to_temp_variable = { t_ref = flower_mc_enc_loot_lv } add_to_temp_variable = { t_ref = flower_mc_enc_frost }
+		limit = { flower_mc_has_grindstone = yes flower_mc_has_any_equip_enchant = yes }
+		set_temp_variable = { t_ref = flower_mc_enc_sharp } add_to_temp_variable = { t_ref = flower_mc_enc_prot } add_to_temp_variable = { t_ref = flower_mc_enc_eff } add_to_temp_variable = { t_ref = flower_mc_enc_mend } add_to_temp_variable = { t_ref = flower_mc_enc_loot_lv } add_to_temp_variable = { t_ref = flower_mc_enc_frost } add_to_temp_variable = { t_ref = flower_mc_enc_fortune } add_to_temp_variable = { t_ref = flower_mc_enc_fire } add_to_temp_variable = { t_ref = flower_mc_enc_thorns } add_to_temp_variable = { t_ref = flower_mc_enc_feather }
+		add_to_temp_variable = { t_ref = flower_mc_enc_smite } add_to_temp_variable = { t_ref = flower_mc_enc_bane } add_to_temp_variable = { t_ref = flower_mc_enc_sweep } add_to_temp_variable = { t_ref = flower_mc_enc_knock } add_to_temp_variable = { t_ref = flower_mc_enc_breach } add_to_temp_variable = { t_ref = flower_mc_enc_power } add_to_temp_variable = { t_ref = flower_mc_enc_punch } add_to_temp_variable = { t_ref = flower_mc_enc_flame } add_to_temp_variable = { t_ref = flower_mc_enc_infinity } add_to_temp_variable = { t_ref = flower_mc_enc_multishot } add_to_temp_variable = { t_ref = flower_mc_enc_pierce } add_to_temp_variable = { t_ref = flower_mc_enc_qcharge } add_to_temp_variable = { t_ref = flower_mc_enc_trident } add_to_temp_variable = { t_ref = flower_mc_enc_fprot } add_to_temp_variable = { t_ref = flower_mc_enc_bprot } add_to_temp_variable = { t_ref = flower_mc_enc_pprot } add_to_temp_variable = { t_ref = flower_mc_enc_resp } add_to_temp_variable = { t_ref = flower_mc_enc_sneak } add_to_temp_variable = { t_ref = flower_mc_enc_soulspeed } add_to_temp_variable = { t_ref = flower_mc_enc_silk } add_to_temp_variable = { t_ref = flower_mc_enc_unbreak } add_to_temp_variable = { t_ref = flower_mc_enc_aqua }
 		multiply_temp_variable = { t_ref = 3 } add_to_variable = { flower_mc_xp_lv = t_ref }
-		set_variable = { flower_mc_enc_sharp = 0 } set_variable = { flower_mc_enc_prot = 0 } set_variable = { flower_mc_enc_eff = 0 } set_variable = { flower_mc_enc_mend = 0 } set_variable = { flower_mc_enc_loot_lv = 0 } set_variable = { flower_mc_enc_frost = 0 } set_variable = { flower_mc_anvil_penalty = 0 }
+		set_variable = { flower_mc_enc_sharp = 0 } set_variable = { flower_mc_enc_prot = 0 } set_variable = { flower_mc_enc_eff = 0 } set_variable = { flower_mc_enc_mend = 0 } set_variable = { flower_mc_enc_loot_lv = 0 } set_variable = { flower_mc_enc_frost = 0 } set_variable = { flower_mc_enc_fortune = 0 } set_variable = { flower_mc_enc_fire = 0 } set_variable = { flower_mc_enc_thorns = 0 } set_variable = { flower_mc_enc_feather = 0 }
+		set_variable = { flower_mc_enc_smite = 0 } set_variable = { flower_mc_enc_bane = 0 } set_variable = { flower_mc_enc_sweep = 0 } set_variable = { flower_mc_enc_knock = 0 } set_variable = { flower_mc_enc_breach = 0 } set_variable = { flower_mc_enc_power = 0 } set_variable = { flower_mc_enc_punch = 0 } set_variable = { flower_mc_enc_flame = 0 } set_variable = { flower_mc_enc_infinity = 0 } set_variable = { flower_mc_enc_multishot = 0 } set_variable = { flower_mc_enc_pierce = 0 } set_variable = { flower_mc_enc_qcharge = 0 } set_variable = { flower_mc_enc_trident = 0 } set_variable = { flower_mc_enc_fprot = 0 } set_variable = { flower_mc_enc_bprot = 0 } set_variable = { flower_mc_enc_pprot = 0 } set_variable = { flower_mc_enc_resp = 0 } set_variable = { flower_mc_enc_sneak = 0 } set_variable = { flower_mc_enc_soulspeed = 0 } set_variable = { flower_mc_enc_silk = 0 } set_variable = { flower_mc_enc_unbreak = 0 } set_variable = { flower_mc_enc_aqua = 0 }
+		set_variable = { flower_mc_anvil_penalty = 0 }
 		flower_mc_recalc_modifiers = yes flower_mc_sync_ui = yes
+	}
+}
+
+flower_mc_grindstone_disenchant_rod = {
+	if = {
+		limit = { flower_mc_has_grindstone = yes flower_mc_has_any_rod_enchant = yes }
+		set_temp_variable = { t_ref = flower_mc_enc_luck_sea } add_to_temp_variable = { t_ref = flower_mc_enc_lure } add_to_temp_variable = { t_ref = flower_mc_enc_rod_unbreak } add_to_temp_variable = { t_ref = flower_mc_enc_rod_mend }
+		multiply_temp_variable = { t_ref = 3 } add_to_variable = { flower_mc_xp_lv = t_ref }
+		set_variable = { flower_mc_enc_luck_sea = 0 } set_variable = { flower_mc_enc_lure = 0 } set_variable = { flower_mc_enc_rod_unbreak = 0 } set_variable = { flower_mc_enc_rod_mend = 0 }
+		flower_mc_sync_ui = yes
 	}
 }
 

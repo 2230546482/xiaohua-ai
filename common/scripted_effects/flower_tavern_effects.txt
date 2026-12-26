@@ -2430,6 +2430,7 @@ flower_tavern_sell_card_by_id = {
 		}
 		flower_ai_sync_hcp_ui = yes
 		flower_tavern_recalc_trinket_dynamics = yes
+		if = { limit = { is_ai = no NOT = { has_country_flag = flower_sell_sfx_cd } } set_country_flag = { flag = flower_sell_sfx_cd days = 5 value = 1 } hidden_effect = { scoped_sound_effect = "flower_sfx_mc_xp" } }
 	}
 }
 
@@ -2558,7 +2559,12 @@ flower_tavern_grant_card_by_id = {
 		limit = { check_variable = { temp_is_slot_card = 1 } }
 		set_temp_variable = { flower_skip_card_meme_sfx = 0 }
 		if = {
-			limit = { check_variable = { flower_force_skip_first_grant_sfx = 1 } }
+			limit = {
+				OR = {
+					check_variable = { flower_force_skip_first_grant_sfx = 1 }
+					check_variable = { temp_grant_card_id = 23 }
+				}
+			}
 			set_temp_variable = { flower_skip_card_meme_sfx = 1 }
 		}
 		if = {
@@ -2574,7 +2580,12 @@ flower_tavern_grant_card_by_id = {
 	else = {
 		set_temp_variable = { flower_skip_card_meme_sfx = 0 }
 		if = {
-			limit = { check_variable = { flower_force_skip_first_grant_sfx = 1 } }
+			limit = {
+				OR = {
+					check_variable = { flower_force_skip_first_grant_sfx = 1 }
+					check_variable = { temp_grant_card_id = 23 }
+				}
+			}
 			set_temp_variable = { flower_skip_card_meme_sfx = 1 }
 		}
 		set_temp_variable = { flower_record_card_id = temp_grant_card_id }
@@ -3148,7 +3159,57 @@ flower_tavern_grant_card_by_id = {
 	}
 	else_if = { limit = { check_variable = { temp_grant_card_id = 21 } } add_political_power = 50 army_experience = 35 air_experience = 35 flower_ai_open_branch_evolution_event = yes }
 	else_if = { limit = { check_variable = { temp_grant_card_id = 22 } } add_to_variable = { flower_card22_picked_count = 1 } set_country_flag = { flag = flower_card22_cd days = 180 value = 1 } set_variable = { flower_drafts_since_card22 = 0 } clr_country_flag = flower_guarantee_next_card22 flower_ai_open_starter_selection = yes }
-	else_if = { limit = { check_variable = { temp_grant_card_id = 23 } } random_list = { 30 = { add_to_variable = { ubs_save = 400 } flower_ai_sync_hcp_ui = yes add_tech_bonus = { name = flower_blackbox_s1_bonus bonus = 1.0 uses = 1 category = industry category = electronics } } 50 = { army_experience = 50 air_experience = 50 add_to_variable = { ubs_save = 200 } flower_ai_sync_hcp_ui = yes } 20 = { add_ideas = flower_roulette_anti_scam_idea set_country_flag = flower_roulette_pity_ready add_political_power = 75 } } }
+	else_if = {
+		limit = { check_variable = { temp_grant_card_id = 23 } }
+		random_list = {
+			30 = {
+				add_to_variable = { ubs_save = 400 }
+				flower_ai_sync_hcp_ui = yes
+				add_tech_bonus = { name = flower_blackbox_s1_bonus bonus = 1.0 uses = 1 category = industry category = electronics }
+				if = {
+					limit = { is_ai = no }
+					set_variable = { flower_bm_box_result = 11 }
+					set_variable = { flower_hq_promo_banner_tier = 11 }
+					set_country_flag = flower_keep_box_banner_next_roll
+					hidden_effect = { scoped_sound_effect = "flower_sfx_combo_awakening" }
+					set_temp_variable = { temp_silent_alert = 1 }
+					set_temp_variable = { temp_alert_id = 955 }
+					flower_ai_push_bottom_right_alert = yes
+				}
+			}
+			50 = {
+				army_experience = 50
+				air_experience = 50
+				add_to_variable = { ubs_save = 200 }
+				flower_ai_sync_hcp_ui = yes
+				if = {
+					limit = { is_ai = no }
+					set_variable = { flower_bm_box_result = 12 }
+					set_variable = { flower_hq_promo_banner_tier = 11 }
+					set_country_flag = flower_keep_box_banner_next_roll
+					hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stonks_money" }
+					set_temp_variable = { temp_silent_alert = 1 }
+					set_temp_variable = { temp_alert_id = 956 }
+					flower_ai_push_bottom_right_alert = yes
+				}
+			}
+			20 = {
+				add_ideas = flower_roulette_anti_scam_idea
+				set_country_flag = flower_roulette_pity_ready
+				add_political_power = 75
+				if = {
+					limit = { is_ai = no }
+					set_variable = { flower_bm_box_result = 13 }
+					set_variable = { flower_hq_promo_banner_tier = 11 }
+					set_country_flag = flower_keep_box_banner_next_roll
+					hidden_effect = { scoped_sound_effect = "flower_sfx_arch_12_gambler" }
+					set_temp_variable = { temp_silent_alert = 1 }
+					set_temp_variable = { temp_alert_id = 957 }
+					flower_ai_push_bottom_right_alert = yes
+				}
+			}
+		}
+	}
 	else_if = { limit = { check_variable = { temp_grant_card_id = 24 } } add_to_variable = { ubs_save = 250 } flower_ai_sync_hcp_ui = yes army_experience = 50 air_experience = 50 }
 	else_if = {
 		limit = { check_variable = { temp_grant_card_id = 25 } }

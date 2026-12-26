@@ -1,0 +1,585 @@
+scripted_gui = {
+	flower_sdv_dock_gui = {
+		context_type = player_context
+		window_name = "flower_sdv_dock_window"
+		parent_window_token = top_bar
+		visible = { is_ai = no has_global_flag = flower_anomaly_14_active }
+		ai_enabled = { always = no }
+		effects = {
+			flower_sdv_dock_open_btn_click = {
+				if = {
+					limit = {
+						OR = {
+							has_country_flag = flower_sdv_gui_open
+							has_country_flag = flower_sdv_fish_ui_open
+						}
+					}
+					clr_country_flag = flower_sdv_gui_open
+					clr_country_flag = flower_sdv_fish_ui_open
+				}
+				else = {
+					flower_sdv_init_country = yes
+					clr_country_flag = flower_anomaly_panel_open
+					set_country_flag = flower_anomaly_panel_minimized
+					clr_country_flag = flower_roguelike_gui_open
+					clr_country_flag = flower_history_gui_open
+					clr_country_flag = flower_stock_gui_open
+					clr_country_flag = flower_badge_hub_open
+					if = { limit = { has_country_flag = flower_mc_gui_open } flower_mc_clear_grid = yes clr_country_flag = flower_mc_gui_open }
+					set_country_flag = flower_sdv_gui_open
+					flower_sdv_sync_ui = yes
+				}
+			}
+		}
+	}
+
+	flower_sdv_main_gui = {
+		context_type = player_context
+		window_name = "flower_sdv_main_window"
+		visible = { is_ai = no has_global_flag = flower_anomaly_14_active has_country_flag = flower_sdv_gui_open flower_sdv_panel_no_conflict = yes }
+		ai_enabled = { always = no }
+		properties = {
+			flower_sdv_season_ico = { frame = flower_sdv_season_frame }
+			flower_sdv_weather_ico = { frame = flower_sdv_weather_frame }
+		}
+		triggers = {
+			flower_sdv_tab_1_on_btn_visible = { check_variable = { flower_sdv_panel_tab = 1 } }
+			flower_sdv_tab_1_off_btn_visible = { NOT = { check_variable = { flower_sdv_panel_tab = 1 } } }
+			flower_sdv_tab_2_on_btn_visible = { check_variable = { flower_sdv_panel_tab = 2 } }
+			flower_sdv_tab_2_off_btn_visible = { NOT = { check_variable = { flower_sdv_panel_tab = 2 } } }
+			flower_sdv_tab_3_on_btn_visible = { check_variable = { flower_sdv_panel_tab = 3 } }
+			flower_sdv_tab_3_off_btn_visible = { NOT = { check_variable = { flower_sdv_panel_tab = 3 } } }
+			flower_sdv_tab_4_on_btn_visible = { check_variable = { flower_sdv_panel_tab = 4 } }
+			flower_sdv_tab_4_off_btn_visible = { NOT = { check_variable = { flower_sdv_panel_tab = 4 } } }
+			flower_sdv_tab_5_on_btn_visible = { check_variable = { flower_sdv_panel_tab = 5 } }
+			flower_sdv_tab_5_off_btn_visible = { NOT = { check_variable = { flower_sdv_panel_tab = 5 } } }
+		}
+		effects = {
+			flower_sdv_close_btn_click = { clr_country_flag = flower_sdv_gui_open }
+			flower_sdv_tab_1_off_btn_click = { set_variable = { flower_sdv_panel_tab = 1 } flower_sdv_sync_ui = yes }
+			flower_sdv_tab_2_off_btn_click = { set_variable = { flower_sdv_panel_tab = 2 } flower_sdv_sync_ui = yes }
+			flower_sdv_tab_3_off_btn_click = { set_variable = { flower_sdv_panel_tab = 3 } flower_sdv_sync_ui = yes }
+			flower_sdv_tab_4_off_btn_click = { set_variable = { flower_sdv_panel_tab = 4 } flower_sdv_sync_ui = yes }
+			flower_sdv_tab_5_off_btn_click = { set_variable = { flower_sdv_panel_tab = 5 } flower_sdv_sync_ui = yes }
+		}
+	}
+
+	flower_sdv_tab1_gui = {
+		context_type = player_context
+		parent_window_name = "flower_sdv_main_window"
+		window_name = "flower_sdv_tab1_window"
+		visible = {
+			is_ai = no
+			has_global_flag = flower_anomaly_14_active
+			has_country_flag = flower_sdv_gui_open
+			flower_sdv_panel_no_conflict = yes
+			check_variable = { flower_sdv_panel_tab = 1 }
+		}
+		ai_enabled = { always = no }
+		properties = {
+			flower_sdv_p1_bg = { frame = flower_sdv_p1_bg_frame }
+			flower_sdv_p2_bg = { frame = flower_sdv_p2_bg_frame }
+			flower_sdv_p3_bg = { frame = flower_sdv_p3_bg_frame }
+			flower_sdv_p4_bg = { frame = flower_sdv_p4_bg_frame }
+			flower_sdv_p5_bg = { frame = flower_sdv_p5_bg_frame }
+			flower_sdv_p6_bg = { frame = flower_sdv_p6_bg_frame }
+			flower_sdv_p7_bg = { frame = flower_sdv_p7_bg_frame }
+			flower_sdv_p8_bg = { frame = flower_sdv_p8_bg_frame }
+			flower_sdv_p9_bg = { frame = flower_sdv_p9_bg_frame }
+			flower_sdv_p10_bg = { frame = flower_sdv_p10_bg_frame }
+			flower_sdv_p11_bg = { frame = flower_sdv_p11_bg_frame }
+			flower_sdv_p12_bg = { frame = flower_sdv_p12_bg_frame }
+			flower_sdv_p1_ico = { frame = flower_sdv_p1_frame }
+			flower_sdv_p2_ico = { frame = flower_sdv_p2_frame }
+			flower_sdv_p3_ico = { frame = flower_sdv_p3_frame }
+			flower_sdv_p4_ico = { frame = flower_sdv_p4_frame }
+			flower_sdv_p5_ico = { frame = flower_sdv_p5_frame }
+			flower_sdv_p6_ico = { frame = flower_sdv_p6_frame }
+			flower_sdv_p7_ico = { frame = flower_sdv_p7_frame }
+			flower_sdv_p8_ico = { frame = flower_sdv_p8_frame }
+			flower_sdv_p9_ico = { frame = flower_sdv_p9_frame }
+			flower_sdv_p10_ico = { frame = flower_sdv_p10_frame }
+			flower_sdv_p11_ico = { frame = flower_sdv_p11_frame }
+			flower_sdv_p12_ico = { frame = flower_sdv_p12_frame }
+			flower_sdv_gh1_ico = { frame = flower_sdv_gh1_frame }
+			flower_sdv_gh2_ico = { frame = flower_sdv_gh2_frame }
+			flower_sdv_gh3_ico = { frame = flower_sdv_gh3_frame }
+			flower_sdv_gh4_ico = { frame = flower_sdv_gh4_frame }
+			flower_sdv_gh5_ico = { frame = flower_sdv_gh5_frame }
+			flower_sdv_gh6_ico = { frame = flower_sdv_gh6_frame }
+			flower_sdv_gh1_bg = { frame = flower_sdv_gh1_bg_frame }
+			flower_sdv_gh2_bg = { frame = flower_sdv_gh2_bg_frame }
+			flower_sdv_gh3_bg = { frame = flower_sdv_gh3_bg_frame }
+			flower_sdv_gh4_bg = { frame = flower_sdv_gh4_bg_frame }
+			flower_sdv_gh5_bg = { frame = flower_sdv_gh5_bg_frame }
+			flower_sdv_gh6_bg = { frame = flower_sdv_gh6_bg_frame }
+		}
+		triggers = {
+			flower_sdv_plant_all_btn_click_enabled = { flower_sdv_can_plant_any = yes }
+			flower_sdv_water_all_btn_click_enabled = { flower_sdv_can_water_any = yes }
+			flower_sdv_harvest_all_btn_click_enabled = { flower_sdv_can_harvest_any = yes }
+			flower_sdv_exch_hcp_btn_click_enabled = { NOT = { check_variable = { flower_sdv_gold < 10000 } } }
+			flower_sdv_exch_g_btn_click_enabled = { NOT = { check_variable = { ubs_save < 100 } } }
+			flower_sdv_ship_1_btn_click_enabled = { flower_sdv_can_ship_sel = yes }
+			flower_sdv_ship_all_btn_click_enabled = { flower_sdv_can_ship_sel = yes }
+			flower_sdv_art_1_btn_click_enabled = { check_variable = { flower_sdv_keg_cnt > 0 } check_variable = { flower_sdv_inv^23 > 0 } }
+			flower_sdv_art_2_btn_click_enabled = { check_variable = { flower_sdv_keg_cnt > 0 } check_variable = { flower_sdv_inv^9 > 0 } }
+			flower_sdv_art_3_btn_click_enabled = { check_variable = { flower_sdv_cask_cnt > 0 } OR = { check_variable = { flower_sdv_inv^49 > 0 } check_variable = { flower_sdv_inv^51 > 0 } } }
+			flower_sdv_art_4_btn_click_enabled = { check_variable = { flower_sdv_inv^33 > 0 } }
+			flower_sdv_art_5_btn_click_enabled = { check_variable = { flower_sdv_inv^40 > 0 } }
+			flower_sdv_art_6_btn_click_enabled = { check_variable = { flower_sdv_keg_cnt > 0 } check_variable = { flower_sdv_inv^10 > 0 } }
+			flower_sdv_art_7_btn_click_enabled = { check_variable = { flower_sdv_keg_cnt > 0 } check_variable = { flower_sdv_inv^56 > 0 } }
+			flower_sdv_art_8_btn_click_enabled = { check_variable = { flower_sdv_inv^42 > 0 } }
+		}
+		effects = {
+			flower_sdv_p1_btn_click = { set_temp_variable = { t_plot_id = 1 } flower_sdv_click_plot = yes }
+			flower_sdv_p2_btn_click = { set_temp_variable = { t_plot_id = 2 } flower_sdv_click_plot = yes }
+			flower_sdv_p3_btn_click = { set_temp_variable = { t_plot_id = 3 } flower_sdv_click_plot = yes }
+			flower_sdv_p4_btn_click = { set_temp_variable = { t_plot_id = 4 } flower_sdv_click_plot = yes }
+			flower_sdv_p5_btn_click = { set_temp_variable = { t_plot_id = 5 } flower_sdv_click_plot = yes }
+			flower_sdv_p6_btn_click = { set_temp_variable = { t_plot_id = 6 } flower_sdv_click_plot = yes }
+			flower_sdv_p7_btn_click = { set_temp_variable = { t_plot_id = 7 } flower_sdv_click_plot = yes }
+			flower_sdv_p8_btn_click = { set_temp_variable = { t_plot_id = 8 } flower_sdv_click_plot = yes }
+			flower_sdv_p9_btn_click = { set_temp_variable = { t_plot_id = 9 } flower_sdv_click_plot = yes }
+			flower_sdv_p10_btn_click = { set_temp_variable = { t_plot_id = 10 } flower_sdv_click_plot = yes }
+			flower_sdv_p11_btn_click = { set_temp_variable = { t_plot_id = 11 } flower_sdv_click_plot = yes }
+			flower_sdv_p12_btn_click = { set_temp_variable = { t_plot_id = 12 } flower_sdv_click_plot = yes }
+			flower_sdv_plant_all_btn_click = { flower_sdv_plant_all = yes }
+			flower_sdv_water_all_btn_click = { flower_sdv_water_all = yes }
+			flower_sdv_harvest_all_btn_click = { flower_sdv_harvest_all = yes }
+			flower_sdv_exch_hcp_btn_click = { flower_sdv_exchange_g_to_hcp = yes }
+			flower_sdv_exch_g_btn_click = { flower_sdv_exchange_hcp_to_g = yes }
+			flower_sdv_ship_1_btn_click = { set_temp_variable = { t_ship_all = 0 } flower_sdv_ship_selected = yes }
+			flower_sdv_ship_all_btn_click = { set_temp_variable = { t_ship_all = 1 } flower_sdv_ship_selected = yes }
+			flower_sdv_art_1_btn_click = { set_temp_variable = { t_art_kind = 1 } flower_sdv_run_artisan_batch = yes }
+			flower_sdv_art_2_btn_click = { set_temp_variable = { t_art_kind = 2 } flower_sdv_run_artisan_batch = yes }
+			flower_sdv_art_3_btn_click = { set_temp_variable = { t_art_kind = 3 } flower_sdv_run_artisan_batch = yes }
+			flower_sdv_art_4_btn_click = { set_temp_variable = { t_art_kind = 4 } flower_sdv_run_artisan_batch = yes }
+			flower_sdv_art_5_btn_click = { set_temp_variable = { t_art_kind = 5 } flower_sdv_run_artisan_batch = yes }
+			flower_sdv_art_6_btn_click = { set_temp_variable = { t_art_kind = 6 } flower_sdv_run_artisan_batch = yes }
+			flower_sdv_art_7_btn_click = { set_temp_variable = { t_art_kind = 7 } flower_sdv_run_artisan_batch = yes }
+			flower_sdv_art_8_btn_click = { set_temp_variable = { t_art_kind = 8 } flower_sdv_run_artisan_batch = yes }
+		}
+	}
+
+	flower_sdv_tab2_gui = {
+		context_type = player_context
+		parent_window_name = "flower_sdv_main_window"
+		window_name = "flower_sdv_tab2_window"
+		visible = {
+			is_ai = no
+			has_global_flag = flower_anomaly_14_active
+			has_country_flag = flower_sdv_gui_open
+			flower_sdv_panel_no_conflict = yes
+			check_variable = { flower_sdv_panel_tab = 2 }
+		}
+		ai_enabled = { always = no }
+		triggers = {
+			flower_sdv_mine_btn_click_enabled = { NOT = { check_variable = { flower_sdv_stamina < 20 } } }
+			flower_sdv_skull_btn_click_enabled = { flower_sdv_can_enter_skull_cave = yes }
+			flower_sdv_forage_btn_click_enabled = { NOT = { check_variable = { flower_sdv_stamina < 10 } } }
+			flower_sdv_smelt_75_btn_click_enabled = { check_variable = { flower_sdv_inv^71 > 2 } check_variable = { flower_sdv_inv^70 > 0 } }
+			flower_sdv_smelt_76_btn_click_enabled = { check_variable = { flower_sdv_inv^72 > 2 } check_variable = { flower_sdv_inv^70 > 0 } }
+			flower_sdv_smelt_77_btn_click_enabled = { check_variable = { flower_sdv_inv^73 > 2 } check_variable = { flower_sdv_inv^70 > 0 } }
+			flower_sdv_smelt_78_btn_click_enabled = { check_variable = { flower_sdv_inv^74 > 2 } check_variable = { flower_sdv_inv^70 > 0 } }
+			flower_sdv_shop_1_btn_click_enabled = { NOT = { check_variable = { flower_sdv_gold < 500 } } }
+			flower_sdv_shop_2_btn_click_enabled = { flower_sdv_can_buy_pendant = yes }
+			flower_sdv_shop_3_btn_click_enabled = { NOT = { check_variable = { flower_sdv_gold < 1200 } } }
+			flower_sdv_shop_4_btn_click_enabled = { flower_sdv_can_upgrade_house = yes }
+			flower_sdv_shop_5_btn_click_enabled = { check_variable = { flower_sdv_tool_lv < 4 } NOT = { check_variable = { flower_sdv_gold < 2500 } } }
+			flower_sdv_shop_6_btn_click_enabled = { check_variable = { flower_sdv_coop_lv < 3 } NOT = { check_variable = { flower_sdv_gold < 3000 } } }
+			flower_sdv_shop_7_btn_click_enabled = { check_variable = { flower_sdv_barn_lv < 3 } NOT = { check_variable = { flower_sdv_gold < 4000 } } }
+			flower_sdv_shop_8_btn_click_enabled = { check_variable = { flower_sdv_sprinkler_cnt < 1 } NOT = { check_variable = { flower_sdv_gold < 2000 } } }
+			flower_sdv_shop_9_btn_click_enabled = { check_variable = { flower_sdv_keg_cnt < 6 } NOT = { check_variable = { flower_sdv_gold < 2500 } } }
+			flower_sdv_shop_10_btn_click_enabled = { check_variable = { flower_sdv_cask_cnt < 6 } NOT = { check_variable = { flower_sdv_gold < 3500 } } }
+			flower_sdv_shop_11_btn_click_enabled = { check_variable = { flower_sdv_bee_cnt < 8 } NOT = { check_variable = { flower_sdv_gold < 1500 } } }
+			flower_sdv_shop_12_btn_click_enabled = { NOT = { check_variable = { flower_sdv_gold < 1200 } } }
+		}
+		effects = {
+			flower_sdv_mine_btn_click = { flower_sdv_go_mining = yes }
+			flower_sdv_skull_btn_click = { flower_sdv_go_skull_cave = yes }
+			flower_sdv_fish_btn_click = {
+				set_country_flag = flower_sdv_fish_ui_open
+				flower_sdv_fish_sync_frames = yes
+			}
+			flower_sdv_forage_btn_click = { flower_sdv_go_foraging = yes }
+			flower_sdv_smelt_75_btn_click = { set_temp_variable = { t_bar_id = 75 } flower_sdv_smelt_bar = yes }
+			flower_sdv_smelt_76_btn_click = { set_temp_variable = { t_bar_id = 76 } flower_sdv_smelt_bar = yes }
+			flower_sdv_smelt_77_btn_click = { set_temp_variable = { t_bar_id = 77 } flower_sdv_smelt_bar = yes }
+			flower_sdv_smelt_78_btn_click = { set_temp_variable = { t_bar_id = 78 } flower_sdv_smelt_bar = yes }
+			flower_sdv_shop_1_btn_click = { set_temp_variable = { t_shop = 1 } flower_sdv_buy_shop = yes }
+			flower_sdv_shop_2_btn_click = { set_temp_variable = { t_shop = 2 } flower_sdv_buy_shop = yes }
+			flower_sdv_shop_3_btn_click = { set_temp_variable = { t_shop = 3 } flower_sdv_buy_shop = yes }
+			flower_sdv_shop_4_btn_click = { set_temp_variable = { t_shop = 4 } flower_sdv_buy_shop = yes }
+			flower_sdv_shop_5_btn_click = { set_temp_variable = { t_shop = 5 } flower_sdv_buy_shop = yes }
+			flower_sdv_shop_6_btn_click = { set_temp_variable = { t_shop = 6 } flower_sdv_buy_shop = yes }
+			flower_sdv_shop_7_btn_click = { set_temp_variable = { t_shop = 7 } flower_sdv_buy_shop = yes }
+			flower_sdv_shop_8_btn_click = { set_temp_variable = { t_shop = 8 } flower_sdv_buy_shop = yes }
+			flower_sdv_shop_9_btn_click = { set_temp_variable = { t_shop = 9 } flower_sdv_buy_shop = yes }
+			flower_sdv_shop_10_btn_click = { set_temp_variable = { t_shop = 10 } flower_sdv_buy_shop = yes }
+			flower_sdv_shop_11_btn_click = { set_temp_variable = { t_shop = 11 } flower_sdv_buy_shop = yes }
+			flower_sdv_shop_12_btn_click = { set_temp_variable = { t_shop = 12 } flower_sdv_buy_shop = yes }
+		}
+	}
+
+	flower_sdv_tab3_gui = {
+		context_type = player_context
+		parent_window_name = "flower_sdv_main_window"
+		window_name = "flower_sdv_tab3_window"
+		visible = {
+			is_ai = no
+			has_global_flag = flower_anomaly_14_active
+			has_country_flag = flower_sdv_gui_open
+			flower_sdv_panel_no_conflict = yes
+			check_variable = { flower_sdv_panel_tab = 3 }
+		}
+		ai_enabled = { always = no }
+		properties = {
+			flower_sdv_star_1_ico = { frame = flower_sdv_star_1_frame }
+			flower_sdv_star_2_ico = { frame = flower_sdv_star_2_frame }
+			flower_sdv_star_3_ico = { frame = flower_sdv_star_3_frame }
+			flower_sdv_star_4_ico = { frame = flower_sdv_star_4_frame }
+			flower_sdv_star_5_ico = { frame = flower_sdv_star_5_frame }
+			flower_sdv_star_6_ico = { frame = flower_sdv_star_6_frame }
+		}
+		triggers = {
+			flower_sdv_cc_1_btn_click_enabled = { flower_sdv_cc_bundle_1_ready = yes }
+			flower_sdv_cc_2_btn_click_enabled = { flower_sdv_cc_bundle_2_ready = yes }
+			flower_sdv_cc_3_btn_click_enabled = { flower_sdv_cc_bundle_3_ready = yes }
+			flower_sdv_cc_4_btn_click_enabled = { flower_sdv_cc_bundle_4_ready = yes }
+			flower_sdv_cc_5_btn_click_enabled = { flower_sdv_cc_bundle_5_ready = yes }
+			flower_sdv_cc_6_btn_click_enabled = { flower_sdv_cc_bundle_6_ready = yes }
+			flower_sdv_joja_join_btn_click_enabled = { flower_sdv_can_join_joja = yes }
+			flower_sdv_joja_dev_btn_click_enabled = { flower_sdv_can_buy_joja_dev = yes }
+		}
+		effects = {
+			flower_sdv_cc_1_btn_click = { set_temp_variable = { t_bid = 1 } flower_sdv_submit_cc_bundle = yes }
+			flower_sdv_cc_2_btn_click = { set_temp_variable = { t_bid = 2 } flower_sdv_submit_cc_bundle = yes }
+			flower_sdv_cc_3_btn_click = { set_temp_variable = { t_bid = 3 } flower_sdv_submit_cc_bundle = yes }
+			flower_sdv_cc_4_btn_click = { set_temp_variable = { t_bid = 4 } flower_sdv_submit_cc_bundle = yes }
+			flower_sdv_cc_5_btn_click = { set_temp_variable = { t_bid = 5 } flower_sdv_submit_cc_bundle = yes }
+			flower_sdv_cc_6_btn_click = { set_temp_variable = { t_bid = 6 } flower_sdv_submit_cc_bundle = yes }
+			flower_sdv_joja_join_btn_click = { flower_sdv_buy_joja_member = yes }
+			flower_sdv_joja_dev_btn_click = { flower_sdv_buy_joja_dev = yes }
+		}
+	}
+
+	flower_sdv_tab4_gui = {
+		context_type = player_context
+		parent_window_name = "flower_sdv_main_window"
+		window_name = "flower_sdv_tab4_window"
+		visible = {
+			is_ai = no
+			has_global_flag = flower_anomaly_14_active
+			has_country_flag = flower_sdv_gui_open
+			flower_sdv_panel_no_conflict = yes
+			check_variable = { flower_sdv_panel_tab = 4 }
+		}
+		ai_enabled = { always = no }
+		properties = {
+			flower_sdv_sel_flag = { image = "[?flower_sdv_sel_target.GetFlag]" }
+			flower_sdv_sel_hbar_ico = { frame = flower_sdv_sel_hbar_frame }
+			flower_sdv_sel_gbox_ico = { frame = flower_sdv_sel_gbox_frame }
+			flower_sdv_mail_item_ico = { frame = flower_sdv_last_gift_item_frame }
+			flower_sdv_gift_preview_ico = { frame = flower_sdv_sel_frame }
+		}
+		triggers = {
+			flower_sdv_soc_f1_btn_visible = { NOT = { check_variable = { flower_sdv_soc_filter = 1 } } }
+			flower_sdv_soc_f1_on_btn_visible = { check_variable = { flower_sdv_soc_filter = 1 } }
+			flower_sdv_soc_f2_btn_visible = { NOT = { check_variable = { flower_sdv_soc_filter = 2 } } }
+			flower_sdv_soc_f2_on_btn_visible = { check_variable = { flower_sdv_soc_filter = 2 } }
+			flower_sdv_sel_flag_visible = { check_variable = { flower_sdv_sel_target > 0 } }
+			flower_sdv_mailbox_btn_click_enabled = { check_variable = { flower_sdv_last_gift_from > 0 } }
+			flower_sdv_act_chat_btn_click_enabled = { flower_sdv_can_chat_sel = yes }
+			flower_sdv_act_gift_btn_click_enabled = { flower_sdv_can_gift_sel = yes }
+			flower_sdv_act_bouquet_btn_click_enabled = { flower_sdv_can_bouquet_sel = yes }
+			flower_sdv_act_propose_btn_click_enabled = { flower_sdv_can_propose_sel = yes }
+			flower_sdv_act_divorce_btn_click_enabled = { flower_sdv_can_divorce_sel = yes }
+			flower_sdv_act_witch_btn_click_enabled = { flower_sdv_can_witch_erase = yes }
+		}
+		effects = {
+			flower_sdv_soc_f1_btn_click = { set_variable = { flower_sdv_soc_filter = 1 } flower_sdv_sync_ui = yes }
+			flower_sdv_soc_f2_btn_click = { set_variable = { flower_sdv_soc_filter = 2 } flower_sdv_sync_ui = yes }
+			flower_sdv_mailbox_btn_click = { flower_sdv_select_mail_sender = yes }
+			flower_sdv_act_chat_btn_click = { set_temp_variable = { t_target_id = flower_sdv_sel_target } flower_sdv_chat_with_target = yes }
+			flower_sdv_act_gift_btn_click = { set_temp_variable = { t_target_id = flower_sdv_sel_target } flower_sdv_give_gift_to_target = yes }
+			flower_sdv_act_bouquet_btn_click = { set_temp_variable = { t_target_id = flower_sdv_sel_target } flower_sdv_give_bouquet_to_target = yes }
+			flower_sdv_act_propose_btn_click = { set_temp_variable = { t_target_id = flower_sdv_sel_target } flower_sdv_propose_to_target = yes }
+			flower_sdv_act_divorce_btn_click = { set_temp_variable = { t_target_id = flower_sdv_sel_target } flower_sdv_divorce_target = yes }
+			flower_sdv_act_witch_btn_click = { flower_sdv_witch_erase_memory = yes }
+		}
+	}
+
+	flower_sdv_tab5_gui = {
+		context_type = player_context
+		parent_window_name = "flower_sdv_main_window"
+		window_name = "flower_sdv_tab5_window"
+		visible = {
+			is_ai = no
+			has_global_flag = flower_anomaly_14_active
+			has_country_flag = flower_sdv_gui_open
+			flower_sdv_panel_no_conflict = yes
+			check_variable = { flower_sdv_panel_tab = 5 }
+		}
+		ai_enabled = { always = no }
+		dynamic_lists = {
+			flower_sdv_spouse_hall_grid = {
+				array = flower_sdv_spouses
+				index = i
+				value = v
+				change_scope = yes
+				entry_container = flower_sdv_spouse_entry
+			}
+		}
+		properties = {
+			flower_sdv_sk1_bar = { frame = flower_sdv_sk_farm_frame }
+			flower_sdv_sk2_bar = { frame = flower_sdv_sk_mine_frame }
+			flower_sdv_sk3_bar = { frame = flower_sdv_sk_forage_frame }
+			flower_sdv_sk4_bar = { frame = flower_sdv_sk_fish_frame }
+			flower_sdv_sk5_bar = { frame = flower_sdv_sk_combat_frame }
+			flower_sdv_spouse_flag = { image = "[THIS.GetFlag]" }
+		}
+		triggers = {
+			flower_sdv_pf_1_1_btn_visible = { NOT = { OR = { check_variable = { flower_sdv_prof_farm_10 = 11 } check_variable = { flower_sdv_prof_farm_10 = 21 } } } }
+			flower_sdv_pf_1_1_on_btn_visible = { OR = { check_variable = { flower_sdv_prof_farm_10 = 11 } check_variable = { flower_sdv_prof_farm_10 = 21 } } }
+			flower_sdv_pf_1_2_btn_visible = { NOT = { OR = { check_variable = { flower_sdv_prof_farm_10 = 12 } check_variable = { flower_sdv_prof_farm_10 = 22 } } } }
+			flower_sdv_pf_1_2_on_btn_visible = { OR = { check_variable = { flower_sdv_prof_farm_10 = 12 } check_variable = { flower_sdv_prof_farm_10 = 22 } } }
+			flower_sdv_pf_2_1_btn_visible = { NOT = { OR = { check_variable = { flower_sdv_prof_mine_10 = 11 } check_variable = { flower_sdv_prof_mine_10 = 21 } } } }
+			flower_sdv_pf_2_1_on_btn_visible = { OR = { check_variable = { flower_sdv_prof_mine_10 = 11 } check_variable = { flower_sdv_prof_mine_10 = 21 } } }
+			flower_sdv_pf_2_2_btn_visible = { NOT = { OR = { check_variable = { flower_sdv_prof_mine_10 = 12 } check_variable = { flower_sdv_prof_mine_10 = 22 } } } }
+			flower_sdv_pf_2_2_on_btn_visible = { OR = { check_variable = { flower_sdv_prof_mine_10 = 12 } check_variable = { flower_sdv_prof_mine_10 = 22 } } }
+			flower_sdv_pf_3_1_btn_visible = { NOT = { OR = { check_variable = { flower_sdv_prof_forage_10 = 11 } check_variable = { flower_sdv_prof_forage_10 = 21 } } } }
+			flower_sdv_pf_3_1_on_btn_visible = { OR = { check_variable = { flower_sdv_prof_forage_10 = 11 } check_variable = { flower_sdv_prof_forage_10 = 21 } } }
+			flower_sdv_pf_3_2_btn_visible = { NOT = { OR = { check_variable = { flower_sdv_prof_forage_10 = 12 } check_variable = { flower_sdv_prof_forage_10 = 22 } } } }
+			flower_sdv_pf_3_2_on_btn_visible = { OR = { check_variable = { flower_sdv_prof_forage_10 = 12 } check_variable = { flower_sdv_prof_forage_10 = 22 } } }
+			flower_sdv_pf_4_1_btn_visible = { NOT = { OR = { check_variable = { flower_sdv_prof_fish_10 = 11 } check_variable = { flower_sdv_prof_fish_10 = 21 } } } }
+			flower_sdv_pf_4_1_on_btn_visible = { OR = { check_variable = { flower_sdv_prof_fish_10 = 11 } check_variable = { flower_sdv_prof_fish_10 = 21 } } }
+			flower_sdv_pf_4_2_btn_visible = { NOT = { OR = { check_variable = { flower_sdv_prof_fish_10 = 12 } check_variable = { flower_sdv_prof_fish_10 = 22 } } } }
+			flower_sdv_pf_4_2_on_btn_visible = { OR = { check_variable = { flower_sdv_prof_fish_10 = 12 } check_variable = { flower_sdv_prof_fish_10 = 22 } } }
+			flower_sdv_pf_5_1_btn_visible = { NOT = { OR = { check_variable = { flower_sdv_prof_combat_10 = 11 } check_variable = { flower_sdv_prof_combat_10 = 21 } } } }
+			flower_sdv_pf_5_1_on_btn_visible = { OR = { check_variable = { flower_sdv_prof_combat_10 = 11 } check_variable = { flower_sdv_prof_combat_10 = 21 } } }
+			flower_sdv_pf_5_2_btn_visible = { NOT = { OR = { check_variable = { flower_sdv_prof_combat_10 = 12 } check_variable = { flower_sdv_prof_combat_10 = 22 } } } }
+			flower_sdv_pf_5_2_on_btn_visible = { OR = { check_variable = { flower_sdv_prof_combat_10 = 12 } check_variable = { flower_sdv_prof_combat_10 = 22 } } }
+			flower_sdv_pf_1_1_btn_click_enabled = { OR = { AND = { NOT = { check_variable = { flower_sdv_sk_farm < 5 } } check_variable = { flower_sdv_prof_farm = 0 } } AND = { NOT = { check_variable = { flower_sdv_sk_farm < 10 } } check_variable = { flower_sdv_prof_farm > 0 } check_variable = { flower_sdv_prof_farm_10 = 0 } } } }
+			flower_sdv_pf_1_2_btn_click_enabled = { OR = { AND = { NOT = { check_variable = { flower_sdv_sk_farm < 5 } } check_variable = { flower_sdv_prof_farm = 0 } } AND = { NOT = { check_variable = { flower_sdv_sk_farm < 10 } } check_variable = { flower_sdv_prof_farm > 0 } check_variable = { flower_sdv_prof_farm_10 = 0 } } } }
+			flower_sdv_pf_2_1_btn_click_enabled = { OR = { AND = { NOT = { check_variable = { flower_sdv_sk_mine < 5 } } check_variable = { flower_sdv_prof_mine = 0 } } AND = { NOT = { check_variable = { flower_sdv_sk_mine < 10 } } check_variable = { flower_sdv_prof_mine > 0 } check_variable = { flower_sdv_prof_mine_10 = 0 } } } }
+			flower_sdv_pf_2_2_btn_click_enabled = { OR = { AND = { NOT = { check_variable = { flower_sdv_sk_mine < 5 } } check_variable = { flower_sdv_prof_mine = 0 } } AND = { NOT = { check_variable = { flower_sdv_sk_mine < 10 } } check_variable = { flower_sdv_prof_mine > 0 } check_variable = { flower_sdv_prof_mine_10 = 0 } } } }
+			flower_sdv_pf_3_1_btn_click_enabled = { OR = { AND = { NOT = { check_variable = { flower_sdv_sk_forage < 5 } } check_variable = { flower_sdv_prof_forage = 0 } } AND = { NOT = { check_variable = { flower_sdv_sk_forage < 10 } } check_variable = { flower_sdv_prof_forage > 0 } check_variable = { flower_sdv_prof_forage_10 = 0 } } } }
+			flower_sdv_pf_3_2_btn_click_enabled = { OR = { AND = { NOT = { check_variable = { flower_sdv_sk_forage < 5 } } check_variable = { flower_sdv_prof_forage = 0 } } AND = { NOT = { check_variable = { flower_sdv_sk_forage < 10 } } check_variable = { flower_sdv_prof_forage > 0 } check_variable = { flower_sdv_prof_forage_10 = 0 } } } }
+			flower_sdv_pf_4_1_btn_click_enabled = { OR = { AND = { NOT = { check_variable = { flower_sdv_sk_fish < 5 } } check_variable = { flower_sdv_prof_fish = 0 } } AND = { NOT = { check_variable = { flower_sdv_sk_fish < 10 } } check_variable = { flower_sdv_prof_fish > 0 } check_variable = { flower_sdv_prof_fish_10 = 0 } } } }
+			flower_sdv_pf_4_2_btn_click_enabled = { OR = { AND = { NOT = { check_variable = { flower_sdv_sk_fish < 5 } } check_variable = { flower_sdv_prof_fish = 0 } } AND = { NOT = { check_variable = { flower_sdv_sk_fish < 10 } } check_variable = { flower_sdv_prof_fish > 0 } check_variable = { flower_sdv_prof_fish_10 = 0 } } } }
+			flower_sdv_pf_5_1_btn_click_enabled = { OR = { AND = { NOT = { check_variable = { flower_sdv_sk_combat < 5 } } check_variable = { flower_sdv_prof_combat = 0 } } AND = { NOT = { check_variable = { flower_sdv_sk_combat < 10 } } check_variable = { flower_sdv_prof_combat > 0 } check_variable = { flower_sdv_prof_combat_10 = 0 } } } }
+			flower_sdv_pf_5_2_btn_click_enabled = { OR = { AND = { NOT = { check_variable = { flower_sdv_sk_combat < 5 } } check_variable = { flower_sdv_prof_combat = 0 } } AND = { NOT = { check_variable = { flower_sdv_sk_combat < 10 } } check_variable = { flower_sdv_prof_combat > 0 } check_variable = { flower_sdv_prof_combat_10 = 0 } } } }
+			flower_sdv_pf_1_1_on_btn_click_enabled = { always = no }
+			flower_sdv_pf_1_2_on_btn_click_enabled = { always = no }
+			flower_sdv_pf_2_1_on_btn_click_enabled = { always = no }
+			flower_sdv_pf_2_2_on_btn_click_enabled = { always = no }
+			flower_sdv_pf_3_1_on_btn_click_enabled = { always = no }
+			flower_sdv_pf_3_2_on_btn_click_enabled = { always = no }
+			flower_sdv_pf_4_1_on_btn_click_enabled = { always = no }
+			flower_sdv_pf_4_2_on_btn_click_enabled = { always = no }
+			flower_sdv_pf_5_1_on_btn_click_enabled = { always = no }
+			flower_sdv_pf_5_2_on_btn_click_enabled = { always = no }
+			flower_sdv_meal_1_btn_click_enabled = { OR = { check_variable = { flower_sdv_inv^108 > 0 } AND = { check_variable = { flower_sdv_inv^92 > 0 } check_variable = { flower_sdv_inv^11 > 0 } } } }
+			flower_sdv_meal_2_btn_click_enabled = { OR = { check_variable = { flower_sdv_inv^110 > 0 } AND = { check_variable = { flower_sdv_inv^89 > 0 } check_variable = { flower_sdv_inv^4 > 0 } } } }
+			flower_sdv_meal_3_btn_click_enabled = { OR = { check_variable = { flower_sdv_inv^107 > 0 } AND = { check_variable = { flower_sdv_inv^48 > 0 } check_variable = { flower_sdv_inv^85 > 0 } } } }
+			flower_sdv_meal_4_btn_click_enabled = { OR = { check_variable = { flower_sdv_inv^114 > 0 } check_variable = { flower_sdv_inv^84 > 2 } } }
+			flower_sdv_meal_5_btn_click_enabled = { OR = { check_variable = { flower_sdv_inv^111 > 0 } AND = { check_variable = { flower_sdv_inv^1 > 0 } check_variable = { flower_sdv_inv^37 > 0 } } } }
+			flower_sdv_meal_6_btn_click_enabled = { OR = { check_variable = { flower_sdv_inv^102 > 0 } AND = { check_variable = { flower_sdv_inv^14 > 0 } check_variable = { flower_sdv_inv^40 > 0 } } } }
+			flower_sdv_meal_7_btn_click_enabled = { OR = { check_variable = { flower_sdv_inv^103 > 0 } AND = { check_variable = { flower_sdv_inv^8 > 0 } check_variable = { flower_sdv_inv^37 > 0 } } } }
+			flower_sdv_meal_8_btn_click_enabled = {
+				OR = {
+					AND = {
+						check_variable = { flower_sdv_inv^99 > 0 }
+						check_variable = { flower_sdv_sashimi_m < 2 }
+						check_variable = { flower_sdv_stamina < flower_sdv_stamina_max }
+					}
+					check_variable = { flower_sdv_inv^85 > 0 }
+				}
+			}
+		}
+		effects = {
+			flower_sdv_pf_1_1_btn_click = { set_temp_variable = { t_sk = 1 } set_temp_variable = { t_pf = 1 } flower_sdv_pick_profession = yes }
+			flower_sdv_pf_1_2_btn_click = { set_temp_variable = { t_sk = 1 } set_temp_variable = { t_pf = 2 } flower_sdv_pick_profession = yes }
+			flower_sdv_pf_2_1_btn_click = { set_temp_variable = { t_sk = 2 } set_temp_variable = { t_pf = 1 } flower_sdv_pick_profession = yes }
+			flower_sdv_pf_2_2_btn_click = { set_temp_variable = { t_sk = 2 } set_temp_variable = { t_pf = 2 } flower_sdv_pick_profession = yes }
+			flower_sdv_pf_3_1_btn_click = { set_temp_variable = { t_sk = 3 } set_temp_variable = { t_pf = 1 } flower_sdv_pick_profession = yes }
+			flower_sdv_pf_3_2_btn_click = { set_temp_variable = { t_sk = 3 } set_temp_variable = { t_pf = 2 } flower_sdv_pick_profession = yes }
+			flower_sdv_pf_4_1_btn_click = { set_temp_variable = { t_sk = 4 } set_temp_variable = { t_pf = 1 } flower_sdv_pick_profession = yes }
+			flower_sdv_pf_4_2_btn_click = { set_temp_variable = { t_sk = 4 } set_temp_variable = { t_pf = 2 } flower_sdv_pick_profession = yes }
+			flower_sdv_pf_5_1_btn_click = { set_temp_variable = { t_sk = 5 } set_temp_variable = { t_pf = 1 } flower_sdv_pick_profession = yes }
+			flower_sdv_pf_5_2_btn_click = { set_temp_variable = { t_sk = 5 } set_temp_variable = { t_pf = 2 } flower_sdv_pick_profession = yes }
+			flower_sdv_meal_1_btn_click = { set_temp_variable = { t_meal = 1 } flower_sdv_cook_or_eat_meal = yes }
+			flower_sdv_meal_2_btn_click = { set_temp_variable = { t_meal = 2 } flower_sdv_cook_or_eat_meal = yes }
+			flower_sdv_meal_3_btn_click = { set_temp_variable = { t_meal = 3 } flower_sdv_cook_or_eat_meal = yes }
+			flower_sdv_meal_4_btn_click = { set_temp_variable = { t_meal = 4 } flower_sdv_cook_or_eat_meal = yes }
+			flower_sdv_meal_5_btn_click = { set_temp_variable = { t_meal = 5 } flower_sdv_cook_or_eat_meal = yes }
+			flower_sdv_meal_6_btn_click = { set_temp_variable = { t_meal = 6 } flower_sdv_cook_or_eat_meal = yes }
+			flower_sdv_meal_7_btn_click = { set_temp_variable = { t_meal = 7 } flower_sdv_cook_or_eat_meal = yes }
+			flower_sdv_meal_8_btn_click = { set_temp_variable = { t_meal = 8 } flower_sdv_cook_or_eat_meal = yes }
+		}
+	}
+
+	#滚动子窗放在页签子窗之后确保始终浮在顶层可交互
+	flower_sdv_inv_scroll_gui = {
+		context_type = player_context
+		parent_window_name = "flower_sdv_main_window"
+		window_name = "flower_sdv_inv_scroll"
+		visible = {
+			is_ai = no
+			has_global_flag = flower_anomaly_14_active
+			has_country_flag = flower_sdv_gui_open
+			flower_sdv_panel_no_conflict = yes
+			OR = {
+				check_variable = { flower_sdv_panel_tab = 1 }
+				check_variable = { flower_sdv_panel_tab = 4 }
+			}
+		}
+		ai_enabled = { always = no }
+		dynamic_lists = {
+			flower_sdv_inv_grid = {
+				array = flower_sdv_inv_list
+				index = i
+				value = v
+				change_scope = no
+				entry_container = flower_sdv_inv_entry
+			}
+		}
+		properties = {
+			flower_sdv_inv_slot_ico = { frame = flower_sdv_inv_frame_list^i }
+		}
+		triggers = {
+			flower_sdv_inv_slot_btn_visible = { NOT = { check_variable = { flower_sdv_sel_item = v } } }
+			flower_sdv_inv_slot_sel_btn_visible = { check_variable = { flower_sdv_sel_item = v } }
+		}
+		effects = {
+			flower_sdv_inv_slot_btn_click = { set_variable = { flower_sdv_sel_item = v } flower_sdv_sync_ui = yes }
+			flower_sdv_inv_slot_sel_btn_click = { set_variable = { flower_sdv_sel_item = v } flower_sdv_sync_ui = yes }
+		}
+	}
+
+	flower_sdv_social_scroll_gui = {
+		context_type = player_context
+		parent_window_name = "flower_sdv_main_window"
+		window_name = "flower_sdv_social_scroll"
+		visible = {
+			is_ai = no
+			has_global_flag = flower_anomaly_14_active
+			has_country_flag = flower_sdv_gui_open
+			flower_sdv_panel_no_conflict = yes
+			check_variable = { flower_sdv_panel_tab = 4 }
+		}
+		ai_enabled = { always = no }
+		dynamic_lists = {
+			flower_sdv_social_grid = {
+				array = flower_sdv_soc_list
+				index = i
+				value = v
+				change_scope = yes
+				entry_container = flower_sdv_soc_entry
+			}
+		}
+		properties = {
+			flower_sdv_soc_flag = { image = "[THIS.GetFlag]" }
+			flower_sdv_soc_hbar_ico = { frame = ROOT.flower_sdv_soc_hbar_frames^i }
+			flower_sdv_soc_gbox_ico = { frame = ROOT.flower_sdv_soc_gbox_frames^i }
+		}
+		triggers = {
+			flower_sdv_soc_row_btn_visible = { NOT = { check_variable = { ROOT.flower_sdv_sel_target = THIS.id } } }
+			flower_sdv_soc_row_sel_btn_visible = { check_variable = { ROOT.flower_sdv_sel_target = THIS.id } }
+		}
+		effects = {
+			flower_sdv_soc_row_btn_click = {
+				ROOT = {
+					set_variable = { flower_sdv_sel_target = PREV.id }
+					flower_sdv_sync_ui = yes
+				}
+			}
+			flower_sdv_soc_row_sel_btn_click = {
+				ROOT = {
+					set_variable = { flower_sdv_sel_target = PREV.id }
+					flower_sdv_sync_ui = yes
+				}
+			}
+		}
+	}
+
+	flower_sdv_fishing_gui = {
+		context_type = player_context
+		window_name = "flower_sdv_fishing_window"
+		visible = {
+			is_ai = no
+			has_global_flag = flower_anomaly_14_active
+			has_country_flag = flower_sdv_fish_ui_open
+			flower_sdv_fish_panel_no_conflict = yes
+		}
+		ai_enabled = { always = no }
+		properties = {
+			flower_sdv_fish_bar_ico = { frame = flower_sdv_fish_bar_frame }
+			flower_sdv_fish_mark_ico = { frame = flower_sdv_fish_mark_frame }
+			flower_sdv_chest_mark_ico = { frame = flower_sdv_chest_mark_frame }
+			flower_sdv_prog_bar_ico = { frame = flower_sdv_fish_prog_frame }
+		}
+		triggers = {
+			flower_sdv_fspot_1_btn_visible = { NOT = { check_variable = { flower_sdv_fish_spot = 1 } } }
+			flower_sdv_fspot_1_on_btn_visible = { check_variable = { flower_sdv_fish_spot = 1 } }
+			flower_sdv_fspot_1_btn_click_enabled = { check_variable = { flower_sdv_fish_active < 1 } }
+			flower_sdv_fspot_2_btn_visible = { NOT = { check_variable = { flower_sdv_fish_spot = 2 } } }
+			flower_sdv_fspot_2_on_btn_visible = { check_variable = { flower_sdv_fish_spot = 2 } }
+			flower_sdv_fspot_2_btn_click_enabled = { check_variable = { flower_sdv_fish_active < 1 } }
+			flower_sdv_fspot_3_btn_visible = { NOT = { check_variable = { flower_sdv_fish_spot = 3 } } }
+			flower_sdv_fspot_3_on_btn_visible = { check_variable = { flower_sdv_fish_spot = 3 } }
+			flower_sdv_fspot_3_btn_click_enabled = { check_variable = { flower_sdv_fish_active < 1 } }
+			flower_sdv_fspot_4_btn_visible = { NOT = { check_variable = { flower_sdv_fish_spot = 4 } } }
+			flower_sdv_fspot_4_on_btn_visible = { check_variable = { flower_sdv_fish_spot = 4 } }
+			flower_sdv_fspot_4_btn_click_enabled = { check_variable = { flower_sdv_fish_active < 1 } flower_sdv_can_select_lava_spot = yes }
+			flower_sdv_fish_cast_btn_click_enabled = { flower_sdv_can_cast_fish = yes }
+			flower_sdv_fish_auto_btn_click_enabled = { flower_sdv_can_cast_fish = yes }
+			flower_sdv_fish_reel_btn_click_enabled = { check_variable = { flower_sdv_fish_active > 0 } }
+			flower_sdv_fish_hold_btn_click_enabled = { check_variable = { flower_sdv_fish_active > 0 } }
+			flower_sdv_fish_drop_btn_click_enabled = { check_variable = { flower_sdv_fish_active > 0 } }
+			flower_sdv_rod_upg_btn_click_enabled = { flower_sdv_can_upgrade_rod = yes }
+			flower_sdv_buy_bait_btn_click_enabled = { NOT = { check_variable = { flower_sdv_gold < 200 } } }
+			flower_sdv_buy_crab_btn_click_enabled = { check_variable = { flower_sdv_crabpot_cnt < 10 } NOT = { check_variable = { flower_sdv_gold < 1500 } } }
+			flower_sdv_tk_1_btn_visible = { NOT = { check_variable = { flower_sdv_tackle = 1 } } }
+			flower_sdv_tk_1_on_btn_visible = { check_variable = { flower_sdv_tackle = 1 } }
+			flower_sdv_tk_2_btn_visible = { NOT = { check_variable = { flower_sdv_tackle = 2 } } }
+			flower_sdv_tk_2_on_btn_visible = { check_variable = { flower_sdv_tackle = 2 } }
+			flower_sdv_tk_3_btn_visible = { NOT = { check_variable = { flower_sdv_tackle = 3 } } }
+			flower_sdv_tk_3_on_btn_visible = { check_variable = { flower_sdv_tackle = 3 } }
+			flower_sdv_tk_1_btn_click_enabled = { flower_sdv_can_equip_tackle = yes NOT = { check_variable = { flower_sdv_gold < 500 } } }
+			flower_sdv_tk_2_btn_click_enabled = { flower_sdv_can_equip_tackle = yes NOT = { check_variable = { flower_sdv_gold < 500 } } }
+			flower_sdv_tk_3_btn_click_enabled = { flower_sdv_can_equip_tackle = yes NOT = { check_variable = { flower_sdv_gold < 500 } } }
+			flower_sdv_leg_96_off_visible = { NOT = { has_country_flag = flower_sdv_leg_96_caught } }
+			flower_sdv_leg_96_on_visible = { has_country_flag = flower_sdv_leg_96_caught }
+			flower_sdv_leg_97_off_visible = { NOT = { has_country_flag = flower_sdv_leg_97_caught } }
+			flower_sdv_leg_97_on_visible = { has_country_flag = flower_sdv_leg_97_caught }
+			flower_sdv_leg_98_off_visible = { NOT = { has_country_flag = flower_sdv_leg_98_caught } }
+			flower_sdv_leg_98_on_visible = { has_country_flag = flower_sdv_leg_98_caught }
+		}
+		effects = {
+			flower_sdv_fish_close_btn_click = {
+				clr_country_flag = flower_sdv_fish_ui_open
+				flower_sdv_sync_ui = yes
+			}
+			flower_sdv_fspot_1_btn_click = { set_variable = { flower_sdv_fish_spot = 1 } flower_sdv_fish_sync_frames = yes }
+			flower_sdv_fspot_2_btn_click = { set_variable = { flower_sdv_fish_spot = 2 } flower_sdv_fish_sync_frames = yes }
+			flower_sdv_fspot_3_btn_click = { set_variable = { flower_sdv_fish_spot = 3 } flower_sdv_fish_sync_frames = yes }
+			flower_sdv_fspot_4_btn_click = { set_variable = { flower_sdv_fish_spot = 4 } flower_sdv_fish_sync_frames = yes }
+			flower_sdv_fish_cast_btn_click = { flower_sdv_fish_cast_manual = yes }
+			flower_sdv_fish_auto_btn_click = { flower_sdv_fish_quick_auto = yes }
+			flower_sdv_fish_reel_btn_click = { set_temp_variable = { t_reel_dir = 1 } flower_sdv_fish_reel_step = yes }
+			flower_sdv_fish_hold_btn_click = { set_temp_variable = { t_reel_dir = 0 } flower_sdv_fish_reel_step = yes }
+			flower_sdv_fish_drop_btn_click = { set_temp_variable = { t_reel_dir = 2 } flower_sdv_fish_reel_step = yes }
+			flower_sdv_rod_upg_btn_click = { flower_sdv_fish_upgrade_rod = yes }
+			flower_sdv_buy_bait_btn_click = { flower_sdv_fish_buy_bait = yes }
+			flower_sdv_buy_crab_btn_click = { flower_sdv_fish_buy_crabpot = yes }
+			flower_sdv_tk_1_btn_click = { set_temp_variable = { t_tackle_id = 1 } flower_sdv_fish_equip_tackle = yes }
+			flower_sdv_tk_1_on_btn_click = { set_temp_variable = { t_tackle_id = 1 } flower_sdv_fish_equip_tackle = yes }
+			flower_sdv_tk_2_btn_click = { set_temp_variable = { t_tackle_id = 2 } flower_sdv_fish_equip_tackle = yes }
+			flower_sdv_tk_2_on_btn_click = { set_temp_variable = { t_tackle_id = 2 } flower_sdv_fish_equip_tackle = yes }
+			flower_sdv_tk_3_btn_click = { set_temp_variable = { t_tackle_id = 3 } flower_sdv_fish_equip_tackle = yes }
+			flower_sdv_tk_3_on_btn_click = { set_temp_variable = { t_tackle_id = 3 } flower_sdv_fish_equip_tackle = yes }
+		}
+	}
+}

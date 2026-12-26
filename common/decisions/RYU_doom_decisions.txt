@@ -15,6 +15,7 @@ RYU_doom_category = {
 		fire_only_once = yes
 		ai_will_do = { base = 0 }
 		complete_effect = {
+			hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_branch_nightmare_boss" } }
 			RYU_awaken_taffyveria_effect = yes
 		}
 	}
@@ -185,10 +186,12 @@ RYU_doom_category = {
 		available = {
 			date > 1936.6.1
 			NOT = { has_war_with = ONM }
-			NOT = {
-				any_country = {
-					is_ai = no
-					is_in_faction_with = ONM
+			hidden_trigger = {
+				NOT = {
+					any_country = {
+						is_ai = no
+						is_in_faction_with = ONM
+					}
 				}
 			}
 		}
@@ -506,6 +509,42 @@ RYU_doom_category = {
 			hidden_effect = {
 				flower_mv_open_vote_ui = yes
 			}
+		}
+	}
+
+	#前线空投粉色菲球补给包
+	RYU_airdrop_feiqiu_morale = {
+		icon = flower_dec_ryu_throne
+		priority = 76
+		allowed = { original_tag = RYU }
+		visible = {
+			has_country_flag = RYU_feiqiu_airdrop_unlocked
+		}
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 180
+		ai_will_do = { base = 40 }
+		complete_effect = {
+			hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_meme_mambo" } }
+			add_timed_idea = { idea = RYU_feiqiu_airdrop_buff days = 90 }
+		}
+	}
+
+	#切入塔二台加密备用频段
+	RYU_switch_to_ta2tai_signal = {
+		icon = flower_dec_ryu_portal
+		priority = 75
+		allowed = { original_tag = RYU }
+		visible = {
+			has_country_flag = RYU_ta2tai_signal_unlocked
+		}
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 180
+		ai_will_do = { base = 40 }
+		complete_effect = {
+			hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_draft_bell" } }
+			add_timed_idea = { idea = RYU_ta2tai_burst_buff days = 60 }
 		}
 	}
 }

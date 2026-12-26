@@ -142,6 +142,17 @@ news_event = {
 	option = { name = flower_shy.113.a }
 }
 
+#严神五使仪典启幕
+news_event = {
+	id = flower_shy.114
+	title = flower_shy.114.t
+	desc = flower_shy.114.d
+	picture = GFX_news_shy_yanshen
+	major = no
+	is_triggered_only = yes
+	option = { name = flower_shy.114.a }
+}
+
 # ============ 玩家预警与战利品互动事件 ============
 
 # 中美洲玩家 30 天抢滩预警
@@ -231,6 +242,7 @@ country_event = {
 	desc = flower_shy.210.d
 	picture = GFX_event_SHY_PRISONER_3
 	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "DVL_sfx_counter_shatter" } } }
 	option = {
 		name = flower_shy.210.a
 		set_variable = { global.SHY_node_4_broken = 1 }
@@ -317,6 +329,139 @@ country_event = {
 				set_rule = { can_create_factions = yes }
 				create_faction = RYU_DOOM_LONE_FACTION
 			}
+		}
+	}
+}
+
+#棉花糖茶会
+country_event = {
+	id = flower_shy.401
+	title = flower_shy.401.t
+	desc = flower_shy.401.d
+	picture = GFX_event_SHY_PRISONER_1
+	is_triggered_only = yes
+	option = {
+		name = flower_shy.401.a
+		ai_chance = { factor = 60 }
+		add_ideas = SHY_sweet_academy_tea
+	}
+	option = {
+		name = flower_shy.401.b
+		ai_chance = { factor = 40 }
+		add_ideas = SHY_frontline_sugar_ration
+	}
+}
+
+#海原公主的远航
+country_event = {
+	id = flower_shy.402
+	title = flower_shy.402.t
+	desc = flower_shy.402.d
+	picture = GFX_event_SHY_PRISONER_2
+	is_triggered_only = yes
+	option = {
+		name = flower_shy.402.a
+		ai_chance = { factor = 55 }
+		add_ideas = SHY_dahaiyuan_navigation
+	}
+	option = {
+		name = flower_shy.402.b
+		ai_chance = { factor = 45 }
+		add_ideas = SHY_dahaiyuan_broadside
+	}
+}
+
+#浅井美树的后勤网
+country_event = {
+	id = flower_shy.403
+	title = flower_shy.403.t
+	desc = flower_shy.403.d
+	picture = GFX_event_SHY_PRISONER_2
+	is_triggered_only = yes
+	option = {
+		name = flower_shy.403.a
+		ai_chance = { factor = 60 }
+		add_ideas = SHY_meishu_supply_chain
+	}
+	option = {
+		name = flower_shy.403.b
+		ai_chance = { factor = 40 }
+		add_ideas = SHY_taiaoduoer_sappers
+	}
+}
+
+#塩狩最仲的航母队
+country_event = {
+	id = flower_shy.404
+	title = flower_shy.404.t
+	desc = flower_shy.404.d
+	picture = GFX_event_SHY_PRISONER_2
+	is_triggered_only = yes
+	option = {
+		name = flower_shy.404.a
+		ai_chance = { factor = 55 }
+		add_ideas = SHY_zuizhong_sortie_wave
+	}
+	option = {
+		name = flower_shy.404.b
+		ai_chance = { factor = 45 }
+		add_ideas = SHY_zuizhong_cap_umbrella
+	}
+}
+
+#魔力烙印
+country_event = {
+	id = flower_shy.405
+	title = flower_shy.405.t
+	desc = flower_shy.405.d
+	picture = GFX_event_SHY_PRISONER_3
+	is_triggered_only = yes
+	option = {
+		name = flower_shy.405.a
+		ai_chance = { factor = 60 }
+		set_global_flag = SHY_black_shiyu_unlocked
+		custom_effect_tooltip = SHY_unlock_black_shiyu_marshal_tt
+		add_ideas = SHY_black_seal_awakened
+	}
+	option = {
+		name = flower_shy.405.b
+		ai_chance = { factor = 40 }
+		add_ideas = SHY_pure_silver_aegis
+	}
+}
+
+#严神与五使的仪典
+country_event = {
+	id = flower_shy.406
+	title = flower_shy.406.t
+	desc = flower_shy.406.d
+	picture = GFX_event_SHY_PRISONER_3
+	is_triggered_only = yes
+	option = {
+		name = flower_shy.406.a
+		ai_chance = { factor = 55 }
+		add_ideas = SHY_yanshen_blade_verdict
+		custom_effect_tooltip = SHY_spawn_6_yanshen_guard_tt
+		hidden_effect = {
+			SHY_ensure_templates_effect = yes
+			capital_scope = {
+				create_unit = {
+					division = "name = \"严神亲卫圣团\" division_template = \"伊甸灵装圣卫\" start_experience_factor = 0.9 start_equipment_factor = 1.0"
+					owner = SHY
+					count = 6
+				}
+			}
+		}
+	}
+	option = {
+		name = flower_shy.406.b
+		ai_chance = { factor = 45 }
+		add_ideas = SHY_five_envoys_sanctuary
+		add_command_power = 100
+		air_experience = 150
+		capital_scope = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes }
 		}
 	}
 }

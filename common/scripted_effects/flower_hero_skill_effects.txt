@@ -26,10 +26,26 @@ flower_hero_airdrop_random_tactic = {
 	flower_hq_pick_one_tshop_card = yes
 	if = {
 		limit = { check_variable = { t_shop_pick > 0 } }
+		set_variable = { flower_last_airdrop_card_id = t_shop_pick }
+		if = {
+			limit = {
+				is_ai = no
+				OR = {
+					check_variable = { flower_tactic_hand_slot_1 < 1 }
+					check_variable = { flower_tactic_hand_slot_2 < 1 }
+				}
+			}
+			set_variable = { flower_bm_box_result = 31 }
+		}
+		else = {
+			set_variable = { flower_bm_box_result = 32 }
+		}
 		set_temp_variable = { temp_grant_card_id = t_shop_pick }
 		flower_hq_deliver_purchased_tactic = yes
 	}
 	else = {
+		set_variable = { flower_last_airdrop_card_id = 0 }
+		set_variable = { flower_bm_box_result = 33 }
 		add_to_variable = { ubs_save = 120 }
 		army_experience = 25
 		flower_ai_sync_hcp_ui = yes
@@ -229,6 +245,7 @@ flower_hero_skill_execute = {
 		#1战地扒装备：军火换牌
 		if = {
 			limit = { check_variable = { flower_primary_arch_id = 1 } }
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_1_slayer" } }
 			if = {
 				limit = {
 					has_equipment = { infantry_equipment > 1199 }
@@ -256,6 +273,7 @@ flower_hero_skill_execute = {
 		#2大基建五年计划：压缩工期
 		else_if = {
 			limit = { check_variable = { flower_primary_arch_id = 2 } }
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_2_corp" } }
 			add_to_variable = { ubs_save = -75 }
 			set_country_flag = { flag = flower_hero_skill_ops_cd days = 120 value = 1 }
 			if = {
@@ -277,10 +295,12 @@ flower_hero_skill_execute = {
 			limit = { check_variable = { flower_primary_arch_id = 3 } }
 			flower_ai_roll_roguelike_draft_once = yes
 			flower_tavern_try_play_can_triple_vo = yes
+			if = { limit = { is_ai = no NOT = { has_country_flag = flower_can_triple_vo_played_this_roll } } hidden_effect = { scoped_sound_effect = "flower_sfx_meme_cavalry_charge" } }
 		}
 		#4时停装甲：怀表留影
 		else_if = {
 			limit = { check_variable = { flower_primary_arch_id = 4 } }
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_meme_sakuya_world" } }
 			add_to_variable = { ubs_save = -75 }
 			if = { limit = { check_variable = { flower_draft_locked_slot = 1 } } set_variable = { flower_carry_over_card_id = flower_draft_slot_1 } }
 			else_if = { limit = { check_variable = { flower_draft_locked_slot = 2 } } set_variable = { flower_carry_over_card_id = flower_draft_slot_2 } }
@@ -290,9 +310,17 @@ flower_hero_skill_execute = {
 		#5斯图卡洗头房：精准空投
 		else_if = {
 			limit = { check_variable = { flower_primary_arch_id = 5 } }
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stuka_shampoo" } }
 			add_to_variable = { ubs_save = -60 }
 			set_country_flag = { flag = flower_hero_skill_ops_cd days = 120 value = 1 }
 			flower_hero_airdrop_random_tactic = yes
+			if = {
+				limit = { is_ai = no }
+				set_variable = { flower_hq_promo_banner_tier = 12 }
+				set_temp_variable = { temp_silent_alert = 1 }
+				set_temp_variable = { temp_alert_id = 960 }
+				flower_ai_push_bottom_right_alert = yes
+			}
 			flower_hq_add_discount_step = yes
 			flower_hq_recalc_costs = yes
 			flower_ai_sync_hcp_ui = yes
@@ -305,6 +333,7 @@ flower_hero_skill_execute = {
 			if = {
 				limit = { check_variable = { temp_hero_target_card > 0 } }
 				flower_hero_place_card_in_unlocked_slot = yes
+				if = { limit = { is_ai = no NOT = { has_country_flag = flower_can_triple_vo_played_this_roll } } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_6_wave" } }
 			}
 			else = {
 				add_to_variable = { ubs_save = 75 }
@@ -319,6 +348,7 @@ flower_hero_skill_execute = {
 			if = {
 				limit = { check_variable = { temp_hero_target_card > 0 } }
 				flower_hero_place_card_in_unlocked_slot = yes
+				if = { limit = { is_ai = no NOT = { has_country_flag = flower_can_triple_vo_played_this_roll } } hidden_effect = { scoped_sound_effect = "flower_sfx_meme_mgs_alert" } }
 			}
 			else = {
 				add_to_variable = { ubs_save = 100 }
@@ -339,10 +369,12 @@ flower_hero_skill_execute = {
 			}
 			flower_ai_sync_hcp_ui = yes
 			flower_tavern_try_play_can_triple_vo = yes
+			if = { limit = { is_ai = no NOT = { has_country_flag = flower_can_triple_vo_played_this_roll } } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_8_guerrilla" } }
 		}
 		#9战地敢死队：以命换牌
 		else_if = {
 			limit = { check_variable = { flower_primary_arch_id = 9 } }
+			if = { limit = { is_ai = no } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_9_undead" } }
 			add_political_power = -30
 			add_war_support = -0.02
 			set_country_flag = { flag = flower_hero_skill_ops_cd days = 120 value = 1 }
@@ -372,6 +404,7 @@ flower_hero_skill_execute = {
 				flower_ai_roll_roguelike_draft_once = yes
 			}
 			flower_tavern_try_play_can_triple_vo = yes
+			if = { limit = { is_ai = no NOT = { has_country_flag = flower_can_triple_vo_played_this_roll } } hidden_effect = { scoped_sound_effect = "flower_sfx_yellow_rally_thunder" } }
 			flower_ai_sync_hcp_ui = yes
 		}
 		#11疯狂科研实验室：超前立项
@@ -390,6 +423,7 @@ flower_hero_skill_execute = {
 				flower_ai_roll_roguelike_draft_once = yes
 			}
 			flower_tavern_try_play_can_triple_vo = yes
+			if = { limit = { is_ai = no NOT = { has_country_flag = flower_can_triple_vo_played_this_roll } } hidden_effect = { scoped_sound_effect = "flower_sfx_meme_touhou_spark" } }
 			flower_ai_sync_hcp_ui = yes
 		}
 		#12黑市俄罗斯轮盘：黑箱加注
@@ -408,18 +442,76 @@ flower_hero_skill_execute = {
 						}
 						flower_ai_on_free_visit_granted = yes
 					}
+					set_variable = { flower_bm_box_result = 1 }
+					set_variable = { flower_bm_last_roll_result = 1 }
+					if = {
+						limit = { is_ai = no }
+						set_variable = { flower_hq_promo_banner_tier = 10 }
+						hidden_effect = { scoped_sound_effect = "flower_sfx_combo_awakening" }
+						set_temp_variable = { temp_silent_alert = 1 }
+						set_temp_variable = { temp_alert_id = 951 }
+						flower_ai_push_bottom_right_alert = yes
+					}
 				}
 				35 = {
 					add_to_variable = { ubs_save = 80 }
-					if = { limit = { check_variable = { flower_free_reroll_charges < 2 } } add_to_variable = { flower_free_reroll_charges = 2 } }
-					else_if = { limit = { check_variable = { flower_free_reroll_charges = 2 } } add_to_variable = { flower_free_reroll_charges = 1 } add_to_variable = { ubs_save = 40 } }
-					else = { add_to_variable = { ubs_save = 80 } }
+					if = {
+						limit = { check_variable = { flower_free_reroll_charges < 2 } }
+						add_to_variable = { flower_free_reroll_charges = 2 }
+						set_variable = { flower_bm_box_result = 2 }
+						set_variable = { flower_bm_last_roll_result = 2 }
+						set_temp_variable = { temp_v1 = 2 }
+						set_temp_variable = { temp_v2 = 80 }
+					}
+					else_if = {
+						limit = { check_variable = { flower_free_reroll_charges = 2 } }
+						add_to_variable = { flower_free_reroll_charges = 1 }
+						add_to_variable = { ubs_save = 40 }
+						set_variable = { flower_bm_box_result = 21 }
+						set_variable = { flower_bm_last_roll_result = 21 }
+						set_temp_variable = { temp_v1 = 1 }
+						set_temp_variable = { temp_v2 = 120 }
+					}
+					else = {
+						add_to_variable = { ubs_save = 80 }
+						set_variable = { flower_bm_box_result = 22 }
+						set_variable = { flower_bm_last_roll_result = 22 }
+						set_temp_variable = { temp_v1 = 0 }
+						set_temp_variable = { temp_v2 = 160 }
+					}
+					if = {
+						limit = { is_ai = no }
+						set_variable = { flower_hq_promo_banner_tier = 10 }
+						hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stonks_money" }
+						set_temp_variable = { temp_silent_alert = 1 }
+						set_temp_variable = { temp_alert_id = 952 }
+						flower_ai_push_bottom_right_alert = yes
+					}
 				}
 				20 = {
 					flower_hero_airdrop_random_tactic = yes
+					set_variable = { flower_bm_last_roll_result = flower_bm_box_result }
+					if = {
+						limit = { is_ai = no }
+						set_variable = { flower_hq_promo_banner_tier = 10 }
+						hidden_effect = { scoped_sound_effect = "flower_sfx_arch_12_gambler" }
+						set_temp_variable = { temp_silent_alert = 1 }
+						set_temp_variable = { temp_alert_id = 953 }
+						flower_ai_push_bottom_right_alert = yes
+					}
 				}
 				15 = {
 					add_to_variable = { ubs_save = 20 }
+					set_variable = { flower_bm_box_result = 4 }
+					set_variable = { flower_bm_last_roll_result = 4 }
+					if = {
+						limit = { is_ai = no }
+						set_variable = { flower_hq_promo_banner_tier = 10 }
+						hidden_effect = { scoped_sound_effect = "flower_sfx_card_107_sweating" }
+						set_temp_variable = { temp_silent_alert = 1 }
+						set_temp_variable = { temp_alert_id = 954 }
+						flower_ai_push_bottom_right_alert = yes
+					}
 				}
 			}
 			flower_ai_sync_hcp_ui = yes

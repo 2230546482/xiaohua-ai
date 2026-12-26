@@ -58,6 +58,9 @@ flower_roguelike_ops_cat = {
 				set_country_flag = flower_player_auto_ops_on
 				custom_effect_tooltip = flower_op_auto_ops_on_tt
 			}
+			hidden_effect = {
+				if = { limit = { is_ai = no } scoped_sound_effect = "选择" }
+			}
 		}
 	}
 
@@ -290,6 +293,7 @@ flower_roguelike_ops_cat = {
 			hidden_effect = {
 				subtract_from_variable = { flower_tavern_free_visits = 1 }
 				set_country_flag = flower_draft_manual_open
+				if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_draft_bell" }
 				flower_ai_open_roguelike_draft = yes
 			}
 		}
@@ -343,6 +347,7 @@ flower_roguelike_ops_cat = {
 				clr_country_flag = flower_history_gui_open
 				clr_country_flag = flower_stock_gui_open
 				clr_country_flag = flower_badge_hub_alert
+				if = { limit = { is_ai = no } scoped_sound_effect = "翻书" }
 				flower_badge_hub_sync_state = yes
 				set_country_flag = flower_badge_hub_open
 			}
@@ -368,6 +373,7 @@ flower_roguelike_ops_cat = {
 				clr_country_flag = flower_history_gui_open
 				clr_country_flag = flower_stock_gui_open
 				clr_country_flag = flower_badge_hub_alert
+				if = { limit = { is_ai = no } scoped_sound_effect = "翻书" }
 				flower_badge_hub_sync_state = yes
 				set_country_flag = flower_badge_hub_open
 			}
@@ -403,6 +409,7 @@ flower_roguelike_ops_cat = {
 			custom_effect_tooltip = flower_tavern_open_bounty_tt
 			hidden_effect = {
 				set_country_flag = { flag = flower_tavern_open_bounty_dec_cd days = 180 value = 1 }
+				if = { limit = { is_ai = no } scoped_sound_effect = "盖章" }
 				flower_quest_accept_bounty = yes
 			}
 		}
@@ -431,6 +438,7 @@ flower_roguelike_ops_cat = {
 				clr_country_flag = flower_history_gui_open
 				clr_country_flag = flower_stock_gui_open
 				clr_country_flag = flower_badge_hub_alert
+				if = { limit = { is_ai = no } scoped_sound_effect = "翻书" }
 				flower_badge_hub_sync_state = yes
 				set_country_flag = flower_badge_hub_open
 			}
@@ -531,6 +539,35 @@ flower_roguelike_ops_cat = {
 				flower_ai_add_slayer_stack = yes
 				army_experience = 25
 				add_command_power = 25
+			}
+			random_list = {
+				60 = {
+					custom_effect_tooltip = flower_op_slayer_salvage_r1_tt
+				}
+				25 = {
+					custom_effect_tooltip = flower_op_slayer_salvage_r2_tt
+					add_equipment_to_stockpile = {
+						type = artillery_equipment_1
+						amount = 80
+					}
+					add_equipment_to_stockpile = {
+						type = support_equipment_1
+						amount = 50
+					}
+				}
+				15 = {
+					custom_effect_tooltip = flower_op_slayer_salvage_r3_tt
+					add_equipment_to_stockpile = {
+						type = artillery_equipment_1
+						amount = 120
+					}
+					add_equipment_to_stockpile = {
+						type = support_equipment_1
+						amount = 80
+					}
+					add_fuel = 5000
+					army_experience = 20
+				}
 			}
 		}
 	}
@@ -1031,6 +1068,39 @@ flower_roguelike_ops_cat = {
 				custom_effect_tooltip = flower_op_guerrilla_card47_tt
 				hidden_effect = {
 					flower_ai_guerrilla_scorch_occupied_cores = yes
+				}
+			}
+			random_list = {
+				55 = {
+					custom_effect_tooltip = flower_op_guerrilla_sabotage_r1_tt
+				}
+				30 = {
+					custom_effect_tooltip = flower_op_guerrilla_sabotage_r2_tt
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 800
+					}
+					add_equipment_to_stockpile = {
+						type = support_equipment_1
+						amount = 80
+					}
+					add_command_power = 15
+				}
+				15 = {
+					custom_effect_tooltip = flower_op_guerrilla_sabotage_r3_tt
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 1200
+					}
+					add_equipment_to_stockpile = {
+						type = support_equipment_1
+						amount = 120
+					}
+					add_fuel = 10000
+					hidden_effect = {
+						add_to_variable = { ubs_save = 60 }
+						flower_ai_sync_hcp_ui = yes
+					}
 				}
 			}
 		}

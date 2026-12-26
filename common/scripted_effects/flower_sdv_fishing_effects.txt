@@ -1,0 +1,503 @@
+#星露谷威利渔场与拉杆钓鱼系统
+
+flower_sdv_fish_sync_frames = {
+	if = { limit = { check_variable = { flower_sdv_fish_spot < 1 } } set_variable = { flower_sdv_fish_spot = 1 } }
+	if = { limit = { check_variable = { flower_sdv_rod_lv < 1 } } set_variable = { flower_sdv_rod_lv = 1 } }
+	if = { limit = { check_variable = { flower_sdv_fish_bar_pos < 1 } } set_variable = { flower_sdv_fish_bar_pos = 3 } }
+	if = { limit = { check_variable = { flower_sdv_fish_pos < 1 } } set_variable = { flower_sdv_fish_pos = 4 } }
+	clamp_variable = { var = flower_sdv_fish_bar_pos min = 1 max = 7 }
+	clamp_variable = { var = flower_sdv_fish_pos min = 1 max = 7 }
+	clamp_variable = { var = flower_sdv_fish_prog min = 0 max = 100 }
+
+	#绿条宽度帧（3格:1..7；软木塞浮标专属4格:8..14）
+	set_variable = { flower_sdv_fish_bar_frame = flower_sdv_fish_bar_pos }
+	if = {
+		limit = { check_variable = { flower_sdv_tackle = 3 } }
+		add_to_variable = { flower_sdv_fish_bar_frame = 7 }
+	}
+	clamp_variable = { var = flower_sdv_fish_bar_frame min = 1 max = 14 }
+
+	#游动鱼影帧（1=空；2..8=普通鱼；9..15=金冠鱼王）
+	set_variable = { flower_sdv_fish_mark_frame = 1 }
+	if = {
+		limit = { check_variable = { flower_sdv_fish_active > 0 } }
+		set_variable = { flower_sdv_fish_mark_frame = flower_sdv_fish_pos }
+		if = {
+			limit = { check_variable = { flower_sdv_fish_is_legend > 0 } }
+			add_to_variable = { flower_sdv_fish_mark_frame = 8 }
+		}
+		else = {
+			add_to_variable = { flower_sdv_fish_mark_frame = 1 }
+		}
+	}
+	clamp_variable = { var = flower_sdv_fish_mark_frame min = 1 max = 15 }
+
+	#水下金色宝箱帧（1=空；2..8=刻度1..7）
+	set_variable = { flower_sdv_chest_mark_frame = 1 }
+	if = {
+		limit = {
+			check_variable = { flower_sdv_fish_active > 0 }
+			check_variable = { flower_sdv_fish_chest_pos > 0 }
+			check_variable = { flower_sdv_fish_chest_got < 1 }
+		}
+		set_variable = { flower_sdv_chest_mark_frame = flower_sdv_fish_chest_pos }
+		add_to_variable = { flower_sdv_chest_mark_frame = 1 }
+	}
+	clamp_variable = { var = flower_sdv_chest_mark_frame min = 1 max = 8 }
+
+	#竖向捕获进度条帧（1..11）
+	set_temp_variable = { t_pf = flower_sdv_fish_prog }
+	divide_temp_variable = { t_pf = 10 }
+	round_temp_variable = t_pf
+	add_to_temp_variable = { t_pf = 1 }
+	clamp_temp_variable = { var = t_pf min = 1 max = 11 }
+	set_variable = { flower_sdv_fish_prog_frame = t_pf }
+
+	#鱼王计数与状态显示
+	set_variable = { flower_sdv_leg_cnt = 0 }
+	if = { limit = { has_country_flag = flower_sdv_leg_96_caught } add_to_variable = { flower_sdv_leg_cnt = 1 } }
+	if = { limit = { has_country_flag = flower_sdv_leg_97_caught } add_to_variable = { flower_sdv_leg_cnt = 1 } }
+	if = { limit = { has_country_flag = flower_sdv_leg_98_caught } add_to_variable = { flower_sdv_leg_cnt = 1 } }
+}
+
+flower_sdv_fish_roll_species = {
+	set_temp_variable = { t_fish_id = 85 }
+	set_temp_variable = { t_is_leg = 0 }
+	#1=海滩码头 2=山区湖泊 3=鹈鹕镇河 4=矿洞岩浆湖
+	if = {
+		limit = { check_variable = { flower_sdv_fish_spot = 4 } }
+		random_list = {
+			40 = { set_temp_variable = { t_fish_id = 92 } }
+			25 = { set_temp_variable = { t_fish_id = 89 } }
+			20 = { set_temp_variable = { t_fish_id = 88 } }
+			15 = { set_temp_variable = { t_fish_id = 90 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { flower_sdv_fish_spot = 1 } }
+		random_list = {
+			25 = { set_temp_variable = { t_fish_id = 85 } }
+			20 = { set_temp_variable = { t_fish_id = 88 } }
+			20 = { set_temp_variable = { t_fish_id = 90 } }
+			15 = { set_temp_variable = { t_fish_id = 89 } }
+			10 = { set_temp_variable = { t_fish_id = 93 } }
+			10 = { set_temp_variable = { t_fish_id = 94 } }
+		}
+		if = {
+			limit = {
+				check_variable = { t_allow_legend > 0 }
+				NOT = { check_variable = { flower_sdv_sk_fish < 5 } }
+				OR = {
+					check_variable = { global.flower_sdv_season = 2 }
+					check_variable = { global.flower_sdv_season = 3 }
+				}
+			}
+			random_list = {
+				82 = {}
+				18 = { set_temp_variable = { t_fish_id = 97 } set_temp_variable = { t_is_leg = 1 } }
+			}
+		}
+	}
+	else_if = {
+		limit = { check_variable = { flower_sdv_fish_spot = 2 } }
+		random_list = {
+			30 = { set_temp_variable = { t_fish_id = 91 } }
+			25 = { set_temp_variable = { t_fish_id = 86 } }
+			25 = { set_temp_variable = { t_fish_id = 87 } }
+			20 = { set_temp_variable = { t_fish_id = 89 } }
+		}
+		if = {
+			limit = {
+				check_variable = { t_allow_legend > 0 }
+				NOT = { check_variable = { flower_sdv_sk_fish < 6 } }
+				check_variable = { global.flower_sdv_season = 1 }
+				flower_sdv_is_rainy = yes
+			}
+			random_list = {
+				80 = {}
+				20 = { set_temp_variable = { t_fish_id = 96 } set_temp_variable = { t_is_leg = 1 } }
+			}
+		}
+	}
+	else = {
+		random_list = {
+			30 = { set_temp_variable = { t_fish_id = 86 } }
+			30 = { set_temp_variable = { t_fish_id = 87 } }
+			20 = { set_temp_variable = { t_fish_id = 85 } }
+			20 = { set_temp_variable = { t_fish_id = 95 } }
+		}
+		if = {
+			limit = {
+				check_variable = { t_allow_legend > 0 }
+				NOT = { check_variable = { flower_sdv_sk_fish < 5 } }
+				check_variable = { global.flower_sdv_season = 4 }
+			}
+			random_list = {
+				82 = {}
+				18 = { set_temp_variable = { t_fish_id = 98 } set_temp_variable = { t_is_leg = 1 } }
+			}
+		}
+	}
+	#大师铱竿无视季节小概率遇三大鱼王（仅手动拉杆）
+	if = {
+		limit = {
+			check_variable = { t_allow_legend > 0 }
+			check_variable = { t_is_leg = 0 }
+			check_variable = { flower_sdv_rod_lv > 3 }
+			NOT = { check_variable = { flower_sdv_sk_fish < 5 } }
+		}
+		random_list = {
+			88 = {}
+			4 = { set_temp_variable = { t_fish_id = 96 } set_temp_variable = { t_is_leg = 1 } }
+			4 = { set_temp_variable = { t_fish_id = 97 } set_temp_variable = { t_is_leg = 1 } }
+			4 = { set_temp_variable = { t_fish_id = 98 } set_temp_variable = { t_is_leg = 1 } }
+		}
+	}
+}
+
+flower_sdv_fish_cast_manual = {
+	if = {
+		limit = { flower_sdv_can_cast_fish = yes }
+		if = {
+			limit = { check_variable = { flower_sdv_prof_fish_10 = 22 } }
+			subtract_from_variable = { flower_sdv_stamina = 10 }
+		}
+		else_if = {
+			limit = { check_variable = { flower_sdv_rod_lv > 1 } check_variable = { flower_sdv_bait_cnt > 0 } }
+			subtract_from_variable = { flower_sdv_stamina = 10 }
+			subtract_from_variable = { flower_sdv_bait_cnt = 1 }
+		}
+		else = {
+			subtract_from_variable = { flower_sdv_stamina = 15 }
+		}
+		set_temp_variable = { t_allow_legend = 1 }
+		flower_sdv_fish_roll_species = yes
+		set_variable = { flower_sdv_fish_active = 1 }
+		set_variable = { flower_sdv_fish_target_id = t_fish_id }
+		set_variable = { flower_sdv_fish_is_legend = t_is_leg }
+		set_variable = { flower_sdv_fish_bar_pos = 3 }
+		set_variable = { flower_sdv_fish_pos = 4 }
+		set_variable = { flower_sdv_fish_prog = 35 }
+		set_variable = { flower_sdv_fish_perfect = 1 }
+		set_variable = { flower_sdv_fish_chest_pos = 0 }
+		set_variable = { flower_sdv_fish_chest_got = 0 }
+		set_variable = { flower_sdv_fish_result_cat = 0 }
+		#掷水下宝箱概率（海盗职业大幅提升宝箱概率）
+		set_temp_variable = { t_ch_yes = 0 }
+		if = {
+			limit = { check_variable = { flower_sdv_prof_fish_10 = 12 } check_variable = { flower_sdv_tackle = 2 } }
+			random_list = { 85 = { set_temp_variable = { t_ch_yes = 1 } } 15 = {} }
+		}
+		else_if = {
+			limit = { check_variable = { flower_sdv_prof_fish_10 = 12 } }
+			random_list = { 65 = { set_temp_variable = { t_ch_yes = 1 } } 35 = {} }
+		}
+		else_if = {
+			limit = { check_variable = { flower_sdv_tackle = 2 } }
+			random_list = { 60 = { set_temp_variable = { t_ch_yes = 1 } } 40 = {} }
+		}
+		else_if = {
+			limit = { check_variable = { flower_sdv_rod_lv > 3 } }
+			random_list = { 40 = { set_temp_variable = { t_ch_yes = 1 } } 60 = {} }
+		}
+		else = {
+			random_list = { 25 = { set_temp_variable = { t_ch_yes = 1 } } 75 = {} }
+		}
+		if = {
+			limit = { check_variable = { t_ch_yes > 0 } }
+			random_list = {
+				20 = { set_variable = { flower_sdv_fish_chest_pos = 2 } }
+				20 = { set_variable = { flower_sdv_fish_chest_pos = 3 } }
+				20 = { set_variable = { flower_sdv_fish_chest_pos = 4 } }
+				20 = { set_variable = { flower_sdv_fish_chest_pos = 5 } }
+				20 = { set_variable = { flower_sdv_fish_chest_pos = 6 } }
+			}
+		}
+		hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_fish" }
+		flower_sdv_fish_sync_frames = yes
+	}
+}
+
+flower_sdv_fish_reel_step = {
+	if = {
+		limit = { check_variable = { flower_sdv_fish_active > 0 } }
+		#移动绿色滑条
+		if = {
+			limit = { check_variable = { t_reel_dir = 1 } }
+			add_to_variable = { flower_sdv_fish_bar_pos = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { t_reel_dir = 2 } }
+			subtract_from_variable = { flower_sdv_fish_bar_pos = 2 }
+		}
+		clamp_variable = { var = flower_sdv_fish_bar_pos min = 1 max = 7 }
+
+		#计算捕获半径（仅软木塞浮标加宽绿条）
+		set_temp_variable = { t_rad = 1 }
+		if = {
+			limit = { check_variable = { flower_sdv_tackle = 3 } }
+			set_temp_variable = { t_rad = 2 }
+		}
+
+		#鱼影游动（先游动再判定命中，鱼王更活跃）
+		if = {
+			limit = { check_variable = { flower_sdv_fish_is_legend > 0 } }
+			random_list = {
+				25 = { add_to_variable = { flower_sdv_fish_pos = 2 } }
+				25 = { add_to_variable = { flower_sdv_fish_pos = 1 } }
+				25 = { subtract_from_variable = { flower_sdv_fish_pos = 1 } }
+				25 = { subtract_from_variable = { flower_sdv_fish_pos = 2 } }
+			}
+		}
+		else = {
+			random_list = {
+				30 = { add_to_variable = { flower_sdv_fish_pos = 1 } }
+				40 = {}
+				30 = { subtract_from_variable = { flower_sdv_fish_pos = 1 } }
+			}
+		}
+		clamp_variable = { var = flower_sdv_fish_pos min = 1 max = 7 }
+
+		#绝对距离 abs(bar - fish)
+		set_temp_variable = { t_dist = flower_sdv_fish_bar_pos }
+		subtract_from_temp_variable = { t_dist = flower_sdv_fish_pos }
+		if = {
+			limit = { check_variable = { t_dist < 0 } }
+			multiply_temp_variable = { t_dist = -1 }
+		}
+
+		#判定是否咬在绿条内（铱金竿+5，稳住控线+5）
+		if = {
+			limit = { NOT = { check_variable = { t_dist > t_rad } } }
+			add_to_variable = { flower_sdv_fish_prog = 25 }
+			if = {
+				limit = { check_variable = { flower_sdv_rod_lv > 2 } }
+				add_to_variable = { flower_sdv_fish_prog = 5 }
+			}
+			if = {
+				limit = { check_variable = { t_reel_dir = 0 } }
+				add_to_variable = { flower_sdv_fish_prog = 5 }
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_click" }
+		}
+		else = {
+			set_variable = { flower_sdv_fish_perfect = 0 }
+			if = {
+				limit = { check_variable = { flower_sdv_fish_is_legend > 0 } }
+				if = {
+					limit = { check_variable = { flower_sdv_tackle = 1 } }
+					subtract_from_variable = { flower_sdv_fish_prog = 12 }
+				}
+				else = {
+					subtract_from_variable = { flower_sdv_fish_prog = 25 }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { flower_sdv_tackle = 1 } }
+					subtract_from_variable = { flower_sdv_fish_prog = 10 }
+				}
+				else = {
+					subtract_from_variable = { flower_sdv_fish_prog = 20 }
+				}
+			}
+			hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_select" }
+		}
+
+		#检测金色宝箱是否进条
+		if = {
+			limit = {
+				check_variable = { flower_sdv_fish_chest_pos > 0 }
+				check_variable = { flower_sdv_fish_chest_got < 1 }
+			}
+			set_temp_variable = { t_cdist = flower_sdv_fish_bar_pos }
+			subtract_from_temp_variable = { t_cdist = flower_sdv_fish_chest_pos }
+			if = {
+				limit = { check_variable = { t_cdist < 0 } }
+				multiply_temp_variable = { t_cdist = -1 }
+			}
+			if = {
+				limit = { NOT = { check_variable = { t_cdist > t_rad } } }
+				set_variable = { flower_sdv_fish_chest_got = 1 }
+				hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_coin" }
+			}
+		}
+
+		clamp_variable = { var = flower_sdv_fish_prog min = 0 max = 100 }
+
+		#结算判定
+		if = {
+			limit = { NOT = { check_variable = { flower_sdv_fish_prog < 100 } } }
+			flower_sdv_fish_complete_catch = yes
+		}
+		else_if = {
+			limit = { check_variable = { flower_sdv_fish_prog < 1 } }
+			set_variable = { flower_sdv_fish_active = 0 }
+			set_variable = { flower_sdv_fish_result_cat = 3 }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_dislike" }
+			flower_sdv_fish_sync_frames = yes
+		}
+		else = {
+			flower_sdv_fish_sync_frames = yes
+		}
+	}
+}
+
+flower_sdv_fish_complete_catch = {
+	set_variable = { flower_sdv_fish_active = 0 }
+	set_temp_variable = { t_fid = flower_sdv_fish_target_id }
+	set_variable = { flower_sdv_last_caught_id = t_fid }
+	add_to_variable = { flower_sdv_inv^t_fid = 1 }
+	if = {
+		limit = { check_variable = { flower_sdv_fish_perfect > 0 } }
+		add_to_variable = { flower_sdv_inv^t_fid = 1 }
+		add_to_variable = { flower_sdv_gold = 250 }
+		set_temp_variable = { t_sk = 4 }
+		set_temp_variable = { t_xp = 10 }
+		flower_sdv_gain_skill_xp = yes
+		set_variable = { flower_sdv_fish_result_cat = 2 }
+	}
+	else = {
+		set_temp_variable = { t_sk = 4 }
+		set_temp_variable = { t_xp = 5 }
+		flower_sdv_gain_skill_xp = yes
+		set_variable = { flower_sdv_fish_result_cat = 1 }
+	}
+
+	#开启水下宝箱
+	if = {
+		limit = { check_variable = { flower_sdv_fish_chest_got > 0 } }
+		add_to_variable = { flower_sdv_fish_chests_opened = 1 }
+		add_to_variable = { flower_sdv_gold = 1200 }
+		random_list = {
+			25 = { add_to_variable = { flower_sdv_inv^84 = 1 } }
+			25 = { add_to_variable = { flower_sdv_inv^83 = 1 } }
+			25 = { add_to_variable = { flower_sdv_inv^78 = 1 } }
+			25 = { add_to_variable = { flower_sdv_inv^23 = 1 } }
+		}
+		set_variable = { flower_sdv_fish_result_cat = 4 }
+		hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_levelup" }
+	}
+	else_if = {
+		limit = { check_variable = { flower_sdv_fish_perfect > 0 } }
+		hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_levelup" }
+	}
+	else = {
+		hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_harvest" }
+	}
+
+	#三大传说鱼王图鉴登记与海神钓圣
+	if = { limit = { check_variable = { t_fid = 96 } } set_country_flag = flower_sdv_leg_96_caught }
+	if = { limit = { check_variable = { t_fid = 97 } } set_country_flag = flower_sdv_leg_97_caught }
+	if = { limit = { check_variable = { t_fid = 98 } } set_country_flag = flower_sdv_leg_98_caught }
+	if = {
+		limit = {
+			NOT = { has_country_flag = flower_sdv_master_angler }
+			has_country_flag = flower_sdv_leg_96_caught
+			has_country_flag = flower_sdv_leg_97_caught
+			has_country_flag = flower_sdv_leg_98_caught
+		}
+		set_country_flag = flower_sdv_master_angler
+		set_temp_variable = { temp_alert_id = 973 }
+		set_temp_variable = { temp_broadcast_sfx_id = 21 }
+		set_temp_variable = { temp_broadcast_caster = THIS.id }
+		set_temp_variable = { temp_tag = THIS.id }
+		set_temp_variable = { temp_tag2 = THIS.id }
+		flower_ai_broadcast_bottom_right_alert = yes
+	}
+	flower_sdv_recalc_modifiers = yes
+	flower_sdv_sync_ui = yes
+}
+
+flower_sdv_fish_quick_auto = {
+	if = {
+		limit = { flower_sdv_can_cast_fish = yes }
+		if = {
+			limit = { check_variable = { flower_sdv_prof_fish_10 = 22 } }
+			subtract_from_variable = { flower_sdv_stamina = 10 }
+		}
+		else_if = {
+			limit = { check_variable = { flower_sdv_rod_lv > 1 } check_variable = { flower_sdv_bait_cnt > 0 } }
+			subtract_from_variable = { flower_sdv_stamina = 10 }
+			subtract_from_variable = { flower_sdv_bait_cnt = 1 }
+		}
+		else = {
+			subtract_from_variable = { flower_sdv_stamina = 15 }
+		}
+		set_temp_variable = { t_allow_legend = 0 }
+		flower_sdv_fish_roll_species = yes
+		set_variable = { flower_sdv_last_caught_id = t_fish_id }
+		add_to_variable = { flower_sdv_inv^t_fish_id = 1 }
+		set_variable = { flower_sdv_fish_result_cat = 1 }
+		set_temp_variable = { t_sk = 4 }
+		set_temp_variable = { t_xp = 5 }
+		flower_sdv_gain_skill_xp = yes
+		hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_fish" }
+		flower_sdv_recalc_modifiers = yes
+		flower_sdv_sync_ui = yes
+	}
+}
+
+flower_sdv_fish_upgrade_rod = {
+	if = {
+		limit = { flower_sdv_can_upgrade_rod = yes }
+		if = {
+			limit = { check_variable = { flower_sdv_rod_lv = 1 } }
+			subtract_from_variable = { flower_sdv_gold = 1800 }
+			set_variable = { flower_sdv_rod_lv = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { flower_sdv_rod_lv = 2 } }
+			subtract_from_variable = { flower_sdv_gold = 6000 }
+			set_variable = { flower_sdv_rod_lv = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { flower_sdv_rod_lv = 3 } }
+			subtract_from_variable = { flower_sdv_gold = 12000 }
+			subtract_from_variable = { flower_sdv_inv^78 = 2 }
+			set_variable = { flower_sdv_rod_lv = 4 }
+		}
+		hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_levelup" }
+		flower_sdv_fish_sync_frames = yes
+	}
+}
+
+flower_sdv_fish_buy_bait = {
+	if = {
+		limit = { NOT = { check_variable = { flower_sdv_gold < 200 } } }
+		subtract_from_variable = { flower_sdv_gold = 200 }
+		add_to_variable = { flower_sdv_bait_cnt = 10 }
+		hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_coin" }
+		flower_sdv_fish_sync_frames = yes
+	}
+}
+
+flower_sdv_fish_buy_crabpot = {
+	if = {
+		limit = {
+			check_variable = { flower_sdv_crabpot_cnt < 10 }
+			NOT = { check_variable = { flower_sdv_gold < 1500 } }
+		}
+		subtract_from_variable = { flower_sdv_gold = 1500 }
+		add_to_variable = { flower_sdv_crabpot_cnt = 1 }
+		hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_craft" }
+		flower_sdv_fish_sync_frames = yes
+	}
+}
+
+flower_sdv_fish_equip_tackle = {
+	if = {
+		limit = { flower_sdv_can_equip_tackle = yes }
+		if = {
+			limit = { check_variable = { flower_sdv_tackle = t_tackle_id } }
+			set_variable = { flower_sdv_tackle = 0 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { flower_sdv_gold < 500 } } }
+			subtract_from_variable = { flower_sdv_gold = 500 }
+			set_variable = { flower_sdv_tackle = t_tackle_id }
+		}
+		hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_select" }
+		flower_sdv_fish_sync_frames = yes
+	}
+}

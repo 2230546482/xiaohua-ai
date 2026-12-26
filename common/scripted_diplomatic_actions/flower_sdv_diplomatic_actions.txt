@@ -1,0 +1,182 @@
+#星露谷外交动作
+scripted_diplomatic_actions = {
+	flower_sdv_diplo_chat = {
+		allowed = {
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+			NOT = { tag = WRQ }
+		}
+		visible = {
+			has_global_flag = flower_anomaly_14_active
+			ROOT = { is_ai = no }
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+				NOT = { has_country_flag = flower_sdv_ex_by_@ROOT }
+			}
+		}
+		selectable = {
+			custom_trigger_tooltip = {
+				tooltip = FLOWER_SDV_DIPLO_CHAT_TRIG_TT
+				FROM = {
+					NOT = { has_country_flag = flower_sdv_chatted_m_by_@ROOT }
+				}
+			}
+		}
+		cost = 0
+		requires_acceptance = no
+		show_acceptance_on_action_button = no
+		send_description = FLOWER_SDV_DIPLO_CHAT_SEND_DESC
+		complete_effect = {
+			custom_effect_tooltip = FLOWER_SDV_DIPLO_CHAT_EFF_TT
+			hidden_effect = {
+				ROOT = {
+					set_temp_variable = { t_target_id = FROM.id }
+					flower_sdv_chat_with_target = yes
+				}
+			}
+		}
+		ai_desire = { base = 0 }
+	}
+
+	flower_sdv_diplo_gift = {
+		allowed = {
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+			NOT = { tag = WRQ }
+		}
+		visible = {
+			has_global_flag = flower_anomaly_14_active
+			ROOT = { is_ai = no }
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+				NOT = { has_country_flag = flower_sdv_ex_by_@ROOT }
+			}
+		}
+		selectable = {
+			custom_trigger_tooltip = {
+				tooltip = FLOWER_SDV_DIPLO_GIFT_TRIG_TT
+				ROOT = {
+					check_variable = { flower_sdv_sel_item > 0 }
+					check_variable = { flower_sdv_sel_cnt > 0 }
+					flower_sdv_sel_item_giftable = yes
+					NOT = { has_country_flag = flower_sdv_group_cold_war }
+					OR = {
+						FROM = { has_country_flag = flower_sdv_married_by_@ROOT }
+						check_variable = { flower_sdv_gifts_m_@FROM < 2 }
+						AND = {
+							check_variable = { FROM.flower_sdv_bday_month = global.flower_sdv_month }
+							check_variable = { flower_sdv_gifts_m_@FROM < 3 }
+						}
+					}
+				}
+			}
+		}
+		cost = 0
+		requires_acceptance = no
+		show_acceptance_on_action_button = no
+		send_description = FLOWER_SDV_DIPLO_GIFT_SEND_DESC
+		complete_effect = {
+			custom_effect_tooltip = FLOWER_SDV_DIPLO_GIFT_EFF_TT
+			hidden_effect = {
+				ROOT = {
+					set_temp_variable = { t_target_id = FROM.id }
+					flower_sdv_give_gift_to_target = yes
+				}
+			}
+		}
+		ai_desire = { base = 0 }
+	}
+
+	flower_sdv_diplo_bouquet = {
+		allowed = {
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+			NOT = { tag = WRQ }
+		}
+		visible = {
+			has_global_flag = flower_anomaly_14_active
+			ROOT = { is_ai = no }
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+				NOT = { has_country_flag = flower_sdv_dating_by_@ROOT }
+				NOT = { has_country_flag = flower_sdv_married_by_@ROOT }
+				NOT = { has_country_flag = flower_sdv_ex_by_@ROOT }
+			}
+		}
+		selectable = {
+			custom_trigger_tooltip = {
+				tooltip = FLOWER_SDV_DIPLO_BOUQUET_TRIG_TT
+				ROOT = {
+					check_variable = { flower_sdv_inv^124 > 0 }
+					NOT = { check_variable = { flower_sdv_pts_@FROM < 800 } }
+				}
+				FROM = {
+					NOT = { has_country_flag = flower_sdv_bouquet_pending_from_@ROOT }
+				}
+			}
+		}
+		cost = 0
+		requires_acceptance = no
+		show_acceptance_on_action_button = no
+		send_description = FLOWER_SDV_DIPLO_BOUQUET_SEND_DESC
+		complete_effect = {
+			custom_effect_tooltip = FLOWER_SDV_DIPLO_BOUQUET_EFF_TT
+			hidden_effect = {
+				ROOT = {
+					set_temp_variable = { t_target_id = FROM.id }
+					flower_sdv_give_bouquet_to_target = yes
+				}
+			}
+		}
+		ai_desire = { base = 0 }
+	}
+
+	flower_sdv_diplo_propose = {
+		allowed = {
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+			NOT = { tag = WRQ }
+		}
+		visible = {
+			has_global_flag = flower_anomaly_14_active
+			ROOT = { is_ai = no }
+			FROM = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+				has_country_flag = flower_sdv_dating_by_@ROOT
+				NOT = { has_country_flag = flower_sdv_married_by_@ROOT }
+			}
+		}
+		selectable = {
+			custom_trigger_tooltip = {
+				tooltip = FLOWER_SDV_DIPLO_PROPOSE_TRIG_TT
+				ROOT = {
+					check_variable = { flower_sdv_inv^126 > 0 }
+					NOT = { has_country_flag = flower_sdv_wedding_in_progress }
+					flower_sdv_house_supports_next_spouse = yes
+					NOT = { check_variable = { flower_sdv_pts_@FROM < 1000 } }
+				}
+				FROM = {
+					NOT = { has_country_flag = flower_sdv_proposal_pending_from_@ROOT }
+				}
+			}
+		}
+		cost = 0
+		requires_acceptance = no
+		show_acceptance_on_action_button = no
+		send_description = FLOWER_SDV_DIPLO_PROPOSE_SEND_DESC
+		complete_effect = {
+			custom_effect_tooltip = FLOWER_SDV_DIPLO_PROPOSE_EFF_TT
+			hidden_effect = {
+				ROOT = {
+					set_temp_variable = { t_target_id = FROM.id }
+					flower_sdv_propose_to_target = yes
+				}
+			}
+		}
+		ai_desire = { base = 0 }
+	}
+}

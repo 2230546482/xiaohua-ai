@@ -1455,6 +1455,7 @@ flower_ai_sov_op_rail = {
 			set_country_flag = flower_sov_op_rail_done
 			add_to_variable = { flower_sov_disrupt_ops = 10 }
 			flower_ai_recalc_sov_disrupt = yes
+			if = { limit = { is_ai = no has_country_flag = flower_sov_warning_active } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_8_guerrilla" } }
 		}
 		else_if = {
 			limit = {
@@ -1467,6 +1468,7 @@ flower_ai_sov_op_rail = {
 			set_country_flag = flower_sov_op_rail_done
 			add_to_variable = { flower_sov_disrupt_ops = 10 }
 			flower_ai_recalc_sov_disrupt = yes
+			if = { limit = { is_ai = no has_country_flag = flower_sov_warning_active } hidden_effect = { scoped_sound_effect = "flower_sfx_arch_8_guerrilla" } }
 		}
 	}
 }
@@ -1501,6 +1503,7 @@ flower_ai_sov_op_arty = {
 		set_country_flag = flower_sov_op_arty_done
 		add_to_variable = { flower_sov_disrupt_ops = 10 }
 		flower_ai_recalc_sov_disrupt = yes
+			if = { limit = { is_ai = no has_country_flag = flower_sov_warning_active } hidden_effect = { scoped_sound_effect = "flower_sfx_branch_italian_cannon" } }
 	}
 }
 
@@ -1525,6 +1528,7 @@ flower_ai_sov_op_comms = {
 			add_to_variable = { flower_sov_disrupt_ops = 10 }
 		}
 		flower_ai_recalc_sov_disrupt = yes
+			if = { limit = { is_ai = no has_country_flag = flower_sov_warning_active } hidden_effect = { scoped_sound_effect = "flower_sfx_meme_mgs_alert" } }
 	}
 }
 
@@ -1542,6 +1546,7 @@ flower_ai_sov_op_line = {
 		set_country_flag = flower_sov_op_line_done
 		add_to_variable = { flower_sov_disrupt_ops = 5 }
 		flower_ai_recalc_sov_disrupt = yes
+			if = { limit = { is_ai = no has_country_flag = flower_sov_warning_active } hidden_effect = { scoped_sound_effect = "flower_sfx_yellow_rally_thunder" } }
 	}
 }
 
@@ -1806,8 +1811,8 @@ flower_ai_sov_trigger_perfect_break = {
 		}
 		if = {
 			limit = { is_ai = no }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_sov_counter_shatter" }
 			set_temp_variable = { temp_alert_id = 942 }
+			set_temp_variable = { temp_broadcast_sfx_id = 5 }
 			set_temp_variable = { temp_tag = THIS.id }
 			set_temp_variable = { temp_tag2 = SOV }
 			flower_ai_broadcast_bottom_right_alert = yes
@@ -2604,6 +2609,7 @@ flower_ai_execute_sov_strike = {
 				clear_variable = flower_sov_camera_st_id
 				every_country = {
 					limit = { is_ai = no }
+					set_temp_variable = { temp_silent_alert = 1 }
 					if = {
 						limit = { check_variable = { temp_was_iron > 0 } }
 						hidden_effect = { scoped_sound_effect = "flower_sfx_sov_iron_curtain" }
@@ -3564,6 +3570,7 @@ flower_ai_sov_tick_deep_battle_storm = {
 			every_country = {
 				limit = { is_ai = no }
 				hidden_effect = { scoped_sound_effect = "flower_sfx_meme_bugle" }
+				set_temp_variable = { temp_silent_alert = 1 }
 				set_temp_variable = { temp_alert_id = 948 }
 				set_temp_variable = { temp_tag = SOV }
 				set_temp_variable = { temp_tag2 = temp_db_victim }

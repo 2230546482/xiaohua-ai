@@ -1,0 +1,79 @@
+#星露谷辅助决议
+flower_sdv_ops_cat = {
+	flower_sdv_dec_open_panel = {
+		icon = GFX_decision_flower_dec_sdv_farm
+		allowed = { NOT = { tag = ZDW } NOT = { tag = WL1 } NOT = { tag = WRQ } }
+		visible = { is_ai = no has_global_flag = flower_anomaly_14_active }
+		fire_only_once = no
+		days_re_enable = 0
+		complete_effect = {
+			custom_effect_tooltip = flower_sdv_dec_open_panel_tt
+			hidden_effect = {
+				flower_sdv_init_country = yes
+				clr_country_flag = flower_anomaly_panel_open
+				set_country_flag = flower_anomaly_panel_minimized
+				clr_country_flag = flower_roguelike_gui_open
+				clr_country_flag = flower_history_gui_open
+				clr_country_flag = flower_stock_gui_open
+				clr_country_flag = flower_badge_hub_open
+				clr_country_flag = flower_sdv_fish_ui_open
+				if = { limit = { has_country_flag = flower_mc_gui_open } flower_mc_clear_grid = yes clr_country_flag = flower_mc_gui_open }
+				set_country_flag = flower_sdv_gui_open
+				flower_sdv_sync_ui = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	flower_sdv_dec_festival_spring = {
+		icon = GFX_decision_flower_dec_sdv_farm
+		allowed = { NOT = { tag = ZDW } NOT = { tag = WL1 } NOT = { tag = WRQ } }
+		visible = { is_ai = no has_global_flag = flower_anomaly_14_active check_variable = { global.flower_sdv_season = 1 } }
+		fire_only_once = no
+		days_re_enable = 180
+		cost = 25
+		complete_effect = {
+			custom_effect_tooltip = flower_sdv_dec_festival_spring_tt
+			hidden_effect = {
+				every_other_country = {
+					limit = { exists = yes NOT = { has_war_with = ROOT } }
+					add_to_variable = { ROOT.flower_sdv_pts_@THIS = 50 }
+					flower_sdv_clamp_pts_for_root = yes
+					set_temp_variable = { t_cur_id = THIS.id }
+					ROOT = {
+						set_temp_variable = { t_op_target = t_cur_id }
+						flower_sdv_sync_heart_opinion = yes
+					}
+				}
+				scoped_sound_effect = "flower_sfx_sdv_heart"
+				if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	flower_sdv_dec_mc_exchange = {
+		icon = GFX_decision_flower_dec_sdv_farm
+		allowed = { NOT = { tag = ZDW } NOT = { tag = WL1 } NOT = { tag = WRQ } }
+		visible = { is_ai = no has_global_flag = flower_anomaly_14_active has_global_flag = flower_anomaly_13_active }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = flower_sdv_dec_mc_exchange_avail_tt
+				check_variable = { flower_mc_inv^17 > 3 }
+			}
+		}
+		fire_only_once = no
+		days_re_enable = 30
+		complete_effect = {
+			custom_effect_tooltip = flower_sdv_dec_mc_exchange_tt
+			hidden_effect = {
+				subtract_from_variable = { flower_mc_inv^17 = 4 }
+				add_to_variable = { flower_sdv_inv^76 = 2 }
+				add_to_variable = { flower_sdv_inv^124 = 1 }
+				scoped_sound_effect = "flower_sfx_sdv_coin"
+				if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+}

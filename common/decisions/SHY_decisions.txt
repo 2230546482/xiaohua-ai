@@ -15,6 +15,7 @@ SHY_boss_category = {
 		fire_only_once = yes
 		ai_will_do = { base = 0 }
 		complete_effect = {
+			hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_branch_nightmare_boss" } }
 			custom_effect_tooltip = SHY_manual_summon_boss_tt
 			hidden_effect = {
 				SHY_awaken_oceania_effect = yes
@@ -37,12 +38,28 @@ SHY_boss_category = {
 			}
 		}
 		available = {
-			NOT = { has_war_with = MAL }
-			NOT = {
+			custom_trigger_tooltip = {
+				tooltip = SHY_intervene_mal_civil_war_avail_tt
+				NOT = { has_war_with = MAL }
+				NOT = {
+					any_country = {
+						is_ai = no
+						OR = {
+							tag = MAL
+							tag = MA1
+							tag = MA2
+							tag = MA3
+							tag = MA4
+							tag = MA5
+							tag = MA6
+							tag = MA7
+							tag = MA8
+							tag = MA9
+						}
+					}
+				}
 				any_country = {
-					is_ai = no
 					OR = {
-						tag = MAL
 						tag = MA1
 						tag = MA2
 						tag = MA3
@@ -51,22 +68,9 @@ SHY_boss_category = {
 						tag = MA6
 						tag = MA7
 						tag = MA8
-						tag = MA9
 					}
+					has_war_with = MAL
 				}
-			}
-			any_country = {
-				OR = {
-					tag = MA1
-					tag = MA2
-					tag = MA3
-					tag = MA4
-					tag = MA5
-					tag = MA6
-					tag = MA7
-					tag = MA8
-				}
-				has_war_with = MAL
 			}
 		}
 		fire_only_once = yes
@@ -139,21 +143,24 @@ SHY_boss_category = {
 			SHY_central_america_conquered = yes
 		}
 		available = {
-			SHY_central_america_conquered = yes
-			NOT = { SHY_at_war_with_south_america = yes }
-			any_country = {
-				OR = {
-					tag = USA
-					tag = NPT
-					tag = CAN
-					tag = NGD
-					tag = FRG
-					tag = CUB
+			custom_trigger_tooltip = {
+				tooltip = SHY_invade_north_america_avail_tt
+				SHY_central_america_conquered = yes
+				NOT = { SHY_at_war_with_south_america = yes }
+				any_country = {
+					OR = {
+						tag = USA
+						tag = NPT
+						tag = CAN
+						tag = NGD
+						tag = FRG
+						tag = CUB
+					}
+					exists = yes
+					is_subject = no
+					NOT = { is_in_faction_with = SHY }
+					NOT = { has_war_with = SHY }
 				}
-				exists = yes
-				is_subject = no
-				NOT = { is_in_faction_with = SHY }
-				NOT = { has_war_with = SHY }
 			}
 		}
 		fire_only_once = yes
@@ -214,6 +221,7 @@ SHY_boss_category = {
 			custom_effect_tooltip = SHY_open_curse_gui_tt
 			hidden_effect = {
 				set_country_flag = flower_shy_gui_open
+				if = { limit = { is_ai = no } scoped_sound_effect = "翻书" }
 			}
 		}
 	}
@@ -242,6 +250,7 @@ SHY_boss_category = {
 		fire_only_once = yes
 		ai_will_do = { base = 0 }
 		complete_effect = {
+			hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_meme_touhou_spark" } }
 			set_global_flag = SHY_node_4_researching
 			if = {
 				limit = { tag = MGU }
@@ -252,6 +261,42 @@ SHY_boss_category = {
 				add_political_power = -100
 				country_event = { id = flower_shy.210 days = 90 }
 			}
+		}
+	}
+
+	#举办圣座堂棉花糖茶会
+	SHY_marshmallow_banquet = {
+		icon = flower_dec_shy_army
+		priority = 76
+		allowed = { original_tag = SHY }
+		visible = {
+			has_country_flag = SHY_marshmallow_banquet_unlocked
+		}
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 180
+		ai_will_do = { base = 40 }
+		complete_effect = {
+			hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "flower_sfx_mc_eat" } }
+			add_timed_idea = { idea = SHY_marshmallow_comfort_buff days = 90 }
+		}
+	}
+
+	#释放黑甲魔力脉冲
+	SHY_unleash_black_mana_surge = {
+		icon = flower_dec_shy_army
+		priority = 75
+		allowed = { original_tag = SHY }
+		visible = {
+			has_country_flag = SHY_black_mana_surge_unlocked
+		}
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 180
+		ai_will_do = { base = 40 }
+		complete_effect = {
+			hidden_effect = { if = { limit = { is_ai = no } scoped_sound_effect = "DVL_sfx_super_magic_chant" } }
+			add_timed_idea = { idea = SHY_black_mana_surge_buff days = 60 }
 		}
 	}
 }

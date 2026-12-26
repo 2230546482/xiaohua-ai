@@ -1,0 +1,788 @@
+#星露谷核心初始化与月度结算
+
+flower_sdv_init_player_full = {
+	resize_array = { array = flower_sdv_inv value = 0 size = 129 }
+	resize_array = { array = flower_sdv_plot_crop value = 0 size = 13 }
+	resize_array = { array = flower_sdv_plot_stage value = 0 size = 13 }
+	resize_array = { array = flower_sdv_plot_water value = 0 size = 13 }
+	resize_array = { array = flower_sdv_gh_crop value = 0 size = 7 }
+	resize_array = { array = flower_sdv_gh_stage value = 0 size = 7 }
+	set_variable = { flower_sdv_inv^1 = 4 }
+	set_variable = { flower_sdv_inv^67 = 15 }
+	set_variable = { flower_sdv_inv^69 = 10 }
+	set_variable = { flower_sdv_inv^31 = 2 }
+	set_variable = { flower_sdv_inv^32 = 2 }
+	set_variable = { flower_sdv_inv^44 = 1 }
+	set_variable = { flower_sdv_inv^124 = 1 }
+	set_variable = { flower_sdv_gold = 1200 }
+	set_variable = { flower_sdv_stamina = 100 }
+	set_variable = { flower_sdv_stamina_max = 100 }
+	set_variable = { flower_sdv_sashimi_m = 0 }
+	set_variable = { flower_sdv_house_lv = 1 }
+	set_variable = { flower_sdv_farm_plots = 6 }
+	set_variable = { flower_sdv_coop_lv = 0 }
+	set_variable = { flower_sdv_barn_lv = 0 }
+	set_variable = { flower_sdv_keg_cnt = 0 }
+	set_variable = { flower_sdv_cask_cnt = 0 }
+	set_variable = { flower_sdv_bee_cnt = 0 }
+	set_variable = { flower_sdv_sprinkler_cnt = 0 }
+	set_variable = { flower_sdv_mine_floor = 1 }
+	set_variable = { flower_sdv_skull_best = 0 }
+	set_variable = { flower_sdv_sk_farm_xp = 0 }
+	set_variable = { flower_sdv_sk_mine_xp = 0 }
+	set_variable = { flower_sdv_sk_forage_xp = 0 }
+	set_variable = { flower_sdv_sk_fish_xp = 0 }
+	set_variable = { flower_sdv_sk_combat_xp = 0 }
+	set_variable = { flower_sdv_cc_done_cnt = 0 }
+	set_variable = { flower_sdv_stardrops_cnt = 0 }
+	set_variable = { flower_sdv_total_gifts = 0 }
+	set_variable = { flower_sdv_shipped_g = 0 }
+	set_variable = { flower_sdv_panel_tab = 1 }
+	set_variable = { flower_sdv_inv_tab = 1 }
+	set_variable = { flower_sdv_soc_filter = 1 }
+	set_variable = { flower_sdv_sel_item = 1 }
+	set_variable = { flower_sdv_sel_target = 0 }
+	set_variable = { flower_sdv_last_gift_from = 0 }
+	set_variable = { flower_sdv_last_gift_item = 0 }
+	set_variable = { flower_sdv_last_gift_item_frame = 1 }
+	set_variable = { flower_sdv_last_gift_score_in = 0 }
+	set_variable = { flower_sdv_unread_mail = 0 }
+	set_variable = { flower_sdv_gift_pred_cat = 0 }
+	set_variable = { flower_sdv_gift_pred_pts = 0 }
+	set_variable = { flower_sdv_fish_spot = 1 }
+	set_variable = { flower_sdv_rod_lv = 1 }
+	set_variable = { flower_sdv_bait_cnt = 5 }
+	set_variable = { flower_sdv_tackle = 0 }
+	set_variable = { flower_sdv_crabpot_cnt = 0 }
+	set_variable = { flower_sdv_fish_active = 0 }
+	set_variable = { flower_sdv_fish_bar_pos = 3 }
+	set_variable = { flower_sdv_fish_pos = 4 }
+	set_variable = { flower_sdv_fish_prog = 0 }
+	set_variable = { flower_sdv_fish_bar_frame = 3 }
+	set_variable = { flower_sdv_fish_mark_frame = 1 }
+	set_variable = { flower_sdv_chest_mark_frame = 1 }
+	set_variable = { flower_sdv_fish_prog_frame = 1 }
+	set_variable = { flower_sdv_last_caught_id = 0 }
+	set_variable = { flower_sdv_fish_result_cat = 0 }
+	set_variable = { flower_sdv_fish_chests_opened = 0 }
+	set_variable = { flower_sdv_leg_cnt = 0 }
+	if = {
+		limit = {
+			check_variable = { flower_sdv_tool_lv < 2 }
+			check_variable = { flower_sdv_sprinkler_cnt < 1 }
+			NOT = { has_idea = flower_anom14_base_idea }
+		}
+		add_ideas = flower_anom14_base_idea
+	}
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = flower_sdv_romance_dm } } }
+		add_dynamic_modifier = { modifier = flower_sdv_romance_dm }
+	}
+	flower_sdv_recalc_modifiers = yes
+	flower_sdv_rebuild_inv_list = yes
+	flower_sdv_rebuild_social_list = yes
+	flower_sdv_sync_ui = yes
+}
+
+flower_sdv_init_country = {
+	if = {
+		limit = {
+			flower_sdv_is_active_country = yes
+			NOT = { has_country_flag = flower_sdv_initialized }
+		}
+		set_country_flag = flower_sdv_initialized
+		set_variable = { flower_sdv_tool_lv = 1 }
+		set_variable = { flower_sdv_sk_farm = 1 }
+		set_variable = { flower_sdv_sk_mine = 1 }
+		set_variable = { flower_sdv_sk_forage = 1 }
+		set_variable = { flower_sdv_sk_fish = 1 }
+		set_variable = { flower_sdv_sk_combat = 1 }
+		set_variable = { flower_sdv_prof_farm = 0 }
+		set_variable = { flower_sdv_prof_mine = 0 }
+		set_variable = { flower_sdv_prof_forage = 0 }
+		set_variable = { flower_sdv_prof_fish = 0 }
+		set_variable = { flower_sdv_prof_combat = 0 }
+		set_variable = { flower_sdv_prof_farm_10 = 0 }
+		set_variable = { flower_sdv_prof_mine_10 = 0 }
+		set_variable = { flower_sdv_prof_forage_10 = 0 }
+		set_variable = { flower_sdv_prof_fish_10 = 0 }
+		set_variable = { flower_sdv_prof_combat_10 = 0 }
+		set_variable = { flower_sdv_ai_tier = 1 }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = flower_sdv_farm_dm } } }
+			add_dynamic_modifier = { modifier = flower_sdv_farm_dm }
+		}
+		flower_sdv_assign_birthday_month = yes
+		flower_sdv_recalc_modifiers = yes
+		if = {
+			limit = { is_ai = no }
+			flower_sdv_init_player_full = yes
+		}
+	}
+	else_if = {
+		limit = {
+			flower_sdv_is_active_country = yes
+			is_ai = no
+			check_variable = { flower_sdv_inv^num < 129 }
+		}
+		flower_sdv_init_player_full = yes
+	}
+}
+
+flower_sdv_assign_birthday_month = {
+	if = {
+		limit = { check_variable = { flower_sdv_bday_month < 1 } }
+		if = { limit = { tag = GER } set_variable = { flower_sdv_bday_month = 1 } }
+		else_if = { limit = { tag = ENG } set_variable = { flower_sdv_bday_month = 4 } }
+		else_if = { limit = { tag = FRA } set_variable = { flower_sdv_bday_month = 7 } }
+		else_if = { limit = { tag = SOV } set_variable = { flower_sdv_bday_month = 11 } }
+		else_if = { limit = { tag = USA } set_variable = { flower_sdv_bday_month = 7 } }
+		else_if = { limit = { tag = JAP } set_variable = { flower_sdv_bday_month = 2 } }
+		else_if = { limit = { tag = ITA } set_variable = { flower_sdv_bday_month = 6 } }
+		else_if = { limit = { tag = CHI } set_variable = { flower_sdv_bday_month = 10 } }
+		else_if = { limit = { tag = POL } set_variable = { flower_sdv_bday_month = 5 } }
+		else_if = { limit = { tag = DVL } set_variable = { flower_sdv_bday_month = 10 } }
+		else_if = { limit = { tag = PAU } set_variable = { flower_sdv_bday_month = 5 } }
+		else_if = { limit = { tag = PAO } set_variable = { flower_sdv_bday_month = 8 } }
+		else_if = { limit = { tag = KNM } set_variable = { flower_sdv_bday_month = 3 } }
+		else_if = { limit = { tag = PAM } set_variable = { flower_sdv_bday_month = 9 } }
+		else_if = { limit = { tag = LHS } set_variable = { flower_sdv_bday_month = 12 } }
+		else = {
+			random_list = {
+				10 = { set_variable = { flower_sdv_bday_month = 1 } }
+				10 = { set_variable = { flower_sdv_bday_month = 2 } }
+				10 = { set_variable = { flower_sdv_bday_month = 3 } }
+				10 = { set_variable = { flower_sdv_bday_month = 4 } }
+				10 = { set_variable = { flower_sdv_bday_month = 5 } }
+				10 = { set_variable = { flower_sdv_bday_month = 6 } }
+				10 = { set_variable = { flower_sdv_bday_month = 7 } }
+				10 = { set_variable = { flower_sdv_bday_month = 8 } }
+				10 = { set_variable = { flower_sdv_bday_month = 9 } }
+				10 = { set_variable = { flower_sdv_bday_month = 10 } }
+				10 = { set_variable = { flower_sdv_bday_month = 11 } }
+				10 = { set_variable = { flower_sdv_bday_month = 12 } }
+			}
+		}
+	}
+}
+
+flower_sdv_sync_global_calendar = {
+	if = {
+		limit = { NOT = { has_global_flag = flower_sdv_cal_synced_this_month } }
+		set_global_flag = { flag = flower_sdv_cal_synced_this_month days = 20 value = 1 }
+		if = {
+			limit = { check_variable = { global.flower_sdv_month < 1 } }
+			set_variable = { global.flower_sdv_month = 1 }
+		}
+		else = {
+			add_to_variable = { global.flower_sdv_month = 1 }
+			if = {
+				limit = { check_variable = { global.flower_sdv_month > 12 } }
+				set_variable = { global.flower_sdv_month = 1 }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { global.flower_sdv_month > 2 }
+				check_variable = { global.flower_sdv_month < 6 }
+			}
+			set_variable = { global.flower_sdv_season = 1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { global.flower_sdv_month > 5 }
+				check_variable = { global.flower_sdv_month < 9 }
+			}
+			set_variable = { global.flower_sdv_season = 2 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { global.flower_sdv_month > 8 }
+				check_variable = { global.flower_sdv_month < 12 }
+			}
+			set_variable = { global.flower_sdv_season = 3 }
+		}
+		else = {
+			set_variable = { global.flower_sdv_season = 4 }
+		}
+		#天气轮转
+		if = {
+			limit = { check_variable = { global.flower_sdv_season = 4 } }
+			random_list = {
+				55 = { set_variable = { global.flower_sdv_weather = 1 } }
+				45 = { set_variable = { global.flower_sdv_weather = 4 } }
+			}
+		}
+		else = {
+			random_list = {
+				50 = { set_variable = { global.flower_sdv_weather = 1 } }
+				35 = { set_variable = { global.flower_sdv_weather = 2 } }
+				15 = { set_variable = { global.flower_sdv_weather = 3 } }
+			}
+		}
+	}
+}
+
+flower_ai_activate_anomaly_14 = {
+	if = {
+		limit = { has_global_flag = flower_anomaly_14_active }
+		set_variable = { global.flower_sdv_month = 1 }
+		set_variable = { global.flower_sdv_season = 4 }
+		set_variable = { global.flower_sdv_weather = 2 }
+		every_country = {
+			flower_sdv_init_country = yes
+			if = {
+				limit = { is_ai = no }
+				hidden_effect = {
+					scoped_sound_effect = "flower_sfx_sdv_start"
+					country_event = { id = flower_sdv.1 days = 1 }
+				}
+			}
+		}
+	}
+}
+
+flower_sdv_monthly_tick = {
+	if = {
+		limit = { flower_sdv_is_active_country = yes }
+		flower_sdv_sync_global_calendar = yes
+		flower_sdv_init_country = yes
+		if = {
+			limit = { is_ai = yes }
+			flower_sdv_ai_monthly_growth = yes
+		}
+		else = {
+			flower_sdv_player_monthly_tick = yes
+		}
+	}
+}
+
+flower_sdv_ai_monthly_growth = {
+	if = {
+		limit = {
+			date > 1943.1.1
+			check_variable = { flower_sdv_ai_tier < 5 }
+		}
+		set_variable = { flower_sdv_ai_tier = 5 }
+		if = {
+			limit = { is_major = yes }
+			set_variable = { flower_sdv_sk_farm = 10 }
+			set_variable = { flower_sdv_sk_mine = 10 }
+			set_variable = { flower_sdv_sk_forage = 10 }
+			set_variable = { flower_sdv_sk_fish = 10 }
+			set_variable = { flower_sdv_sk_combat = 10 }
+			set_variable = { flower_sdv_tool_lv = 4 }
+			set_country_flag = flower_sdv_cc_b1_done
+			set_country_flag = flower_sdv_cc_b2_done
+			set_country_flag = flower_sdv_cc_b3_done
+			set_country_flag = flower_sdv_cc_b4_done
+			set_country_flag = flower_sdv_cc_b6_done
+			set_variable = { flower_sdv_prof_farm = 1 }
+			set_variable = { flower_sdv_prof_mine = 1 }
+			set_variable = { flower_sdv_prof_forage = 1 }
+			set_variable = { flower_sdv_prof_fish = 1 }
+			set_variable = { flower_sdv_prof_combat = 1 }
+			set_variable = { flower_sdv_prof_farm_10 = 11 }
+			set_variable = { flower_sdv_prof_mine_10 = 11 }
+			set_variable = { flower_sdv_prof_forage_10 = 11 }
+			set_variable = { flower_sdv_prof_fish_10 = 11 }
+			set_variable = { flower_sdv_prof_combat_10 = 11 }
+		}
+		else = {
+			set_variable = { flower_sdv_sk_farm = 8 }
+			set_variable = { flower_sdv_sk_mine = 8 }
+			set_variable = { flower_sdv_sk_forage = 6 }
+			set_variable = { flower_sdv_sk_fish = 6 }
+			set_variable = { flower_sdv_sk_combat = 8 }
+			set_variable = { flower_sdv_tool_lv = 3 }
+			set_country_flag = flower_sdv_cc_b1_done
+			set_country_flag = flower_sdv_cc_b2_done
+		}
+		flower_sdv_recalc_modifiers = yes
+	}
+	else_if = {
+		limit = {
+			date > 1941.1.1
+			check_variable = { flower_sdv_ai_tier < 4 }
+		}
+		set_variable = { flower_sdv_ai_tier = 4 }
+		if = {
+			limit = { is_major = yes }
+			set_variable = { flower_sdv_sk_farm = 8 }
+			set_variable = { flower_sdv_sk_mine = 8 }
+			set_variable = { flower_sdv_sk_forage = 7 }
+			set_variable = { flower_sdv_sk_fish = 7 }
+			set_variable = { flower_sdv_sk_combat = 8 }
+			set_variable = { flower_sdv_tool_lv = 4 }
+			set_country_flag = flower_sdv_cc_b1_done
+			set_country_flag = flower_sdv_cc_b2_done
+			set_country_flag = flower_sdv_cc_b4_done
+			set_variable = { flower_sdv_prof_farm = 1 }
+			set_variable = { flower_sdv_prof_mine = 1 }
+			set_variable = { flower_sdv_prof_forage = 1 }
+			set_variable = { flower_sdv_prof_fish = 1 }
+		}
+		else = {
+			set_variable = { flower_sdv_sk_farm = 6 }
+			set_variable = { flower_sdv_sk_mine = 6 }
+			set_variable = { flower_sdv_sk_forage = 5 }
+			set_variable = { flower_sdv_sk_fish = 5 }
+			set_variable = { flower_sdv_sk_combat = 6 }
+			set_variable = { flower_sdv_tool_lv = 3 }
+			set_country_flag = flower_sdv_cc_b1_done
+		}
+		flower_sdv_recalc_modifiers = yes
+	}
+	else_if = {
+		limit = {
+			date > 1939.1.1
+			check_variable = { flower_sdv_ai_tier < 3 }
+		}
+		set_variable = { flower_sdv_ai_tier = 3 }
+		if = {
+			limit = { is_major = yes }
+			set_variable = { flower_sdv_sk_farm = 5 }
+			set_variable = { flower_sdv_sk_mine = 5 }
+			set_variable = { flower_sdv_sk_forage = 5 }
+			set_variable = { flower_sdv_sk_fish = 5 }
+			set_variable = { flower_sdv_sk_combat = 5 }
+			set_variable = { flower_sdv_tool_lv = 3 }
+			set_country_flag = flower_sdv_cc_b1_done
+			set_country_flag = flower_sdv_cc_b2_done
+			set_variable = { flower_sdv_prof_farm = 1 }
+		}
+		else = {
+			set_variable = { flower_sdv_sk_farm = 4 }
+			set_variable = { flower_sdv_sk_mine = 4 }
+			set_variable = { flower_sdv_sk_forage = 3 }
+			set_variable = { flower_sdv_sk_fish = 3 }
+			set_variable = { flower_sdv_sk_combat = 4 }
+			set_variable = { flower_sdv_tool_lv = 2 }
+		}
+		flower_sdv_recalc_modifiers = yes
+	}
+	else_if = {
+		limit = {
+			date > 1937.1.1
+			check_variable = { flower_sdv_ai_tier < 2 }
+		}
+		set_variable = { flower_sdv_ai_tier = 2 }
+		if = {
+			limit = { is_major = yes }
+			set_variable = { flower_sdv_sk_farm = 3 }
+			set_variable = { flower_sdv_sk_mine = 3 }
+			set_variable = { flower_sdv_sk_forage = 3 }
+			set_variable = { flower_sdv_sk_fish = 2 }
+			set_variable = { flower_sdv_sk_combat = 3 }
+			set_variable = { flower_sdv_tool_lv = 2 }
+		}
+		else = {
+			set_variable = { flower_sdv_sk_farm = 2 }
+			set_variable = { flower_sdv_sk_mine = 2 }
+			set_variable = { flower_sdv_sk_forage = 2 }
+			set_variable = { flower_sdv_sk_fish = 1 }
+			set_variable = { flower_sdv_sk_combat = 2 }
+		}
+		flower_sdv_recalc_modifiers = yes
+	}
+}
+
+flower_sdv_player_monthly_tick = {
+	set_variable = { flower_sdv_stamina = flower_sdv_stamina_max }
+	set_variable = { flower_sdv_sashimi_m = 0 }
+	#农田自动浇水与生长（先结算再清理本月雨水图腾）
+	flower_sdv_advance_plots_monthly = yes
+	clr_country_flag = flower_sdv_rain_totem_active
+	#牧场与工匠月产
+	flower_sdv_advance_ranch_artisan_monthly = yes
+	#重置本月送礼与聊天计数
+	every_other_country = {
+		limit = {
+			OR = {
+				has_country_flag = flower_sdv_chatted_m_by_@ROOT
+				check_variable = { ROOT.flower_sdv_gifts_m_@THIS > 0 }
+			}
+		}
+		clr_country_flag = flower_sdv_chatted_m_by_@ROOT
+		set_variable = { ROOT.flower_sdv_gifts_m_@THIS = 0 }
+	}
+	#配偶早起照料与回礼
+	if = {
+		limit = { check_variable = { flower_sdv_spouses^num > 0 } }
+		add_to_variable = { flower_sdv_gold = 1500 }
+		add_to_variable = { flower_sdv_inv^66 = 1 }
+		set_temp_variable = { t_mail_gift = 66 }
+		random_scope_in_array = {
+			array = flower_sdv_spouses
+			limit = { exists = yes }
+			ROOT = {
+				set_variable = { flower_sdv_last_gift_from = PREV.id }
+				set_variable = { flower_sdv_last_gift_item = t_mail_gift }
+				set_variable = { flower_sdv_last_gift_item_frame = t_mail_gift }
+				add_to_variable = { flower_sdv_last_gift_item_frame = 1 }
+				set_variable = { flower_sdv_unread_mail = 1 }
+			}
+		}
+	}
+	#蟹笼月产
+	if = {
+		limit = { check_variable = { flower_sdv_crabpot_cnt > 0 } }
+		if = {
+			limit = { check_variable = { flower_sdv_prof_fish_10 = 21 } }
+			random_list = {
+				35 = { add_to_variable = { flower_sdv_inv^93 = 1 } }
+				35 = { add_to_variable = { flower_sdv_inv^94 = 1 } }
+				30 = { add_to_variable = { flower_sdv_inv^95 = 1 } }
+			}
+		}
+		else = {
+			random_list = {
+				25 = { add_to_variable = { flower_sdv_inv^93 = 1 } }
+				25 = { add_to_variable = { flower_sdv_inv^94 = 1 } }
+				25 = { add_to_variable = { flower_sdv_inv^95 = 1 } }
+				25 = { add_to_variable = { flower_sdv_inv^85 = 2 } }
+			}
+		}
+		if = {
+			limit = { check_variable = { flower_sdv_prof_fish_10 = 22 } }
+			random_list = {
+				25 = { add_to_variable = { flower_sdv_inv^93 = 1 } }
+				25 = { add_to_variable = { flower_sdv_inv^94 = 1 } }
+				25 = { add_to_variable = { flower_sdv_inv^95 = 1 } }
+				25 = { add_to_variable = { flower_sdv_inv^85 = 2 } }
+			}
+		}
+		set_temp_variable = { t_sk = 4 }
+		set_temp_variable = { t_xp = 2 }
+		flower_sdv_gain_skill_xp = yes
+	}
+	#重算并刷新界面
+	flower_sdv_recalc_modifiers = yes
+	if = {
+		limit = { has_country_flag = flower_sdv_gui_open }
+		flower_sdv_sync_ui = yes
+	}
+}
+
+flower_sdv_recalc_modifiers = {
+	#农庄动态修正
+	set_variable = { flower_sdv_dm_bld_spd = 0 }
+	set_variable = { flower_sdv_dm_res_fac = 0 }
+	set_variable = { flower_sdv_dm_cg = 0 }
+	set_variable = { flower_sdv_dm_sup = 0 }
+	set_variable = { flower_sdv_dm_att = 0 }
+	set_variable = { flower_sdv_dm_org_reg = 0 }
+	set_variable = { flower_sdv_dm_ic = 0 }
+	set_variable = { flower_sdv_dm_dock = 0 }
+	set_variable = { flower_sdv_dm_nav_spd = 0 }
+	set_variable = { flower_sdv_dm_amphib = 0 }
+	set_variable = { flower_sdv_dm_res_spd = 0 }
+	set_variable = { flower_sdv_dm_trade = 0 }
+	set_variable = { flower_sdv_dm_rail = 0 }
+	set_variable = { flower_sdv_dm_atk = 0 }
+	set_variable = { flower_sdv_dm_def = 0 }
+	set_variable = { flower_sdv_dm_brk = 0 }
+	set_variable = { flower_sdv_dm_spd = 0 }
+	set_variable = { flower_sdv_dm_pop = 0 }
+	set_variable = { flower_sdv_dm_stab = 0 }
+	set_variable = { flower_sdv_dm_recon = 0 }
+	set_variable = { flower_sdv_dm_night = 0 }
+
+	if = { limit = { NOT = { check_variable = { flower_sdv_sk_farm < 5 } } } add_to_variable = { flower_sdv_dm_cg = -0.05 } add_to_variable = { flower_sdv_dm_pop = 0.10 } }
+	if = { limit = { NOT = { check_variable = { flower_sdv_sk_farm < 10 } } } add_to_variable = { flower_sdv_dm_ic = 0.05 } add_to_variable = { flower_sdv_dm_sup = -0.05 } }
+	if = { limit = { NOT = { check_variable = { flower_sdv_sk_mine < 5 } } } add_to_variable = { flower_sdv_dm_res_fac = 0.10 } }
+	if = { limit = { NOT = { check_variable = { flower_sdv_sk_mine < 10 } } } add_to_variable = { flower_sdv_dm_res_fac = 0.10 } add_to_variable = { flower_sdv_dm_bld_spd = 0.05 } }
+	if = { limit = { NOT = { check_variable = { flower_sdv_sk_forage < 5 } } } add_to_variable = { flower_sdv_dm_att = -0.05 } }
+	if = { limit = { NOT = { check_variable = { flower_sdv_sk_forage < 10 } } } add_to_variable = { flower_sdv_dm_org_reg = 0.10 } }
+	if = { limit = { NOT = { check_variable = { flower_sdv_sk_fish < 5 } } } add_to_variable = { flower_sdv_dm_dock = 0.05 } }
+	if = { limit = { NOT = { check_variable = { flower_sdv_sk_fish < 10 } } } add_to_variable = { flower_sdv_dm_dock = 0.10 } add_to_variable = { flower_sdv_dm_trade = 0.10 } }
+	if = { limit = { NOT = { check_variable = { flower_sdv_sk_combat < 5 } } } add_to_variable = { flower_sdv_dm_atk = 0.05 } }
+	if = { limit = { NOT = { check_variable = { flower_sdv_sk_combat < 10 } } } add_to_variable = { flower_sdv_dm_brk = 0.05 } add_to_variable = { flower_sdv_dm_def = 0.05 } }
+
+	if = { limit = { check_variable = { flower_sdv_tool_lv > 1 } } add_to_variable = { flower_sdv_dm_bld_spd = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_tool_lv > 2 } } add_to_variable = { flower_sdv_dm_ic = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_tool_lv > 3 } } add_to_variable = { flower_sdv_dm_res_fac = 0.10 } }
+
+	if = { limit = { has_country_flag = flower_sdv_cc_b1_done } add_to_variable = { flower_sdv_dm_rail = 0.15 } add_to_variable = { flower_sdv_dm_sup = -0.05 } }
+	if = { limit = { has_country_flag = flower_sdv_cc_b2_done } add_to_variable = { flower_sdv_dm_cg = -0.05 } }
+	if = { limit = { has_country_flag = flower_sdv_cc_b3_done } add_to_variable = { flower_sdv_dm_dock = 0.10 } }
+	if = { limit = { has_country_flag = flower_sdv_cc_b4_done } add_to_variable = { flower_sdv_dm_res_spd = 0.05 } }
+	if = { limit = { has_country_flag = flower_sdv_cc_b5_done } add_to_variable = { flower_sdv_dm_trade = 0.25 } }
+	if = { limit = { has_country_flag = flower_sdv_cc_b6_done } add_to_variable = { flower_sdv_dm_bld_spd = 0.10 } }
+	if = { limit = { has_country_flag = flower_sdv_galaxy_sword } add_to_variable = { flower_sdv_dm_atk = 0.05 } add_to_variable = { flower_sdv_dm_brk = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_stardrops_cnt > 0 } } add_to_variable = { flower_sdv_dm_stab = 0.05 } add_to_variable = { flower_sdv_dm_res_spd = 0.05 } }
+	#耕种 5级与10级职业
+	if = { limit = { check_variable = { flower_sdv_prof_farm = 1 } } add_to_variable = { flower_sdv_dm_ic = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_farm = 2 } } add_to_variable = { flower_sdv_dm_trade = 0.15 } }
+	if = { limit = { check_variable = { flower_sdv_prof_farm_10 = 11 } } add_to_variable = { flower_sdv_dm_pop = 0.10 } add_to_variable = { flower_sdv_dm_org_reg = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_farm_10 = 12 } } add_to_variable = { flower_sdv_dm_sup = -0.05 } add_to_variable = { flower_sdv_dm_ic = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_farm_10 = 21 } } add_to_variable = { flower_sdv_dm_cg = -0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_farm_10 = 22 } } add_to_variable = { flower_sdv_dm_bld_spd = 0.05 } add_to_variable = { flower_sdv_dm_stab = 0.05 } }
+	#采矿 5级与10级职业
+	if = { limit = { check_variable = { flower_sdv_prof_mine = 1 } } add_to_variable = { flower_sdv_dm_res_fac = 0.10 } }
+	if = { limit = { check_variable = { flower_sdv_prof_mine = 2 } } add_to_variable = { flower_sdv_dm_res_spd = 0.05 } add_to_variable = { flower_sdv_dm_bld_spd = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_mine_10 = 11 } } add_to_variable = { flower_sdv_dm_ic = 0.05 } add_to_variable = { flower_sdv_dm_bld_spd = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_mine_10 = 12 } } add_to_variable = { flower_sdv_dm_res_fac = 0.15 } }
+	if = { limit = { check_variable = { flower_sdv_prof_mine_10 = 21 } } add_to_variable = { flower_sdv_dm_res_spd = 0.05 } add_to_variable = { flower_sdv_dm_brk = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_mine_10 = 22 } } add_to_variable = { flower_sdv_dm_trade = 0.20 } add_to_variable = { flower_sdv_dm_cg = -0.05 } }
+	#觅食 5级与10级职业
+	if = { limit = { check_variable = { flower_sdv_prof_forage = 1 } } add_to_variable = { flower_sdv_dm_bld_spd = 0.05 } add_to_variable = { flower_sdv_dm_att = -0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_forage = 2 } } add_to_variable = { flower_sdv_dm_sup = -0.05 } add_to_variable = { flower_sdv_dm_org_reg = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_forage_10 = 11 } } add_to_variable = { flower_sdv_dm_res_fac = 0.10 } add_to_variable = { flower_sdv_dm_rail = 0.15 } }
+	if = { limit = { check_variable = { flower_sdv_prof_forage_10 = 12 } } add_to_variable = { flower_sdv_dm_ic = 0.05 } add_to_variable = { flower_sdv_dm_sup = -0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_forage_10 = 21 } } add_to_variable = { flower_sdv_dm_stab = 0.05 } add_to_variable = { flower_sdv_dm_cg = -0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_forage_10 = 22 } } add_to_variable = { flower_sdv_dm_recon = 0.15 } add_to_variable = { flower_sdv_dm_spd = 0.05 } }
+	#钓鱼 5级与10级职业
+	if = { limit = { check_variable = { flower_sdv_prof_fish = 1 } } add_to_variable = { flower_sdv_dm_dock = 0.05 } add_to_variable = { flower_sdv_dm_trade = 0.10 } }
+	if = { limit = { check_variable = { flower_sdv_prof_fish = 2 } } add_to_variable = { flower_sdv_dm_dock = 0.05 } add_to_variable = { flower_sdv_dm_sup = -0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_fish_10 = 11 } } add_to_variable = { flower_sdv_dm_nav_spd = 0.05 } add_to_variable = { flower_sdv_dm_amphib = 0.10 } }
+	if = { limit = { check_variable = { flower_sdv_prof_fish_10 = 12 } } add_to_variable = { flower_sdv_dm_nav_spd = 0.10 } }
+	if = { limit = { check_variable = { flower_sdv_prof_fish_10 = 21 } } add_to_variable = { flower_sdv_dm_dock = 0.10 } add_to_variable = { flower_sdv_dm_amphib = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_fish_10 = 22 } } add_to_variable = { flower_sdv_dm_org_reg = 0.05 } add_to_variable = { flower_sdv_dm_dock = 0.05 } }
+	#战斗 5级与10级职业
+	if = { limit = { check_variable = { flower_sdv_prof_combat = 1 } } add_to_variable = { flower_sdv_dm_def = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_combat = 2 } } add_to_variable = { flower_sdv_dm_spd = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_combat_10 = 11 } } add_to_variable = { flower_sdv_dm_atk = 0.05 } add_to_variable = { flower_sdv_dm_brk = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_combat_10 = 12 } } add_to_variable = { flower_sdv_dm_def = 0.10 } add_to_variable = { flower_sdv_dm_org_reg = 0.05 } }
+	if = { limit = { check_variable = { flower_sdv_prof_combat_10 = 21 } } add_to_variable = { flower_sdv_dm_spd = 0.05 } add_to_variable = { flower_sdv_dm_night = 0.10 } }
+	if = { limit = { check_variable = { flower_sdv_prof_combat_10 = 22 } } add_to_variable = { flower_sdv_dm_atk = 0.05 } add_to_variable = { flower_sdv_dm_brk = 0.10 } }
+	if = {
+		limit = { has_country_flag = flower_sdv_master_angler }
+		add_to_variable = { flower_sdv_dm_dock = 0.10 }
+		add_to_variable = { flower_sdv_dm_nav_spd = 0.10 }
+		add_to_variable = { flower_sdv_dm_amphib = 0.10 }
+	}
+
+	#多配偶婚房纯增益共生（仅玩家启用）
+	if = {
+		limit = { is_ai = no }
+		flower_sdv_recalc_romance_dm = yes
+	}
+}
+
+flower_sdv_get_item_sell_price = {
+	set_temp_variable = { t_g = 50 }
+	if = { limit = { check_variable = { t_iid = 1 } } set_temp_variable = { t_g = 35 } }
+	else_if = { limit = { check_variable = { t_iid = 2 } } set_temp_variable = { t_g = 175 } }
+	else_if = { limit = { check_variable = { t_iid = 3 } } set_temp_variable = { t_g = 120 } }
+	else_if = { limit = { check_variable = { t_iid = 4 } } set_temp_variable = { t_g = 50 } }
+	else_if = { limit = { check_variable = { t_iid = 5 } } set_temp_variable = { t_g = 80 } }
+	else_if = { limit = { check_variable = { t_iid = 6 } } set_temp_variable = { t_g = 40 } }
+	else_if = { limit = { check_variable = { t_iid = 7 } } set_temp_variable = { t_g = 50 } }
+	else_if = { limit = { check_variable = { t_iid = 8 } } set_temp_variable = { t_g = 250 } }
+	else_if = { limit = { check_variable = { t_iid = 9 } } set_temp_variable = { t_g = 750 } }
+	else_if = { limit = { check_variable = { t_iid = 10 } } set_temp_variable = { t_g = 25 } }
+	else_if = { limit = { check_variable = { t_iid = 11 } } set_temp_variable = { t_g = 40 } }
+	else_if = { limit = { check_variable = { t_iid = 12 } } set_temp_variable = { t_g = 80 } }
+	else_if = { limit = { check_variable = { t_iid = 13 } } set_temp_variable = { t_g = 75 } }
+	else_if = { limit = { check_variable = { t_iid = 14 } } set_temp_variable = { t_g = 320 } }
+	else_if = { limit = { check_variable = { t_iid = 15 } } set_temp_variable = { t_g = 3000 } }
+	else_if = { limit = { check_variable = { t_iid = 16 } } set_temp_variable = { t_g = 260 } }
+	else_if = { limit = { check_variable = { t_iid = 17 } } set_temp_variable = { t_g = 80 } }
+	else_if = { limit = { check_variable = { t_iid = 18 } } set_temp_variable = { t_g = 290 } }
+	else_if = { limit = { check_variable = { t_iid = 19 } } set_temp_variable = { t_g = 70 } }
+	else_if = { limit = { check_variable = { t_iid = 20 } } set_temp_variable = { t_g = 100 } }
+	else_if = { limit = { check_variable = { t_iid = 21 } } set_temp_variable = { t_g = 150 } }
+	else_if = { limit = { check_variable = { t_iid = 22 } } set_temp_variable = { t_g = 15 } }
+	else_if = { limit = { check_variable = { t_iid = 23 } } set_temp_variable = { t_g = 550 } }
+	else_if = { limit = { check_variable = { t_iid = 24 } } set_temp_variable = { t_g = 1000 } }
+	else_if = { limit = { check_variable = { t_iid = 25 } } set_temp_variable = { t_g = 100 } }
+	else_if = { limit = { check_variable = { t_iid = 26 } } set_temp_variable = { t_g = 140 } }
+	else_if = { limit = { check_variable = { t_iid = 27 } } set_temp_variable = { t_g = 140 } }
+	else_if = { limit = { check_variable = { t_iid = 28 } } set_temp_variable = { t_g = 100 } }
+	else_if = { limit = { check_variable = { t_iid = 29 } } set_temp_variable = { t_g = 80 } }
+	else_if = { limit = { check_variable = { t_iid = 30 } } set_temp_variable = { t_g = 50 } }
+	else_if = { limit = { check_variable = { t_iid = 31 } } set_temp_variable = { t_g = 50 } }
+	else_if = { limit = { check_variable = { t_iid = 32 } } set_temp_variable = { t_g = 30 } }
+	else_if = { limit = { check_variable = { t_iid = 33 } } set_temp_variable = { t_g = 625 } }
+	else_if = { limit = { check_variable = { t_iid = 34 } } set_temp_variable = { t_g = 150 } }
+	else_if = { limit = { check_variable = { t_iid = 35 } } set_temp_variable = { t_g = 100 } }
+	else_if = { limit = { check_variable = { t_iid = 36 } } set_temp_variable = { t_g = 75 } }
+	else_if = { limit = { check_variable = { t_iid = 37 } } set_temp_variable = { t_g = 95 } }
+	else_if = { limit = { check_variable = { t_iid = 38 } } set_temp_variable = { t_g = 95 } }
+	else_if = { limit = { check_variable = { t_iid = 39 } } set_temp_variable = { t_g = 65 } }
+	else_if = { limit = { check_variable = { t_iid = 40 } } set_temp_variable = { t_g = 190 } }
+	else_if = { limit = { check_variable = { t_iid = 41 } } set_temp_variable = { t_g = 345 } }
+	else_if = { limit = { check_variable = { t_iid = 42 } } set_temp_variable = { t_g = 340 } }
+	else_if = { limit = { check_variable = { t_iid = 43 } } set_temp_variable = { t_g = 250 } }
+	else_if = { limit = { check_variable = { t_iid = 44 } } set_temp_variable = { t_g = 565 } }
+	else_if = { limit = { check_variable = { t_iid = 45 } } set_temp_variable = { t_g = 350 } }
+	else_if = { limit = { check_variable = { t_iid = 46 } } set_temp_variable = { t_g = 500 } }
+	else_if = { limit = { check_variable = { t_iid = 47 } } set_temp_variable = { t_g = 60 } }
+	else_if = { limit = { check_variable = { t_iid = 48 } } set_temp_variable = { t_g = 110 } }
+	else_if = { limit = { check_variable = { t_iid = 49 } } set_temp_variable = { t_g = 1650 } }
+	else_if = { limit = { check_variable = { t_iid = 50 } } set_temp_variable = { t_g = 3300 } }
+	else_if = { limit = { check_variable = { t_iid = 51 } } set_temp_variable = { t_g = 2250 } }
+	else_if = { limit = { check_variable = { t_iid = 52 } } set_temp_variable = { t_g = 4500 } }
+	else_if = { limit = { check_variable = { t_iid = 53 } } set_temp_variable = { t_g = 300 } }
+	else_if = { limit = { check_variable = { t_iid = 54 } } set_temp_variable = { t_g = 200 } }
+	else_if = { limit = { check_variable = { t_iid = 55 } } set_temp_variable = { t_g = 300 } }
+	else_if = { limit = { check_variable = { t_iid = 56 } } set_temp_variable = { t_g = 100 } }
+	else_if = { limit = { check_variable = { t_iid = 57 } } set_temp_variable = { t_g = 1065 } }
+	else_if = { limit = { check_variable = { t_iid = 58 } } set_temp_variable = { t_g = 345 } }
+	else_if = { limit = { check_variable = { t_iid = 59 } } set_temp_variable = { t_g = 400 } }
+	else_if = { limit = { check_variable = { t_iid = 60 } } set_temp_variable = { t_g = 375 } }
+	else_if = { limit = { check_variable = { t_iid = 61 } } set_temp_variable = { t_g = 275 } }
+	else_if = { limit = { check_variable = { t_iid = 62 } } set_temp_variable = { t_g = 200 } }
+	else_if = { limit = { check_variable = { t_iid = 63 } } set_temp_variable = { t_g = 150 } }
+	else_if = { limit = { check_variable = { t_iid = 64 } } set_temp_variable = { t_g = 500 } }
+	else_if = { limit = { check_variable = { t_iid = 65 } } set_temp_variable = { t_g = 470 } }
+	else_if = { limit = { check_variable = { t_iid = 66 } } set_temp_variable = { t_g = 150 } }
+	else_if = { limit = { check_variable = { t_iid = 67 } } set_temp_variable = { t_g = 2 } }
+	else_if = { limit = { check_variable = { t_iid = 68 } } set_temp_variable = { t_g = 15 } }
+	else_if = { limit = { check_variable = { t_iid = 69 } } set_temp_variable = { t_g = 2 } }
+	else_if = { limit = { check_variable = { t_iid = 70 } } set_temp_variable = { t_g = 15 } }
+	else_if = { limit = { check_variable = { t_iid = 71 } } set_temp_variable = { t_g = 5 } }
+	else_if = { limit = { check_variable = { t_iid = 72 } } set_temp_variable = { t_g = 10 } }
+	else_if = { limit = { check_variable = { t_iid = 73 } } set_temp_variable = { t_g = 25 } }
+	else_if = { limit = { check_variable = { t_iid = 74 } } set_temp_variable = { t_g = 100 } }
+	else_if = { limit = { check_variable = { t_iid = 75 } } set_temp_variable = { t_g = 60 } }
+	else_if = { limit = { check_variable = { t_iid = 76 } } set_temp_variable = { t_g = 120 } }
+	else_if = { limit = { check_variable = { t_iid = 77 } } set_temp_variable = { t_g = 250 } }
+	else_if = { limit = { check_variable = { t_iid = 78 } } set_temp_variable = { t_g = 1000 } }
+	else_if = { limit = { check_variable = { t_iid = 79 } } set_temp_variable = { t_g = 25 } }
+	else_if = { limit = { check_variable = { t_iid = 80 } } set_temp_variable = { t_g = 100 } }
+	else_if = { limit = { check_variable = { t_iid = 81 } } set_temp_variable = { t_g = 250 } }
+	else_if = { limit = { check_variable = { t_iid = 82 } } set_temp_variable = { t_g = 250 } }
+	else_if = { limit = { check_variable = { t_iid = 83 } } set_temp_variable = { t_g = 750 } }
+	else_if = { limit = { check_variable = { t_iid = 84 } } set_temp_variable = { t_g = 2000 } }
+	else_if = { limit = { check_variable = { t_iid = 85 } } set_temp_variable = { t_g = 40 } }
+	else_if = { limit = { check_variable = { t_iid = 86 } } set_temp_variable = { t_g = 30 } }
+	else_if = { limit = { check_variable = { t_iid = 87 } } set_temp_variable = { t_g = 200 } }
+	else_if = { limit = { check_variable = { t_iid = 88 } } set_temp_variable = { t_g = 200 } }
+	else_if = { limit = { check_variable = { t_iid = 89 } } set_temp_variable = { t_g = 250 } }
+	else_if = { limit = { check_variable = { t_iid = 90 } } set_temp_variable = { t_g = 150 } }
+	else_if = { limit = { check_variable = { t_iid = 91 } } set_temp_variable = { t_g = 200 } }
+	else_if = { limit = { check_variable = { t_iid = 92 } } set_temp_variable = { t_g = 700 } }
+	else_if = { limit = { check_variable = { t_iid = 93 } } set_temp_variable = { t_g = 120 } }
+	else_if = { limit = { check_variable = { t_iid = 94 } } set_temp_variable = { t_g = 80 } }
+	else_if = { limit = { check_variable = { t_iid = 95 } } set_temp_variable = { t_g = 160 } }
+	else_if = { limit = { check_variable = { t_iid = 96 } } set_temp_variable = { t_g = 5000 } }
+	else_if = { limit = { check_variable = { t_iid = 97 } } set_temp_variable = { t_g = 1500 } }
+	else_if = { limit = { check_variable = { t_iid = 98 } } set_temp_variable = { t_g = 1000 } }
+	else_if = { limit = { check_variable = { t_iid = 99 } } set_temp_variable = { t_g = 75 } }
+	else_if = { limit = { check_variable = { t_iid = 100 } } set_temp_variable = { t_g = 35 } }
+	else_if = { limit = { check_variable = { t_iid = 101 } } set_temp_variable = { t_g = 200 } }
+	else_if = { limit = { check_variable = { t_iid = 102 } } set_temp_variable = { t_g = 300 } }
+	else_if = { limit = { check_variable = { t_iid = 103 } } set_temp_variable = { t_g = 480 } }
+	else_if = { limit = { check_variable = { t_iid = 104 } } set_temp_variable = { t_g = 200 } }
+	else_if = { limit = { check_variable = { t_iid = 105 } } set_temp_variable = { t_g = 300 } }
+	else_if = { limit = { check_variable = { t_iid = 106 } } set_temp_variable = { t_g = 120 } }
+	else_if = { limit = { check_variable = { t_iid = 107 } } set_temp_variable = { t_g = 300 } }
+	else_if = { limit = { check_variable = { t_iid = 108 } } set_temp_variable = { t_g = 175 } }
+	else_if = { limit = { check_variable = { t_iid = 109 } } set_temp_variable = { t_g = 205 } }
+	else_if = { limit = { check_variable = { t_iid = 110 } } set_temp_variable = { t_g = 250 } }
+	else_if = { limit = { check_variable = { t_iid = 111 } } set_temp_variable = { t_g = 150 } }
+	else_if = { limit = { check_variable = { t_iid = 112 } } set_temp_variable = { t_g = 275 } }
+	else_if = { limit = { check_variable = { t_iid = 113 } } set_temp_variable = { t_g = 350 } }
+	else_if = { limit = { check_variable = { t_iid = 114 } } set_temp_variable = { t_g = 5000 } }
+}
+
+flower_sdv_ensure_valid_sel = {
+	set_temp_variable = { t_s = flower_sdv_sel_item }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { t_s < 1 }
+				check_variable = { t_s > 128 }
+				check_variable = { flower_sdv_inv^t_s < 1 }
+			}
+		}
+		set_variable = { flower_sdv_sel_item = 0 }
+		for_loop_effect = {
+			start = 1 end = 129 value = t_i
+			if = {
+				limit = {
+					check_variable = { flower_sdv_sel_item = 0 }
+					check_variable = { flower_sdv_inv^t_i > 0 }
+				}
+				set_variable = { flower_sdv_sel_item = t_i }
+			}
+		}
+	}
+}
+
+flower_sdv_rebuild_inv_list = {
+	clear_array = flower_sdv_inv_list
+	clear_array = flower_sdv_inv_frame_list
+	clear_array = flower_sdv_inv_cnt_list
+	set_temp_variable = { t_s_lo = 1 }
+	set_temp_variable = { t_s_hi = 129 }
+	if = { limit = { check_variable = { flower_sdv_inv_tab = 2 } } set_temp_variable = { t_s_lo = 1 } set_temp_variable = { t_s_hi = 49 } }
+	else_if = { limit = { check_variable = { flower_sdv_inv_tab = 3 } } set_temp_variable = { t_s_lo = 49 } set_temp_variable = { t_s_hi = 99 } }
+	else_if = { limit = { check_variable = { flower_sdv_inv_tab = 4 } } set_temp_variable = { t_s_lo = 99 } set_temp_variable = { t_s_hi = 129 } }
+	for_loop_effect = {
+		start = 1 end = 129 value = t_i
+		if = {
+			limit = {
+				NOT = { check_variable = { t_i < t_s_lo } }
+				check_variable = { t_i < t_s_hi }
+				check_variable = { flower_sdv_inv^t_i > 0 }
+			}
+			set_temp_variable = { t_fr = t_i }
+			add_to_temp_variable = { t_fr = 1 }
+			add_to_array = { flower_sdv_inv_list = t_i }
+			add_to_array = { flower_sdv_inv_frame_list = t_fr }
+			add_to_array = { flower_sdv_inv_cnt_list = flower_sdv_inv^t_i }
+		}
+	}
+}
+
+flower_sdv_sync_ui = {
+	if = {
+		limit = { is_ai = no }
+		flower_sdv_ensure_valid_sel = yes
+		set_variable = { flower_sdv_sel_cnt = 0 }
+		set_variable = { flower_sdv_sel_frame = 1 }
+		if = {
+			limit = { check_variable = { flower_sdv_sel_item > 0 } }
+			set_temp_variable = { t_sc = flower_sdv_sel_item }
+			set_variable = { flower_sdv_sel_cnt = flower_sdv_inv^t_sc }
+			set_variable = { flower_sdv_sel_frame = t_sc }
+			add_to_variable = { flower_sdv_sel_frame = 1 }
+		}
+		set_variable = { flower_sdv_season_frame = global.flower_sdv_season }
+		if = { limit = { check_variable = { flower_sdv_season_frame < 1 } } set_variable = { flower_sdv_season_frame = 1 } }
+		set_variable = { flower_sdv_weather_frame = global.flower_sdv_weather }
+		if = { limit = { has_country_flag = flower_sdv_rain_totem_active } set_variable = { flower_sdv_weather_frame = 2 } }
+		if = { limit = { check_variable = { flower_sdv_weather_frame < 1 } } set_variable = { flower_sdv_weather_frame = 1 } }
+		set_variable = { flower_sdv_sk_farm_frame = flower_sdv_sk_farm }
+		add_to_variable = { flower_sdv_sk_farm_frame = 1 }
+		clamp_variable = { var = flower_sdv_sk_farm_frame min = 1 max = 11 }
+		set_variable = { flower_sdv_sk_mine_frame = flower_sdv_sk_mine }
+		add_to_variable = { flower_sdv_sk_mine_frame = 1 }
+		clamp_variable = { var = flower_sdv_sk_mine_frame min = 1 max = 11 }
+		set_variable = { flower_sdv_sk_forage_frame = flower_sdv_sk_forage }
+		add_to_variable = { flower_sdv_sk_forage_frame = 1 }
+		clamp_variable = { var = flower_sdv_sk_forage_frame min = 1 max = 11 }
+		set_variable = { flower_sdv_sk_fish_frame = flower_sdv_sk_fish }
+		add_to_variable = { flower_sdv_sk_fish_frame = 1 }
+		clamp_variable = { var = flower_sdv_sk_fish_frame min = 1 max = 11 }
+		set_variable = { flower_sdv_sk_combat_frame = flower_sdv_sk_combat }
+		add_to_variable = { flower_sdv_sk_combat_frame = 1 }
+		clamp_variable = { var = flower_sdv_sk_combat_frame min = 1 max = 11 }
+		set_variable = { flower_sdv_star_1_frame = 1 }
+		if = { limit = { has_country_flag = flower_sdv_cc_b1_done } set_variable = { flower_sdv_star_1_frame = 2 } }
+		set_variable = { flower_sdv_star_2_frame = 1 }
+		if = { limit = { has_country_flag = flower_sdv_cc_b2_done } set_variable = { flower_sdv_star_2_frame = 2 } }
+		set_variable = { flower_sdv_star_3_frame = 1 }
+		if = { limit = { has_country_flag = flower_sdv_cc_b3_done } set_variable = { flower_sdv_star_3_frame = 2 } }
+		set_variable = { flower_sdv_star_4_frame = 1 }
+		if = { limit = { has_country_flag = flower_sdv_cc_b4_done } set_variable = { flower_sdv_star_4_frame = 2 } }
+		set_variable = { flower_sdv_star_5_frame = 1 }
+		if = { limit = { has_country_flag = flower_sdv_cc_b5_done } set_variable = { flower_sdv_star_5_frame = 2 } }
+		set_variable = { flower_sdv_star_6_frame = 1 }
+		if = { limit = { has_country_flag = flower_sdv_cc_b6_done } set_variable = { flower_sdv_star_6_frame = 2 } }
+		set_variable = { flower_sdv_last_gift_item_frame = 1 }
+		if = {
+			limit = { check_variable = { flower_sdv_last_gift_item > 0 } }
+			set_variable = { flower_sdv_last_gift_item_frame = flower_sdv_last_gift_item }
+			add_to_variable = { flower_sdv_last_gift_item_frame = 1 }
+		}
+		flower_sdv_sync_plot_frames = yes
+		flower_sdv_fish_sync_frames = yes
+		flower_sdv_rebuild_inv_list = yes
+		flower_sdv_sync_selected_target = yes
+		flower_sdv_rebuild_social_list = yes
+	}
+}

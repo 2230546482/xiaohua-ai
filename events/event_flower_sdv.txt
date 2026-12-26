@@ -1,0 +1,555 @@
+add_namespace = flower_sdv
+
+#开局爷爷来信
+country_event = {
+	id = flower_sdv.1
+	title = flower_sdv.1.t
+	desc = flower_sdv.1.d
+	picture = GFX_event_flower_ai_1
+	is_triggered_only = yes
+
+	option = {
+		name = flower_sdv.1.a
+		ai_chance = { factor = 80 }
+		custom_effect_tooltip = flower_sdv_ev_1a_tt
+		hidden_effect = {
+			flower_sdv_init_country = yes
+			clr_country_flag = flower_sdv_fish_ui_open
+			set_country_flag = flower_sdv_gui_open
+			flower_sdv_sync_ui = yes
+		}
+	}
+	option = {
+		name = flower_sdv.1.b
+		ai_chance = { factor = 20 }
+		custom_effect_tooltip = flower_sdv_ev_1b_tt
+		hidden_effect = {
+			add_to_variable = { flower_sdv_gold = 300 }
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+		}
+	}
+}
+
+#4心好友事件
+country_event = {
+	id = flower_sdv.10
+	title = flower_sdv.10.t
+	desc = flower_sdv.10.d
+	picture = GFX_event_flower_ai_1
+	is_triggered_only = yes
+
+	option = {
+		name = flower_sdv.10.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = flower_sdv_ev_10a_tt
+		hidden_effect = {
+			add_to_variable = { flower_sdv_gold = 1000 }
+			add_to_variable = { flower_sdv_inv^108 = 1 }
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+		}
+	}
+}
+
+#6心挚友事件
+country_event = {
+	id = flower_sdv.11
+	title = flower_sdv.11.t
+	desc = flower_sdv.11.d
+	picture = GFX_event_flower_ai_1
+	is_triggered_only = yes
+
+	option = {
+		name = flower_sdv.11.a
+		ai_chance = { factor = 100 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 1000 producer = THIS }
+		custom_effect_tooltip = flower_sdv_ev_11a_tt
+		hidden_effect = {
+			add_to_variable = { flower_sdv_inv^50 = 1 }
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+		}
+	}
+}
+
+#10心告白事件
+country_event = {
+	id = flower_sdv.12
+	title = flower_sdv.12.t
+	desc = flower_sdv.12.d
+	picture = GFX_event_flower_ai_1
+	is_triggered_only = yes
+
+	option = {
+		name = flower_sdv.12.a
+		ai_chance = { factor = 100 }
+		add_political_power = 25
+		hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_heart" }
+	}
+}
+
+#12.5心星之果实
+country_event = {
+	id = flower_sdv.13
+	title = flower_sdv.13.t
+	desc = flower_sdv.13.d
+	picture = GFX_event_flower_ai_1
+	is_triggered_only = yes
+
+	option = {
+		name = flower_sdv.13.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = flower_sdv_ev_13a_tt
+		hidden_effect = {
+			add_to_variable = { flower_sdv_inv^127 = 1 }
+			add_to_variable = { flower_sdv_stardrops_cnt = 1 }
+			if = {
+				limit = { check_variable = { flower_sdv_stamina_max < 220 } }
+				add_to_variable = { flower_sdv_stamina_max = 20 }
+			}
+			add_to_variable = { flower_sdv_stamina = 20 }
+			clamp_variable = { var = flower_sdv_stamina min = 0 max = flower_sdv_stamina_max }
+			flower_sdv_recalc_modifiers = yes
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+			set_temp_variable = { temp_alert_id = 968 }
+			set_temp_variable = { temp_broadcast_sfx_id = 21 }
+			set_temp_variable = { temp_broadcast_caster = THIS.id }
+			set_temp_variable = { temp_tag = THIS.id }
+			set_temp_variable = { temp_tag2 = THIS.id }
+			flower_ai_broadcast_bottom_right_alert = yes
+		}
+	}
+}
+
+#14心灵魂共生
+country_event = {
+	id = flower_sdv.14
+	title = flower_sdv.14.t
+	desc = flower_sdv.14.d
+	picture = GFX_event_flower_ai_1
+	is_triggered_only = yes
+
+	option = {
+		name = flower_sdv.14.a
+		ai_chance = { factor = 100 }
+		add_political_power = 50
+		custom_effect_tooltip = flower_sdv_ev_14a_tt
+		hidden_effect = {
+			flower_sdv_recalc_modifiers = yes
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+		}
+	}
+}
+
+#多线交往修罗场
+country_event = {
+	id = flower_sdv.20
+	title = flower_sdv.20.t
+	desc = flower_sdv.20.d
+	picture = GFX_event_flower_ai_2
+	is_triggered_only = yes
+
+	option = {
+		name = flower_sdv.20.a
+		ai_chance = { factor = 100 }
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = flower_sdv_ev_20a_trig_tt
+				check_variable = { flower_sdv_inv^44 > 0 }
+			}
+		}
+		custom_effect_tooltip = flower_sdv_ev_20a_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = {
+					has_country_flag = flower_sdv_dating_by_@ROOT
+					NOT = { has_country_flag = flower_sdv_married_by_@ROOT }
+				}
+				add_to_variable = { ROOT.flower_sdv_pts_@THIS = 50 }
+				clamp_variable = { var = ROOT.flower_sdv_pts_@THIS min = 0 max = 1000 }
+			}
+			scoped_sound_effect = "flower_sfx_sdv_heart"
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+		}
+	}
+	option = {
+		name = flower_sdv.20.b
+		ai_chance = { factor = 100 }
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = flower_sdv_ev_20b_trig_tt
+				check_variable = { flower_sdv_inv^44 < 1 }
+			}
+		}
+		add_timed_idea = { idea = flower_sdv_group_drama_idea days = 90 }
+		custom_effect_tooltip = flower_sdv_ev_20b_tt
+		hidden_effect = {
+			set_country_flag = { flag = flower_sdv_group_cold_war days = 90 value = 1 }
+			every_other_country = {
+				limit = {
+					has_country_flag = flower_sdv_dating_by_@ROOT
+					NOT = { has_country_flag = flower_sdv_married_by_@ROOT }
+				}
+				subtract_from_variable = { ROOT.flower_sdv_pts_@THIS = 300 }
+				clamp_variable = { var = ROOT.flower_sdv_pts_@THIS min = 0 max = 1000 }
+				add_opinion_modifier = { target = ROOT modifier = flower_sdv_jealous_chill }
+			}
+			set_temp_variable = { temp_alert_id = 963 }
+			set_temp_variable = { temp_broadcast_sfx_id = 19 }
+			set_temp_variable = { temp_broadcast_caster = THIS.id }
+			set_temp_variable = { temp_tag = THIS.id }
+			set_temp_variable = { temp_tag2 = THIS.id }
+			flower_ai_broadcast_bottom_right_alert = yes
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+		}
+	}
+}
+
+#联机求婚响应
+country_event = {
+	id = flower_sdv.30
+	title = flower_sdv.30.t
+	desc = flower_sdv.30.d
+	picture = GFX_event_flower_ai_1
+	is_triggered_only = yes
+
+	option = {
+		name = flower_sdv.30.a
+		ai_chance = { factor = 70 }
+		custom_effect_tooltip = flower_sdv_ev_30a_tt
+		hidden_effect = {
+			var:flower_sdv_proposer_id = {
+				set_variable = { flower_sdv_wedding_target = ROOT.id }
+				country_event = { id = flower_sdv.40 days = 3 }
+			}
+		}
+	}
+	option = {
+		name = flower_sdv.30.b
+		ai_chance = { factor = 15 }
+		custom_effect_tooltip = flower_sdv_ev_30b_tt
+		hidden_effect = {
+			var:flower_sdv_proposer_id = {
+				clr_country_flag = flower_sdv_wedding_in_progress
+				ROOT = { clr_country_flag = flower_sdv_proposal_pending_from_@PREV }
+				country_event = { id = flower_sdv.31 days = 1 }
+			}
+		}
+	}
+	option = {
+		name = flower_sdv.30.c
+		ai_chance = { factor = 15 }
+		custom_effect_tooltip = flower_sdv_ev_30c_tt
+		hidden_effect = {
+			var:flower_sdv_proposer_id = {
+				set_variable = { flower_sdv_dowry_target = ROOT.id }
+				country_event = { id = flower_sdv.32 days = 1 }
+			}
+		}
+	}
+}
+
+#被发好人卡
+country_event = {
+	id = flower_sdv.31
+	title = flower_sdv.31.t
+	desc = flower_sdv.31.d
+	picture = GFX_event_flower_ai_2
+	is_triggered_only = yes
+
+	option = {
+		name = flower_sdv.31.a
+		ai_chance = { factor = 100 }
+		add_timed_idea = { idea = flower_sdv_rejected_cry_idea days = 30 }
+		custom_effect_tooltip = flower_sdv_ev_31a_tt
+		hidden_effect = {
+			clr_country_flag = flower_sdv_wedding_in_progress
+			add_to_variable = { flower_sdv_inv^126 = 1 }
+			set_temp_variable = { temp_alert_id = 964 }
+			set_temp_variable = { temp_broadcast_sfx_id = 20 }
+			set_temp_variable = { temp_broadcast_caster = THIS.id }
+			set_temp_variable = { temp_tag = THIS.id }
+			set_temp_variable = { temp_tag2 = FROM.id }
+			flower_ai_broadcast_bottom_right_alert = yes
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+		}
+	}
+}
+
+#加彩礼请求
+country_event = {
+	id = flower_sdv.32
+	title = flower_sdv.32.t
+	desc = flower_sdv.32.d
+	picture = GFX_event_flower_ai_1
+	is_triggered_only = yes
+
+	option = {
+		name = flower_sdv.32.a
+		ai_chance = { factor = 60 }
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = flower_sdv_ev_32a_trig_tt
+				NOT = { check_variable = { ubs_save < 200 } }
+			}
+		}
+		custom_effect_tooltip = flower_sdv_ev_32a_tt
+		hidden_effect = {
+			subtract_from_variable = { ubs_save = 200 }
+			set_country_flag = { flag = flower_sdv_paid_dowry days = 10 value = 1 }
+			if = { limit = { is_ai = no } AHM_economy_request_refresh = yes }
+			var:flower_sdv_dowry_target = {
+				add_to_variable = { ubs_save = 200 }
+				if = { limit = { is_ai = no } AHM_economy_request_refresh = yes }
+			}
+			set_variable = { flower_sdv_wedding_target = flower_sdv_dowry_target }
+			country_event = { id = flower_sdv.40 days = 3 }
+		}
+	}
+	option = {
+		name = flower_sdv.32.b
+		ai_chance = { factor = 40 }
+		custom_effect_tooltip = flower_sdv_ev_32b_tt
+		hidden_effect = {
+			clr_country_flag = flower_sdv_wedding_in_progress
+			var:flower_sdv_dowry_target = {
+				clr_country_flag = flower_sdv_proposal_pending_from_@ROOT
+			}
+			add_to_variable = { flower_sdv_inv^126 = 1 }
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+		}
+	}
+}
+
+#婚礼典礼
+country_event = {
+	id = flower_sdv.40
+	title = flower_sdv.40.t
+	desc = flower_sdv.40.d
+	picture = GFX_event_flower_ai_1
+	is_triggered_only = yes
+
+	option = {
+		name = flower_sdv.40.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = flower_sdv_ev_40a_tt
+		hidden_effect = {
+			set_temp_variable = { t_spouse_id = flower_sdv_wedding_target }
+			flower_sdv_complete_wedding = yes
+		}
+	}
+}
+
+#收礼方视角互动信件
+country_event = {
+	id = flower_sdv.50
+	title = flower_sdv.50.t
+	desc = flower_sdv.50.d
+	picture = GFX_event_flower_ai_1
+	is_triggered_only = yes
+
+	option = {
+		name = flower_sdv.50.a
+		ai_chance = { factor = 55 }
+		custom_effect_tooltip = flower_sdv_ev_50a_tt
+		hidden_effect = {
+			set_variable = { flower_sdv_unread_mail = 0 }
+			if = {
+				limit = {
+					check_variable = { flower_sdv_last_gift_score_in > 0 }
+					check_variable = { flower_sdv_last_gift_from > 0 }
+					var:flower_sdv_last_gift_from = { exists = yes }
+				}
+				var:flower_sdv_last_gift_from = {
+					add_to_variable = { flower_sdv_pts_@ROOT = 30 }
+					if = {
+						limit = { ROOT = { has_country_flag = flower_sdv_married_by_@PREV } }
+						clamp_variable = { var = flower_sdv_pts_@ROOT min = 0 max = 1400 }
+					}
+					else_if = {
+						limit = { ROOT = { has_country_flag = flower_sdv_dating_by_@PREV } }
+						clamp_variable = { var = flower_sdv_pts_@ROOT min = 0 max = 1000 }
+					}
+					else = {
+						clamp_variable = { var = flower_sdv_pts_@ROOT min = 0 max = 800 }
+					}
+					add_to_variable = { ROOT.flower_sdv_pts_@THIS = 50 }
+					flower_sdv_clamp_pts_for_root = yes
+					set_temp_variable = { temp_alert_id = 965 }
+					set_temp_variable = { temp_tag = ROOT }
+					set_temp_variable = { temp_tag2 = THIS }
+					flower_ai_push_bottom_right_alert = yes
+				}
+				set_temp_variable = { t_op_target = flower_sdv_last_gift_from }
+				flower_sdv_sync_heart_opinion = yes
+			}
+			scoped_sound_effect = "flower_sfx_sdv_heart"
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+		}
+	}
+	option = {
+		name = flower_sdv.50.b
+		ai_chance = { factor = 25 }
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = flower_sdv_ev_50b_trig_tt
+				check_variable = { flower_sdv_last_gift_score_in > 0 }
+				OR = {
+					check_variable = { flower_sdv_inv^66 > 0 }
+					NOT = { check_variable = { flower_sdv_gold < 300 } }
+				}
+			}
+		}
+		custom_effect_tooltip = flower_sdv_ev_50b_tt
+		hidden_effect = {
+			set_variable = { flower_sdv_unread_mail = 0 }
+			if = {
+				limit = { check_variable = { flower_sdv_inv^66 > 0 } }
+				subtract_from_variable = { flower_sdv_inv^66 = 1 }
+			}
+			else = {
+				subtract_from_variable = { flower_sdv_gold = 300 }
+			}
+			if = {
+				limit = { check_variable = { flower_sdv_last_gift_from > 0 } var:flower_sdv_last_gift_from = { exists = yes } }
+				var:flower_sdv_last_gift_from = {
+					add_to_variable = { flower_sdv_inv^66 = 1 }
+					add_to_variable = { flower_sdv_pts_@ROOT = 60 }
+					if = {
+						limit = { ROOT = { has_country_flag = flower_sdv_married_by_@PREV } }
+						clamp_variable = { var = flower_sdv_pts_@ROOT min = 0 max = 1400 }
+					}
+					else_if = {
+						limit = { ROOT = { has_country_flag = flower_sdv_dating_by_@PREV } }
+						clamp_variable = { var = flower_sdv_pts_@ROOT min = 0 max = 1000 }
+					}
+					else = {
+						clamp_variable = { var = flower_sdv_pts_@ROOT min = 0 max = 800 }
+					}
+					add_to_variable = { ROOT.flower_sdv_pts_@THIS = 60 }
+					flower_sdv_clamp_pts_for_root = yes
+					set_temp_variable = { temp_alert_id = 965 }
+					set_temp_variable = { temp_tag = ROOT }
+					set_temp_variable = { temp_tag2 = THIS }
+					flower_ai_push_bottom_right_alert = yes
+				}
+				set_temp_variable = { t_op_target = flower_sdv_last_gift_from }
+				flower_sdv_sync_heart_opinion = yes
+			}
+			scoped_sound_effect = "flower_sfx_sdv_heart"
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+		}
+	}
+	option = {
+		name = flower_sdv.50.c
+		ai_chance = { factor = 15 }
+		custom_effect_tooltip = flower_sdv_ev_50c_tt
+		hidden_effect = {
+			set_variable = { flower_sdv_unread_mail = 0 }
+			if = {
+				limit = { check_variable = { flower_sdv_last_gift_item > 0 } }
+				set_temp_variable = { t_ret_iid = flower_sdv_last_gift_item }
+				if = {
+					limit = { check_variable = { flower_sdv_inv^t_ret_iid > 0 } }
+					subtract_from_variable = { flower_sdv_inv^t_ret_iid = 1 }
+				}
+				if = {
+					limit = { check_variable = { flower_sdv_last_gift_from > 0 } var:flower_sdv_last_gift_from = { exists = yes } }
+					var:flower_sdv_last_gift_from = {
+						add_to_variable = { flower_sdv_inv^t_ret_iid = 1 }
+						if = {
+							limit = { check_variable = { ROOT.flower_sdv_last_gift_score_in > 0 } }
+							subtract_from_variable = { flower_sdv_pts_@ROOT = ROOT.flower_sdv_last_gift_score_in }
+							clamp_variable = { var = flower_sdv_pts_@ROOT min = 0 max = 1400 }
+						}
+					}
+				}
+			}
+			scoped_sound_effect = "flower_sfx_sdv_click"
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+		}
+	}
+	option = {
+		name = flower_sdv.50.d_opt
+		ai_chance = { factor = 5 }
+		custom_effect_tooltip = flower_sdv_ev_50d_tt
+		hidden_effect = {
+			set_variable = { flower_sdv_unread_mail = 0 }
+			set_country_flag = flower_sdv_mute_gift_popup
+			scoped_sound_effect = "flower_sfx_sdv_click"
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+		}
+	}
+}
+
+#收礼方视角花束告白
+country_event = {
+	id = flower_sdv.51
+	title = flower_sdv.51.t
+	desc = flower_sdv.51.d
+	picture = GFX_event_flower_ai_1
+	is_triggered_only = yes
+
+	option = {
+		name = flower_sdv.51.a
+		ai_chance = { factor = 80 }
+		custom_effect_tooltip = flower_sdv_ev_51a_tt
+		hidden_effect = {
+			if = {
+				limit = { check_variable = { flower_sdv_bouquet_from_id > 0 } var:flower_sdv_bouquet_from_id = { exists = yes } }
+				var:flower_sdv_bouquet_from_id = {
+					ROOT = {
+						clr_country_flag = flower_sdv_bouquet_pending_from_@PREV
+						set_country_flag = flower_sdv_dating_by_@PREV
+						if = {
+							limit = { check_variable = { flower_sdv_pts_@PREV < 800 } }
+							set_variable = { flower_sdv_pts_@PREV = 800 }
+						}
+					}
+					set_country_flag = flower_sdv_dating_by_@ROOT
+					if = {
+						limit = { check_variable = { flower_sdv_pts_@ROOT < 800 } }
+						set_variable = { flower_sdv_pts_@ROOT = 800 }
+					}
+					set_temp_variable = { temp_alert_id = 965 }
+					set_temp_variable = { temp_tag = ROOT }
+					set_temp_variable = { temp_tag2 = THIS }
+					flower_ai_push_bottom_right_alert = yes
+				}
+				set_temp_variable = { t_op_target = flower_sdv_bouquet_from_id }
+				flower_sdv_sync_heart_opinion = yes
+			}
+			scoped_sound_effect = "flower_sfx_sdv_bouquet"
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+		}
+	}
+	option = {
+		name = flower_sdv.51.b
+		ai_chance = { factor = 20 }
+		custom_effect_tooltip = flower_sdv_ev_51b_tt
+		hidden_effect = {
+			if = {
+				limit = { check_variable = { flower_sdv_bouquet_from_id > 0 } var:flower_sdv_bouquet_from_id = { exists = yes } }
+				var:flower_sdv_bouquet_from_id = {
+					ROOT = { clr_country_flag = flower_sdv_bouquet_pending_from_@PREV }
+					add_to_variable = { flower_sdv_inv^124 = 1 }
+				}
+			}
+			scoped_sound_effect = "flower_sfx_sdv_dislike"
+			if = { limit = { has_country_flag = flower_sdv_gui_open } flower_sdv_sync_ui = yes }
+		}
+	}
+}
+
+#配偶流亡誓言
+country_event = {
+	id = flower_sdv.60
+	title = flower_sdv.60.t
+	desc = flower_sdv.60.d
+	picture = GFX_event_flower_ai_2
+	is_triggered_only = yes
+
+	option = {
+		name = flower_sdv.60.a
+		ai_chance = { factor = 100 }
+		add_political_power = 25
+	}
+}

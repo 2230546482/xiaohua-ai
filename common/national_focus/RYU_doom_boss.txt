@@ -78,14 +78,17 @@ focus_tree = {
 		x = 17
 		y = 2
 		bypass = {
-			OR = {
-				has_global_flag = RYU_invaded_onm
-				NOT = { country_exists = ONM }
-				ONM = {
-					OR = {
-						is_subject_of = RYU
-						is_in_faction_with = RYU
-						has_war_with = RYU
+			custom_trigger_tooltip = {
+				tooltip = RYU_early_onm_strike_bypass_tt
+				OR = {
+					has_global_flag = RYU_invaded_onm
+					NOT = { country_exists = ONM }
+					ONM = {
+						OR = {
+							is_subject_of = RYU
+							is_in_faction_with = RYU
+							has_war_with = RYU
+						}
 					}
 				}
 			}
@@ -277,14 +280,7 @@ focus_tree = {
 		y = 6
 		ai_will_do = { factor = 95 }
 		completion_reward = {
-			custom_effect_tooltip = RYU_sixth_slot_cap_tt
-			if = {
-				limit = { amount_research_slots < 6 }
-				add_research_slot = 1
-			}
-			else = {
-				add_political_power = 150
-			}
+			add_research_slot = 1
 			add_ideas = RYU_doom_sixth_academy
 		}
 	}
@@ -424,7 +420,10 @@ focus_tree = {
 		x = 14
 		y = 3
 		available = {
-			RYU_ww2_started_trigger = yes
+			custom_trigger_tooltip = {
+				tooltip = RYU_ww2_started_trigger_tt
+				RYU_ww2_started_trigger = yes
+			}
 		}
 		ai_will_do = { factor = 200 }
 		completion_reward = {
@@ -467,11 +466,14 @@ focus_tree = {
 		x = 16
 		y = 4
 		available = {
-			OR = {
-				RYU_japan_defeated_trigger = yes
-				any_enemy_country = {
-					is_chinese_country_tag = yes
-					NOT = { tag = RYU }
+			custom_trigger_tooltip = {
+				tooltip = RYU_crimson_portal_china_avail_tt
+				OR = {
+					RYU_japan_defeated_trigger = yes
+					any_enemy_country = {
+						is_chinese_country_tag = yes
+						NOT = { tag = RYU }
+					}
 				}
 			}
 		}
@@ -506,7 +508,10 @@ focus_tree = {
 		x = 14
 		y = 5
 		available = {
-			RYU_east_asia_conquered_trigger = yes
+			custom_trigger_tooltip = {
+				tooltip = RYU_east_asia_conquered_trigger_tt
+				RYU_east_asia_conquered_trigger = yes
+			}
 		}
 		ai_will_do = { factor = 150 }
 		completion_reward = {
@@ -584,15 +589,20 @@ focus_tree = {
 		x = 11
 		y = 7
 		available = {
-			DVL = {
-				exists = yes
-				has_capitulated = no
-				is_subject = no
-				NOT = { has_war_with = RYU }
+			custom_trigger_tooltip = {
+				tooltip = RYU_can_ally_dvl_tt
+				DVL = {
+					exists = yes
+					has_capitulated = no
+					is_subject = no
+					NOT = { has_war_with = RYU }
+				}
 			}
-			OR = {
-				is_ai = no
-				RYU_rule_join_dvl_enabled = yes
+			hidden_trigger = {
+				OR = {
+					is_ai = no
+					RYU_rule_join_dvl_enabled = yes
+				}
 			}
 		}
 		ai_will_do = { factor = 150 }
@@ -609,8 +619,11 @@ focus_tree = {
 		x = 14
 		y = 7
 		bypass = {
-			has_global_flag = RYU_SHY_mutual_faction_formed
-			is_in_faction_with = SHY
+			custom_trigger_tooltip = {
+				tooltip = RYU_shy_pact_bypass_tt
+				has_global_flag = RYU_SHY_mutual_faction_formed
+				is_in_faction_with = SHY
+			}
 		}
 		available = {
 			custom_trigger_tooltip = {
@@ -621,9 +634,11 @@ focus_tree = {
 				tooltip = RYU_can_ally_shy_tt
 				RYU_can_ally_shy_trigger = yes
 			}
-			OR = {
-				is_ai = no
-				RYU_rule_join_dvl_enabled = yes
+			hidden_trigger = {
+				OR = {
+					is_ai = no
+					RYU_rule_join_dvl_enabled = yes
+				}
 			}
 		}
 		ai_will_do = { factor = 350 }
@@ -640,12 +655,14 @@ focus_tree = {
 		x = 17
 		y = 7
 		available = {
-			OR = {
-				is_ai = no
-				NOT = { RYU_rule_join_dvl_enabled = yes }
-				AND = {
-					FLOWER_dvl_has_fallen = yes
-					NOT = { RYU_can_ally_shy_trigger = yes }
+			hidden_trigger = {
+				OR = {
+					is_ai = no
+					NOT = { RYU_rule_join_dvl_enabled = yes }
+					AND = {
+						FLOWER_dvl_has_fallen = yes
+						NOT = { RYU_can_ally_shy_trigger = yes }
+					}
 				}
 			}
 		}
@@ -949,14 +966,7 @@ focus_tree = {
 		y = 10
 		ai_will_do = { factor = 130 }
 		completion_reward = {
-			custom_effect_tooltip = RYU_sixth_slot_cap_tt
-			if = {
-				limit = { amount_research_slots < 6 }
-				add_research_slot = 1
-			}
-			else = {
-				add_political_power = 150
-			}
+			add_research_slot = 1
 			add_tech_bonus = { name = RYU_beyonder_nuke bonus = 1.0 uses = 2 category = nuclear }
 			326 = { add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes } }
 			add_ideas = RYU_beyonder_power_idea
@@ -1001,9 +1011,12 @@ focus_tree = {
 		x = 29
 		y = 0
 		available = {
-			OR = {
-				surrender_progress > 0.34
-				has_global_flag = RYU_phase3_triggered
+			custom_trigger_tooltip = {
+				tooltip = RYU_phase3_avail_tt
+				OR = {
+					surrender_progress > 0.34
+					has_global_flag = RYU_phase3_triggered
+				}
 			}
 		}
 		ai_will_do = { factor = 300 }
@@ -1137,6 +1150,152 @@ focus_tree = {
 						owner = RYU
 						count = 8
 					}
+				}
+			}
+		}
+	}
+
+	#叙事玩梗扩展（8项，43->51）
+	focus = {
+		id = RYU_1885_time_machine_workshop
+		icon = GFX_RYU_1885_time_machine_workshop
+		cost = 4
+		prerequisite = { focus = RYU_doombots_legion }
+		x = 2
+		y = 3
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = RYU_1885_time_machine_workshop
+				bonus = 1.0
+				uses = 1
+				category = electronics
+			}
+			country_event = { id = flower_ryu.401 days = 1 }
+		}
+	}
+	focus = {
+		id = RYU_feiqiu_mascot_mobilization
+		icon = GFX_RYU_feiqiu_mascot_mobilization
+		cost = 4
+		prerequisite = { focus = RYU_1885_time_machine_workshop }
+		x = 2
+		y = 4
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			set_country_flag = RYU_feiqiu_airdrop_unlocked
+			custom_effect_tooltip = RYU_unlock_feiqiu_airdrop_tt
+			country_event = { id = flower_ryu.402 days = 1 }
+		}
+	}
+	focus = {
+		id = RYU_health_committee_field_clinic
+		icon = GFX_RYU_health_committee_field_clinic
+		cost = 4
+		prerequisite = { focus = RYU_science_and_sorcery_apex }
+		x = 4
+		y = 6
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = RYU_health_committee_field_clinic
+				bonus = 1.0
+				uses = 2
+				category = hospital_tech
+			}
+			country_event = { id = flower_ryu.403 days = 1 }
+		}
+	}
+	focus = {
+		id = RYU_mona_taffy_cultural_propaganda
+		icon = GFX_RYU_mona_taffy_cultural_propaganda
+		cost = 4
+		prerequisite = { focus = RYU_science_and_sorcery_apex }
+		x = 8
+		y = 6
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			every_controlled_state = {
+				limit = {
+					NOT = { is_core_of = RYU }
+				}
+				add_compliance = 15
+			}
+			country_event = { id = flower_ryu.404 days = 1 }
+		}
+	}
+	focus = {
+		id = RYU_ta2tai_backup_channel
+		icon = GFX_RYU_ta2tai_backup_channel
+		cost = 4
+		prerequisite = { focus = RYU_emerald_live_broadcast }
+		x = 26
+		y = 4
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			set_country_flag = RYU_ta2tai_signal_unlocked
+			custom_effect_tooltip = RYU_unlock_ta2tai_signal_tt
+			country_event = { id = flower_ryu.405 days = 1 }
+		}
+	}
+	focus = {
+		id = RYU_idol_world_tour_stage
+		icon = GFX_RYU_idol_world_tour_stage
+		cost = 4
+		prerequisite = { focus = RYU_flagship_doom_dreadnought focus = RYU_stratospheric_rocket_wing }
+		x = 22
+		y = 6
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_political_power = 200
+			country_event = { id = flower_ryu.406 days = 1 }
+		}
+	}
+	focus = {
+		id = RYU_tangzhuang_new_year_feast
+		icon = GFX_RYU_tangzhuang_new_year_feast
+		cost = 4
+		prerequisite = { focus = RYU_east_asia_conquered }
+		x = 18
+		y = 6
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			every_controlled_state = {
+				limit = {
+					OR = {
+						state = 608
+						state = 613
+						state = 592
+						state = 605
+					}
+				}
+				if = {
+					limit = { NOT = { is_core_of = RYU } }
+					add_compliance = 15
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			country_event = { id = flower_ryu.407 days = 1 }
+		}
+	}
+	focus = {
+		id = RYU_berserker_meteor_apocalypse
+		icon = GFX_RYU_berserker_meteor_apocalypse
+		cost = 4
+		prerequisite = { focus = RYU_red_temp_overclock focus = RYU_final_emerald_reckoning }
+		x = 29
+		y = 3
+		ai_will_do = { factor = 350 }
+		completion_reward = {
+			country_event = { id = flower_ryu.408 days = 1 }
+			hidden_effect = {
+				every_country = {
+					limit = { is_ai = no }
+					news_event = { id = flower_ryu.116 days = 1 }
 				}
 			}
 		}

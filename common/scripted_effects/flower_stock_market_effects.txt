@@ -179,12 +179,9 @@ flower_stock_check_milestones = {
 		add_ideas = flower_stock_god_idea
 		if = {
 			limit = { is_ai = no }
-			if = {
-				limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
-				set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
-				hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stonks_money" }
-			}
 			set_temp_variable = { temp_alert_id = 915 }
+			set_temp_variable = { temp_broadcast_sfx_id = 6 }
+			set_temp_variable = { temp_broadcast_caster = THIS.id }
 			set_temp_variable = { temp_tag = THIS.id }
 			set_temp_variable = { temp_tag2 = THIS.id }
 			flower_ai_broadcast_bottom_right_alert = yes
@@ -458,12 +455,9 @@ flower_stock_check_margin_calls = {
 		}
 		if = {
 			limit = { is_ai = no }
-			if = {
-				limit = { NOT = { has_country_flag = flower_auto_meme_sfx_cd } }
-				set_country_flag = { flag = flower_auto_meme_sfx_cd days = 50 value = 1 }
-				hidden_effect = { scoped_sound_effect = "flower_sfx_branch_rooftop_crash" }
-			}
 			set_temp_variable = { temp_alert_id = 916 }
+			set_temp_variable = { temp_broadcast_sfx_id = 7 }
+			set_temp_variable = { temp_broadcast_caster = THIS.id }
 			set_temp_variable = { temp_tag = THIS.id }
 			set_temp_variable = { temp_tag2 = THIS.id }
 			flower_ai_broadcast_bottom_right_alert = yes
@@ -845,6 +839,15 @@ flower_stock_boost_defense_by_card88 = {
 		flower_stock_recalc_country_pnl = yes
 		flower_stock_check_milestones = yes
 	}
+	save_event_target_as = flower_stk_manipulator
+	if = {
+		limit = { OR = { is_ai = no NOT = { has_global_flag = flower_stk_news_ai_cd } } }
+		if = { limit = { is_ai = yes } set_global_flag = { flag = flower_stk_news_ai_cd days = 20 value = 1 } }
+		every_country = {
+			limit = { is_ai = no }
+			news_event = { id = FLWAI.965 }
+		}
+	}
 }
 
 #卡89技术性砸盘
@@ -898,6 +901,15 @@ flower_stock_crash_by_card89 = {
 		flower_stock_check_margin_calls = yes
 		flower_stock_recalc_country_pnl = yes
 		flower_stock_check_milestones = yes
+	}
+	save_event_target_as = flower_stk_manipulator
+	if = {
+		limit = { OR = { is_ai = no NOT = { has_global_flag = flower_stk_news_ai_cd } } }
+		if = { limit = { is_ai = yes } set_global_flag = { flag = flower_stk_news_ai_cd days = 20 value = 1 } }
+		every_country = {
+			limit = { is_ai = no }
+			news_event = { id = FLWAI.966 }
+		}
 	}
 }
 
@@ -1024,6 +1036,23 @@ flower_stock_recalc_global_changes = {
 	}
 }
 
+#个股成交大赚大亏情绪反馈
+flower_stk_play_trade_pnl_sfx = {
+	if = {
+		limit = { is_ai = no NOT = { has_country_flag = flower_stk_trade_sfx_cd } }
+		if = {
+			limit = { check_variable = { r_pnl > 199 } }
+			set_country_flag = { flag = flower_stk_trade_sfx_cd days = 15 value = 1 }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_branch_stonks_money" }
+		}
+		else_if = {
+			limit = { check_variable = { r_pnl < -199 } }
+			set_country_flag = { flag = flower_stk_trade_sfx_cd days = 15 value = 1 }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_card_107_sweating" }
+		}
+	}
+}
+
 #个股交易指令
 
 #---股票1：军工防务---
@@ -1109,6 +1138,7 @@ flower_stk_1_sell_all = {
 	flower_ai_sync_hcp_ui = yes
 		flower_stock_recalc_country_pnl = yes
 		flower_stock_check_milestones = yes
+		flower_stk_play_trade_pnl_sfx = yes
 	}
 }
 flower_stk_1_short_1 = {
@@ -1150,6 +1180,7 @@ flower_stk_1_cover_all = {
 	flower_ai_sync_hcp_ui = yes
 		flower_stock_recalc_country_pnl = yes
 		flower_stock_check_milestones = yes
+		flower_stk_play_trade_pnl_sfx = yes
 	}
 }
 
@@ -1236,6 +1267,7 @@ flower_stk_2_sell_all = {
 	flower_ai_sync_hcp_ui = yes
 		flower_stock_recalc_country_pnl = yes
 		flower_stock_check_milestones = yes
+		flower_stk_play_trade_pnl_sfx = yes
 	}
 }
 flower_stk_2_short_1 = {
@@ -1277,6 +1309,7 @@ flower_stk_2_cover_all = {
 	flower_ai_sync_hcp_ui = yes
 		flower_stock_recalc_country_pnl = yes
 		flower_stock_check_milestones = yes
+		flower_stk_play_trade_pnl_sfx = yes
 	}
 }
 
@@ -1363,6 +1396,7 @@ flower_stk_3_sell_all = {
 	flower_ai_sync_hcp_ui = yes
 		flower_stock_recalc_country_pnl = yes
 		flower_stock_check_milestones = yes
+		flower_stk_play_trade_pnl_sfx = yes
 	}
 }
 flower_stk_3_short_1 = {
@@ -1404,6 +1438,7 @@ flower_stk_3_cover_all = {
 	flower_ai_sync_hcp_ui = yes
 		flower_stock_recalc_country_pnl = yes
 		flower_stock_check_milestones = yes
+		flower_stk_play_trade_pnl_sfx = yes
 	}
 }
 
@@ -1490,6 +1525,7 @@ flower_stk_4_sell_all = {
 	flower_ai_sync_hcp_ui = yes
 		flower_stock_recalc_country_pnl = yes
 		flower_stock_check_milestones = yes
+		flower_stk_play_trade_pnl_sfx = yes
 	}
 }
 flower_stk_4_short_1 = {
@@ -1531,6 +1567,7 @@ flower_stk_4_cover_all = {
 	flower_ai_sync_hcp_ui = yes
 		flower_stock_recalc_country_pnl = yes
 		flower_stock_check_milestones = yes
+		flower_stk_play_trade_pnl_sfx = yes
 	}
 }
 

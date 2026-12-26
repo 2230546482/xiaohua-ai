@@ -337,8 +337,9 @@ flower_anomaly_v2_ops_cat = {
 			if = {
 				limit = { is_ai = no }
 				hidden_effect = {
-					scoped_sound_effect = "flower_sfx_anomaly_9_kuxingshan"
 					set_temp_variable = { temp_alert_id = 924 }
+					set_temp_variable = { temp_broadcast_sfx_id = 8 }
+					set_temp_variable = { temp_broadcast_caster = THIS.id }
 					set_temp_variable = { temp_tag = THIS.id }
 					set_temp_variable = { temp_tag2 = THIS.id }
 					flower_ai_broadcast_bottom_right_alert = yes
@@ -587,6 +588,39 @@ flower_anomaly_v2_ops_cat = {
 					num_of_factories > 35
 				}
 				has_political_power > 100
+			}
+		}
+	}
+
+	#畸变10MJ和小丑找工作
+	flower_anom10_mj_job_dec = {
+		icon = flower_dec_mj
+		visible = {
+			has_global_flag = flower_anomaly_10_active
+		}
+		available = {
+			NOT = { has_country_flag = flower_anom10_mj_job_dec_cd }
+			NOT = { tag = ZDW }
+			NOT = { tag = WL1 }
+			NOT = { tag = WRQ }
+		}
+		cost = 20
+		complete_effect = {
+			custom_effect_tooltip = flower_anom10_mj_job_dec_tt
+			hidden_effect = {
+				set_country_flag = { flag = flower_anom10_mj_job_dec_cd days = 150 value = 1 }
+				flower_ai_anom10_mj_job = yes
+			}
+		}
+		ai_will_do = {
+			base = 5
+			modifier = {
+				add = 15
+				OR = {
+					flower_is_major_or_proxy_combat = yes
+					num_of_factories > 30
+				}
+				has_political_power > 80
 			}
 		}
 	}
