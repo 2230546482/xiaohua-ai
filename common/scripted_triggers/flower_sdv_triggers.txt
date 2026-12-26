@@ -50,6 +50,8 @@ flower_sdv_sel_item_giftable = {
 		check_variable = { flower_sdv_sel_item = 125 }
 		check_variable = { flower_sdv_sel_item = 127 }
 		check_variable = { flower_sdv_sel_item = 128 }
+		check_variable = { flower_sdv_sel_item = 129 }
+		check_variable = { flower_sdv_sel_item = 130 }
 	}
 }
 
@@ -100,7 +102,8 @@ flower_sdv_house_supports_next_spouse = {
 flower_sdv_can_plant_any = {
 	OR = {
 		AND = {
-			NOT = { check_variable = { flower_sdv_gold < 40 } }
+			check_variable = { flower_sdv_sel_seed_outdoor_ok > 0 }
+			NOT = { check_variable = { flower_sdv_gold < flower_sdv_sel_seed_cost } }
 			OR = {
 				AND = { check_variable = { flower_sdv_farm_plots > 0 } check_variable = { flower_sdv_plot_crop^1 < 1 } }
 				AND = { check_variable = { flower_sdv_farm_plots > 1 } check_variable = { flower_sdv_plot_crop^2 < 1 } }
@@ -118,7 +121,22 @@ flower_sdv_can_plant_any = {
 		}
 		AND = {
 			has_country_flag = flower_sdv_greenhouse_unlocked
-			NOT = { check_variable = { flower_sdv_gold < 200 } }
+			OR = {
+				AND = {
+					OR = {
+						check_variable = { flower_sdv_sel_seed = 9 }
+						check_variable = { flower_sdv_sel_seed = 15 }
+						check_variable = { flower_sdv_sel_seed = 23 }
+					}
+					NOT = { check_variable = { flower_sdv_gold < flower_sdv_sel_seed_cost } }
+				}
+				AND = {
+					NOT = { check_variable = { flower_sdv_sel_seed = 9 } }
+					NOT = { check_variable = { flower_sdv_sel_seed = 15 } }
+					NOT = { check_variable = { flower_sdv_sel_seed = 23 } }
+					NOT = { check_variable = { flower_sdv_gold < 200 } }
+				}
+			}
 			OR = {
 				check_variable = { flower_sdv_gh_crop^1 < 1 }
 				check_variable = { flower_sdv_gh_crop^2 < 1 }
@@ -132,7 +150,7 @@ flower_sdv_can_plant_any = {
 }
 
 flower_sdv_can_water_any = {
-	NOT = { check_variable = { flower_sdv_stamina < 10 } }
+	NOT = { check_variable = { flower_sdv_stamina < 2 } }
 	OR = {
 		AND = { check_variable = { flower_sdv_farm_plots > 0 } check_variable = { flower_sdv_plot_crop^1 > 0 } check_variable = { flower_sdv_plot_stage^1 < 2 } check_variable = { flower_sdv_plot_water^1 < 1 } }
 		AND = { check_variable = { flower_sdv_farm_plots > 1 } check_variable = { flower_sdv_plot_crop^2 > 0 } check_variable = { flower_sdv_plot_stage^2 < 2 } check_variable = { flower_sdv_plot_water^2 < 1 } }
@@ -266,8 +284,14 @@ flower_sdv_can_enter_skull_cave = {
 }
 
 flower_sdv_can_ship_sel = {
-	check_variable = { flower_sdv_sel_item > 0 }
-	check_variable = { flower_sdv_sel_item < 115 }
+	OR = {
+		AND = {
+			check_variable = { flower_sdv_sel_item > 0 }
+			check_variable = { flower_sdv_sel_item < 115 }
+		}
+		check_variable = { flower_sdv_sel_item = 129 }
+		check_variable = { flower_sdv_sel_item = 130 }
+	}
 	check_variable = { flower_sdv_sel_cnt > 0 }
 }
 
@@ -358,8 +382,15 @@ flower_sdv_can_select_lava_spot = {
 	check_variable = { flower_sdv_mine_floor > 79 }
 }
 
+flower_sdv_can_select_sewer_spot = {
+	OR = {
+		NOT = { check_variable = { flower_sdv_sk_fish < 5 } }
+		NOT = { check_variable = { flower_sdv_cc_done_cnt < 2 } }
+	}
+}
+
 flower_sdv_can_cast_fish = {
-	check_variable = { flower_sdv_fish_active < 1 }
+	check_variable = { flower_sdv_fish_phase < 1 }
 	OR = {
 		NOT = { check_variable = { flower_sdv_stamina < 15 } }
 		AND = {
@@ -376,6 +407,18 @@ flower_sdv_can_cast_fish = {
 		NOT = { check_variable = { flower_sdv_fish_spot = 4 } }
 		check_variable = { flower_sdv_mine_floor > 79 }
 	}
+	OR = {
+		NOT = { check_variable = { flower_sdv_fish_spot = 5 } }
+		flower_sdv_can_select_sewer_spot = yes
+	}
+}
+
+flower_sdv_can_hook_fish = {
+	check_variable = { flower_sdv_fish_phase = 1 }
+}
+
+flower_sdv_can_reel_fish = {
+	check_variable = { flower_sdv_fish_phase = 2 }
 }
 
 flower_sdv_can_upgrade_rod = {

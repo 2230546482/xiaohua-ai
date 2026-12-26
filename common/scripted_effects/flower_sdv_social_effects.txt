@@ -60,6 +60,8 @@ flower_sdv_eval_gift_score = {
 				check_variable = { t_iid = 114 }
 				check_variable = { t_iid = 127 }
 				check_variable = { t_iid = 128 }
+				check_variable = { t_iid = 129 }
+				check_variable = { t_iid = 130 }
 			}
 		}
 		set_temp_variable = { t_score = 80 }
@@ -450,7 +452,7 @@ flower_sdv_give_gift_to_target = {
 									set_country_flag = { flag = flower_sdv_alert967_cd_@ROOT days = 15 value = 1 }
 									set_temp_variable = { temp_alert_id = 967 }
 									set_temp_variable = { temp_tag = ROOT }
-									set_temp_variable = { temp_tag2 = var:t_target_id }
+									set_temp_variable = { temp_tag2 = t_target_id }
 									flower_ai_push_bottom_right_alert = yes
 								}
 							}
@@ -556,7 +558,7 @@ flower_sdv_propose_to_target = {
 			}
 			else = {
 				ROOT = {
-					set_variable = { flower_sdv_wedding_target = var:t_target_id }
+					set_variable = { flower_sdv_wedding_target = t_target_id }
 					country_event = { id = flower_sdv.40 days = 3 }
 				}
 			}
@@ -616,8 +618,12 @@ flower_sdv_complete_wedding = {
 		}
 		set_temp_variable = { t_op_target = t_spouse_id }
 		flower_sdv_sync_heart_opinion = yes
-		diplomatic_relation = { country = var:t_spouse_id relation = non_aggression_pact active = yes }
-		diplomatic_relation = { country = var:t_spouse_id relation = military_access active = yes }
+		var:t_spouse_id = {
+			ROOT = {
+				diplomatic_relation = { country = PREV relation = non_aggression_pact active = yes }
+				diplomatic_relation = { country = PREV relation = military_access active = yes }
+			}
+		}
 		if = {
 			limit = { NOT = { has_country_flag = flower_sdv_first_wedding_bonus_got } }
 			set_country_flag = flower_sdv_first_wedding_bonus_got
@@ -629,7 +635,7 @@ flower_sdv_complete_wedding = {
 		set_temp_variable = { temp_broadcast_sfx_id = 18 }
 		set_temp_variable = { temp_broadcast_caster = THIS.id }
 		set_temp_variable = { temp_tag = THIS.id }
-		set_temp_variable = { temp_tag2 = var:t_spouse_id }
+		set_temp_variable = { temp_tag2 = t_spouse_id }
 		flower_ai_broadcast_bottom_right_alert = yes
 		flower_sdv_recalc_modifiers = yes
 		flower_sdv_sync_ui = yes
@@ -797,7 +803,7 @@ flower_sdv_on_country_fallen = {
 		remove_from_array = { flower_sdv_spouses = t_fallen_id }
 		clr_country_flag = flower_sdv_married_by_@PREV
 		clr_country_flag = flower_sdv_dating_by_@PREV
-		remove_opinion_modifier = { target = var:t_fallen_id modifier = flower_sdv_married_bond }
+		remove_opinion_modifier = { target = PREV modifier = flower_sdv_married_bond }
 		var:t_fallen_id = {
 			clr_country_flag = flower_sdv_married_by_@PREV
 			clr_country_flag = flower_sdv_dating_by_@PREV

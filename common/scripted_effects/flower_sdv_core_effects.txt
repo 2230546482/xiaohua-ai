@@ -1,7 +1,7 @@
 #星露谷核心初始化与月度结算
 
 flower_sdv_init_player_full = {
-	resize_array = { array = flower_sdv_inv value = 0 size = 129 }
+	resize_array = { array = flower_sdv_inv value = 0 size = 131 }
 	resize_array = { array = flower_sdv_plot_crop value = 0 size = 13 }
 	resize_array = { array = flower_sdv_plot_stage value = 0 size = 13 }
 	resize_array = { array = flower_sdv_plot_water value = 0 size = 13 }
@@ -41,6 +41,10 @@ flower_sdv_init_player_full = {
 	set_variable = { flower_sdv_inv_tab = 1 }
 	set_variable = { flower_sdv_soc_filter = 1 }
 	set_variable = { flower_sdv_sel_item = 1 }
+	set_variable = { flower_sdv_sel_seed = 1 }
+	set_variable = { flower_sdv_sel_seed_slot = 1 }
+	set_variable = { flower_sdv_sel_seed_cost = 20 }
+	set_variable = { flower_sdv_sel_seed_outdoor_ok = 1 }
 	set_variable = { flower_sdv_sel_target = 0 }
 	set_variable = { flower_sdv_last_gift_from = 0 }
 	set_variable = { flower_sdv_last_gift_item = 0 }
@@ -55,14 +59,30 @@ flower_sdv_init_player_full = {
 	set_variable = { flower_sdv_tackle = 0 }
 	set_variable = { flower_sdv_crabpot_cnt = 0 }
 	set_variable = { flower_sdv_fish_active = 0 }
-	set_variable = { flower_sdv_fish_bar_pos = 3 }
-	set_variable = { flower_sdv_fish_pos = 4 }
+	set_variable = { flower_sdv_fish_phase = 0 }
+	set_variable = { flower_sdv_fish_realtime = 1 }
+	set_variable = { flower_sdv_fish_wait_days = 0 }
+	set_variable = { flower_sdv_fish_bite_days = 0 }
+	set_variable = { flower_sdv_fish_j_pressed = 0 }
+	set_country_flag = flower_sdv_fish_mode_inited
+	set_variable = { flower_sdv_fish_cast_max = 0 }
+	set_variable = { flower_sdv_fish_bar_pos = 5 }
+	set_variable = { flower_sdv_fish_bar_vel = 0 }
+	set_variable = { flower_sdv_fish_pos = 8 }
+	set_variable = { flower_sdv_fish_ai = 1 }
 	set_variable = { flower_sdv_fish_prog = 0 }
-	set_variable = { flower_sdv_fish_bar_frame = 3 }
+	set_variable = { flower_sdv_fish_on_target = 1 }
+	set_variable = { flower_sdv_fish_chest_prog = 0 }
+	set_variable = { flower_sdv_fish_bar_frame = 5 }
 	set_variable = { flower_sdv_fish_mark_frame = 1 }
 	set_variable = { flower_sdv_chest_mark_frame = 1 }
 	set_variable = { flower_sdv_fish_prog_frame = 1 }
+	set_variable = { flower_sdv_fish_cast_frame = 1 }
 	set_variable = { flower_sdv_last_caught_id = 0 }
+	set_variable = { flower_sdv_last_fish_frame = 1 }
+	set_variable = { flower_sdv_last_fish_qual = 0 }
+	set_variable = { flower_sdv_last_fish_qual_frame = 1 }
+	set_variable = { flower_sdv_last_fish_inch = 0 }
 	set_variable = { flower_sdv_fish_result_cat = 0 }
 	set_variable = { flower_sdv_fish_chests_opened = 0 }
 	set_variable = { flower_sdv_leg_cnt = 0 }
@@ -123,9 +143,15 @@ flower_sdv_init_country = {
 		limit = {
 			flower_sdv_is_active_country = yes
 			is_ai = no
-			check_variable = { flower_sdv_inv^num < 129 }
+			check_variable = { flower_sdv_inv^num < 131 }
 		}
-		flower_sdv_init_player_full = yes
+		if = {
+			limit = { check_variable = { flower_sdv_inv^num > 100 } }
+			resize_array = { array = flower_sdv_inv value = 0 size = 131 }
+		}
+		else = {
+			flower_sdv_init_player_full = yes
+		}
 	}
 }
 
@@ -226,9 +252,9 @@ flower_sdv_sync_global_calendar = {
 flower_ai_activate_anomaly_14 = {
 	if = {
 		limit = { has_global_flag = flower_anomaly_14_active }
-		set_variable = { global.flower_sdv_month = 1 }
-		set_variable = { global.flower_sdv_season = 4 }
-		set_variable = { global.flower_sdv_weather = 2 }
+		set_variable = { global.flower_sdv_month = 3 }
+		set_variable = { global.flower_sdv_season = 1 }
+		set_variable = { global.flower_sdv_weather = 1 }
 		every_country = {
 			flower_sdv_init_country = yes
 			if = {
@@ -676,6 +702,8 @@ flower_sdv_get_item_sell_price = {
 	else_if = { limit = { check_variable = { t_iid = 112 } } set_temp_variable = { t_g = 275 } }
 	else_if = { limit = { check_variable = { t_iid = 113 } } set_temp_variable = { t_g = 350 } }
 	else_if = { limit = { check_variable = { t_iid = 114 } } set_temp_variable = { t_g = 5000 } }
+	else_if = { limit = { check_variable = { t_iid = 129 } } set_temp_variable = { t_g = 900 } }
+	else_if = { limit = { check_variable = { t_iid = 130 } } set_temp_variable = { t_g = 1000 } }
 }
 
 flower_sdv_ensure_valid_sel = {
@@ -684,13 +712,13 @@ flower_sdv_ensure_valid_sel = {
 		limit = {
 			OR = {
 				check_variable = { t_s < 1 }
-				check_variable = { t_s > 128 }
+				check_variable = { t_s > 130 }
 				check_variable = { flower_sdv_inv^t_s < 1 }
 			}
 		}
 		set_variable = { flower_sdv_sel_item = 0 }
 		for_loop_effect = {
-			start = 1 end = 129 value = t_i
+			start = 1 end = 131 value = t_i
 			if = {
 				limit = {
 					check_variable = { flower_sdv_sel_item = 0 }
@@ -707,12 +735,12 @@ flower_sdv_rebuild_inv_list = {
 	clear_array = flower_sdv_inv_frame_list
 	clear_array = flower_sdv_inv_cnt_list
 	set_temp_variable = { t_s_lo = 1 }
-	set_temp_variable = { t_s_hi = 129 }
+	set_temp_variable = { t_s_hi = 131 }
 	if = { limit = { check_variable = { flower_sdv_inv_tab = 2 } } set_temp_variable = { t_s_lo = 1 } set_temp_variable = { t_s_hi = 49 } }
 	else_if = { limit = { check_variable = { flower_sdv_inv_tab = 3 } } set_temp_variable = { t_s_lo = 49 } set_temp_variable = { t_s_hi = 99 } }
-	else_if = { limit = { check_variable = { flower_sdv_inv_tab = 4 } } set_temp_variable = { t_s_lo = 99 } set_temp_variable = { t_s_hi = 129 } }
+	else_if = { limit = { check_variable = { flower_sdv_inv_tab = 4 } } set_temp_variable = { t_s_lo = 99 } set_temp_variable = { t_s_hi = 131 } }
 	for_loop_effect = {
-		start = 1 end = 129 value = t_i
+		start = 1 end = 131 value = t_i
 		if = {
 			limit = {
 				NOT = { check_variable = { t_i < t_s_lo } }
@@ -779,6 +807,7 @@ flower_sdv_sync_ui = {
 			set_variable = { flower_sdv_last_gift_item_frame = flower_sdv_last_gift_item }
 			add_to_variable = { flower_sdv_last_gift_item_frame = 1 }
 		}
+		flower_sdv_sync_seed_selector = yes
 		flower_sdv_sync_plot_frames = yes
 		flower_sdv_fish_sync_frames = yes
 		flower_sdv_rebuild_inv_list = yes

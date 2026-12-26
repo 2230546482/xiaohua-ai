@@ -553,3 +553,37 @@ country_event = {
 		add_political_power = 25
 	}
 }
+
+#威利渔场实时小时物理心跳（仅玩家开钓鱼窗拉竿期间运行）
+country_event = {
+	id = flower_sdv.90
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_ai = no
+				has_global_flag = flower_anomaly_14_active
+				has_country_flag = flower_sdv_fish_ui_open
+				check_variable = { flower_sdv_fish_realtime = 1 }
+				check_variable = { flower_sdv_fish_phase > 0 }
+			}
+			flower_sdv_fish_realtime_tick = yes
+			if = {
+				limit = {
+					has_country_flag = flower_sdv_fish_ui_open
+					check_variable = { flower_sdv_fish_realtime = 1 }
+					check_variable = { flower_sdv_fish_phase > 0 }
+				}
+				country_event = { id = flower_sdv.90 hours = 1 }
+			}
+			else = {
+				clr_country_flag = flower_sdv_fish_hourly_active
+			}
+		}
+		else = {
+			clr_country_flag = flower_sdv_fish_hourly_active
+		}
+	}
+}

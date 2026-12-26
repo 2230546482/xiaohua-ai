@@ -68,284 +68,503 @@ flower_sdv_gain_skill_xp = {
 	}
 }
 
+flower_sdv_get_crop_meta = {
+	#输入 t_cid，输出 t_seed_cost, t_init_stage, t_is_regrow, t_base_yield
+	set_temp_variable = { t_seed_cost = 40 }
+	set_temp_variable = { t_init_stage = 0 }
+	set_temp_variable = { t_is_regrow = 0 }
+	set_temp_variable = { t_base_yield = 2 }
+	if = { limit = { check_variable = { t_cid = 1 } } set_temp_variable = { t_seed_cost = 20 } set_temp_variable = { t_init_stage = 1 } }
+	else_if = { limit = { check_variable = { t_cid = 2 } } set_temp_variable = { t_seed_cost = 80 } set_temp_variable = { t_init_stage = 0 } }
+	else_if = { limit = { check_variable = { t_cid = 3 } } set_temp_variable = { t_seed_cost = 100 } set_temp_variable = { t_init_stage = 0 } set_temp_variable = { t_is_regrow = 1 } }
+	else_if = { limit = { check_variable = { t_cid = 4 } } set_temp_variable = { t_seed_cost = 30 } set_temp_variable = { t_init_stage = 1 } }
+	else_if = { limit = { check_variable = { t_cid = 5 } } set_temp_variable = { t_seed_cost = 50 } set_temp_variable = { t_init_stage = 1 } }
+	else_if = { limit = { check_variable = { t_cid = 6 } } set_temp_variable = { t_seed_cost = 60 } set_temp_variable = { t_init_stage = 0 } set_temp_variable = { t_is_regrow = 1 } }
+	else_if = { limit = { check_variable = { t_cid = 7 } } set_temp_variable = { t_seed_cost = 80 } set_temp_variable = { t_init_stage = 0 } set_temp_variable = { t_is_regrow = 1 } set_temp_variable = { t_base_yield = 3 } }
+	else_if = { limit = { check_variable = { t_cid = 8 } } set_temp_variable = { t_seed_cost = 80 } set_temp_variable = { t_init_stage = 0 } }
+	else_if = { limit = { check_variable = { t_cid = 9 } } set_temp_variable = { t_seed_cost = 400 } set_temp_variable = { t_init_stage = 0 } }
+	else_if = { limit = { check_variable = { t_cid = 10 } } set_temp_variable = { t_seed_cost = 60 } set_temp_variable = { t_init_stage = 1 } set_temp_variable = { t_is_regrow = 1 } }
+	else_if = { limit = { check_variable = { t_cid = 11 } } set_temp_variable = { t_seed_cost = 40 } set_temp_variable = { t_init_stage = 1 } set_temp_variable = { t_is_regrow = 1 } }
+	else_if = { limit = { check_variable = { t_cid = 12 } } set_temp_variable = { t_seed_cost = 200 } set_temp_variable = { t_init_stage = 1 } }
+	else_if = { limit = { check_variable = { t_cid = 13 } } set_temp_variable = { t_seed_cost = 240 } set_temp_variable = { t_init_stage = 0 } set_temp_variable = { t_is_regrow = 1 } set_temp_variable = { t_base_yield = 3 } }
+	else_if = { limit = { check_variable = { t_cid = 14 } } set_temp_variable = { t_seed_cost = 100 } set_temp_variable = { t_init_stage = 0 } }
+	else_if = { limit = { check_variable = { t_cid = 15 } } set_temp_variable = { t_seed_cost = 1000 } set_temp_variable = { t_init_stage = 0 } }
+	else_if = { limit = { check_variable = { t_cid = 16 } } set_temp_variable = { t_seed_cost = 100 } set_temp_variable = { t_init_stage = 0 } }
+	else_if = { limit = { check_variable = { t_cid = 17 } } set_temp_variable = { t_seed_cost = 60 } set_temp_variable = { t_init_stage = 1 } set_temp_variable = { t_is_regrow = 1 } }
+	else_if = { limit = { check_variable = { t_cid = 18 } } set_temp_variable = { t_seed_cost = 200 } set_temp_variable = { t_init_stage = 0 } }
+	else_if = { limit = { check_variable = { t_cid = 19 } } set_temp_variable = { t_seed_cost = 30 } set_temp_variable = { t_init_stage = 1 } }
+	else_if = { limit = { check_variable = { t_cid = 20 } } set_temp_variable = { t_seed_cost = 30 } set_temp_variable = { t_init_stage = 1 } }
+	else_if = { limit = { check_variable = { t_cid = 21 } } set_temp_variable = { t_seed_cost = 30 } set_temp_variable = { t_init_stage = 1 } }
+	else_if = { limit = { check_variable = { t_cid = 23 } } set_temp_variable = { t_seed_cost = 200 } set_temp_variable = { t_init_stage = 0 } set_temp_variable = { t_is_regrow = 1 } }
+	if = { limit = { check_variable = { flower_sdv_prof_farm_10 = 22 } } set_temp_variable = { t_init_stage = 1 } }
+}
+
+flower_sdv_sync_seed_selector = {
+	if = {
+		limit = { check_variable = { global.flower_sdv_season = 2 } }
+		set_variable = { flower_sdv_seed_slot_1_id = 7 }
+		set_variable = { flower_sdv_seed_slot_2_id = 8 }
+		set_variable = { flower_sdv_seed_slot_3_id = 9 }
+		set_variable = { flower_sdv_seed_slot_4_id = 10 }
+		set_variable = { flower_sdv_seed_slot_5_id = 11 }
+		set_variable = { flower_sdv_seed_slot_6_id = 12 }
+	}
+	else_if = {
+		limit = { check_variable = { global.flower_sdv_season = 3 } }
+		set_variable = { flower_sdv_seed_slot_1_id = 13 }
+		set_variable = { flower_sdv_seed_slot_2_id = 14 }
+		set_variable = { flower_sdv_seed_slot_3_id = 15 }
+		set_variable = { flower_sdv_seed_slot_4_id = 16 }
+		set_variable = { flower_sdv_seed_slot_5_id = 17 }
+		set_variable = { flower_sdv_seed_slot_6_id = 18 }
+	}
+	else_if = {
+		limit = { check_variable = { global.flower_sdv_season = 4 } }
+		set_variable = { flower_sdv_seed_slot_1_id = 19 }
+		set_variable = { flower_sdv_seed_slot_2_id = 20 }
+		set_variable = { flower_sdv_seed_slot_3_id = 21 }
+		set_variable = { flower_sdv_seed_slot_4_id = 23 }
+		set_variable = { flower_sdv_seed_slot_5_id = 9 }
+		set_variable = { flower_sdv_seed_slot_6_id = 15 }
+	}
+	else = {
+		set_variable = { flower_sdv_seed_slot_1_id = 1 }
+		set_variable = { flower_sdv_seed_slot_2_id = 2 }
+		set_variable = { flower_sdv_seed_slot_3_id = 3 }
+		set_variable = { flower_sdv_seed_slot_4_id = 4 }
+		set_variable = { flower_sdv_seed_slot_5_id = 5 }
+		set_variable = { flower_sdv_seed_slot_6_id = 6 }
+	}
+	set_variable = { flower_sdv_seed_slot_1_frame = flower_sdv_seed_slot_1_id }
+	add_to_variable = { flower_sdv_seed_slot_1_frame = 1 }
+	set_variable = { flower_sdv_seed_slot_2_frame = flower_sdv_seed_slot_2_id }
+	add_to_variable = { flower_sdv_seed_slot_2_frame = 1 }
+	set_variable = { flower_sdv_seed_slot_3_frame = flower_sdv_seed_slot_3_id }
+	add_to_variable = { flower_sdv_seed_slot_3_frame = 1 }
+	set_variable = { flower_sdv_seed_slot_4_frame = flower_sdv_seed_slot_4_id }
+	add_to_variable = { flower_sdv_seed_slot_4_frame = 1 }
+	set_variable = { flower_sdv_seed_slot_5_frame = flower_sdv_seed_slot_5_id }
+	add_to_variable = { flower_sdv_seed_slot_5_frame = 1 }
+	set_variable = { flower_sdv_seed_slot_6_frame = flower_sdv_seed_slot_6_id }
+	add_to_variable = { flower_sdv_seed_slot_6_frame = 1 }
+	if = {
+		limit = {
+			NOT = { check_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_1_id } }
+			NOT = { check_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_2_id } }
+			NOT = { check_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_3_id } }
+			NOT = { check_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_4_id } }
+			NOT = { check_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_5_id } }
+			NOT = { check_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_6_id } }
+		}
+		set_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_1_id }
+	}
+	if = { limit = { check_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_1_id } } set_variable = { flower_sdv_sel_seed_slot = 1 } }
+	else_if = { limit = { check_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_2_id } } set_variable = { flower_sdv_sel_seed_slot = 2 } }
+	else_if = { limit = { check_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_3_id } } set_variable = { flower_sdv_sel_seed_slot = 3 } }
+	else_if = { limit = { check_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_4_id } } set_variable = { flower_sdv_sel_seed_slot = 4 } }
+	else_if = { limit = { check_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_5_id } } set_variable = { flower_sdv_sel_seed_slot = 5 } }
+	else = { set_variable = { flower_sdv_sel_seed_slot = 6 } }
+	set_temp_variable = { t_cid = flower_sdv_sel_seed }
+	flower_sdv_get_crop_meta = yes
+	set_variable = { flower_sdv_sel_seed_cost = t_seed_cost }
+	set_variable = { flower_sdv_sel_seed_outdoor_ok = 1 }
+	if = {
+		limit = {
+			check_variable = { global.flower_sdv_season = 4 }
+			check_variable = { flower_sdv_sel_seed_slot > 3 }
+		}
+		set_variable = { flower_sdv_sel_seed_outdoor_ok = 0 }
+	}
+}
+
+flower_sdv_select_seed_slot = {
+	if = { limit = { check_variable = { t_slot = 1 } } set_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_1_id } }
+	else_if = { limit = { check_variable = { t_slot = 2 } } set_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_2_id } }
+	else_if = { limit = { check_variable = { t_slot = 3 } } set_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_3_id } }
+	else_if = { limit = { check_variable = { t_slot = 4 } } set_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_4_id } }
+	else_if = { limit = { check_variable = { t_slot = 5 } } set_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_5_id } }
+	else_if = { limit = { check_variable = { t_slot = 6 } } set_variable = { flower_sdv_sel_seed = flower_sdv_seed_slot_6_id } }
+	flower_sdv_sync_ui = yes
+}
+
+flower_sdv_grant_crop_harvest = {
+	#输入 t_cid
+	flower_sdv_get_crop_meta = yes
+	add_to_variable = { flower_sdv_inv^t_cid = t_base_yield }
+	if = {
+		limit = { NOT = { check_variable = { flower_sdv_sk_farm < 5 } } }
+		add_to_variable = { flower_sdv_inv^t_cid = 1 }
+	}
+	if = {
+		limit = { check_variable = { t_cid = 5 } }
+		random_list = {
+			25 = { add_to_variable = { flower_sdv_inv^5 = 1 } }
+			75 = {}
+		}
+	}
+}
+
 flower_sdv_sync_plot_frames = {
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_bg = 2 }
-	if = { limit = { check_variable = { flower_sdv_farm_plots < 1 } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_bg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { check_variable = { flower_sdv_farm_plots < 1 } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_bg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_plot_crop^1 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_plot_crop^1 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_plot_stage^1 > 1 } } set_temp_variable = { t_bg = 4 } }
-		else_if = { limit = { check_variable = { flower_sdv_plot_water^1 > 0 } } set_temp_variable = { t_bg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_plot_stage^1 > 1 } } set_temp_variable = { t_bg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_plot_stage^1 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			if = { limit = { check_variable = { flower_sdv_plot_water^1 > 0 } } set_temp_variable = { t_bg = 3 } }
+		}
 	}
 	set_variable = { flower_sdv_p1_frame = t_f }
 	set_variable = { flower_sdv_p1_bg_frame = t_bg }
+	set_variable = { flower_sdv_p1_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_bg = 2 }
-	if = { limit = { check_variable = { flower_sdv_farm_plots < 2 } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_bg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { check_variable = { flower_sdv_farm_plots < 2 } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_bg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_plot_crop^2 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_plot_crop^2 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_plot_stage^2 > 1 } } set_temp_variable = { t_bg = 4 } }
-		else_if = { limit = { check_variable = { flower_sdv_plot_water^2 > 0 } } set_temp_variable = { t_bg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_plot_stage^2 > 1 } } set_temp_variable = { t_bg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_plot_stage^2 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			if = { limit = { check_variable = { flower_sdv_plot_water^2 > 0 } } set_temp_variable = { t_bg = 3 } }
+		}
 	}
 	set_variable = { flower_sdv_p2_frame = t_f }
 	set_variable = { flower_sdv_p2_bg_frame = t_bg }
+	set_variable = { flower_sdv_p2_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_bg = 2 }
-	if = { limit = { check_variable = { flower_sdv_farm_plots < 3 } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_bg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { check_variable = { flower_sdv_farm_plots < 3 } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_bg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_plot_crop^3 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_plot_crop^3 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_plot_stage^3 > 1 } } set_temp_variable = { t_bg = 4 } }
-		else_if = { limit = { check_variable = { flower_sdv_plot_water^3 > 0 } } set_temp_variable = { t_bg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_plot_stage^3 > 1 } } set_temp_variable = { t_bg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_plot_stage^3 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			if = { limit = { check_variable = { flower_sdv_plot_water^3 > 0 } } set_temp_variable = { t_bg = 3 } }
+		}
 	}
 	set_variable = { flower_sdv_p3_frame = t_f }
 	set_variable = { flower_sdv_p3_bg_frame = t_bg }
+	set_variable = { flower_sdv_p3_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_bg = 2 }
-	if = { limit = { check_variable = { flower_sdv_farm_plots < 4 } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_bg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { check_variable = { flower_sdv_farm_plots < 4 } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_bg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_plot_crop^4 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_plot_crop^4 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_plot_stage^4 > 1 } } set_temp_variable = { t_bg = 4 } }
-		else_if = { limit = { check_variable = { flower_sdv_plot_water^4 > 0 } } set_temp_variable = { t_bg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_plot_stage^4 > 1 } } set_temp_variable = { t_bg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_plot_stage^4 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			if = { limit = { check_variable = { flower_sdv_plot_water^4 > 0 } } set_temp_variable = { t_bg = 3 } }
+		}
 	}
 	set_variable = { flower_sdv_p4_frame = t_f }
 	set_variable = { flower_sdv_p4_bg_frame = t_bg }
+	set_variable = { flower_sdv_p4_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_bg = 2 }
-	if = { limit = { check_variable = { flower_sdv_farm_plots < 5 } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_bg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { check_variable = { flower_sdv_farm_plots < 5 } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_bg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_plot_crop^5 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_plot_crop^5 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_plot_stage^5 > 1 } } set_temp_variable = { t_bg = 4 } }
-		else_if = { limit = { check_variable = { flower_sdv_plot_water^5 > 0 } } set_temp_variable = { t_bg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_plot_stage^5 > 1 } } set_temp_variable = { t_bg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_plot_stage^5 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			if = { limit = { check_variable = { flower_sdv_plot_water^5 > 0 } } set_temp_variable = { t_bg = 3 } }
+		}
 	}
 	set_variable = { flower_sdv_p5_frame = t_f }
 	set_variable = { flower_sdv_p5_bg_frame = t_bg }
+	set_variable = { flower_sdv_p5_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_bg = 2 }
-	if = { limit = { check_variable = { flower_sdv_farm_plots < 6 } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_bg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { check_variable = { flower_sdv_farm_plots < 6 } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_bg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_plot_crop^6 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_plot_crop^6 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_plot_stage^6 > 1 } } set_temp_variable = { t_bg = 4 } }
-		else_if = { limit = { check_variable = { flower_sdv_plot_water^6 > 0 } } set_temp_variable = { t_bg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_plot_stage^6 > 1 } } set_temp_variable = { t_bg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_plot_stage^6 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			if = { limit = { check_variable = { flower_sdv_plot_water^6 > 0 } } set_temp_variable = { t_bg = 3 } }
+		}
 	}
 	set_variable = { flower_sdv_p6_frame = t_f }
 	set_variable = { flower_sdv_p6_bg_frame = t_bg }
+	set_variable = { flower_sdv_p6_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_bg = 2 }
-	if = { limit = { check_variable = { flower_sdv_farm_plots < 7 } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_bg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { check_variable = { flower_sdv_farm_plots < 7 } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_bg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_plot_crop^7 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_plot_crop^7 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_plot_stage^7 > 1 } } set_temp_variable = { t_bg = 4 } }
-		else_if = { limit = { check_variable = { flower_sdv_plot_water^7 > 0 } } set_temp_variable = { t_bg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_plot_stage^7 > 1 } } set_temp_variable = { t_bg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_plot_stage^7 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			if = { limit = { check_variable = { flower_sdv_plot_water^7 > 0 } } set_temp_variable = { t_bg = 3 } }
+		}
 	}
 	set_variable = { flower_sdv_p7_frame = t_f }
 	set_variable = { flower_sdv_p7_bg_frame = t_bg }
+	set_variable = { flower_sdv_p7_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_bg = 2 }
-	if = { limit = { check_variable = { flower_sdv_farm_plots < 8 } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_bg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { check_variable = { flower_sdv_farm_plots < 8 } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_bg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_plot_crop^8 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_plot_crop^8 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_plot_stage^8 > 1 } } set_temp_variable = { t_bg = 4 } }
-		else_if = { limit = { check_variable = { flower_sdv_plot_water^8 > 0 } } set_temp_variable = { t_bg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_plot_stage^8 > 1 } } set_temp_variable = { t_bg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_plot_stage^8 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			if = { limit = { check_variable = { flower_sdv_plot_water^8 > 0 } } set_temp_variable = { t_bg = 3 } }
+		}
 	}
 	set_variable = { flower_sdv_p8_frame = t_f }
 	set_variable = { flower_sdv_p8_bg_frame = t_bg }
+	set_variable = { flower_sdv_p8_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_bg = 2 }
-	if = { limit = { check_variable = { flower_sdv_farm_plots < 9 } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_bg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { check_variable = { flower_sdv_farm_plots < 9 } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_bg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_plot_crop^9 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_plot_crop^9 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_plot_stage^9 > 1 } } set_temp_variable = { t_bg = 4 } }
-		else_if = { limit = { check_variable = { flower_sdv_plot_water^9 > 0 } } set_temp_variable = { t_bg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_plot_stage^9 > 1 } } set_temp_variable = { t_bg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_plot_stage^9 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			if = { limit = { check_variable = { flower_sdv_plot_water^9 > 0 } } set_temp_variable = { t_bg = 3 } }
+		}
 	}
 	set_variable = { flower_sdv_p9_frame = t_f }
 	set_variable = { flower_sdv_p9_bg_frame = t_bg }
+	set_variable = { flower_sdv_p9_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_bg = 2 }
-	if = { limit = { check_variable = { flower_sdv_farm_plots < 10 } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_bg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { check_variable = { flower_sdv_farm_plots < 10 } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_bg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_plot_crop^10 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_plot_crop^10 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_plot_stage^10 > 1 } } set_temp_variable = { t_bg = 4 } }
-		else_if = { limit = { check_variable = { flower_sdv_plot_water^10 > 0 } } set_temp_variable = { t_bg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_plot_stage^10 > 1 } } set_temp_variable = { t_bg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_plot_stage^10 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			if = { limit = { check_variable = { flower_sdv_plot_water^10 > 0 } } set_temp_variable = { t_bg = 3 } }
+		}
 	}
 	set_variable = { flower_sdv_p10_frame = t_f }
 	set_variable = { flower_sdv_p10_bg_frame = t_bg }
+	set_variable = { flower_sdv_p10_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_bg = 2 }
-	if = { limit = { check_variable = { flower_sdv_farm_plots < 11 } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_bg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { check_variable = { flower_sdv_farm_plots < 11 } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_bg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_plot_crop^11 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_plot_crop^11 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_plot_stage^11 > 1 } } set_temp_variable = { t_bg = 4 } }
-		else_if = { limit = { check_variable = { flower_sdv_plot_water^11 > 0 } } set_temp_variable = { t_bg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_plot_stage^11 > 1 } } set_temp_variable = { t_bg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_plot_stage^11 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			if = { limit = { check_variable = { flower_sdv_plot_water^11 > 0 } } set_temp_variable = { t_bg = 3 } }
+		}
 	}
 	set_variable = { flower_sdv_p11_frame = t_f }
 	set_variable = { flower_sdv_p11_bg_frame = t_bg }
+	set_variable = { flower_sdv_p11_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_bg = 2 }
-	if = { limit = { check_variable = { flower_sdv_farm_plots < 12 } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_bg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { check_variable = { flower_sdv_farm_plots < 12 } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_bg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_plot_crop^12 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_plot_crop^12 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_plot_stage^12 > 1 } } set_temp_variable = { t_bg = 4 } }
-		else_if = { limit = { check_variable = { flower_sdv_plot_water^12 > 0 } } set_temp_variable = { t_bg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_plot_stage^12 > 1 } } set_temp_variable = { t_bg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_plot_stage^12 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			if = { limit = { check_variable = { flower_sdv_plot_water^12 > 0 } } set_temp_variable = { t_bg = 3 } }
+		}
 	}
 	set_variable = { flower_sdv_p12_frame = t_f }
 	set_variable = { flower_sdv_p12_bg_frame = t_bg }
+	set_variable = { flower_sdv_p12_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_gbg = 2 }
-	if = { limit = { NOT = { has_country_flag = flower_sdv_greenhouse_unlocked } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_gbg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { NOT = { has_country_flag = flower_sdv_greenhouse_unlocked } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_gbg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_gh_crop^1 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_gh_crop^1 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_gh_stage^1 > 1 } } set_temp_variable = { t_gbg = 4 } }
-		else = { set_temp_variable = { t_gbg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_gh_stage^1 > 1 } } set_temp_variable = { t_gbg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_gh_stage^1 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			set_temp_variable = { t_gbg = 3 }
+		}
 	}
 	set_variable = { flower_sdv_gh1_frame = t_f }
 	set_variable = { flower_sdv_gh1_bg_frame = t_gbg }
+	set_variable = { flower_sdv_gh1_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_gbg = 2 }
-	if = { limit = { NOT = { has_country_flag = flower_sdv_greenhouse_unlocked } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_gbg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { NOT = { has_country_flag = flower_sdv_greenhouse_unlocked } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_gbg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_gh_crop^2 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_gh_crop^2 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_gh_stage^2 > 1 } } set_temp_variable = { t_gbg = 4 } }
-		else = { set_temp_variable = { t_gbg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_gh_stage^2 > 1 } } set_temp_variable = { t_gbg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_gh_stage^2 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			set_temp_variable = { t_gbg = 3 }
+		}
 	}
 	set_variable = { flower_sdv_gh2_frame = t_f }
 	set_variable = { flower_sdv_gh2_bg_frame = t_gbg }
+	set_variable = { flower_sdv_gh2_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_gbg = 2 }
-	if = { limit = { NOT = { has_country_flag = flower_sdv_greenhouse_unlocked } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_gbg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { NOT = { has_country_flag = flower_sdv_greenhouse_unlocked } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_gbg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_gh_crop^3 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_gh_crop^3 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_gh_stage^3 > 1 } } set_temp_variable = { t_gbg = 4 } }
-		else = { set_temp_variable = { t_gbg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_gh_stage^3 > 1 } } set_temp_variable = { t_gbg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_gh_stage^3 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			set_temp_variable = { t_gbg = 3 }
+		}
 	}
 	set_variable = { flower_sdv_gh3_frame = t_f }
 	set_variable = { flower_sdv_gh3_bg_frame = t_gbg }
+	set_variable = { flower_sdv_gh3_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_gbg = 2 }
-	if = { limit = { NOT = { has_country_flag = flower_sdv_greenhouse_unlocked } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_gbg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { NOT = { has_country_flag = flower_sdv_greenhouse_unlocked } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_gbg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_gh_crop^4 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_gh_crop^4 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_gh_stage^4 > 1 } } set_temp_variable = { t_gbg = 4 } }
-		else = { set_temp_variable = { t_gbg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_gh_stage^4 > 1 } } set_temp_variable = { t_gbg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_gh_stage^4 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			set_temp_variable = { t_gbg = 3 }
+		}
 	}
 	set_variable = { flower_sdv_gh4_frame = t_f }
 	set_variable = { flower_sdv_gh4_bg_frame = t_gbg }
+	set_variable = { flower_sdv_gh4_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_gbg = 2 }
-	if = { limit = { NOT = { has_country_flag = flower_sdv_greenhouse_unlocked } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_gbg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { NOT = { has_country_flag = flower_sdv_greenhouse_unlocked } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_gbg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_gh_crop^5 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_gh_crop^5 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_gh_stage^5 > 1 } } set_temp_variable = { t_gbg = 4 } }
-		else = { set_temp_variable = { t_gbg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_gh_stage^5 > 1 } } set_temp_variable = { t_gbg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_gh_stage^5 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			set_temp_variable = { t_gbg = 3 }
+		}
 	}
 	set_variable = { flower_sdv_gh5_frame = t_f }
 	set_variable = { flower_sdv_gh5_bg_frame = t_gbg }
+	set_variable = { flower_sdv_gh5_rem = t_rem }
 
 	set_temp_variable = { t_f = 1 }
 	set_temp_variable = { t_gbg = 2 }
-	if = { limit = { NOT = { has_country_flag = flower_sdv_greenhouse_unlocked } } set_temp_variable = { t_f = 130 } set_temp_variable = { t_gbg = 1 } }
+	set_temp_variable = { t_rem = 0 }
+	if = { limit = { NOT = { has_country_flag = flower_sdv_greenhouse_unlocked } } set_temp_variable = { t_f = 132 } set_temp_variable = { t_gbg = 1 } }
 	else_if = {
 		limit = { check_variable = { flower_sdv_gh_crop^6 > 0 } }
 		set_temp_variable = { t_f = flower_sdv_gh_crop^6 }
 		add_to_temp_variable = { t_f = 1 }
-		if = { limit = { check_variable = { flower_sdv_gh_stage^6 > 1 } } set_temp_variable = { t_gbg = 4 } }
-		else = { set_temp_variable = { t_gbg = 3 } }
+		if = { limit = { check_variable = { flower_sdv_gh_stage^6 > 1 } } set_temp_variable = { t_gbg = 4 } set_temp_variable = { t_rem = 0 } }
+		else = {
+			set_temp_variable = { t_rem = 2 }
+			subtract_from_temp_variable = { t_rem = flower_sdv_gh_stage^6 }
+			if = { limit = { check_variable = { t_rem < 1 } } set_temp_variable = { t_rem = 1 } }
+			set_temp_variable = { t_gbg = 3 }
+		}
 	}
 	set_variable = { flower_sdv_gh6_frame = t_f }
 	set_variable = { flower_sdv_gh6_bg_frame = t_gbg }
-}
+	set_variable = { flower_sdv_gh6_rem = t_rem }
 
-flower_sdv_pick_seasonal_crop = {
-	set_temp_variable = { t_crop_id = 1 }
-	if = {
-		limit = { check_variable = { global.flower_sdv_season = 1 } }
-		random_list = {
-			25 = { set_temp_variable = { t_crop_id = 1 } }
-			20 = { set_temp_variable = { t_crop_id = 2 } }
-			20 = { set_temp_variable = { t_crop_id = 3 } }
-			15 = { set_temp_variable = { t_crop_id = 4 } }
-			10 = { set_temp_variable = { t_crop_id = 5 } }
-			10 = { set_temp_variable = { t_crop_id = 6 } }
-		}
-	}
-	else_if = {
-		limit = { check_variable = { global.flower_sdv_season = 2 } }
-		random_list = {
-			20 = { set_temp_variable = { t_crop_id = 7 } }
-			20 = { set_temp_variable = { t_crop_id = 8 } }
-			20 = { set_temp_variable = { t_crop_id = 9 } }
-			15 = { set_temp_variable = { t_crop_id = 10 } }
-			15 = { set_temp_variable = { t_crop_id = 11 } }
-			10 = { set_temp_variable = { t_crop_id = 12 } }
-		}
-	}
-	else_if = {
-		limit = { check_variable = { global.flower_sdv_season = 3 } }
-		random_list = {
-			25 = { set_temp_variable = { t_crop_id = 13 } }
-			25 = { set_temp_variable = { t_crop_id = 14 } }
-			10 = { set_temp_variable = { t_crop_id = 15 } }
-			15 = { set_temp_variable = { t_crop_id = 16 } }
-			15 = { set_temp_variable = { t_crop_id = 17 } }
-			10 = { set_temp_variable = { t_crop_id = 18 } }
-		}
-	}
-	else = {
-		random_list = {
-			35 = { set_temp_variable = { t_crop_id = 19 } }
-			35 = { set_temp_variable = { t_crop_id = 20 } }
-			30 = { set_temp_variable = { t_crop_id = 21 } }
-		}
-	}
 }
 
 flower_sdv_advance_plots_monthly = {
@@ -377,6 +596,12 @@ flower_sdv_advance_plots_monthly = {
 				}
 				add_to_variable = { flower_sdv_plot_stage^t_i = 1 }
 				clamp_variable = { var = flower_sdv_plot_stage^t_i min = 0 max = 2 }
+			}
+			if = {
+				limit = { check_variable = { flower_sdv_plot_stage^t_i < 2 } }
+				set_variable = { flower_sdv_plot_water^t_i = t_auto_water }
+			}
+			else = {
 				set_variable = { flower_sdv_plot_water^t_i = 0 }
 			}
 			if = {
@@ -385,13 +610,27 @@ flower_sdv_advance_plots_monthly = {
 					check_variable = { flower_sdv_plot_stage^t_i > 1 }
 				}
 				set_temp_variable = { t_cid = flower_sdv_plot_crop^t_i }
-				add_to_variable = { flower_sdv_inv^t_cid = 2 }
+				flower_sdv_grant_crop_harvest = yes
 				set_temp_variable = { t_sk = 1 }
 				set_temp_variable = { t_xp = 2 }
 				flower_sdv_gain_skill_xp = yes
-				flower_sdv_pick_seasonal_crop = yes
-				set_variable = { flower_sdv_plot_crop^t_i = t_crop_id }
-				set_variable = { flower_sdv_plot_stage^t_i = 0 }
+				if = {
+					limit = { check_variable = { t_is_regrow > 0 } }
+					set_variable = { flower_sdv_plot_stage^t_i = 1 }
+					set_variable = { flower_sdv_plot_water^t_i = 1 }
+				}
+				else = {
+					set_temp_variable = { t_replant_id = flower_sdv_sel_seed }
+					if = {
+						limit = { check_variable = { flower_sdv_sel_seed_outdoor_ok < 1 } }
+						set_temp_variable = { t_replant_id = flower_sdv_seed_slot_1_id }
+					}
+					set_temp_variable = { t_cid = t_replant_id }
+					flower_sdv_get_crop_meta = yes
+					set_variable = { flower_sdv_plot_crop^t_i = t_replant_id }
+					set_variable = { flower_sdv_plot_stage^t_i = t_init_stage }
+					set_variable = { flower_sdv_plot_water^t_i = 1 }
+				}
 			}
 		}
 	}
@@ -409,8 +648,17 @@ flower_sdv_advance_plots_monthly = {
 						check_variable = { flower_sdv_gh_stage^t_g > 1 }
 					}
 					set_temp_variable = { t_cid = flower_sdv_gh_crop^t_g }
-					add_to_variable = { flower_sdv_inv^t_cid = 2 }
-					set_variable = { flower_sdv_gh_stage^t_g = 0 }
+					flower_sdv_grant_crop_harvest = yes
+					set_temp_variable = { t_sk = 1 }
+					set_temp_variable = { t_xp = 2 }
+					flower_sdv_gain_skill_xp = yes
+					if = {
+						limit = { check_variable = { t_is_regrow > 0 } }
+						set_variable = { flower_sdv_gh_stage^t_g = 1 }
+					}
+					else = {
+						set_variable = { flower_sdv_gh_stage^t_g = t_init_stage }
+					}
 				}
 			}
 		}
@@ -418,7 +666,113 @@ flower_sdv_advance_plots_monthly = {
 }
 
 flower_sdv_plant_all = {
+	flower_sdv_sync_seed_selector = yes
 	set_temp_variable = { t_planted = 0 }
+	set_temp_variable = { t_auto_water = 0 }
+	if = {
+		limit = {
+			OR = {
+				flower_sdv_is_rainy = yes
+				check_variable = { flower_sdv_sprinkler_cnt > 0 }
+				check_variable = { flower_sdv_spouses^num > 0 }
+				has_country_flag = flower_sdv_junimo_built
+			}
+		}
+		set_temp_variable = { t_auto_water = 1 }
+	}
+	if = {
+		limit = { check_variable = { flower_sdv_sel_seed_outdoor_ok > 0 } }
+		set_temp_variable = { t_cid = flower_sdv_sel_seed }
+		flower_sdv_get_crop_meta = yes
+		for_loop_effect = {
+			start = 1 end = 13 value = t_i
+			if = {
+				limit = {
+					NOT = { check_variable = { t_i > flower_sdv_farm_plots } }
+					check_variable = { flower_sdv_plot_crop^t_i < 1 }
+					NOT = { check_variable = { flower_sdv_gold < t_seed_cost } }
+				}
+				subtract_from_variable = { flower_sdv_gold = t_seed_cost }
+				set_variable = { flower_sdv_plot_crop^t_i = flower_sdv_sel_seed }
+				set_variable = { flower_sdv_plot_stage^t_i = t_init_stage }
+				set_variable = { flower_sdv_plot_water^t_i = t_auto_water }
+				set_temp_variable = { t_planted = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { has_country_flag = flower_sdv_greenhouse_unlocked }
+		set_temp_variable = { t_gh_seed = 23 }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { flower_sdv_sel_seed = 9 }
+					check_variable = { flower_sdv_sel_seed = 15 }
+					check_variable = { flower_sdv_sel_seed = 23 }
+				}
+			}
+			set_temp_variable = { t_gh_seed = flower_sdv_sel_seed }
+		}
+		set_temp_variable = { t_cid = t_gh_seed }
+		flower_sdv_get_crop_meta = yes
+		for_loop_effect = {
+			start = 1 end = 7 value = t_g
+			if = {
+				limit = {
+					check_variable = { flower_sdv_gh_crop^t_g < 1 }
+					NOT = { check_variable = { flower_sdv_gold < t_seed_cost } }
+				}
+				subtract_from_variable = { flower_sdv_gold = t_seed_cost }
+				set_variable = { flower_sdv_gh_crop^t_g = t_gh_seed }
+				set_variable = { flower_sdv_gh_stage^t_g = t_init_stage }
+				set_temp_variable = { t_planted = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { check_variable = { t_planted > 0 } }
+		hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_plant" }
+		flower_sdv_sync_ui = yes
+	}
+}
+
+flower_sdv_water_all = {
+	if = {
+		limit = { NOT = { check_variable = { flower_sdv_stamina < 2 } } }
+		set_temp_variable = { t_watered = 0 }
+		set_temp_variable = { t_spent = 0 }
+		for_loop_effect = {
+			start = 1 end = 13 value = t_i
+			if = {
+				limit = {
+					NOT = { check_variable = { t_i > flower_sdv_farm_plots } }
+					check_variable = { flower_sdv_plot_crop^t_i > 0 }
+					check_variable = { flower_sdv_plot_stage^t_i < 2 }
+					check_variable = { flower_sdv_plot_water^t_i < 1 }
+					OR = {
+						NOT = { check_variable = { t_spent < 10 } }
+						NOT = { check_variable = { flower_sdv_stamina < 2 } }
+					}
+				}
+				set_variable = { flower_sdv_plot_water^t_i = 1 }
+				if = {
+					limit = { check_variable = { t_spent < 10 } }
+					subtract_from_variable = { flower_sdv_stamina = 2 }
+					add_to_temp_variable = { t_spent = 2 }
+				}
+				set_temp_variable = { t_watered = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { t_watered > 0 } }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_water" }
+			flower_sdv_sync_ui = yes
+		}
+	}
+}
+
+flower_sdv_harvest_all = {
+	set_temp_variable = { t_got = 0 }
 	set_temp_variable = { t_auto_water = 0 }
 	if = {
 		limit = {
@@ -436,89 +790,21 @@ flower_sdv_plant_all = {
 		if = {
 			limit = {
 				NOT = { check_variable = { t_i > flower_sdv_farm_plots } }
-				check_variable = { flower_sdv_plot_crop^t_i < 1 }
-				NOT = { check_variable = { flower_sdv_gold < 40 } }
-			}
-			subtract_from_variable = { flower_sdv_gold = 40 }
-			flower_sdv_pick_seasonal_crop = yes
-			set_variable = { flower_sdv_plot_crop^t_i = t_crop_id }
-			set_variable = { flower_sdv_plot_stage^t_i = 0 }
-			set_variable = { flower_sdv_plot_water^t_i = t_auto_water }
-			set_temp_variable = { t_planted = 1 }
-		}
-	}
-	if = {
-		limit = { has_country_flag = flower_sdv_greenhouse_unlocked }
-		for_loop_effect = {
-			start = 1 end = 7 value = t_g
-			if = {
-				limit = {
-					check_variable = { flower_sdv_gh_crop^t_g < 1 }
-					NOT = { check_variable = { flower_sdv_gold < 200 } }
-				}
-				subtract_from_variable = { flower_sdv_gold = 200 }
-				random_list = {
-					55 = { set_variable = { flower_sdv_gh_crop^t_g = 23 } }
-					35 = { set_variable = { flower_sdv_gh_crop^t_g = 9 } }
-					10 = { set_variable = { flower_sdv_gh_crop^t_g = 15 } }
-				}
-				set_variable = { flower_sdv_gh_stage^t_g = 0 }
-				set_temp_variable = { t_planted = 1 }
-			}
-		}
-	}
-	if = {
-		limit = { check_variable = { t_planted > 0 } }
-		hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_plant" }
-		flower_sdv_sync_ui = yes
-	}
-}
-
-flower_sdv_water_all = {
-	if = {
-		limit = { NOT = { check_variable = { flower_sdv_stamina < 10 } } }
-		set_temp_variable = { t_watered = 0 }
-		for_loop_effect = {
-			start = 1 end = 13 value = t_i
-			if = {
-				limit = {
-					NOT = { check_variable = { t_i > flower_sdv_farm_plots } }
-					check_variable = { flower_sdv_plot_crop^t_i > 0 }
-					check_variable = { flower_sdv_plot_stage^t_i < 2 }
-					check_variable = { flower_sdv_plot_water^t_i < 1 }
-				}
-				set_variable = { flower_sdv_plot_water^t_i = 1 }
-				set_temp_variable = { t_watered = 1 }
-			}
-		}
-		if = {
-			limit = { check_variable = { t_watered > 0 } }
-			subtract_from_variable = { flower_sdv_stamina = 10 }
-			hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_water" }
-			flower_sdv_sync_ui = yes
-		}
-	}
-}
-
-flower_sdv_harvest_all = {
-	set_temp_variable = { t_got = 0 }
-	for_loop_effect = {
-		start = 1 end = 13 value = t_i
-		if = {
-			limit = {
-				NOT = { check_variable = { t_i > flower_sdv_farm_plots } }
 				check_variable = { flower_sdv_plot_crop^t_i > 0 }
 				check_variable = { flower_sdv_plot_stage^t_i > 1 }
 			}
 			set_temp_variable = { t_cid = flower_sdv_plot_crop^t_i }
-			add_to_variable = { flower_sdv_inv^t_cid = 2 }
+			flower_sdv_grant_crop_harvest = yes
 			if = {
-				limit = { NOT = { check_variable = { flower_sdv_sk_farm < 5 } } }
-				add_to_variable = { flower_sdv_inv^t_cid = 1 }
+				limit = { check_variable = { t_is_regrow > 0 } }
+				set_variable = { flower_sdv_plot_stage^t_i = 1 }
+				set_variable = { flower_sdv_plot_water^t_i = t_auto_water }
 			}
-			set_variable = { flower_sdv_plot_crop^t_i = 0 }
-			set_variable = { flower_sdv_plot_stage^t_i = 0 }
-			set_variable = { flower_sdv_plot_water^t_i = 0 }
+			else = {
+				set_variable = { flower_sdv_plot_crop^t_i = 0 }
+				set_variable = { flower_sdv_plot_stage^t_i = 0 }
+				set_variable = { flower_sdv_plot_water^t_i = 0 }
+			}
 			set_temp_variable = { t_sk = 1 }
 			set_temp_variable = { t_xp = 3 }
 			flower_sdv_gain_skill_xp = yes
@@ -535,8 +821,15 @@ flower_sdv_harvest_all = {
 					check_variable = { flower_sdv_gh_stage^t_g > 1 }
 				}
 				set_temp_variable = { t_cid = flower_sdv_gh_crop^t_g }
-				add_to_variable = { flower_sdv_inv^t_cid = 2 }
-				set_variable = { flower_sdv_gh_stage^t_g = 0 }
+				flower_sdv_grant_crop_harvest = yes
+				if = {
+					limit = { check_variable = { t_is_regrow > 0 } }
+					set_variable = { flower_sdv_gh_stage^t_g = 1 }
+				}
+				else = {
+					set_variable = { flower_sdv_gh_crop^t_g = 0 }
+					set_variable = { flower_sdv_gh_stage^t_g = 0 }
+				}
 				set_temp_variable = { t_sk = 1 }
 				set_temp_variable = { t_xp = 4 }
 				flower_sdv_gain_skill_xp = yes
@@ -558,27 +851,32 @@ flower_sdv_click_plot = {
 			check_variable = { t_plot_id > 0 }
 			NOT = { check_variable = { t_plot_id > flower_sdv_farm_plots } }
 		}
+		flower_sdv_sync_seed_selector = yes
 		set_temp_variable = { t_changed = 0 }
+		set_temp_variable = { t_auto_water = 0 }
+		if = {
+			limit = {
+				OR = {
+					flower_sdv_is_rainy = yes
+					check_variable = { flower_sdv_sprinkler_cnt > 0 }
+					check_variable = { flower_sdv_spouses^num > 0 }
+					has_country_flag = flower_sdv_junimo_built
+				}
+			}
+			set_temp_variable = { t_auto_water = 1 }
+		}
 		if = {
 			limit = { check_variable = { flower_sdv_plot_crop^t_plot_id < 1 } }
 			if = {
-				limit = { NOT = { check_variable = { flower_sdv_gold < 40 } } }
-				set_temp_variable = { t_auto_water = 0 }
-				if = {
-					limit = {
-						OR = {
-							flower_sdv_is_rainy = yes
-							check_variable = { flower_sdv_sprinkler_cnt > 0 }
-							check_variable = { flower_sdv_spouses^num > 0 }
-							has_country_flag = flower_sdv_junimo_built
-						}
-					}
-					set_temp_variable = { t_auto_water = 1 }
+				limit = {
+					check_variable = { flower_sdv_sel_seed_outdoor_ok > 0 }
+					NOT = { check_variable = { flower_sdv_gold < flower_sdv_sel_seed_cost } }
 				}
-				subtract_from_variable = { flower_sdv_gold = 40 }
-				flower_sdv_pick_seasonal_crop = yes
-				set_variable = { flower_sdv_plot_crop^t_plot_id = t_crop_id }
-				set_variable = { flower_sdv_plot_stage^t_plot_id = 0 }
+				set_temp_variable = { t_cid = flower_sdv_sel_seed }
+				flower_sdv_get_crop_meta = yes
+				subtract_from_variable = { flower_sdv_gold = t_seed_cost }
+				set_variable = { flower_sdv_plot_crop^t_plot_id = flower_sdv_sel_seed }
+				set_variable = { flower_sdv_plot_stage^t_plot_id = t_init_stage }
 				set_variable = { flower_sdv_plot_water^t_plot_id = t_auto_water }
 				hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_plant" }
 				set_temp_variable = { t_changed = 1 }
@@ -587,14 +885,17 @@ flower_sdv_click_plot = {
 		else_if = {
 			limit = { check_variable = { flower_sdv_plot_stage^t_plot_id > 1 } }
 			set_temp_variable = { t_cid = flower_sdv_plot_crop^t_plot_id }
-			add_to_variable = { flower_sdv_inv^t_cid = 2 }
+			flower_sdv_grant_crop_harvest = yes
 			if = {
-				limit = { NOT = { check_variable = { flower_sdv_sk_farm < 5 } } }
-				add_to_variable = { flower_sdv_inv^t_cid = 1 }
+				limit = { check_variable = { t_is_regrow > 0 } }
+				set_variable = { flower_sdv_plot_stage^t_plot_id = 1 }
+				set_variable = { flower_sdv_plot_water^t_plot_id = t_auto_water }
 			}
-			set_variable = { flower_sdv_plot_crop^t_plot_id = 0 }
-			set_variable = { flower_sdv_plot_stage^t_plot_id = 0 }
-			set_variable = { flower_sdv_plot_water^t_plot_id = 0 }
+			else = {
+				set_variable = { flower_sdv_plot_crop^t_plot_id = 0 }
+				set_variable = { flower_sdv_plot_stage^t_plot_id = 0 }
+				set_variable = { flower_sdv_plot_water^t_plot_id = 0 }
+			}
 			set_temp_variable = { t_sk = 1 }
 			set_temp_variable = { t_xp = 3 }
 			flower_sdv_gain_skill_xp = yes
@@ -614,6 +915,96 @@ flower_sdv_click_plot = {
 		if = {
 			limit = { check_variable = { t_changed > 0 } }
 			flower_sdv_recalc_modifiers = yes
+			flower_sdv_sync_ui = yes
+		}
+	}
+}
+
+flower_sdv_uproot_plot = {
+	if = {
+		limit = {
+			check_variable = { t_plot_id > 0 }
+			NOT = { check_variable = { t_plot_id > flower_sdv_farm_plots } }
+			check_variable = { flower_sdv_plot_crop^t_plot_id > 0 }
+		}
+		set_variable = { flower_sdv_plot_crop^t_plot_id = 0 }
+		set_variable = { flower_sdv_plot_stage^t_plot_id = 0 }
+		set_variable = { flower_sdv_plot_water^t_plot_id = 0 }
+		hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_hoe" }
+		flower_sdv_sync_ui = yes
+	}
+}
+
+flower_sdv_click_gh_plot = {
+	if = {
+		limit = {
+			has_country_flag = flower_sdv_greenhouse_unlocked
+			check_variable = { t_gh_id > 0 }
+			check_variable = { t_gh_id < 7 }
+		}
+		flower_sdv_sync_seed_selector = yes
+		set_temp_variable = { t_changed = 0 }
+		if = {
+			limit = { check_variable = { flower_sdv_gh_crop^t_gh_id < 1 } }
+			if = {
+				limit = { NOT = { check_variable = { flower_sdv_gold < flower_sdv_sel_seed_cost } } }
+				set_temp_variable = { t_cid = flower_sdv_sel_seed }
+				flower_sdv_get_crop_meta = yes
+				subtract_from_variable = { flower_sdv_gold = t_seed_cost }
+				set_variable = { flower_sdv_gh_crop^t_gh_id = flower_sdv_sel_seed }
+				set_variable = { flower_sdv_gh_stage^t_gh_id = t_init_stage }
+				hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_plant" }
+				set_temp_variable = { t_changed = 1 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { flower_sdv_gh_stage^t_gh_id > 1 } }
+			set_temp_variable = { t_cid = flower_sdv_gh_crop^t_gh_id }
+			flower_sdv_grant_crop_harvest = yes
+			if = {
+				limit = { check_variable = { t_is_regrow > 0 } }
+				set_variable = { flower_sdv_gh_stage^t_gh_id = 1 }
+			}
+			else = {
+				set_variable = { flower_sdv_gh_crop^t_gh_id = 0 }
+				set_variable = { flower_sdv_gh_stage^t_gh_id = 0 }
+			}
+			set_temp_variable = { t_sk = 1 }
+			set_temp_variable = { t_xp = 4 }
+			flower_sdv_gain_skill_xp = yes
+			hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_harvest" }
+			set_temp_variable = { t_changed = 1 }
+		}
+		if = {
+			limit = { check_variable = { t_changed > 0 } }
+			flower_sdv_recalc_modifiers = yes
+			flower_sdv_sync_ui = yes
+		}
+	}
+}
+
+flower_sdv_right_click_gh_plot = {
+	if = {
+		limit = {
+			has_country_flag = flower_sdv_greenhouse_unlocked
+			check_variable = { t_gh_id > 0 }
+			check_variable = { t_gh_id < 7 }
+		}
+		if = {
+			limit = { check_variable = { flower_sdv_gh_crop^t_gh_id > 0 } }
+			set_variable = { flower_sdv_gh_crop^t_gh_id = 0 }
+			set_variable = { flower_sdv_gh_stage^t_gh_id = 0 }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_hoe" }
+			flower_sdv_sync_ui = yes
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { flower_sdv_gold < 200 } } }
+			set_temp_variable = { t_cid = 23 }
+			flower_sdv_get_crop_meta = yes
+			subtract_from_variable = { flower_sdv_gold = 200 }
+			set_variable = { flower_sdv_gh_crop^t_gh_id = 23 }
+			set_variable = { flower_sdv_gh_stage^t_gh_id = t_init_stage }
+			hidden_effect = { scoped_sound_effect = "flower_sfx_sdv_plant" }
 			flower_sdv_sync_ui = yes
 		}
 	}
